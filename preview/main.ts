@@ -11,6 +11,7 @@ import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
 import { TRACKS, renderTrack } from '../src/engine/music';
 import { EFFECT_INFO, drawEffect } from '../src/engine/particles';
 import { SITE_URL, SITE_HOST } from '../src/config/site';
+import { analyticsEnabled, getConsent, setConsent, loadAnalytics } from '../src/lib/analytics';
 import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, type EffectLayer, type CameraMove, type AnimSpec, type AnimIn, type AnimLoop } from '../src/engine/types';
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
@@ -1693,3 +1694,24 @@ $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
 $('#stat-occ').textContent = String(OCCASIONS.length);
 $('#stat-stk').textContent = String(PACKS.reduce((n, p) => n + p.items.length, 0));
 void LAYOUTS;
+
+/* ------------------------------------------------- analytics consent */
+// The preview has no analytics IDs, so the banner is shown for review only (add ?consent to the address).
+function consentBanner() {
+  const demo = /[?&]consent\b/.test(location.search);
+  const b = $('#consent');
+  const open = () => { b.hidden = false; requestAnimationFrame(() => b.classList.add('on')); };
+  b.addEventListener('click', (ev) => {
+    const t = (ev.target as HTMLElement).closest('[data-consent]') as HTMLElement | null;
+    if (!t) return;
+    setConsent(t.dataset.consent === 'yes' ? 'granted' : 'denied');
+    b.classList.remove('on');
+    setTimeout(() => (b.hidden = true), 300);
+    toast(t.dataset.consent === 'yes' ? 'Thanks! Card text stays hidden from analytics.' : 'Okay, no analytics.');
+  });
+  $('#privacy-settings').addEventListener('click', open);
+  if (!demo && (!analyticsEnabled() || getConsent() !== null)) { loadAnalytics(); return; }
+  setTimeout(open, 1200);
+}
+consentBanner();
+

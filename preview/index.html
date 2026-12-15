@@ -373,6 +373,14 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 .note{font-size:14px;background:var(--tint);border-radius:14px;padding:10px 12px;margin:10px 0}
 .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 #result img,#result video{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:12px}
+#consent{position:fixed;left:16px;bottom:16px;z-index:70;max-width:380px;border-radius:22px;padding:14px 16px;display:grid;gap:6px;font-size:14px;line-height:1.45;opacity:0;transform:translateY(16px);transition:opacity .25s var(--soft),transform .6s var(--spring)}
+#consent.on{opacity:1;transform:none}
+.linkish{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:0}
+#consent p{margin:0}
+#consent #cs-d{color:var(--mut)}
+#consent a{color:var(--ink)}
+#consent .cs-b{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+@media (max-width:640px){#consent{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none}}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:80;padding:12px 18px;border-radius:16px;font-weight:500;max-width:92vw;animation:rise .6s var(--spring)}
 @media(max-width:899px){
  nav.main{display:none}
@@ -530,7 +538,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 </div>
 </main>
 
-<footer><div class="wrap"><span>YippeeWish · free for everyone, forever · funded only by donations</span><span>Terms · Privacy · Content policy · DMCA · Accessibility · Credits</span></div></footer>
+<footer><div class="wrap"><span>YippeeWish · free for everyone, forever · funded only by donations</span><span>Terms · Privacy · Content policy · DMCA · Accessibility · Credits · <button type="button" id="privacy-settings" class="linkish">Privacy settings</button></span></div></footer>
 
 <div id="radial" hidden role="menu"></div>
 <canvas id="burst" hidden aria-hidden="true"></canvas>
@@ -589,6 +597,11 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 
 <div id="exp-bar" class="glass" hidden><span id="exp-label">Working…</span><progress id="exp-prog" max="100" value="0"></progress></div>
 <div id="toast" class="glass" hidden role="status"></div>
+<div id="consent" class="glass" hidden role="dialog" aria-labelledby="cs-t" aria-describedby="cs-d">
+  <p id="cs-t"><b>Help us improve YippeeWish?</b></p>
+  <p id="cs-d">With your OK we use analytics that record how people use the site, like clicks and scrolling. What you write on cards is always hidden. No ads, nothing sold. You can change this any time in Privacy settings at the bottom of the page.</p>
+  <div class="cs-b"><button class="btn ghost sm" data-consent="no">No thanks</button><button class="btn sm" data-consent="yes">Allow</button></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

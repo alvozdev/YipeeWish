@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: "What data YippeeWish handles, why, and how to delete it. Short version: no accounts, no cookies, no tracking."
+description: "What data YippeeWish handles, why, and how to delete it. Short version: no accounts, no ads, and usage analytics only if you allow them."
 updated: 2026-12-15
 ---
 
@@ -23,7 +23,7 @@ YippeeWish ({{SITE_HOST}}) is run by [OPERATOR LEGAL NAME], [POSTAL ADDRESS] ("w
 ## The short version
 
 - No signup, no accounts, no names or email addresses collected.
-- No cookies, no advertising, no tracking.
+- No advertising. No analytics cookies or session recording unless you press **Allow** in the banner, and what you write on cards is never recorded.
 - Editing and exporting happen in your browser. Your photos stay on your device unless you choose **Share a link**.
 - If you share a link, the card is stored so the recipient can open it, and deleted automatically 24 months after it was last viewed. You can delete it sooner.
 - Our infrastructure provider, Cloudflare, briefly processes technical data such as IP addresses to deliver and protect the site.
@@ -69,17 +69,30 @@ We do not keep our own server logs beyond what Cloudflare does for security. Clo
 
 **Why:** our legitimate interest in delivering a fast, secure, working website and preventing abuse.
 
+## 4A. Optional usage analytics (only with your consent)
+
+When we turn them on, we ask before loading any analytics that set cookies or record sessions. If you press **No thanks**, or ignore the question, none of this loads. If you press **Allow**, we may use one or more of:
+
+- **Microsoft Clarity** (session recordings and heatmaps), see [Microsoft's privacy statement](https://privacy.microsoft.com/privacystatement);
+- **Yandex Metrica with Session Replay** (Webvisor), see [Yandex's privacy policy](https://yandex.com/legal/confidential/);
+- **PostHog** (product analytics and session recordings, EU hosting), see [PostHog's privacy policy](https://posthog.com/privacy).
+
+They record how pages are used: clicks, scrolling, mouse movement, which screens you open, plus device, browser, approximate location from your IP address and a random identifier stored in your browser. **They never receive what you write**: card text, message fields and every input box are masked before anything leaves your device, and the card itself is drawn as an image that these tools don't capture. We use this only to find confusing screens and bugs, never for advertising or profiles.
+
+**Why:** your consent (GDPR art. 6(1)(a) and the ePrivacy rules on cookies). You can withdraw it at any time with **Privacy settings** at the bottom of every page; recordings then stop. **How long:** these providers keep recordings for 30 to 90 days, depending on the service and plan.
+
 ## 5. Donations
 
 Donations are made in cryptocurrency (USDT) through our donation page. We don't ask for your name or email to donate. Blockchain transactions, including wallet addresses and amounts, are public by nature and visible to anyone; this is outside our control.
 
 ## 6. What we don't do
 
-We don't sell personal data, share it for advertising, use cookies or ad trackers, or build profiles about you.
+We don't sell personal data, share it for advertising, use ad trackers, or build profiles about you. Analytics cookies are used only if you allow them (section 4A).
 
 ## 7. Who else receives data
 
 - **Cloudflare**, as described above.
+- **Analytics providers** named in section 4A, only if you allowed them.
 - **Authorities**, where the law requires it, or to report child sexual abuse material (for example to NCMEC) or a serious threat to someone's safety.
 
 Cloudflare operates a global network, so data may be processed in countries other than your own. See Cloudflare's privacy policy for the safeguards it uses for international transfers.

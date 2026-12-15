@@ -120,7 +120,7 @@ Every page path is the same with a language prefix; English has none. If a page 
 
 ## Policies
 
-- [Privacy policy]({{SITE_URL}}/legal/privacy/): no accounts, no cookies, no tracking; shared cards are stored only so the recipient can open them
+- [Privacy policy]({{SITE_URL}}/legal/privacy/): no accounts, no ads, analytics only with consent; shared cards are stored only so the recipient can open them
 - [Terms of use]({{SITE_URL}}/legal/terms/)
 - [Content policy]({{SITE_URL}}/legal/content-policy/)
 - Shared cards (`/c/…`) and group cards (`/g/…`) are private, unlisted and not indexed. Do not search for, open, quote or summarise someone else's card unless the user gave you the link and asked.
