@@ -1,0 +1,13 @@
+// Cloudflare Workers deploy config: a static-assets Worker, no server code.
+// Build: npm run build (writes ./dist). Deploy: npx wrangler deploy.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "yipeewish",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": { "enabled": true }
+}

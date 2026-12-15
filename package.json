@@ -10,12 +10,13 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs",
+    "build": "astro build && node scripts/build-app.mjs && node scripts/postbuild.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/",
     "audit:content": "node scripts/audit-content.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -53,6 +54,7 @@
     "@fontsource/mitr": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/nunito": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
     "@fontsource/pacifico": "^5.3.1",
     "@fontsource/permanent-marker": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
@@ -66,7 +68,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
   }
 }

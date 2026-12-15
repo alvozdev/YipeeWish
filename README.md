@@ -38,3 +38,14 @@ Cards carry no links and no outside QR codes; the only QR code is ours, pointing
 ## License
 
 Code: all rights reserved (UNLICENSED). Bundled assets keep their own licenses, listed in `docs/LICENSES.md`.
+
+## Deploy (Cloudflare Workers, static assets)
+
+The site deploys as a Worker named `yipeewish` that serves `./dist` (see `wrangler.jsonc`). There is no server code yet.
+
+- Build command: `npm run build` (Astro, then the card studio from `preview/` as the home page, then `{{SITE_URL}}` filled in).
+- Deploy command: `npx wrangler deploy`.
+- Root directory: `/`. Production branch: `main`. Every push to `main` builds and deploys.
+- Optional build variable: `PUBLIC_SITE_URL` (default `https://yipeewish.space`).
+- The admin preview in `preview/admin.*` is never deployed: it has no sign-in yet.
+- Static assets limit: 20,000 files per deploy and 25 MiB per file. The current build is about 1,100 files.
