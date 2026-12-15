@@ -1,0 +1,233 @@
+{
+  "slug": "apology",
+  "name": "Apology",
+  "cardsTitle": "Free Apology Cards",
+  "metaTitle": "Free Apology Cards – I'm Sorry Cards Online, No Signup",
+  "metaDescription": "Make a free apology card to say I'm sorry in your own words. Choose a gentle design, write a sincere message and send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in an Apology Card",
+  "writeMetaDescription": "Sincere I'm sorry messages for a friend, partner or Mom, plus tips on how to write an apology card that owns the mistake and helps you make things right.",
+  "headlines": [
+    "I'm Sorry",
+    "I Was Wrong",
+    "Please Forgive Me",
+    "Can We Start Over?",
+    "My Sincere Apologies",
+    "I Messed Up",
+    "Sorry From the Heart",
+    "I Owe You an Apology",
+    "Let Me Make It Right",
+    "Truce?"
+  ],
+  "sublines": [
+    "You deserved better from me, and I'm truly sorry",
+    "I hate that I hurt you. I'd like to make it right",
+    "No excuses. Just a real apology",
+    "You matter more to me than being right",
+    "I'm sorry, and I'm listening",
+    "I miss us. Can we talk?",
+    "I'd like to do better, starting now",
+    "Sending this with a humble heart",
+    "Thank you for reading this"
+  ],
+  "intro": [
+    "An apology card works when it is honest, specific and free of excuses. Name what you did, acknowledge how it affected the other person and say what you'll do differently. Avoid phrases like \"I'm sorry if you were upset\", which shift responsibility, and resist the urge to explain yourself at length. A card can be a gentle first step when a conversation feels hard to start, because it gives the other person time and space to read and respond.",
+    "Match the tone to the mistake. Forgetting to call back or eating the last slice of cake can be met with a playful apology, but hurtful words, broken trust or a missed important moment call for sincerity and no jokes at all. Don't demand forgiveness. Simply offer your apology and leave the door open. YippeeWish lets you choose a calm design, write your message and send it as a private link."
+  ],
+  "howTo": [
+    "Choose an apology template with a soft, simple design, such as flowers, a heart or a quiet color palette.",
+    "Write your apology. Start with one of the ideas below, then add exactly what you're sorry for and what you'll change.",
+    "Keep decorations gentle. A soft animation or calm music is enough. Playful stickers suit only light-hearted apologies.",
+    "Read it once more from their point of view, and remove anything that sounds like an excuse.",
+    "Send it as a private link, or download a PNG or PDF to hand over in person with a small gesture."
+  ],
+  "tips": [
+    "Say \"I'm sorry\" clearly and early. Don't make the reader search for it.",
+    "Name the specific thing you did wrong rather than a vague \"for everything\".",
+    "Acknowledge how it made them feel without telling them how they should feel now.",
+    "Skip excuses and \"but\" statements. Context can come later, in conversation, if they want it.",
+    "Say what you'll do differently, and only promise what you can really keep.",
+    "Don't ask for an immediate reply or forgiveness. Give them space.",
+    "Use humor only for small, everyday mistakes, never for real hurt."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make an apology card?",
+      "a": "Yes. Apology cards on YippeeWish are completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it privately as a link."
+    },
+    {
+      "q": "What do you write in an apology card?",
+      "a": "Say you're sorry, name what you did, acknowledge how it affected them and explain what you'll do differently. For example: \"I'm sorry I missed your recital. I know how much it meant to you, and I let you down. From now on, I'll put your important days on my calendar first.\""
+    },
+    {
+      "q": "What should you avoid in an apology?",
+      "a": "Avoid conditional apologies like \"I'm sorry if you were hurt\", blaming the other person, long explanations and pressuring them to forgive you quickly. Keep the focus on what you did and how you'll make it right."
+    },
+    {
+      "q": "Is it okay to apologize with a card instead of in person?",
+      "a": "A card can be a thoughtful first step, especially when emotions are high or you're far apart. It gives the other person time to process. For serious situations, follow up with a conversation when they're ready."
+    },
+    {
+      "q": "Can an apology card be funny?",
+      "a": "For small, everyday slip-ups, like forgetting to text back or eating someone's leftovers, a little humor is fine and can break the ice. For anything that caused real hurt, choose a sincere, heartfelt message instead."
+    },
+    {
+      "q": "How do you apologize to someone who isn't ready to talk?",
+      "a": "Send a short, sincere message that doesn't require a reply. Let them know you're sorry, you respect their need for space and you'll be there when they're ready. Then give them that space."
+    }
+  ],
+  "messages": [
+    { "t": "I'm truly sorry. I was wrong, and I understand why you're hurt. I'd like the chance to make it right.", "tone": "heartfelt" },
+    { "t": "I've been thinking about what happened, and I owe you a real apology. I'm sorry for the way I treated you.", "tone": "heartfelt" },
+    { "t": "There's no excuse for what I said. You deserved kindness, and I didn't give it. I'm so sorry.", "tone": "heartfelt" },
+    { "t": "I'm sorry I let you down. You matter so much to me, and I hate that I hurt you.", "tone": "heartfelt" },
+    { "t": "I know words alone can't undo it, so I'll show you with my actions. I'm sorry, and I'll do better.", "tone": "heartfelt" },
+    { "t": "You don't have to reply. I just needed you to know that I'm sorry and that I understand.", "tone": "heartfelt" },
+    { "t": "I let my stress spill onto you, and that wasn't fair. I'm sorry. You didn't deserve that.", "tone": "heartfelt" },
+    { "t": "I'm sorry for not listening when you needed me to. I'm listening now, whenever you're ready.", "tone": "heartfelt" },
+    { "t": "Being right isn't worth losing you. I'm sorry, and I miss us.", "tone": "heartfelt" },
+    { "t": "I'm sorry I forgot. I have the memory of a goldfish and the regret of an elephant.", "tone": "funny" },
+    { "t": "Roses are red, I made a mistake, I'm sorry, and I owe you some cake.", "tone": "funny" },
+    { "t": "I'm sorry I ate your leftovers. In my defense, they were delicious. Not much of a defense, I know.", "tone": "funny" },
+    { "t": "I messed up. Please accept this card, a sincere apology and an unlimited supply of coffee as compensation.", "tone": "funny" },
+    { "t": "I've practiced this apology in the mirror. The mirror forgave me. Will you?", "tone": "funny" },
+    { "t": "Sorry for being late. Again. I'm buying you a clock. And lunch.", "tone": "funny" },
+    { "t": "This card is a formal request for a truce. Snacks are included in the peace treaty.", "tone": "funny" },
+    { "t": "I'm sorry. Truly.", "tone": "short" },
+    { "t": "I was wrong. I'm sorry.", "tone": "short" },
+    { "t": "Please forgive me.", "tone": "short" },
+    { "t": "Sorry from the bottom of my heart.", "tone": "short" },
+    { "t": "I miss you. I'm sorry.", "tone": "short" },
+    { "t": "Can we start over?", "tone": "short" },
+    { "t": "My mistake. My apology. My promise to do better.", "tone": "short" },
+    { "t": "Please accept my sincere apologies for my mistake. I take full responsibility and will make sure it doesn't happen again.", "tone": "formal" },
+    { "t": "I apologize for the inconvenience I caused and appreciate your patience and understanding.", "tone": "formal" },
+    { "t": "I regret my words and the hurt they caused. Please accept my heartfelt apology.", "tone": "formal" },
+    { "t": "I am sorry for falling short of what you rightly expected. I value our relationship and hope to earn your trust again.", "tone": "formal" },
+    { "t": "I've asked God to forgive me, and now I'm asking you. I'm truly sorry.", "tone": "religious" },
+    { "t": "I'm praying for a humble heart and a second chance. I'm so sorry for hurting you.", "tone": "religious" },
+    { "t": "May God help me be the friend you deserve. I'm sorry for letting you down.", "tone": "religious" },
+    { "t": "Forgiveness is a gift I don't take for granted. I hope, in time, you can find it for me.", "tone": "religious" },
+    { "t": "I broke something precious, and I'd like to spend the time it takes to mend it.", "tone": "poetic" },
+    { "t": "After every storm, the sky clears. I hope ours will too. I'm sorry.", "tone": "poetic" },
+    { "t": "Some words fly out too fast and land too hard. I wish I could catch mine back. I'm sorry.", "tone": "poetic" },
+    { "t": "I'd like to build a bridge back to you, one honest plank at a time.", "tone": "poetic" },
+    { "t": "Of all the things I've said, these are the truest: I'm sorry, and I care about you.", "tone": "poetic" },
+    { "t": "I'm not asking you to forget, only to let me show you that I've learned.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Apology Cards for a Friend",
+      "metaDescription": "Free apology cards for a friend. Say sorry sincerely or with a light touch, add a gentle design and send a private link. No signup, no watermark, no ads.",
+      "intro": "Saying sorry to a friend can feel awkward, but a card gives you space to get the words right. Own what happened, tell them how much the friendship means to you and suggest a way to reconnect, like a coffee or a walk. For a minor slip-up, a bit of humor helps. For a real rift, keep it sincere.",
+      "messages": [
+        { "t": "I'm sorry, friend. You've always been there for me, and I wasn't there for you this time. I want to fix that.", "tone": "heartfelt" },
+        { "t": "Our friendship means more to me than any argument. I'm sorry for what I said.", "tone": "heartfelt" },
+        { "t": "I've missed you since our falling out. I was wrong, and I'd love the chance to talk it through.", "tone": "heartfelt" },
+        { "t": "I'm sorry I bailed on our plans. Let me make it up to you. Dinner's on me, you pick the place.", "tone": "heartfelt" },
+        { "t": "I'm sorry I forgot your news. I'm a terrible friend with excellent intentions. Can I take you out to celebrate properly?", "tone": "funny" },
+        { "t": "Sorry for being a grump lately. Please accept this card and my offer to carry your bags for a week.", "tone": "funny" },
+        { "t": "I'm sorry, friend. Truce?", "tone": "short" },
+        { "t": "Miss you. I'm sorry.", "tone": "short" },
+        { "t": "You deserved better from me, and I know it. I hope we can get past this together.", "tone": "heartfelt" },
+        { "t": "I've prayed about this and I know I need to say it plainly: I'm sorry, and I value you.", "tone": "religious" },
+        { "t": "Friendships like ours are worth mending. I'm bringing the needle and thread.", "tone": "poetic" },
+        { "t": "Please accept my sincere apology. Your friendship is important to me.", "tone": "formal" }
+      ]
+    },
+    "wife": {
+      "title": "Apology Cards for Your Wife",
+      "metaDescription": "Free apology cards for your wife. Say I'm sorry with honest, loving words and a gentle design, then send a private link. No signup, no watermark and no ads.",
+      "intro": "An apology card for your wife should be honest and specific. Tell her exactly what you're sorry for, acknowledge how it made her feel and say what you'll do differently. Remind her how much she means to you, without asking for instant forgiveness. Pair the card with a real gesture, like taking something off her plate.",
+      "messages": [
+        { "t": "I'm sorry, my love. I wasn't the partner you deserve this week, and I want to make it right.", "tone": "heartfelt" },
+        { "t": "You mean everything to me, and I hate that I hurt you. I'm truly sorry.", "tone": "heartfelt" },
+        { "t": "I should have listened instead of getting defensive. I'm sorry. I'm listening now.", "tone": "heartfelt" },
+        { "t": "I'm sorry I forgot. You matter more than any meeting or deadline, and I'll prove that.", "tone": "heartfelt" },
+        { "t": "I'm sorry I was wrong. Please note this card as written evidence for future reference.", "tone": "funny" },
+        { "t": "I'm sorry. I've already started on the dishes as a sign of good faith.", "tone": "funny" },
+        { "t": "I'm sorry, love.", "tone": "short" },
+        { "t": "Forgive me? I love you.", "tone": "short" },
+        { "t": "I'd rather lose every argument than lose a moment of peace with you. I'm sorry.", "tone": "heartfelt" },
+        { "t": "I'm praying for patience and a kinder heart, because you deserve both from me. I'm sorry.", "tone": "religious" },
+        { "t": "Even on my worst days, you're my home. I'm sorry I made it feel otherwise.", "tone": "poetic" },
+        { "t": "Please accept my heartfelt apology. I'm committed to doing better for you and for us.", "tone": "formal" }
+      ]
+    },
+    "husband": {
+      "title": "Apology Cards for Your Husband",
+      "metaDescription": "Free apology cards for your husband. Tell him you're sorry with sincere or lighthearted words and a calm design, sent as a private link. No signup needed.",
+      "intro": "If you owe your husband an apology, a card is a gentle way to open the door to a conversation. Be clear about what you're sorry for, show you understand his side and tell him what matters most to you: the two of you. A light line can help for small things, but let sincerity lead.",
+      "messages": [
+        { "t": "I'm sorry for how I spoke to you. You didn't deserve that, and I love you.", "tone": "heartfelt" },
+        { "t": "I was wrong, and I know it. Thank you for being patient with me. I'm truly sorry.", "tone": "heartfelt" },
+        { "t": "We're a team, and I didn't act like it. I'm sorry. Let's talk tonight.", "tone": "heartfelt" },
+        { "t": "I'm sorry I took my bad day out on you. You're the last person who deserves it.", "tone": "heartfelt" },
+        { "t": "I'm sorry. I'll even let you pick the movie tonight. That's how sorry I am.", "tone": "funny" },
+        { "t": "Fine, you were right. I'll say it once, in writing, and then never again. I love you. Sorry.", "tone": "funny" },
+        { "t": "I'm sorry, babe.", "tone": "short" },
+        { "t": "Still on your team. Sorry.", "tone": "short" },
+        { "t": "Being right isn't worth the distance between us. I'm sorry, and I miss you.", "tone": "heartfelt" },
+        { "t": "I've prayed for a softer heart and a better answer. I'm so sorry for hurting you.", "tone": "religious" },
+        { "t": "Our love is the house we built together. I'm sorry for the crack I caused, and I'm ready to repair it.", "tone": "poetic" },
+        { "t": "Please accept my sincere apology. You matter more to me than anything.", "tone": "formal" }
+      ]
+    },
+    "girlfriend": {
+      "title": "Apology Cards for Your Girlfriend",
+      "metaDescription": "Free apology cards for your girlfriend. Say sorry in your own words with a sweet, gentle design and send a private link. No signup, no watermark, no ads.",
+      "intro": "An apology card for your girlfriend should sound like you and focus on her. Say exactly what you're sorry for, show you understand why it hurt and tell her what you'll do differently. Flowers or a planned date can help, but the honest words are what she'll remember. Keep humor for small mistakes only.",
+      "messages": [
+        { "t": "I'm so sorry. I hurt you, and that's the last thing I ever want to do. I'll do better.", "tone": "heartfelt" },
+        { "t": "You deserve someone who shows up every time. I didn't this time, and I'm sorry.", "tone": "heartfelt" },
+        { "t": "I hate that I made you feel like you didn't matter. You matter to me more than anything.", "tone": "heartfelt" },
+        { "t": "I'm sorry for not texting back. My phone and I are both deeply ashamed.", "tone": "funny" },
+        { "t": "I'm sorry. Please accept this card, my apology and a lifetime supply of your favorite snacks.", "tone": "funny" },
+        { "t": "I'm sorry. Can I make it up to you this weekend?", "tone": "short" },
+        { "t": "Forgive me? I miss your smile.", "tone": "short" },
+        { "t": "I know trust is earned, and I'm ready to earn it back, one day at a time.", "tone": "heartfelt" },
+        { "t": "I should have been honest with you from the start. I'm truly sorry.", "tone": "heartfelt" },
+        { "t": "I'm praying for wisdom to be better for you. I'm so sorry.", "tone": "religious" },
+        { "t": "Without you, the days feel grey. I'm sorry for the clouds I caused.", "tone": "poetic" },
+        { "t": "Please accept my sincere apology. I value you and our relationship deeply.", "tone": "formal" }
+      ]
+    },
+    "boyfriend": {
+      "title": "Apology Cards for Your Boyfriend",
+      "metaDescription": "Free apology cards for your boyfriend. Send a sincere or lighthearted I'm sorry message with a gentle design as a private link. No signup, no watermark.",
+      "intro": "If you need to say sorry to your boyfriend, a card can help you say it clearly without the heat of the moment. Own your part, tell him why he matters to you and suggest a time to talk or a plan to reconnect. Keep jokes for small slip-ups, and let real warmth carry everything else.",
+      "messages": [
+        { "t": "I'm sorry for what I said. I didn't mean it, and you didn't deserve it.", "tone": "heartfelt" },
+        { "t": "I overreacted, and I'm sorry. Can we talk later? I'd really like to understand how you feel.", "tone": "heartfelt" },
+        { "t": "You're so important to me, and I should have shown it. I'm sorry.", "tone": "heartfelt" },
+        { "t": "I'm sorry I was late. Again. I'm buying the pizza. And the dessert.", "tone": "funny" },
+        { "t": "Sorry I stole your hoodie. I'm keeping it, but I'm sorry.", "tone": "funny" },
+        { "t": "I'm sorry. I miss you.", "tone": "short" },
+        { "t": "Forgive me? Pretty please?", "tone": "short" },
+        { "t": "I don't want a silly fight to come between us. I'm sorry for my part in it.", "tone": "heartfelt" },
+        { "t": "Thank you for always giving me grace. I'm sorry I didn't give you the same.", "tone": "heartfelt" },
+        { "t": "I've asked God to help me be more patient. I'm so sorry I hurt you.", "tone": "religious" },
+        { "t": "Our story is worth more than one bad chapter. I'm sorry, and I'm ready to turn the page.", "tone": "poetic" },
+        { "t": "Please accept my sincere apology. I care about you very much.", "tone": "formal" }
+      ]
+    },
+    "mom": {
+      "title": "Apology Cards for Mom",
+      "metaDescription": "Free apology cards for Mom. Tell her you're sorry with loving, honest words and a soft design, then send a link or print it. No signup, no watermark, no ads.",
+      "intro": "Moms forgive a lot, but they still deserve a real apology. Tell her what you're sorry for, thank her for her patience and let her know how much you love and respect her. Whether it's a missed call, harsh words or forgetting an important date, a sincere card can help you both move forward.",
+      "messages": [
+        { "t": "Mom, I'm sorry for how I spoke to you. You've only ever wanted the best for me, and I love you.", "tone": "heartfelt" },
+        { "t": "I'm sorry I haven't called enough. You deserve to hear from me more, and you will.", "tone": "heartfelt" },
+        { "t": "Mom, I was wrong and you were right. That's a sentence I should say more often. I'm sorry.", "tone": "heartfelt" },
+        { "t": "Thank you for always forgiving me, even when I don't deserve it. I'm sorry, Mom.", "tone": "heartfelt" },
+        { "t": "I'm sorry, Mom. I'll clean my room. Again. At my age. With love.", "tone": "funny" },
+        { "t": "I'm sorry I forgot to call. Please don't tell Grandma. Love you, Mom.", "tone": "funny" },
+        { "t": "I'm sorry, Mom. I love you.", "tone": "short" },
+        { "t": "Forgive me, Mom?", "tone": "short" },
+        { "t": "You've given me so much, and I took it for granted. I'm sorry, and I'm grateful.", "tone": "heartfelt" },
+        { "t": "Mom, I've prayed for a more patient heart. I'm sorry for hurting you.", "tone": "religious" },
+        { "t": "You've always been my safe harbor, Mom. I'm sorry I made waves.", "tone": "poetic" },
+        { "t": "Mom, please accept my heartfelt apology. I respect you and love you deeply.", "tone": "formal" }
+      ]
+    }
+  }
+}

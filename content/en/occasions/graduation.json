@@ -1,0 +1,226 @@
+{
+  "slug": "graduation",
+  "name": "Graduation",
+  "cardsTitle": "Free Graduation Cards",
+  "metaTitle": "Free Graduation Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free graduation card for high school, college or kindergarten grads. Add confetti, music and your message, then send a link. No signup, no watermark.",
+  "videoTitle": "Free Graduation Video Greetings",
+  "videoMetaDescription": "Celebrate a graduate with a free video greeting: confetti, music and your proud message. Download MP4 or GIF or send a link. No signup, no watermark.",
+  "writeTitle": "What to Write in a Graduation Card",
+  "writeMetaDescription": "Graduation card messages for your son, daughter, friends, siblings and little kids: proud, funny and inspiring wishes to copy into a free card.",
+  "headlines": [
+    "Congrats, Grad!",
+    "You Did It!",
+    "Hats Off to You",
+    "Class Dismissed!",
+    "Future Looks Bright",
+    "Proud of You, Grad",
+    "The Tassel Was Worth It",
+    "Onward and Upward",
+    "Officially a Graduate",
+    "Dream Big, Graduate"
+  ],
+  "sublines": [
+    "All that hard work paid off. Congratulations!",
+    "So proud of everything you've achieved",
+    "The next chapter starts now",
+    "Here's to the adventures ahead",
+    "Toss that cap high — you earned it",
+    "Wishing you success in everything that comes next",
+    "Your future is as bright as you are",
+    "From all of us: congratulations, graduate",
+    "Celebrate today, conquer tomorrow",
+    "Go change the world, one step at a time"
+  ],
+  "intro": [
+    "Graduation cards do two jobs at once: they celebrate the work behind the diploma and cheer the graduate toward whatever comes next. The best messages name a quality you saw along the way, like persistence through a tough year or curiosity that never quit, and add a hopeful word about the future. Below you'll find messages for high school and college grads, for kids finishing kindergarten or elementary school, and for the sons, daughters, siblings and friends you've been cheering on.",
+    "Every graduation card on YippeeWish is free: no signup, no watermark and no ads. Pick a template with a cap, trophy or shooting star, add the graduate's name, school and year, and turn on confetti with a celebratory tune. Print a PDF to slip in with a gift, or send a link that pops up on their phone on the big day. Family members and classmates can sign a single group card through a shared link, even from different cities."
+  ],
+  "howTo": [
+    "Choose a graduation template with a cap, trophy, books or a rocket, in navy, gold, midnight or citrus.",
+    "Add the graduate's name, school and class year, then write or paste a message from below.",
+    "Add stickers like a medal or party popper, and turn on confetti and a celebratory music track.",
+    "Share the group link so family, friends or classmates can add their own congratulations.",
+    "Send the link on graduation day or download PNG, PDF, MP4 or GIF to print or post."
+  ],
+  "tips": [
+    "Name the effort, not only the result: the late nights, the comeback after a hard semester, the courage to switch majors.",
+    "Be encouraging about the future without pressure. Skip questions about jobs, salaries or grad school plans.",
+    "Mention something you've seen them become: more confident, more independent, more themselves.",
+    "For little kids, keep it simple and fun: big letters, their name and how proud you are.",
+    "If you're including money or a gift card, a light line about 'your first official business expense' works well.",
+    "Sign off with something forward-looking: 'Can't wait to see what you do next.'"
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a graduation card?",
+      "a": "Yes. Every graduation template, sticker, confetti animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF, or send your card as a link."
+    },
+    {
+      "q": "What do you write in a graduation card?",
+      "a": "Congratulate the graduate by name, recognize the effort it took, and wish them well for what comes next. A personal detail, like a memory from their school years or a quality you admire, makes it meaningful. Keep it encouraging and pressure-free."
+    },
+    {
+      "q": "What should parents write in a graduation card for their child?",
+      "a": "Tell them how proud you are, mention how far they've come since their first day of school, and remind them you'll always be in their corner. It's fine to be emotional; graduation cards from parents are often kept for years."
+    },
+    {
+      "q": "Can I make a card for a kindergarten or elementary graduation?",
+      "a": "Yes. Choose a bright template, use big friendly text and turn on confetti and music. Kids love seeing the card move, so send a link the family can play on a phone or tablet, or print it for the party."
+    },
+    {
+      "q": "Can several people sign one graduation card?",
+      "a": "Yes. Create the card and share its group link. Grandparents, teachers, classmates or teammates can each add a message without an account, and the graduate gets one card full of congratulations."
+    }
+  ],
+  "messages": [
+    { "t": "Congratulations, graduate! All those late nights and early mornings led to this moment. You earned every bit of it.", "tone": "heartfelt" },
+    { "t": "Congratulations! You've officially traded homework for bills. Welcome to the club.", "tone": "funny" },
+    { "t": "Congrats, grad!", "tone": "short" },
+    { "t": "Congratulations on your graduation. Wishing you every success as you begin the next chapter.", "tone": "formal" },
+    { "t": "May God guide your steps and bless the path ahead of you. Congratulations, graduate.", "tone": "religious" },
+    { "t": "The cap comes off, the tassel turns, and a whole new road opens in front of you.", "tone": "poetic" },
+    { "t": "I'm so proud of how hard you worked, and even prouder of the person you became along the way.", "tone": "heartfelt" },
+    { "t": "Congratulations! Your all-nighter days are officially over. Mostly. Probably.", "tone": "funny" },
+    { "t": "You did it! So proud.", "tone": "short" },
+    { "t": "Whatever comes next, remember this feeling: you set a big goal and you reached it.", "tone": "heartfelt" },
+    { "t": "Please accept my sincere congratulations on this impressive achievement.", "tone": "formal" },
+    { "t": "Now when people ask what you're doing next, you can say 'I'll figure it out' with total confidence.", "tone": "funny" },
+    { "t": "Every page you turned brought you here. Now go write the next chapter in your own words.", "tone": "poetic" },
+    { "t": "Thanking God for carrying you through every exam and every doubt. May He bless what comes next.", "tone": "religious" },
+    { "t": "You didn't just earn a diploma. You learned how to keep going when things got hard, and that will take you far.", "tone": "heartfelt" },
+    { "t": "Hats off to you!", "tone": "short" },
+    { "t": "Congratulations! Enjoy this brief moment before everyone starts asking about your career plans.", "tone": "funny" },
+    { "t": "Congratulations on completing your studies. Your dedication is truly inspiring.", "tone": "formal" },
+    { "t": "The world is wide, and you're ready for it.", "tone": "poetic" },
+    { "t": "The future is lucky to have you. Go show it what you can do.", "tone": "heartfelt" },
+    { "t": "The diploma is impressive, but honestly, surviving the cafeteria food is the real achievement.", "tone": "funny" },
+    { "t": "For I know the plans I have for you, declares the Lord. May His plans for you unfold beautifully.", "tone": "religious" },
+    { "t": "Class dismissed. Congratulations!", "tone": "short" },
+    { "t": "Celebrating not just the grades, but the curiosity, grit and kindness that got you here.", "tone": "heartfelt" },
+    { "t": "Warmest congratulations on your graduation and best wishes for a rewarding future.", "tone": "formal" },
+    { "t": "Toss your cap high. Your dreams are flying even higher.", "tone": "poetic" },
+    { "t": "You now know plenty of things you'll never use again, and a few that will change your life. Congratulations!", "tone": "funny" },
+    { "t": "It's okay not to have everything figured out. You've already proved you can learn anything.", "tone": "heartfelt" },
+    { "t": "May the Lord bless your gifts and use them for good wherever you go next.", "tone": "religious" },
+    { "t": "Graduate! Look at you go.", "tone": "short" },
+    { "t": "Congratulations! Your parents can finally stop asking whether you've studied.", "tone": "funny" },
+    { "t": "This isn't the end of learning. It's the start of learning on your own terms.", "tone": "poetic" },
+    { "t": "Thank you for letting us cheer you on. Watching you walk across that stage was pure joy.", "tone": "heartfelt" },
+    { "t": "Congratulations on earning your degree. May your hard work open many doors in the years ahead.", "tone": "formal" },
+    { "t": "Celebrate tonight, sleep in tomorrow, panic gently about the future next week. Congratulations!", "tone": "funny" },
+    { "t": "Proud of you, graduate!", "tone": "short" },
+    { "t": "Go after the things that make you feel alive. You already have everything you need.", "tone": "heartfelt" },
+    { "t": "The ink on your diploma is fresh, and so is every possibility in front of you.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "son": {
+      "title": "Graduation Cards for Your Son",
+      "metaDescription": "Free graduation cards for your son with proud, funny and heartfelt messages from Mom or Dad. Add confetti and music, then send a link. No signup needed.",
+      "intro": "Your son's graduation is a milestone you've been quietly working toward together for years. His card is the place to tell him you're proud, not only of the diploma but of the young man he's become. Mention his first day of school or a hard year he pushed through, and cheer on what comes next. Pick a design and a message below.",
+      "messages": [
+        { "t": "Son, I remember your first day of school like it was yesterday. Today you walked out a graduate. I couldn't be prouder.", "tone": "heartfelt" },
+        { "t": "Congratulations! We're proud of you, and our wallets are thrilled too.", "tone": "funny" },
+        { "t": "Look at you, graduate! So proud, son.", "tone": "short" },
+        { "t": "You worked hard, stayed true to yourself and never stopped growing. That's the real achievement.", "tone": "heartfelt" },
+        { "t": "May God guide you, son, and bless every step you take from here.", "tone": "religious" },
+        { "t": "You were a little boy with a backpack too big for him. Now look how far you've carried it.", "tone": "poetic" },
+        { "t": "Congratulations! Your room will stay exactly as you left it. That's not a compliment.", "tone": "funny" },
+        { "t": "Wherever life takes you next, you'll always have a home base and a family that believes in you.", "tone": "heartfelt" },
+        { "t": "Proud parent of a graduate! Congratulations, son.", "tone": "short" },
+        { "t": "Congratulations! Remember everything we taught you. Except the stuff about dancing. Ignore that.", "tone": "funny" },
+        { "t": "You've made us proud a thousand quiet times before today. This is just the first time with a diploma.", "tone": "heartfelt" }
+      ]
+    },
+    "daughter": {
+      "title": "Graduation Cards for Your Daughter",
+      "metaDescription": "Free graduation cards for your daughter with proud, sweet and inspiring messages from Mom or Dad. Add confetti and music. No signup, no watermark.",
+      "intro": "Watching your daughter graduate brings back every school morning, every science project and every pep talk at the kitchen table. Her card can say what all of that meant. Tell her how proud you are of the woman she's becoming, name a moment you'll never forget, and encourage her to chase what she loves. Choose a design and a message below.",
+      "messages": [
+        { "t": "My daughter, a graduate! Watching you cross that stage made every early morning worth it.", "tone": "heartfelt" },
+        { "t": "You've grown into someone smart, brave and kind. I'm so proud of you.", "tone": "heartfelt" },
+        { "t": "Congratulations, sweetheart!", "tone": "short" },
+        { "t": "Congratulations! You studied, you stressed, you color-coded everything. And it worked.", "tone": "funny" },
+        { "t": "May God bless your bright mind and generous heart, my daughter, wherever your path leads.", "tone": "religious" },
+        { "t": "The world is about to meet the woman I've watched grow up. It has no idea how lucky it is.", "tone": "poetic" },
+        { "t": "Congratulations! You may be a graduate now, but you still have to call home on Sundays.", "tone": "funny" },
+        { "t": "Follow your curiosity, trust your instincts and never shrink to fit anyone's expectations.", "tone": "heartfelt" },
+        { "t": "So proud of my graduate!", "tone": "short" },
+        { "t": "I prayed for you on every exam day. Today I'm thanking God for every answer.", "tone": "religious" },
+        { "t": "Whatever you choose next, you have my love and my full support.", "tone": "heartfelt" }
+      ]
+    },
+    "friend": {
+      "title": "Graduation Cards for a Friend",
+      "metaDescription": "Free graduation cards for a friend with funny, proud and inspiring messages. Add confetti and music, then send a link. No signup, no watermark, no ads.",
+      "intro": "You've seen your friend through study sessions, deadline panic and maybe a few questionable all-nighters. Their graduation card can celebrate all of it. Mix a joke about the late nights with real pride in what they've achieved, and say you can't wait to see what's next. Pick a fun design, add a message below, and send it on graduation day.",
+      "messages": [
+        { "t": "We survived it! Congratulations, friend. I couldn't have done it without you, and you probably couldn't have done it without my snacks.", "tone": "funny" },
+        { "t": "So proud of you, friend. You worked so hard for this.", "tone": "heartfelt" },
+        { "t": "Congrats, grad! Let's celebrate.", "tone": "short" },
+        { "t": "From cramming at midnight to walking across that stage, you never gave up. That's who you are.", "tone": "heartfelt" },
+        { "t": "Congratulations! Your new life goal: never set foot in that library again.", "tone": "funny" },
+        { "t": "May God bless your next adventure and keep you close to the people who love you.", "tone": "religious" },
+        { "t": "Our school years are behind us, but the best stories are still ahead.", "tone": "poetic" },
+        { "t": "Wherever we end up, I'll always be cheering for you. Congratulations!", "tone": "heartfelt" },
+        { "t": "Congratulations! I'm expecting a front-row seat at whatever amazing thing you do next.", "tone": "funny" },
+        { "t": "Diploma: earned. Friendship: forever.", "tone": "short" },
+        { "t": "You inspired me through every tough semester. I hope you know how much that meant.", "tone": "heartfelt" }
+      ]
+    },
+    "sister": {
+      "title": "Graduation Cards for Your Sister",
+      "metaDescription": "Free graduation cards for your sister: proud, funny and heartfelt messages with confetti and music. Send a link or print. No signup, no watermark.",
+      "intro": "Your sister just graduated, and you've had a front-row seat to the whole journey. Her card can tease her about the stress and celebrate how far she's come. Remind her you're proud, tell her she inspires you, and cheer her on to whatever's next. Choose a bright design, pick a message from below, and send it with confetti and music.",
+      "messages": [
+        { "t": "Congratulations, sis! Watching you work this hard has been an inspiration to me.", "tone": "heartfelt" },
+        { "t": "You're officially a graduate! Can I finally borrow your textbooks to prop up my wobbly table?", "tone": "funny" },
+        { "t": "So proud of you, sis!", "tone": "short" },
+        { "t": "You've always been the one who goes for it. I can't wait to see where you go next.", "tone": "heartfelt" },
+        { "t": "May God bless your future and give you courage for every new beginning, my dear sister.", "tone": "religious" },
+        { "t": "I've watched you grow from a girl with big plans into a woman making them happen.", "tone": "poetic" },
+        { "t": "Congratulations! Now Mom will brag about you to literally everyone at the grocery store.", "tone": "funny" },
+        { "t": "Thank you for showing me what determination looks like. You earned this.", "tone": "heartfelt" },
+        { "t": "Graduate sister, proud sibling!", "tone": "short" },
+        { "t": "Congratulations! I'll be your biggest fan, your loudest cheerleader and your occasional job reference.", "tone": "funny" },
+        { "t": "However big your dreams get, I'll be right there believing in you.", "tone": "heartfelt" }
+      ]
+    },
+    "brother": {
+      "title": "Graduation Cards for Your Brother",
+      "metaDescription": "Free graduation cards for your brother with funny, proud and short messages. Add confetti, a trophy and music, then send a link. No signup, no watermark.",
+      "intro": "Brothers may shrug off compliments, but a graduation card from a sibling usually gets kept. Tease him about all the times he said he'd start studying tomorrow, then tell him you're genuinely proud. Mention what you think he'll do great at next. Pick a bold design with a trophy or rocket, add a message below, and send it as a link.",
+      "messages": [
+        { "t": "Congratulations, bro! You actually did it, and I'm honestly so proud of you.", "tone": "heartfelt" },
+        { "t": "Congratulations! All those times you said you'd study tomorrow, tomorrow apparently came.", "tone": "funny" },
+        { "t": "Congrats, brother! Big day.", "tone": "short" },
+        { "t": "You put in the work when nobody was watching. That's what makes this so well-deserved.", "tone": "heartfelt" },
+        { "t": "May God bless your next steps, brother, and give you wisdom for every decision ahead.", "tone": "religious" },
+        { "t": "The kid who used to beat me at video games is now a graduate. The world is in for a surprise.", "tone": "poetic" },
+        { "t": "Congratulations! You're officially the second-smartest person in the family. Don't push it.", "tone": "funny" },
+        { "t": "Wherever you go next, I'll always have your back, just like you've always had mine.", "tone": "heartfelt" },
+        { "t": "Proud of you, bro!", "tone": "short" },
+        { "t": "Congratulations! Please frame the diploma before it ends up under a pizza box.", "tone": "funny" },
+        { "t": "This is just the beginning. I can't wait to see what you build from here.", "tone": "heartfelt" }
+      ]
+    },
+    "kid": {
+      "title": "Graduation Cards for Kids",
+      "metaDescription": "Free graduation cards for kids finishing preschool, kindergarten or elementary school. Fun animation, music and big letters. No signup, no watermark.",
+      "intro": "Preschool, kindergarten and elementary graduations are huge milestones for little ones, and a card that moves and plays music will thrill them. Keep the words short and sweet: their name, how proud you are and something fun about the next grade. Print it for the party or send a link to the parents so the graduate can watch it again and again.",
+      "messages": [
+        { "t": "Congratulations, graduate! You're ready for big-kid school!", "tone": "short" },
+        { "t": "You learned your letters, your numbers and how to be a great friend. We're so proud of you!", "tone": "heartfelt" },
+        { "t": "Wow, a real graduate! Did they let you keep the tiny cap?", "tone": "funny" },
+        { "t": "Next stop: first grade! You're going to be amazing.", "tone": "short" },
+        { "t": "You worked hard, played hard and made so many happy memories this year. Congratulations!", "tone": "heartfelt" },
+        { "t": "May God bless you and keep you happy, curious and kind in your new school year.", "tone": "religious" },
+        { "t": "Your brain grew so much this year, we might need a bigger hat. Congratulations!", "tone": "funny" },
+        { "t": "Little steps today, giant leaps tomorrow.", "tone": "poetic" },
+        { "t": "Keep asking questions, keep drawing pictures and keep being you. We love you!", "tone": "heartfelt" },
+        { "t": "Hooray for you, little graduate!", "tone": "short" },
+        { "t": "Congratulations! You're officially smarter than the class hamster.", "tone": "funny" }
+      ]
+    }
+  }
+}

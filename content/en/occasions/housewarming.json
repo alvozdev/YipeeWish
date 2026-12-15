@@ -1,0 +1,190 @@
+{
+  "slug": "housewarming",
+  "name": "Housewarming",
+  "cardsTitle": "Free Housewarming Cards",
+  "metaTitle": "Free Housewarming Cards – New Home Cards, No Signup",
+  "metaDescription": "Make a free housewarming card to celebrate a new home. Pick a cozy design, add your wishes and send a link or print it. No signup, no watermark and no ads.",
+  "writeTitle": "What to Write in a Housewarming Card",
+  "writeMetaDescription": "Housewarming and new home card messages for a friend, coworker, sister or brother: warm, funny, short and blessing-style wishes for their first place.",
+  "headlines": [
+    "Welcome Home!",
+    "Happy Housewarming!",
+    "Home Sweet Home",
+    "Congrats on the New Place",
+    "New Home, New Memories",
+    "Cheers to Your Nest",
+    "Keys to Happiness",
+    "Home Is Where You Are",
+    "Settle In & Enjoy",
+    "You're Home!"
+  ],
+  "sublines": [
+    "May your new home be full of laughter and love",
+    "Here's to new neighbors and happy memories",
+    "Wishing you cozy nights and sunny mornings",
+    "Congratulations on finding your perfect place",
+    "May every room be filled with joy",
+    "Unpack slowly and enjoy every moment",
+    "A new door, a new chapter, a new home",
+    "May your walls hear plenty of laughter",
+    "Happy days ahead in your new nest"
+  ],
+  "intro": [
+    "Moving into a new home is a big moment, whether it's a first apartment, a house bought after years of saving or a fresh start in a new city. A housewarming card celebrates the milestone and sends good wishes for the life that will happen inside those walls. It also gives you a chance to acknowledge the less glamorous part: boxes, paperwork and sore backs. A warm, slightly playful message usually hits the right note.",
+    "Think about what this home means to them. A first-time buyer might love a card that celebrates the achievement, a couple might enjoy wishes for their life together, and a friend who just moved across the country may need a reminder that home is also the people who love them. With YippeeWish you can design a cozy card, add your wishes and send it as a link or print it to bring to the party."
+  ],
+  "howTo": [
+    "Choose a housewarming template with a home, keys, plants or a cozy color palette.",
+    "Write your message. Use one of the ideas below and add something about their new place or neighborhood.",
+    "Add stickers like a house, a plant or a key, plus a gentle animation and friendly music.",
+    "Download a PDF to print and bring with a gift to the housewarming party, or send the card as a link.",
+    "Save it as a PNG, MP4 or GIF if you'd like to share it in a group chat with other friends."
+  ],
+  "tips": [
+    "Mention the home itself: the garden, the view, the big kitchen or the location they love.",
+    "Acknowledge the effort of moving with a light joke about boxes or furniture assembly.",
+    "Wish them happy memories, good neighbors and cozy evenings rather than only congratulating the purchase.",
+    "Avoid talking about prices, mortgages or what you would have chosen instead.",
+    "If you're bringing a gift, the card can mention it, such as a plant for the windowsill or a bottle for their first toast.",
+    "Offer help, like unpacking, painting or bringing over dinner while the kitchen is still in boxes."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a housewarming card?",
+      "a": "Yes. Housewarming cards on YippeeWish are 100% free: no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF to print or share, or send it as a link."
+    },
+    {
+      "q": "What do you write in a housewarming card?",
+      "a": "Congratulate them on their new home and wish them happiness there. A personal touch helps, like mentioning a feature of the home or a memory you hope to make there. For example: \"Congratulations on your new home! May it be filled with laughter, great dinners and lots of visits from us.\""
+    },
+    {
+      "q": "Do you bring a card to a housewarming party?",
+      "a": "It's a thoughtful gesture, especially if you're bringing a gift. A card gives the hosts something to keep after the party. Print a PDF from YippeeWish to bring along, or send a link if you can't attend."
+    },
+    {
+      "q": "What is a traditional housewarming blessing?",
+      "a": "Many cultures wish a new home peace, plenty and happiness. A simple version is \"May this home be filled with peace, love and laughter, and may all who enter feel welcome.\" Some families also bring bread and salt, symbolizing that the household will never go hungry."
+    },
+    {
+      "q": "Is it okay to send a housewarming card late?",
+      "a": "Yes. People are often still settling in for months after a move, so a card a few weeks or even a few months later is still welcome. You could write, \"Hope you're feeling settled in your new home!\""
+    }
+  ],
+  "messages": [
+    { "t": "Congratulations on your new home! May it be filled with laughter, love and plenty of happy memories.", "tone": "heartfelt" },
+    { "t": "Wishing you cozy evenings, peaceful mornings and good neighbors in your beautiful new home.", "tone": "heartfelt" },
+    { "t": "I'm so happy for you. You've worked hard for this, and you deserve every square foot.", "tone": "heartfelt" },
+    { "t": "A house becomes a home through the people in it, and yours is already off to a wonderful start.", "tone": "heartfelt" },
+    { "t": "Here's to long dinners, lazy weekends and a door that's always open to friends.", "tone": "heartfelt" },
+    { "t": "May your new place feel like home from the very first night.", "tone": "heartfelt" },
+    { "t": "Congratulations on the new place! I hope every room fills up with good stories.", "tone": "heartfelt" },
+    { "t": "Moving is hard work. I'm here to help unpack, paint or just bring pizza when the kitchen is still in boxes.", "tone": "heartfelt" },
+    { "t": "Congratulations on your new home! May the internet be fast and the boxes unpack themselves.", "tone": "funny" },
+    { "t": "Happy housewarming! Can't wait to visit and ignore all the boxes you haven't unpacked yet.", "tone": "funny" },
+    { "t": "New home, new rules. I vote that dessert counts as dinner.", "tone": "funny" },
+    { "t": "Congrats on the new place! I'll be over to test the couch. It's a very important job.", "tone": "funny" },
+    { "t": "Welcome to your new home, where every piece of furniture will be assembled with only a few spare screws.", "tone": "funny" },
+    { "t": "Congratulations! May your new neighbors be friendly and your new plumbing be reliable.", "tone": "funny" },
+    { "t": "Happy housewarming! Remember: a messy house is a sign of a happy, busy life. That's my excuse anyway.", "tone": "funny" },
+    { "t": "Welcome home!", "tone": "short" },
+    { "t": "Happy housewarming!", "tone": "short" },
+    { "t": "Home sweet home. Congrats!", "tone": "short" },
+    { "t": "Cheers to your new nest!", "tone": "short" },
+    { "t": "New keys, new memories!", "tone": "short" },
+    { "t": "Love your new place!", "tone": "short" },
+    { "t": "Here's to happy days at home.", "tone": "short" },
+    { "t": "Congratulations on your new home. We wish you many happy years there.", "tone": "formal" },
+    { "t": "Warmest congratulations on your move. May your new residence bring you comfort and joy.", "tone": "formal" },
+    { "t": "With best wishes for happiness, health and good fortune in your new home.", "tone": "formal" },
+    { "t": "Please accept our congratulations on this milestone and our wishes for many peaceful years ahead.", "tone": "formal" },
+    { "t": "May God bless your new home and all who live and gather within it.", "tone": "religious" },
+    { "t": "Praying that your home will always be a place of peace, love and welcome.", "tone": "religious" },
+    { "t": "May the Lord watch over your going out and your coming in, now and always.", "tone": "religious" },
+    { "t": "Asking God to fill your new home with His presence, His peace and plenty of joy.", "tone": "religious" },
+    { "t": "May the walls hold laughter, the windows hold sunlight and the doors always open to friends.", "tone": "poetic" },
+    { "t": "Bread so you never hunger, salt so life always has flavor, and love so your home is always warm.", "tone": "poetic" },
+    { "t": "Every home has a heartbeat. May yours be gentle, steady and full of joy.", "tone": "poetic" },
+    { "t": "New walls, old friends and a lifetime of stories waiting to be written.", "tone": "poetic" },
+    { "t": "May your kitchen smell of good meals, your garden of good earth and your rooms of good memories.", "tone": "poetic" },
+    { "t": "The best things in a home aren't things at all. May yours be full of them.", "tone": "poetic" },
+    { "t": "Your first night in a new home is the first page of a new story. I can't wait to read it with you.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Housewarming Cards for a Friend",
+      "metaDescription": "Free housewarming cards for a friend. Celebrate their new place with a cozy design, funny or warm wishes and a link or print. No signup, no watermark, no ads.",
+      "intro": "Your friend just got the keys, so it's time to celebrate. A housewarming card for a friend can tease them about the boxes, praise the new place and invite yourself over for the first dinner party. Add an offer to help paint or unpack and they'll know exactly who to call when the flat-pack furniture arrives.",
+      "messages": [
+        { "t": "Congrats on the new place! I'm so happy for you and already planning my first visit.", "tone": "heartfelt" },
+        { "t": "Your new home is gorgeous, just like the person who lives in it. Congratulations!", "tone": "heartfelt" },
+        { "t": "I'll help you unpack, paint or hang shelves. Just tell me when, and I'll bring snacks.", "tone": "heartfelt" },
+        { "t": "Congrats! I've already picked my spot on your couch. Don't let anyone else take it.", "tone": "funny" },
+        { "t": "New house, same rules: I bring the wine, you provide the comfy blanket.", "tone": "funny" },
+        { "t": "Happy housewarming! I promise to only break one glass at your first party.", "tone": "funny" },
+        { "t": "Welcome home, friend!", "tone": "short" },
+        { "t": "Love your new place. Can I move in?", "tone": "short" },
+        { "t": "Here's to many nights of good food, great talks and too much laughing in your new home.", "tone": "heartfelt" },
+        { "t": "May God bless your new home, my friend, and fill it with peace.", "tone": "religious" },
+        { "t": "May your new home be a lighthouse for every friend who needs a warm place to land.", "tone": "poetic" },
+        { "t": "Warmest congratulations on your new home. Wishing you many happy years there.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "Housewarming Cards for a Coworker",
+      "metaDescription": "Free housewarming cards for a coworker. Congratulate a colleague on their new home with a friendly card from you or the team, sent by link. No signup needed.",
+      "intro": "A housewarming card for a coworker is a friendly, low-key way to celebrate a colleague's big move. Keep the message warm and lighthearted, congratulate them on the new home and maybe tease them about the commute. If the whole team is signing, a single link or printed card makes it simple.",
+      "messages": [
+        { "t": "Congratulations on your new home! Wishing you many happy years there.", "tone": "heartfelt" },
+        { "t": "We're all so happy for you. Enjoy settling in, and take it easy on that moving-day back!", "tone": "heartfelt" },
+        { "t": "Congrats on the new place! Hope the new commute is short and the coffee shop nearby is excellent.", "tone": "funny" },
+        { "t": "Happy housewarming! May you find your phone charger in the first box you open.", "tone": "funny" },
+        { "t": "New home? We expect full photo tours at the next team meeting.", "tone": "funny" },
+        { "t": "Happy housewarming from the team!", "tone": "short" },
+        { "t": "Congrats on the new home!", "tone": "short" },
+        { "t": "With warm congratulations from all of us on your new home. May it bring you comfort and joy.", "tone": "formal" },
+        { "t": "Best wishes on your move. We hope your new home brings you every happiness.", "tone": "formal" },
+        { "t": "Let us know if you need extra hands for the move. We're happy to help!", "tone": "heartfelt" },
+        { "t": "May God bless your new home and everyone in it.", "tone": "religious" },
+        { "t": "New keys, new view, new chapter. May it be your happiest yet.", "tone": "poetic" }
+      ]
+    },
+    "sister": {
+      "title": "Housewarming Cards for Your Sister",
+      "metaDescription": "Free housewarming cards for your sister. Celebrate her new home with sweet, funny or sentimental wishes and a cozy design. No signup, no watermark, no ads.",
+      "intro": "When your sister moves into a new home, celebrate like only a sibling can. Remind her of the shared bedrooms and borrowed clothes of the past, tell her how proud you are, and claim your spot in the guest room. Sweet, nostalgic and a little cheeky is the perfect recipe for a sister's housewarming card.",
+      "messages": [
+        { "t": "So proud of you, sis! Your new home is beautiful, and I can't wait to make memories there with you.", "tone": "heartfelt" },
+        { "t": "From sharing a bedroom to owning your own home. Look how far you've come!", "tone": "heartfelt" },
+        { "t": "Your new home already feels like you: warm, welcoming and full of heart.", "tone": "heartfelt" },
+        { "t": "Congrats, sis! I'm reserving the guest room indefinitely.", "tone": "funny" },
+        { "t": "New house, new closet. Finally, somewhere to keep all the clothes you borrowed from me.", "tone": "funny" },
+        { "t": "Happy housewarming! I'll bring dessert. You make sure there's somewhere to sit.", "tone": "funny" },
+        { "t": "Welcome home, sis!", "tone": "short" },
+        { "t": "Love your new place, sister!", "tone": "short" },
+        { "t": "I'm only a call away for unpacking, painting or picking curtains. You know I have opinions.", "tone": "heartfelt" },
+        { "t": "May God fill your new home with peace and joy, dear sister.", "tone": "religious" },
+        { "t": "May your new home be as warm as the hugs we've shared since we were little.", "tone": "poetic" },
+        { "t": "Warmest congratulations on your new home, sister. Wishing you many happy years there.", "tone": "formal" }
+      ]
+    },
+    "brother": {
+      "title": "Housewarming Cards for Your Brother",
+      "metaDescription": "Free housewarming cards for your brother. Congratulate him on his new home with funny or heartfelt wishes and a link he can open anywhere. No signup needed.",
+      "intro": "A housewarming card for your brother is the perfect place for a bit of sibling teasing wrapped around real pride. Joke about the furniture he'll assemble or the cooking he'll finally learn, then tell him you're happy for him and can't wait to visit. Offer to help with the move and you're officially the favorite.",
+      "messages": [
+        { "t": "Congrats on the new place, bro! I'm really proud of you.", "tone": "heartfelt" },
+        { "t": "Your new home looks great. I can't wait to hang out there, watch the game and eat all your snacks.", "tone": "funny" },
+        { "t": "New house! Does this mean you'll finally learn to cook? Asking for the whole family.", "tone": "funny" },
+        { "t": "Happy housewarming! Good luck assembling furniture without me holding the instructions.", "tone": "funny" },
+        { "t": "Welcome home, brother!", "tone": "short" },
+        { "t": "Nice place, bro. Proud of you.", "tone": "short" },
+        { "t": "From fighting over the TV remote to having your own living room. Look at you, all grown up.", "tone": "heartfelt" },
+        { "t": "Need a hand with the move? I've got a truck, a playlist and too much free time.", "tone": "heartfelt" },
+        { "t": "I hope your new home brings you peace, happiness and many great nights with the people you love.", "tone": "heartfelt" },
+        { "t": "May God bless your new home and everyone who walks through the door.", "tone": "religious" },
+        { "t": "May your new home stand strong, like the brother I've always looked up to.", "tone": "poetic" },
+        { "t": "Congratulations on your new home, brother. Wishing you every happiness in it.", "tone": "formal" }
+      ]
+    }
+  }
+}

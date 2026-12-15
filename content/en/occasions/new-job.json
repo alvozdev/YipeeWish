@@ -1,0 +1,235 @@
+{
+  "slug": "new-job",
+  "name": "New Job",
+  "cardsTitle": "Free New Job Congratulations Cards",
+  "metaTitle": "Free New Job Cards – Congratulations Online, No Signup",
+  "metaDescription": "Make a free new job card to congratulate someone on a new role or promotion. Add your message and music, then send a link. No signup, no watermark, no ads.",
+  "videoTitle": "Free New Job Video Greetings",
+  "videoMetaDescription": "Celebrate a new job with a free video greeting: your message, confetti and music. Download an MP4 or GIF or send it as a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a New Job Card",
+  "writeMetaDescription": "New job congratulations messages for a friend, coworker, son, daughter, husband or wife: proud, funny, short and formal wording for a fresh start at work.",
+  "headlines": [
+    "Congrats on the New Job!",
+    "You Got the Job!",
+    "Hello, New Adventure",
+    "So Proud of You",
+    "Well Deserved!",
+    "Big Moves!",
+    "Here's to Your Next Step",
+    "Look at You Go!",
+    "New Job, New You",
+    "Cheers to Success",
+    "Dream Job Unlocked"
+  ],
+  "sublines": [
+    "Your hard work paid off, and it shows",
+    "They're lucky to have you on the team",
+    "Wishing you success and happiness in your new role",
+    "New desk, new faces, same amazing you",
+    "Here's to great colleagues and short commutes",
+    "This is just the beginning",
+    "Go show them what you can do",
+    "Cheering for you on your first day and every day after",
+    "You earned every bit of this"
+  ],
+  "intro": [
+    "Landing a new job takes effort: polishing a resume, sitting through interviews, waiting for the call. A new job card celebrates that effort and the courage it takes to start somewhere new. The best messages congratulate the person on what they achieved, show genuine excitement about the role and send good wishes for the first day, which can be nerve-racking even for the most experienced professionals.",
+    "Make the card personal by mentioning the role or company, a strength that will make them great at it or the journey that got them there, like a career change or a long search. Humor about first-day nerves, new coworkers or the office coffee keeps it light. With YippeeWish you can create a congratulations card or video greeting and send it as a link before their first day."
+  ],
+  "howTo": [
+    "Choose a new job template with a celebratory feel, such as confetti, a rocket, a trophy or a clean professional design.",
+    "Write your congratulations. Pick an idea below and add the job title or company to make it specific.",
+    "Add a confetti animation, stickers and upbeat music for a celebratory touch.",
+    "Turn the card into a short video greeting if you like, and preview it.",
+    "Send it as a link the day they share the news or the night before they start, or download a PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Mention the role or the company by name so the card feels personal.",
+    "Recognize the effort it took to get there, such as studying, interviewing or a brave career change.",
+    "Name a strength you know they'll bring to the new job.",
+    "Wish them luck for the first day, when nerves are often highest.",
+    "If they're leaving your workplace, keep the card focused on their future, not on the job they're leaving.",
+    "Suggest a celebration, like dinner or drinks, to mark the milestone."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a new job congratulations card?",
+      "a": "Yes. New job cards and video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in a message or email."
+    },
+    {
+      "q": "What do you write in a new job card?",
+      "a": "Congratulate them, mention the new role, and say why you think they'll succeed. For example: \"Congratulations on your new role as a project manager! Your organization and calm under pressure will make you brilliant at it. Good luck on your first day!\""
+    },
+    {
+      "q": "What is a professional way to congratulate someone on a new job?",
+      "a": "Keep it brief and positive: \"Congratulations on your new position. It is well deserved, and I wish you every success.\" This works for colleagues, clients and contacts you know less well."
+    },
+    {
+      "q": "When should I send a new job card?",
+      "a": "Send it when they share the news, or time it for the night before their first day as a confidence boost. Either way, there's no wrong moment to celebrate."
+    },
+    {
+      "q": "Can I congratulate a coworker who is leaving for a new job?",
+      "a": "Absolutely. Thank them for their time with your team, congratulate them on the opportunity and wish them luck. It's gracious and leaves the door open to stay in touch."
+    },
+    {
+      "q": "Is a promotion card the same as a new job card?",
+      "a": "They're very close. A new job card works well for a promotion, too. Just mention the new title and recognize the hard work that earned it."
+    }
+  ],
+  "messages": [
+    { "t": "Congratulations on your new job! You worked so hard for this, and it's wonderful to see it pay off.", "tone": "heartfelt" },
+    { "t": "They made a great choice. I can't wait to hear all about your new role.", "tone": "heartfelt" },
+    { "t": "Starting something new takes courage. I'm so proud of you for going for it.", "tone": "heartfelt" },
+    { "t": "This is such exciting news! Wishing you great colleagues, interesting work and a lot of happiness.", "tone": "heartfelt" },
+    { "t": "You've always been brilliant at what you do. Now even more people get to see it.", "tone": "heartfelt" },
+    { "t": "After all those applications and interviews, you did it. Take a moment to enjoy it.", "tone": "heartfelt" },
+    { "t": "New beginnings suit you. I hope this role brings you everything you've been hoping for.", "tone": "heartfelt" },
+    { "t": "I know first days can be nerve-racking, but they're lucky to have you and you'll fit right in.", "tone": "heartfelt" },
+    { "t": "Congrats on the new job! May your coffee be free and your meetings be short.", "tone": "funny" },
+    { "t": "New job, new desk, new people to impress with your snack drawer. Congratulations!", "tone": "funny" },
+    { "t": "Congratulations! Now you have a whole new set of people to learn names of and immediately forget.", "tone": "funny" },
+    { "t": "You got the job! Time to perfect your \"I totally know where the printer is\" face.", "tone": "funny" },
+    { "t": "Congrats! Please remember us when you're running the place in five years.", "tone": "funny" },
+    { "t": "New job? Fancy. I expect a full review of the office coffee by Friday.", "tone": "funny" },
+    { "t": "Look at you, all employed and successful. Congratulations!", "tone": "funny" },
+    { "t": "Congrats on the new job!", "tone": "short" },
+    { "t": "Well deserved. Go get 'em!", "tone": "short" },
+    { "t": "So proud of you!", "tone": "short" },
+    { "t": "Big news, bigger congrats!", "tone": "short" },
+    { "t": "Here's to your next chapter!", "tone": "short" },
+    { "t": "New job, same amazing you.", "tone": "short" },
+    { "t": "Good luck on day one!", "tone": "short" },
+    { "t": "Congratulations on your new position. Your skills and experience make you an excellent fit.", "tone": "formal" },
+    { "t": "Please accept my warmest congratulations on your appointment. I wish you every success.", "tone": "formal" },
+    { "t": "Congratulations on this well-deserved opportunity. I look forward to hearing about your achievements.", "tone": "formal" },
+    { "t": "Best wishes as you begin this new role. Your new organization has gained a valuable member.", "tone": "formal" },
+    { "t": "Congratulations! May God bless your new job and everyone you'll work alongside.", "tone": "religious" },
+    { "t": "God opened this door for you. Praying that you walk through it with confidence and joy.", "tone": "religious" },
+    { "t": "May the Lord guide your work and give you wisdom, favor and peace in your new role.", "tone": "religious" },
+    { "t": "Thanking God with you for this new opportunity. Your patience has been rewarded.", "tone": "religious" },
+    { "t": "A new door, a new desk, a new view. May every morning there feel full of promise.", "tone": "poetic" },
+    { "t": "You planted the seeds with every late night and early morning. Now watch them grow.", "tone": "poetic" },
+    { "t": "Here's to new paths, new people and the bright road you're about to walk.", "tone": "poetic" },
+    { "t": "Every great journey starts with a first day. May yours be the start of something wonderful.", "tone": "poetic" },
+    { "t": "The sky isn't the limit. It's the view from your new office.", "tone": "poetic" },
+    { "t": "Congratulations! Let's celebrate this weekend. First round is on me.", "tone": "heartfelt" },
+    { "t": "You took a chance on yourself, and it worked. That's worth celebrating loudly.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "New Job Cards for a Friend",
+      "metaDescription": "Free new job cards for a friend. Celebrate the offer, cheer them on for day one and plan a toast, all in a card or video link. No signup, no watermark, no ads.",
+      "intro": "Your friend just landed a new job, so be the first to celebrate. Tell them how proud you are, recall the job hunt you watched them go through, and give them a pep talk for the first day. Add a playful line about the new office and a plan to celebrate, and you've got a card they'll smile at all week.",
+      "messages": [
+        { "t": "I knew you'd get it! So proud of you, friend. Let's celebrate this weekend.", "tone": "heartfelt" },
+        { "t": "After all those cover letters, you did it! You deserve this so much.", "tone": "heartfelt" },
+        { "t": "Your new coworkers have no idea how lucky they are. I do, though.", "tone": "heartfelt" },
+        { "t": "Congrats on the new job! Report back on the office snacks immediately.", "tone": "funny" },
+        { "t": "Now that you're a big shot, I expect you to pay for brunch. Congratulations!", "tone": "funny" },
+        { "t": "First-day outfit consultations available on request. Free of charge, because I'm a great friend.", "tone": "funny" },
+        { "t": "Look at you go, friend!", "tone": "short" },
+        { "t": "You did it, friend!", "tone": "short" },
+        { "t": "Text me after your first day. I want every detail.", "tone": "short" },
+        { "t": "Praying your new job brings you joy and great people. You deserve both.", "tone": "religious" },
+        { "t": "New doors open for people who keep knocking. You never stopped.", "tone": "poetic" },
+        { "t": "Congratulations on your new position, my friend. Wishing you every success.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "New Job Cards for a Coworker",
+      "metaDescription": "Free new job cards for a coworker. Congratulate a colleague on a new role or promotion with a friendly card from you or the team. No signup, no watermark.",
+      "intro": "When a coworker gets a new job, whether it's a promotion inside the company or a role somewhere else, a card is a generous gesture. Congratulate them, thank them for being a great colleague and wish them luck in the new position. If the team is signing together, a link or video greeting makes it easy for everyone.",
+      "messages": [
+        { "t": "Congratulations on the new role! You've been a fantastic colleague and you'll be a huge asset there.", "tone": "heartfelt" },
+        { "t": "We'll miss you here, but we couldn't be happier for you. Go do great things!", "tone": "heartfelt" },
+        { "t": "Congrats on the promotion! Nobody deserves it more. It's great to see your hard work recognized.", "tone": "heartfelt" },
+        { "t": "Congratulations! Please don't forget us when you're in the corner office.", "tone": "funny" },
+        { "t": "Congrats! Your new team is about to find out how good your spreadsheets are.", "tone": "funny" },
+        { "t": "Congrats from all of us!", "tone": "short" },
+        { "t": "Well deserved. Good luck!", "tone": "short" },
+        { "t": "Congratulations on your new position. It has been a pleasure working with you, and we wish you every success.", "tone": "formal" },
+        { "t": "Please accept our warm congratulations on your well-earned promotion.", "tone": "formal" },
+        { "t": "Thanks for making work more fun. Your new colleagues are lucky. Keep in touch!", "tone": "heartfelt" },
+        { "t": "May God bless your new role and guide your steps.", "tone": "religious" },
+        { "t": "You're climbing to new heights. We'll be cheering from right here.", "tone": "poetic" }
+      ]
+    },
+    "son": {
+      "title": "New Job Cards for Your Son",
+      "metaDescription": "Free new job cards for your son. Tell him how proud you are of his first job or next career step with a card or video link. No signup, no watermark, no ads.",
+      "intro": "Whether it's his first job or a big career move, your son will love hearing how proud you are. Celebrate the effort it took, remind him of the qualities you've seen in him since he was small, and add a bit of parental advice with a smile. A short video greeting makes a great surprise before day one.",
+      "messages": [
+        { "t": "Son, we are so proud of you. You worked hard for this and you deserve every bit of it.", "tone": "heartfelt" },
+        { "t": "I remember when your biggest job was keeping your room clean. Look at you now! Congratulations.", "tone": "funny" },
+        { "t": "Congrats on the new job, son! Now you can finally take us out to dinner.", "tone": "funny" },
+        { "t": "Show up early, be kind to everyone and don't be afraid to ask questions. You've got this.", "tone": "heartfelt" },
+        { "t": "Watching you grow into the man you are today has been one of the greatest joys of my life.", "tone": "heartfelt" },
+        { "t": "Proud of you, son!", "tone": "short" },
+        { "t": "You did it! Congratulations, son.", "tone": "short" },
+        { "t": "Please iron that shirt before your first day. Love you. Congratulations!", "tone": "funny" },
+        { "t": "Your new boss is lucky to have you. We've always known how special you are.", "tone": "heartfelt" },
+        { "t": "Praying that God blesses your work and fills your days with purpose, son.", "tone": "religious" },
+        { "t": "Go build something great, son. The world is ready for you.", "tone": "poetic" },
+        { "t": "Congratulations on your new position. We could not be prouder of you.", "tone": "formal" }
+      ]
+    },
+    "daughter": {
+      "title": "New Job Cards for Your Daughter",
+      "metaDescription": "Free new job cards for your daughter. Celebrate her first job or new career step with proud words, confetti and music. No signup, no watermark, no ads.",
+      "intro": "Your daughter's new job is a milestone for the whole family. Use the card to celebrate her drive, remind her how far she's come and cheer her on for the first day. A little humor about her childhood ambitions or a piece of loving advice makes it feel like it came straight from home.",
+      "messages": [
+        { "t": "Congratulations, sweetheart! We are so proud of the woman you've become and everything you've achieved.", "tone": "heartfelt" },
+        { "t": "You've worked so hard for this. Enjoy every moment. You've earned it.", "tone": "heartfelt" },
+        { "t": "Be confident, be curious and never let anyone dim your light. You're going to be amazing.", "tone": "heartfelt" },
+        { "t": "Remember when you wanted to be an astronaut, a vet and a pop star all at once? This is pretty great too.", "tone": "funny" },
+        { "t": "Congrats! Now please explain your job title to Grandma again. Slowly.", "tone": "funny" },
+        { "t": "So proud of you, my girl!", "tone": "short" },
+        { "t": "You did it! Congratulations, darling.", "tone": "short" },
+        { "t": "Call me after your first day. I want to hear everything.", "tone": "heartfelt" },
+        { "t": "We've always known you'd do great things. This is only the beginning.", "tone": "heartfelt" },
+        { "t": "May God bless you in your new job and give you wisdom and joy each day.", "tone": "religious" },
+        { "t": "Spread your wings, sweetheart. The sky is wide and it's all yours.", "tone": "poetic" },
+        { "t": "Congratulations on your new role. We are immensely proud of you.", "tone": "formal" }
+      ]
+    },
+    "husband": {
+      "title": "New Job Cards for Your Husband",
+      "metaDescription": "Free new job cards for your husband. Celebrate his new role with proud, loving or funny words in a card or video he can open anywhere. No signup, no watermark.",
+      "intro": "When your husband lands a new job, a card from you means more than any message from his new employer. Tell him how proud you are, acknowledge what the search or the change took, and remind him you're in his corner every day. A playful note about his first-day outfit or lunch never hurts.",
+      "messages": [
+        { "t": "I'm so proud of you, my love. You've worked so hard for this, and I always believed you'd get there.", "tone": "heartfelt" },
+        { "t": "Watching you go after what you want has been inspiring. Congratulations on the new job!", "tone": "heartfelt" },
+        { "t": "Whatever happens on day one, you'll come home to someone who thinks you're amazing.", "tone": "heartfelt" },
+        { "t": "Congrats, handsome! I've packed your lunch. Just kidding. But I am very proud.", "tone": "funny" },
+        { "t": "New job? Does this mean you'll finally get that new phone you keep talking about?", "tone": "funny" },
+        { "t": "So proud of you, babe!", "tone": "short" },
+        { "t": "You did it! Love you.", "tone": "short" },
+        { "t": "Let's celebrate tonight, just the two of us. You deserve it.", "tone": "heartfelt" },
+        { "t": "I'm grateful to share this life, and this win, with you.", "tone": "heartfelt" },
+        { "t": "Thanking God for this new opportunity for you. May He bless your work.", "tone": "religious" },
+        { "t": "You've reached a new summit, and the view looks good on you.", "tone": "poetic" },
+        { "t": "My heartfelt congratulations on your new position. I'm proud to be married to you.", "tone": "formal" }
+      ]
+    },
+    "wife": {
+      "title": "New Job Cards for Your Wife",
+      "metaDescription": "Free new job cards for your wife. Tell her how proud you are of her new role with loving words, confetti and music in a card or video. No signup, no watermark.",
+      "intro": "Celebrate your wife's new job with a card that shows how proud you are. Mention the dedication you've watched up close, the qualities that make her great at what she does and your excitement for this new chapter together. Pair it with a dinner plan or a small treat for the night before her first day.",
+      "messages": [
+        { "t": "I'm so proud of you. You've worked incredibly hard, and seeing you get this job makes me so happy.", "tone": "heartfelt" },
+        { "t": "Your talent and determination never stop amazing me. Congratulations, my love.", "tone": "heartfelt" },
+        { "t": "Your new team is about to find out what I've known for years: you're brilliant.", "tone": "heartfelt" },
+        { "t": "Congrats, beautiful! I'll handle dinner all week. Okay, I'll order dinner all week.", "tone": "funny" },
+        { "t": "New job, new commute, same partner who thinks you're the best. Congratulations!", "tone": "funny" },
+        { "t": "So proud of you, love!", "tone": "short" },
+        { "t": "You did it! Celebration tonight.", "tone": "short" },
+        { "t": "Go show them what you're made of. I'll be right here cheering for you every day.", "tone": "heartfelt" },
+        { "t": "Thank you for letting me be part of your journey. This is such a well-deserved win.", "tone": "heartfelt" },
+        { "t": "Praising God for this blessing in your life. May your new work bring you joy.", "tone": "religious" },
+        { "t": "Like a sunrise after a long night, this new beginning is shining just for you.", "tone": "poetic" },
+        { "t": "With heartfelt congratulations on your new position, and all my love and admiration.", "tone": "formal" }
+      ]
+    }
+  }
+}

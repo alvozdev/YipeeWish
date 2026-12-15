@@ -1,0 +1,195 @@
+{
+  "slug": "love",
+  "name": "Love",
+  "cardsTitle": "Free Love Cards",
+  "metaTitle": "Free Love Cards – Romantic Cards Online, No Signup",
+  "metaDescription": "Make a free love card for your partner in minutes. Add romantic words, hearts and music, then send a link or download it. No signup, no watermark, no ads.",
+  "videoTitle": "Free Love Video Greetings",
+  "videoMetaDescription": "Make a free romantic video greeting with your words, floating hearts and soft music. Download an MP4 or GIF, or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Love Card",
+  "writeMetaDescription": "Romantic love card messages for your wife, husband, girlfriend or boyfriend: sweet, funny, short and poetic ideas to tell them how you feel, any day.",
+  "headlines": [
+    "I Love You",
+    "You're My Everything",
+    "Forever Yours",
+    "You Make My Heart Smile",
+    "Just Because I Love You",
+    "My Favorite Person",
+    "Still Falling for You",
+    "Us, Always",
+    "You + Me",
+    "Lucky to Love You",
+    "Head Over Heels"
+  ],
+  "sublines": [
+    "Every day with you is my favorite day",
+    "No reason. Just love",
+    "You're the best part of every day",
+    "I'd choose you again, every time",
+    "Home is wherever you are",
+    "My heart still skips a beat for you",
+    "Thank you for loving me the way you do",
+    "Here's to us and all our tomorrows",
+    "You make ordinary days feel like magic",
+    "Loving you is the easiest thing I do"
+  ],
+  "intro": [
+    "A love card doesn't need a holiday. Some of the most memorable ones arrive on a random Tuesday, slipped into a lunch box or sent as a link during a long day at work. The secret is specificity. Instead of only saying \"I love you\", tell your partner what you love: the way they hum while cooking, how they make you feel safe, the moment you knew. Details turn a sweet card into one they'll keep.",
+    "Match the message to your relationship. New couples may enjoy something playful and flirty, while long-term partners often value a note of gratitude for the life you've built. Humor is welcome, too, especially if laughing together is part of your story. With YippeeWish you can add hearts, a romantic animation and music, then turn your card into a short video greeting to share."
+  ],
+  "howTo": [
+    "Choose a love card template with hearts, roses or a soft color palette you both like.",
+    "Write your message. Start with an idea below, then add a memory or a detail only the two of you share.",
+    "Add a floating hearts animation, a sticker and romantic music to set the mood.",
+    "Switch to video if you'd like a short animated greeting, then preview it.",
+    "Download your card as a PNG, PDF, MP4 or GIF, or send it as a private link."
+  ],
+  "tips": [
+    "Be specific. Name a habit, a moment or a quality you love instead of relying on general compliments.",
+    "Write the way you talk. Your partner wants to hear your voice, not a greeting card voice.",
+    "Mention a shared memory or an inside joke to make the card feel like it could only come from you.",
+    "Look forward as well as back: mention a trip, a dream or a plan you're excited to share.",
+    "Keep it private. A love card is a great place for words you might not say in front of others.",
+    "Short is fine. Three honest sentences are better than a page of clichés."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a love card or video?",
+      "a": "Yes. Love cards and love video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your creation as a PNG, PDF, MP4 or GIF, or send it to your partner as a link."
+    },
+    {
+      "q": "What do you write in a love card?",
+      "a": "Tell your partner how they make you feel and give at least one specific reason why you love them. A memory, a small habit you adore or a thank-you for something they did recently makes the message personal. End with something forward-looking, like a plan or a promise."
+    },
+    {
+      "q": "How do you write a romantic message if you're not good with words?",
+      "a": "Keep it simple and honest. Finish the sentence \"I love the way you…\" with something real, add \"I'm so lucky to have you\" and sign your name. Sincerity matters far more than poetic phrasing."
+    },
+    {
+      "q": "Do I need a special occasion to send a love card?",
+      "a": "Not at all. A love card sent \"just because\" can feel even more meaningful than one sent on a holiday, because it shows you were thinking of your partner without being prompted."
+    },
+    {
+      "q": "Can I make a love video greeting instead of a card?",
+      "a": "Yes. Create your card, add animation and music, and export it as an MP4 video or GIF. You can also send it as a link that plays right in the browser on any phone or computer."
+    }
+  ],
+  "messages": [
+    { "t": "I love you more than I know how to say, so I'll keep showing you, every single day.", "tone": "heartfelt" },
+    { "t": "You make the ordinary moments feel like something worth remembering. Thank you for being mine.", "tone": "heartfelt" },
+    { "t": "With you, I feel at home in a way I never knew was possible.", "tone": "heartfelt" },
+    { "t": "I love your laugh, your kindness and the way you look at me when you think I'm not paying attention.", "tone": "heartfelt" },
+    { "t": "Thank you for loving me on my good days and my messy ones. I'd choose you again in a heartbeat.", "tone": "heartfelt" },
+    { "t": "Of all the paths that led me here, the one that led me to you is my favorite.", "tone": "heartfelt" },
+    { "t": "You're my best friend, my safe place and my favorite adventure all at once.", "tone": "heartfelt" },
+    { "t": "I still get excited when I hear your key in the door.", "tone": "heartfelt" },
+    { "t": "Being loved by you has made me braver, kinder and happier. Thank you.", "tone": "heartfelt" },
+    { "t": "I love you even when you steal the blankets. That's how you know it's real.", "tone": "funny" },
+    { "t": "You're the only person I'd share my fries with. Most of them, anyway.", "tone": "funny" },
+    { "t": "I like you a lot. Like, a lot a lot. Like, more than pizza a lot.", "tone": "funny" },
+    { "t": "I'd fight a bear for you. A small bear. A polite bear. But still.", "tone": "funny" },
+    { "t": "Thank you for laughing at my jokes, even the ones that aren't funny. Especially those ones.", "tone": "funny" },
+    { "t": "You're my favorite notification.", "tone": "funny" },
+    { "t": "Loving you is easy. Agreeing on dinner is the hard part.", "tone": "funny" },
+    { "t": "I love you. That's it. That's the card.", "tone": "short" },
+    { "t": "You're my favorite person.", "tone": "short" },
+    { "t": "Forever and always, yours.", "tone": "short" },
+    { "t": "Still crazy about you.", "tone": "short" },
+    { "t": "You + me = my favorite.", "tone": "short" },
+    { "t": "Lucky to love you.", "tone": "short" },
+    { "t": "All my love, today and every day.", "tone": "short" },
+    { "t": "With all my love and deepest affection, now and always.", "tone": "formal" },
+    { "t": "Thank you for your love, your patience and your partnership. I treasure our life together.", "tone": "formal" },
+    { "t": "To the one I love: you have my heart, my respect and my gratitude.", "tone": "formal" },
+    { "t": "I thank God every day for bringing you into my life. You are my answered prayer.", "tone": "religious" },
+    { "t": "Love is patient and love is kind, and I see both of those in you every day.", "tone": "religious" },
+    { "t": "May God keep blessing our love and guide us together through every season.", "tone": "religious" },
+    { "t": "I'm grateful to God for the gift of you and for the love we get to share.", "tone": "religious" },
+    { "t": "You are the sunrise I wait for, the quiet I come home to and the song my heart keeps humming.", "tone": "poetic" },
+    { "t": "If I had a flower for every time you crossed my mind, I'd walk forever in my garden.", "tone": "poetic" },
+    { "t": "Two hearts, one rhythm. Mine has been keeping time with yours since the day we met.", "tone": "poetic" },
+    { "t": "In a world of maybes, you are my certain yes.", "tone": "poetic" },
+    { "t": "Your love is the light I read my whole life by.", "tone": "poetic" },
+    { "t": "Like the tide to the shore, I'll always find my way back to you.", "tone": "poetic" },
+    { "t": "Just a reminder: you are deeply, completely and ridiculously loved.", "tone": "heartfelt" },
+    { "t": "Every love story is beautiful, but ours is my favorite chapter so far.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "wife": {
+      "title": "Love Cards for Your Wife",
+      "metaDescription": "Free love cards for your wife. Tell her how much she means to you with romantic words, hearts and music, then send a link. No signup, no watermark, no ads.",
+      "intro": "A love card for your wife is a chance to say what busy days crowd out. Thank her for the life you've built, notice the things she does that nobody else sees, and tell her what you still admire about her. A memory from early on or a plan for your next getaway makes it unforgettable.",
+      "messages": [
+        { "t": "To my wife: marrying you was the best decision I've ever made, and I'd make it again tomorrow.", "tone": "heartfelt" },
+        { "t": "I see everything you do for our family, even the things you think go unnoticed. Thank you. I love you.", "tone": "heartfelt" },
+        { "t": "After all this time, you're still the first person I want to tell everything to.", "tone": "heartfelt" },
+        { "t": "You're the love of my life and the boss of the thermostat. I accept both.", "tone": "funny" },
+        { "t": "I still can't believe you said yes. I'm keeping you forever, no refunds.", "tone": "funny" },
+        { "t": "Thank you for putting up with my snoring. That's true love.", "tone": "funny" },
+        { "t": "My wife, my best friend, my home.", "tone": "short" },
+        { "t": "Still falling for you, every single day.", "tone": "short" },
+        { "t": "You make our house a home and my life a joy. I love you more each year.", "tone": "heartfelt" },
+        { "t": "Let's plan that trip we keep talking about. I want more adventures with you.", "tone": "heartfelt" },
+        { "t": "I thank God for you, my beautiful wife. You are the greatest blessing of my life.", "tone": "religious" },
+        { "t": "Our years together are a garden we planted side by side, and it grows more beautiful every season.", "tone": "poetic" }
+      ]
+    },
+    "husband": {
+      "title": "Love Cards for Your Husband",
+      "metaDescription": "Free love cards for your husband. Send sweet or funny words with hearts and music to make him smile, then share a link. No signup, no watermark, no ads.",
+      "intro": "Husbands don't always get love notes, which is why a surprise card can mean so much. Tell him what you appreciate about him as a partner, remind him of a moment that made you fall for him, and add a playful line if humor is your love language. A short video greeting makes a lovely surprise.",
+      "messages": [
+        { "t": "To my husband: thank you for being my partner in everything. I love the life we're building together.", "tone": "heartfelt" },
+        { "t": "You make me laugh every day, even on the hard ones. That's a gift I never take for granted.", "tone": "heartfelt" },
+        { "t": "I love the way you take care of all of us. I hope you know how loved you are in return.", "tone": "heartfelt" },
+        { "t": "You're my favorite person to do absolutely nothing with.", "tone": "funny" },
+        { "t": "I love you more than you love the TV remote. And that's saying something.", "tone": "funny" },
+        { "t": "Marrying you was my best idea. Letting you load the dishwasher was not. I love you anyway.", "tone": "funny" },
+        { "t": "My husband, my rock, my favorite.", "tone": "short" },
+        { "t": "Still the one I want, always.", "tone": "short" },
+        { "t": "When I'm with you, I know everything is going to be okay.", "tone": "heartfelt" },
+        { "t": "Date night is on me this week. You've earned it, handsome.", "tone": "heartfelt" },
+        { "t": "Thank you, God, for this wonderful man. He is my answered prayer.", "tone": "religious" },
+        { "t": "You are the steady harbor where my heart drops anchor.", "tone": "poetic" }
+      ]
+    },
+    "girlfriend": {
+      "title": "Love Cards for Your Girlfriend",
+      "metaDescription": "Free love cards for your girlfriend. Send romantic, cute or funny messages with hearts and music in a card or video link. No signup, no watermark, no ads.",
+      "intro": "A love card for your girlfriend can be sweet, flirty or a little silly, as long as it sounds like you. Mention the moment you realized you liked her, a date you still think about or the small things that make you smile. A video greeting with floating hearts makes a great just-because surprise.",
+      "messages": [
+        { "t": "Every day with you feels like the best part of my story. I'm so glad you're my girlfriend.", "tone": "heartfelt" },
+        { "t": "I still think about our first date and how nervous I was. I'm still a little nervous around you. In the best way.", "tone": "heartfelt" },
+        { "t": "You make me want to be better, and you love me as I am. I don't know how you do both.", "tone": "heartfelt" },
+        { "t": "You're cute, smart and funny. Also, you laugh at my jokes. Basically perfect.", "tone": "funny" },
+        { "t": "I'd share my dessert with you. Think about that. That's huge.", "tone": "funny" },
+        { "t": "Fair warning: I'm planning to annoy you with affection for a very long time.", "tone": "funny" },
+        { "t": "You're my favorite hello.", "tone": "short" },
+        { "t": "Crazy about you.", "tone": "short" },
+        { "t": "I love the way you see the world. Thank you for showing me more of it.", "tone": "heartfelt" },
+        { "t": "Next weekend is ours. Pick anything you want and I'll make it happen.", "tone": "heartfelt" },
+        { "t": "I'm grateful to God for bringing you into my life. You're a blessing I didn't see coming.", "tone": "religious" },
+        { "t": "You walked into my life like spring into a long winter, and everything started to bloom.", "tone": "poetic" }
+      ]
+    },
+    "boyfriend": {
+      "title": "Love Cards for Your Boyfriend",
+      "metaDescription": "Free love cards for your boyfriend. Pick sweet, funny or romantic words, add hearts and music, and send a card or video link. No signup, no watermark at all.",
+      "intro": "Surprise your boyfriend with a love card that feels personal. Tell him what makes him special, bring up an inside joke or a favorite date, and don't be shy about saying how he makes you feel. Playful and sincere work equally well, and a short video greeting is easy to send to his phone.",
+      "messages": [
+        { "t": "You make every day brighter just by being in it. I'm so lucky you're mine.", "tone": "heartfelt" },
+        { "t": "Thank you for being patient, kind and endlessly supportive. I notice it all, and I love you for it.", "tone": "heartfelt" },
+        { "t": "With you, I can be completely myself. That means more to me than you know.", "tone": "heartfelt" },
+        { "t": "You're my favorite person to send memes to. That's basically a marriage proposal in my world.", "tone": "funny" },
+        { "t": "I like you more than coffee. Please don't tell the coffee.", "tone": "funny" },
+        { "t": "You've got great taste. You picked me, after all.", "tone": "funny" },
+        { "t": "Yours, completely.", "tone": "short" },
+        { "t": "My favorite human.", "tone": "short" },
+        { "t": "I love how hard you work and how much you care. I'm so proud of you.", "tone": "heartfelt" },
+        { "t": "Can't wait for our next adventure, wherever it takes us.", "tone": "heartfelt" },
+        { "t": "I thank God for you every day. You're a gift to my heart.", "tone": "religious" },
+        { "t": "You are the warm light at the end of every long day.", "tone": "poetic" }
+      ]
+    }
+  }
+}

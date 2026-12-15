@@ -1,0 +1,156 @@
+{
+  "slug": "sympathy",
+  "name": "Sympathy",
+  "cardsTitle": "Free Sympathy Cards",
+  "metaTitle": "Free Sympathy Cards – Condolence Messages, No Signup",
+  "metaDescription": "Create a free sympathy card with gentle designs and thoughtful condolence messages. Send a link or download to print. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Sympathy Card",
+  "writeMetaDescription": "Gentle sympathy card messages and condolence wording for a friend, a coworker or anyone grieving: short, formal, heartfelt and faith-based ideas to use.",
+  "headlines": [
+    "With Deepest Sympathy",
+    "Thinking of You",
+    "In Loving Memory",
+    "Holding You Close",
+    "With Heartfelt Condolences",
+    "Sending Love and Peace",
+    "You Are Not Alone",
+    "Forever Remembered",
+    "With You in Sorrow",
+    "Peace Be With You"
+  ],
+  "sublines": [
+    "Holding you in my heart during this difficult time",
+    "May cherished memories bring you comfort",
+    "Sending love, strength and quiet peace",
+    "There are no words, only love",
+    "Here for you today and in the days ahead",
+    "Remembering a life that touched so many",
+    "Wishing you gentle moments in the hard days",
+    "So very sorry for your loss",
+    "Love never ends. It only changes shape"
+  ],
+  "intro": [
+    "Few cards are harder to write than a sympathy card, and few matter more. The person receiving it does not need perfect words. They need to know they are not alone and that the person they lost is remembered. A simple \"I'm so sorry\" followed by a memory, a kind word about the one who died or an honest offer of support will carry more comfort than anything elaborate. Keep the design calm and the message gentle.",
+    "If you knew the person who died, share a specific memory: a laugh, a kindness, a habit that made them who they were. If you didn't, focus on the grieving person and what they are carrying. Avoid explaining the loss or suggesting how they should feel. YippeeWish lets you choose a quiet design, write in your own words and send a private link or print the card to post or hand over in person."
+  ],
+  "howTo": [
+    "Choose a calm sympathy template with soft colors, flowers, a dove or a simple candle.",
+    "Write your condolence message. Start with one of the gentle ideas below and add a personal memory if you have one.",
+    "Keep decorations minimal. A slow, subtle animation or quiet music is fine, but simplicity is often best.",
+    "Preview carefully, then download it as a PDF to print or a PNG to share, or send it as a private link.",
+    "If you're signing for a group, list everyone's names at the bottom so the family knows who is thinking of them."
+  ],
+  "tips": [
+    "It's okay to be brief. \"I'm so sorry for your loss, and I'm thinking of you\" is enough.",
+    "Use the name of the person who died. Hearing it can be a comfort rather than a hurt.",
+    "Share a specific memory if you have one. Families often keep these cards because of the stories in them.",
+    "Avoid phrases that explain the loss, such as \"everything happens for a reason\" or \"they're in a better place\", unless you know the family shares that belief.",
+    "Offer practical help with a clear offer, like bringing a meal on a particular day or picking up the children from school.",
+    "Never compare the loss to your own or anyone else's. Let this grief belong to them.",
+    "Close gently with \"With deepest sympathy\", \"Holding you close\" or \"With love\"."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a sympathy card on YippeeWish?",
+      "a": "Yes. Sympathy cards on YippeeWish are completely free, with no signup, no watermark and no ads, so nothing distracts from your message. Download your card as a PNG, PDF, MP4 or GIF, or send it privately as a link."
+    },
+    {
+      "q": "What do you write in a sympathy card?",
+      "a": "Start by acknowledging the loss, for example \"I'm so sorry about your mother.\" Then add a memory or a kind word about the person who died, or simply let the reader know you're thinking of them. If you can, offer a specific form of help. Close with a warm sign-off like \"With love\" or \"With deepest sympathy\"."
+    },
+    {
+      "q": "What should you not say in a sympathy card?",
+      "a": "Avoid phrases that try to explain or minimize the loss, such as \"everything happens for a reason\" or \"at least they lived a long life\". Don't compare the loss with your own experiences or suggest how long grief should last. Gentle, simple words are kinder than clever ones."
+    },
+    {
+      "q": "Is it okay to send a sympathy card by link instead of by mail?",
+      "a": "A sympathy message sent by link is a thoughtful way to reach someone quickly, especially if you live far away or don't have their address. If you prefer a traditional card, download the PDF, print it and mail it or deliver it by hand."
+    },
+    {
+      "q": "How late is too late to send a sympathy card?",
+      "a": "It is never too late. Many people find that support fades a few weeks after a loss, so a card that arrives later can be especially welcome. You might simply write, \"I've been thinking of you and wanted you to know.\""
+    },
+    {
+      "q": "What do you write in a sympathy card if you didn't know the person who died?",
+      "a": "Focus on the person who is grieving. Something like \"I didn't have the chance to know your father, but I know how much he meant to you. I'm holding you in my thoughts\" is honest and caring."
+    }
+  ],
+  "messages": [
+    { "t": "I'm so sorry for your loss. I'm thinking of you and holding you close in my heart.", "tone": "heartfelt" },
+    { "t": "There are no words that can make this easier, but I want you to know how much I care and that I'm here for you.", "tone": "heartfelt" },
+    { "t": "I'm so sorry. Please don't feel you need to reply. I just wanted you to know you're in my thoughts.", "tone": "heartfelt" },
+    { "t": "Your mother's kindness touched so many people, including me. I will always remember how welcome she made everyone feel.", "tone": "heartfelt" },
+    { "t": "I'll never forget his laugh or the way he lit up a room. I'm so grateful I got to know him.", "tone": "heartfelt" },
+    { "t": "Grief is the price we pay for love, and I know how deeply you loved. I'm here, today and always.", "tone": "heartfelt" },
+    { "t": "I'd like to bring dinner over next week. I'll check in with you about a day that feels right.", "tone": "heartfelt" },
+    { "t": "Nothing I say can ease your pain, but I hope it helps a little to know how many people are thinking of you.", "tone": "heartfelt" },
+    { "t": "She was one of a kind, and the world feels quieter without her. Sending you so much love.", "tone": "heartfelt" },
+    { "t": "Whenever you want to talk, remember, or just sit in silence, I'm only a phone call away.", "tone": "heartfelt" },
+    { "t": "With deepest sympathy.", "tone": "short" },
+    { "t": "Thinking of you with love.", "tone": "short" },
+    { "t": "So sorry for your loss.", "tone": "short" },
+    { "t": "Holding you in my heart.", "tone": "short" },
+    { "t": "With love and sympathy at this sad time.", "tone": "short" },
+    { "t": "Sending you strength and peace.", "tone": "short" },
+    { "t": "Leaning on me is always allowed.", "tone": "short" },
+    { "t": "Please accept my heartfelt condolences on the loss of your father. He will be greatly missed.", "tone": "formal" },
+    { "t": "With deepest sympathy to you and your family at this difficult time.", "tone": "formal" },
+    { "t": "We were saddened to learn of your loss and extend our sincere condolences to you and all who loved her.", "tone": "formal" },
+    { "t": "Please know that you and your family are in our thoughts. With respect and sympathy.", "tone": "formal" },
+    { "t": "Our sincere condolences. May the memory of a life well lived bring you comfort in the days ahead.", "tone": "formal" },
+    { "t": "With heartfelt sympathy for your loss and every wish for peace and comfort.", "tone": "formal" },
+    { "t": "May God comfort you and give you strength in the days ahead. You are in my prayers.", "tone": "religious" },
+    { "t": "Praying that the peace of God, which is beyond all understanding, surrounds you and your family now.", "tone": "religious" },
+    { "t": "May the Lord hold you close and bring you comfort, and may your loved one rest in eternal peace.", "tone": "religious" },
+    { "t": "Keeping you in my prayers. May God's love wrap around you and carry you through this time.", "tone": "religious" },
+    { "t": "May their memory be a blessing.", "tone": "religious" },
+    { "t": "Lifting you and your family up in prayer and asking God to give you rest and peace.", "tone": "religious" },
+    { "t": "Those we love never truly leave us. They walk beside us in memory, every single day.", "tone": "poetic" },
+    { "t": "May the love that surrounded her life now surround you, softly and without end.", "tone": "poetic" },
+    { "t": "Like a candle in a quiet room, the light of a beautiful life keeps glowing long after.", "tone": "poetic" },
+    { "t": "Grief comes in waves. When they rise, may you find something steady to hold on to, and someone to hold.", "tone": "poetic" },
+    { "t": "Though the season has changed, the warmth of his love will stay with you through every winter.", "tone": "poetic" },
+    { "t": "Gone from sight, but never from the heart.", "tone": "poetic" },
+    { "t": "In the hush after loss, may memories arrive gently, like light through a window.", "tone": "poetic" },
+    { "t": "I am so sorry. I wish I could take some of this weight from you. Until then, I'll carry what I can.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Sympathy Cards for a Friend",
+      "metaDescription": "Free sympathy cards for a friend who is grieving. Choose a gentle design and a caring condolence message, then send a link. No signup, no watermark, no ads.",
+      "intro": "When a friend is grieving, your card can be more personal than a standard condolence. Say the name of the person they lost, share a memory if you have one, and make a clear offer to show up, whether that's dinner, a walk or simply sitting together. Above all, let them know you aren't going anywhere.",
+      "messages": [
+        { "t": "I'm so sorry, my friend. I'm here for whatever you need, whether that's talking, crying or not saying anything at all.", "tone": "heartfelt" },
+        { "t": "You've been there for me through so much. Please let me be here for you now. I love you.", "tone": "heartfelt" },
+        { "t": "I keep thinking about the way your dad greeted everyone at the door. He made me feel like family. I'm so sorry.", "tone": "heartfelt" },
+        { "t": "I'm coming by on Saturday with groceries and coffee. You don't have to entertain me. I'll just be there.", "tone": "heartfelt" },
+        { "t": "There's no right way to grieve, and no timeline. Take all the time you need. I'll be right beside you.", "tone": "heartfelt" },
+        { "t": "Thinking of you every day, friend. You are so loved.", "tone": "short" },
+        { "t": "Holding you close. I'm so sorry.", "tone": "short" },
+        { "t": "I don't have the right words, but I have a shoulder, an open door and all the time in the world for you.", "tone": "heartfelt" },
+        { "t": "When the casseroles stop coming and everyone goes home, I'll still be here. Call me any time.", "tone": "heartfelt" },
+        { "t": "Praying for you and your family, my dear friend. May God give you comfort and peace.", "tone": "religious" },
+        { "t": "Your love for her was beautiful to see. That love doesn't end. It stays with you, and I'll help you carry it.", "tone": "poetic" },
+        { "t": "With love and deepest sympathy to you and your whole family.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "Sympathy Cards for a Coworker",
+      "metaDescription": "Free sympathy cards for a coworker. Send respectful, caring condolences from you or the whole team with a calm design. No signup, no watermark, no ads.",
+      "intro": "Writing to a grieving coworker calls for care and a respectful tone. Keep the message sincere and fairly brief, acknowledge their loss without asking for details, and let them know the team will support them. If you're sending a card from the whole office, you can collect everyone's names and add a practical offer, like covering their workload.",
+      "messages": [
+        { "t": "We're so sorry for your loss. Please take all the time you need. Your work is covered and we're thinking of you.", "tone": "heartfelt" },
+        { "t": "Please accept our heartfelt condolences. The whole team is thinking of you and your family.", "tone": "formal" },
+        { "t": "With sincere sympathy from all of us at work. Please don't hesitate to let us know if there is anything we can do.", "tone": "formal" },
+        { "t": "I was so sorry to hear about your loss. If you need anything, even just a quiet coffee, I'm here.", "tone": "heartfelt" },
+        { "t": "Thinking of you during this difficult time. With deepest sympathy from the team.", "tone": "short" },
+        { "t": "Our thoughts are with you and your loved ones.", "tone": "short" },
+        { "t": "Please don't worry about anything here. We've got it handled. Just take care of yourself and your family.", "tone": "heartfelt" },
+        { "t": "We extend our deepest condolences on the passing of your mother. She is in our thoughts, as are you.", "tone": "formal" },
+        { "t": "Working alongside you, we've seen how much you care for the people in your life. We're so sorry you're facing this loss.", "tone": "heartfelt" },
+        { "t": "Keeping you and your family in our prayers. May you find comfort and strength in the days ahead.", "tone": "religious" },
+        { "t": "May peaceful memories bring a little light to these dark days. We're with you.", "tone": "poetic" }
+      ]
+    }
+  }
+}

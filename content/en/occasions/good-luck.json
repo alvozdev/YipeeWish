@@ -1,0 +1,216 @@
+{
+  "slug": "good-luck",
+  "name": "Good Luck",
+  "cardsTitle": "Free Good Luck Cards",
+  "metaTitle": "Free Good Luck Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free good luck card for an exam, interview, race or big move. Add your message, stickers and music, then send a link. No signup, no watermark, no ads.",
+  "videoTitle": "Free Good Luck Video Greetings",
+  "videoMetaDescription": "Send a free good luck video greeting before an exam, interview or big day. Add words, animation and music, then share a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Good Luck Card",
+  "writeMetaDescription": "Good luck messages for exams, interviews, competitions and new adventures, for friends, coworkers, kids and grown children: encouraging and funny ideas.",
+  "headlines": [
+    "Good Luck!",
+    "You've Got This!",
+    "Go Get 'Em!",
+    "Fingers Crossed!",
+    "Break a Leg!",
+    "Rooting for You",
+    "Best of Luck",
+    "Knock 'Em Dead!",
+    "Believe in Yourself",
+    "Go Shine!",
+    "Wishing You Success"
+  ],
+  "sublines": [
+    "You've worked hard for this. Now go enjoy it",
+    "Cheering you on every step of the way",
+    "Take a deep breath. You're ready",
+    "Whatever happens, I'm proud of you",
+    "All the luck in the world, though you won't need it",
+    "Trust yourself. You know more than you think",
+    "Sending good vibes and big cheers your way",
+    "Your moment is here. Make it count",
+    "Wishing you calm nerves and a clear head"
+  ],
+  "intro": [
+    "A good luck card is a pep talk in your pocket. Whether someone is sitting an exam, going to a job interview, running a race, performing on stage or starting something brand new, a few encouraging words can steady their nerves and remind them how prepared they really are. The most helpful messages focus on effort and character rather than outcome, so the person feels supported no matter how things turn out.",
+    "Tailor your card to the challenge. Mention the hours of practice you've watched them put in, the courage it took to apply or a quality that will carry them through, like calm, grit or a sense of humor. Humor can ease nerves, but keep it kind. With YippeeWish you can create a card or short video greeting and send it as a link right before the big moment."
+  ],
+  "howTo": [
+    "Choose a good luck template with an upbeat design, like stars, a four-leaf clover or a rocket.",
+    "Write your message. Pick an idea below and add a line about the specific exam, interview or event.",
+    "Add a confetti or sparkle animation, fun stickers and an energetic song.",
+    "Turn it into a short video greeting if you like, then preview it.",
+    "Send it as a link the morning of the big day, or download it as a PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Mention the specific challenge, like the driving test, the audition or the interview, so the card feels personal.",
+    "Praise their effort and preparation, not only their talent. It builds real confidence.",
+    "Remind them that you're proud of them whatever the result.",
+    "Keep it short if they're about to walk in. A quick boost is better than a long letter.",
+    "Timing matters: send it the night before or the morning of, when nerves are highest.",
+    "Offer a celebration plan afterwards, like dinner or ice cream, to give them something to look forward to."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a good luck card?",
+      "a": "Yes. Good luck cards and video greetings on YippeeWish are completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in seconds, even minutes before the big moment."
+    },
+    {
+      "q": "What do you write in a good luck card?",
+      "a": "Name the challenge, express confidence in the person and remind them of the work they've already put in. Add that you're proud of them no matter what. For example: \"Good luck at your interview tomorrow. You're prepared, you're capable and they'd be lucky to have you.\""
+    },
+    {
+      "q": "What can I say instead of \"good luck\"?",
+      "a": "Try \"You've got this\", \"Rooting for you\", \"Break a leg\" for performers, \"Knock 'em dead\", \"Go show them what you can do\" or \"Wishing you every success.\" Many people prefer these because they emphasize skill rather than chance."
+    },
+    {
+      "q": "Why do people say \"break a leg\"?",
+      "a": "It's a long-standing theater tradition. Performers consider wishing someone \"good luck\" directly to be bad luck, so \"break a leg\" is used instead. Today many people use it for any performance, audition or presentation."
+    },
+    {
+      "q": "When should I send a good luck card?",
+      "a": "The day before or the morning of the event is ideal, when nerves are high and encouragement is most welcome. For longer challenges, like a new school year or a big move, send it just before they start."
+    },
+    {
+      "q": "What do you write in a good luck card for an exam?",
+      "a": "Acknowledge their hard work, encourage them to stay calm and trust what they've learned, and promise a treat afterwards. For example: \"You've studied so hard. Take a deep breath, read every question carefully, and pizza is on me when you're done.\""
+    }
+  ],
+  "messages": [
+    { "t": "You've worked so hard for this, and I couldn't be prouder. Whatever happens, you've already shown what you're made of.", "tone": "heartfelt" },
+    { "t": "Take a deep breath and remember how far you've come. You're more ready than you feel.", "tone": "heartfelt" },
+    { "t": "I believe in you completely. Go in there and be exactly who you are.", "tone": "heartfelt" },
+    { "t": "Being nervous just means you care. Use that energy and let it carry you.", "tone": "heartfelt" },
+    { "t": "No matter the result, I'm proud of the courage it took to try. Good luck!", "tone": "heartfelt" },
+    { "t": "You've done the hard part already. Now trust yourself and enjoy the moment.", "tone": "heartfelt" },
+    { "t": "Whatever door you're about to walk through, I hope it opens onto something wonderful.", "tone": "heartfelt" },
+    { "t": "I've watched you prepare for this, and I know you've got it in you. Go shine.", "tone": "heartfelt" },
+    { "t": "Good luck! Not that you need it, but I'm sending it just in case.", "tone": "funny" },
+    { "t": "I've crossed my fingers, my toes and my eyes. That's how much luck I'm sending you.", "tone": "funny" },
+    { "t": "Go get 'em! And if it goes badly, we'll blame the weather.", "tone": "funny" },
+    { "t": "May your coffee be strong, your mind be sharp and your nerves take the day off.", "tone": "funny" },
+    { "t": "You're going to be amazing. I'd bet my lucky socks on it, and I never bet my lucky socks.", "tone": "funny" },
+    { "t": "Remember: if all else fails, smile confidently and act like you meant to do that.", "tone": "funny" },
+    { "t": "I found a four-leaf clover. Just kidding, but I'd go looking for one for you.", "tone": "funny" },
+    { "t": "You've got this!", "tone": "short" },
+    { "t": "Go get 'em!", "tone": "short" },
+    { "t": "Rooting for you, always.", "tone": "short" },
+    { "t": "Fingers crossed for you today!", "tone": "short" },
+    { "t": "Best of luck. Go shine!", "tone": "short" },
+    { "t": "Break a leg!", "tone": "short" },
+    { "t": "Believe it. Achieve it.", "tone": "short" },
+    { "t": "Wishing you every success in this new venture. Your dedication will surely be rewarded.", "tone": "formal" },
+    { "t": "Best wishes for a successful outcome. Your preparation and hard work have been impressive.", "tone": "formal" },
+    { "t": "Wishing you the very best of luck. I have every confidence in your abilities.", "tone": "formal" },
+    { "t": "Please accept my warmest wishes for success in the days ahead.", "tone": "formal" },
+    { "t": "Praying for you today. May God give you calm, clarity and confidence.", "tone": "religious" },
+    { "t": "May God guide your steps and bless the work of your hands.", "tone": "religious" },
+    { "t": "Asking God to give you peace of mind and the strength to do your very best.", "tone": "religious" },
+    { "t": "Whatever happens, trust that God has a good plan for you. I'm praying for you.", "tone": "religious" },
+    { "t": "May the wind be at your back and the road rise to meet your every step today.", "tone": "poetic" },
+    { "t": "Stars don't wait for permission to shine. Neither should you.", "tone": "poetic" },
+    { "t": "Every big leap begins with a deep breath. Breathe in, and soar.", "tone": "poetic" },
+    { "t": "Today the path ahead is yours. Walk it bravely, and let your light lead the way.", "tone": "poetic" },
+    { "t": "May fortune smile on you, and may you smile right back.", "tone": "poetic" },
+    { "t": "I can't wait to celebrate with you afterwards. Dinner's on me, whatever the outcome.", "tone": "heartfelt" },
+    { "t": "Remember to eat breakfast, breathe slowly and be proud of yourself. Good luck today!", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Good Luck Cards for a Friend",
+      "metaDescription": "Free good luck cards for a friend facing an exam, interview, race or big move. Send cheers with a fun design and music by link. No signup, no watermark.",
+      "intro": "When a friend has a big moment coming up, be their loudest cheerleader. Name the challenge, remind them of everything they've already done to get here, and promise a celebration afterwards. A good luck card from a friend can be playful and sincere at the same time, and sending it as a link means it arrives right on time.",
+      "messages": [
+        { "t": "Good luck, friend! You've put in the work and I've seen it. Go show them what you've got.", "tone": "heartfelt" },
+        { "t": "Whatever happens today, you're still my favorite person and I'm still buying the drinks after.", "tone": "funny" },
+        { "t": "I'll be refreshing my phone all day waiting for your update. No pressure. Okay, a little pressure. Good luck!", "tone": "funny" },
+        { "t": "You're braver than you think and smarter than you give yourself credit for. Go get it.", "tone": "heartfelt" },
+        { "t": "Interview tip from your friend: be yourself. They'll love you. Everyone does.", "tone": "heartfelt" },
+        { "t": "Your cheerleading squad of one is officially on duty. Go, go, go!", "tone": "funny" },
+        { "t": "Good luck today! Text me the second it's done.", "tone": "short" },
+        { "t": "Rooting for you, friend!", "tone": "short" },
+        { "t": "Proud of you no matter what. Now go knock 'em dead.", "tone": "short" },
+        { "t": "Praying for you today, my friend. May everything go just the way you hope.", "tone": "religious" },
+        { "t": "Spread your wings, friend. The sky has been waiting for you.", "tone": "poetic" },
+        { "t": "Wishing you the best of luck. You truly deserve this opportunity.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "Good Luck Cards for a Coworker",
+      "metaDescription": "Free good luck cards for a coworker. Wish them well on a new role, a big pitch or a fresh start elsewhere with a friendly card link. No signup, no watermark.",
+      "intro": "Whether a coworker is pitching a big client, presenting to leadership, taking a new position or moving on to another company, a good luck card is a thoughtful gesture. Keep it professional but warm, highlight a strength you've seen in action, and, if it's a team card, let everyone add a short line of support.",
+      "messages": [
+        { "t": "Good luck with the presentation! You know this material better than anyone, and it shows.", "tone": "heartfelt" },
+        { "t": "Wishing you the best of luck in your new role. They're lucky to have you.", "tone": "formal" },
+        { "t": "Best of luck with the pitch. Your preparation has been outstanding, and I'm confident it will pay off.", "tone": "formal" },
+        { "t": "Go crush it! And remember, if the projector fails, that's IT's fault, not yours.", "tone": "funny" },
+        { "t": "Good luck! May your slides load fast and your coffee stay hot.", "tone": "funny" },
+        { "t": "You've been a joy to work with. Good luck with everything that comes next!", "tone": "heartfelt" },
+        { "t": "Rooting for you today. Go get 'em!", "tone": "short" },
+        { "t": "Good luck from all of us on the team!", "tone": "short" },
+        { "t": "Whatever happens in that meeting, we've got your back. You've got this.", "tone": "heartfelt" },
+        { "t": "Your hard work never goes unnoticed. Wishing you every success on this new challenge.", "tone": "formal" },
+        { "t": "Praying it all goes smoothly for you today. Good luck!", "tone": "religious" },
+        { "t": "New doors, new rooms, new light. May your next chapter be your brightest.", "tone": "poetic" }
+      ]
+    },
+    "son": {
+      "title": "Good Luck Cards for Your Son",
+      "metaDescription": "Free good luck cards for your son. Encourage him before an exam, a game, a driving test or a new job with a proud parent's note. No signup, no watermark.",
+      "intro": "A good luck card from a parent carries extra weight. Before your son faces an exam, a game, a driving test or a job interview, remind him how proud you are of who he is, not just what he achieves. A little humor helps calm the nerves, and the promise of a celebration gives him something to look forward to.",
+      "messages": [
+        { "t": "Son, I'm proud of you no matter what happens today. Just do your best, and know we love you.", "tone": "heartfelt" },
+        { "t": "I've watched you work so hard for this. Whatever the result, you've already made me proud.", "tone": "heartfelt" },
+        { "t": "Take a deep breath, trust yourself and remember where you come from. We're cheering for you.", "tone": "heartfelt" },
+        { "t": "Good luck on your driving test! Please be gentle with the car. And the instructor.", "tone": "funny" },
+        { "t": "Go get 'em, champ. Your number one fan has the snacks ready for when you're done.", "tone": "funny" },
+        { "t": "You inherited your brains from me and your good looks from me too. You've got this.", "tone": "funny" },
+        { "t": "Proud of you, son. Go show them!", "tone": "short" },
+        { "t": "Good luck today. Love you!", "tone": "short" },
+        { "t": "Whatever path you take, I'll be right behind you, cheering the loudest.", "tone": "heartfelt" },
+        { "t": "Praying for you today, son. May God give you a clear mind and a calm heart.", "tone": "religious" },
+        { "t": "Go boldly, my son. The world is ready for what you bring.", "tone": "poetic" },
+        { "t": "Win or lose, dinner's on us tonight. We're so proud of you.", "tone": "heartfelt" }
+      ]
+    },
+    "daughter": {
+      "title": "Good Luck Cards for Your Daughter",
+      "metaDescription": "Free good luck cards for your daughter. Cheer her on before a test, recital, match or interview with a loving card or video link. No signup, no watermark.",
+      "intro": "When your daughter has a big day ahead, a good luck card is a reminder that her biggest fans are always in her corner. Praise the work and courage you've seen, tell her you're proud of her whatever the outcome, and add a dash of fun. It's a lovely card to send as a link she can reread before she walks in.",
+      "messages": [
+        { "t": "Sweetheart, you are capable of so much more than you know. Go in there and shine. We love you.", "tone": "heartfelt" },
+        { "t": "I'm so proud of the young woman you've become. Whatever happens today, that won't change.", "tone": "heartfelt" },
+        { "t": "Remember how hard you've practiced. Trust your hands, trust your heart and enjoy it.", "tone": "heartfelt" },
+        { "t": "Good luck at your recital! I'll be the one in the front row crying happy tears. Please ignore me.", "tone": "funny" },
+        { "t": "Go show them what you've got! And if you need a getaway driver after, I'm parked outside.", "tone": "funny" },
+        { "t": "You've got this, my girl.", "tone": "short" },
+        { "t": "Proud of you always. Good luck!", "tone": "short" },
+        { "t": "Whatever you're nervous about, know that you're already a winner to us.", "tone": "heartfelt" },
+        { "t": "Your courage amazes me every single day. Go be brave one more time.", "tone": "heartfelt" },
+        { "t": "Praying that God keeps you calm and confident today, my darling.", "tone": "religious" },
+        { "t": "Go chase the stars, my girl. They've been waiting for you.", "tone": "poetic" },
+        { "t": "Celebration plans are already made, whatever the result. You deserve it.", "tone": "heartfelt" }
+      ]
+    },
+    "kid": {
+      "title": "Good Luck Cards for Kids",
+      "metaDescription": "Free good luck cards for kids. Cheer them on before a test, a big game or the first day of school with bright, fun designs. No signup, no watermark, no ads.",
+      "intro": "Kids feel big nerves before tests, games, recitals and first days. A bright, playful good luck card can make them feel brave. Keep the words simple, praise effort over results, and add colorful stickers and a fun animation. A parent can read it aloud at breakfast or play it as a little video before school.",
+      "messages": [
+        { "t": "Good luck today, superstar! Just try your best and have fun.", "tone": "heartfelt" },
+        { "t": "You are brave, smart and kind. That's all you need. Go get 'em!", "tone": "heartfelt" },
+        { "t": "Win or lose, you're still our favorite player!", "tone": "heartfelt" },
+        { "t": "Good luck on your spelling test! Y-O-U-'-R-E A-W-E-S-O-M-E.", "tone": "funny" },
+        { "t": "Your lucky socks are on, your shoes are tied, and you're ready to rock!", "tone": "funny" },
+        { "t": "Go, go, go! We'll be cheering so loud you might hear us from across the field.", "tone": "funny" },
+        { "t": "You've got this, kiddo!", "tone": "short" },
+        { "t": "High five for good luck!", "tone": "short" },
+        { "t": "Have the best first day ever! We can't wait to hear all about it.", "tone": "heartfelt" },
+        { "t": "Ice cream after the game, no matter the score. Deal?", "tone": "funny" },
+        { "t": "May God keep you happy and brave today, little one.", "tone": "religious" },
+        { "t": "Shine like the brightest star in the sky today!", "tone": "poetic" }
+      ]
+    }
+  }
+}

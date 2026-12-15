@@ -1,0 +1,170 @@
+{
+  "slug": "thinking-of-you",
+  "name": "Thinking of You",
+  "cardsTitle": "Free Thinking of You Cards",
+  "metaTitle": "Free Thinking of You Cards – Send Online, No Signup",
+  "metaDescription": "Make a free thinking of you card to brighten someone's day. Pick a design, write a few kind words and send a link. No signup, no watermark and no ads.",
+  "writeTitle": "What to Write in a Thinking of You Card",
+  "writeMetaDescription": "Thinking of you messages for a friend, Mom or your best friend: caring, cheerful, short and comforting wording to send just because or in a hard week.",
+  "headlines": [
+    "Thinking of You",
+    "Just Because",
+    "You're on My Mind",
+    "Sending a Little Love",
+    "Hello, Sunshine",
+    "Missing You Today",
+    "Here If You Need Me",
+    "A Hug in Card Form",
+    "You Matter to Me",
+    "Hope You're Okay"
+  ],
+  "sublines": [
+    "No reason needed. You were on my mind today",
+    "Sending you a smile from wherever I am",
+    "Just a little note to say I care",
+    "Hoping your day is kind to you",
+    "Wherever you are, you're never far from my heart",
+    "A small reminder that you're not alone",
+    "Thinking of you and wishing you well",
+    "Here's a hug until I can give you a real one",
+    "Checking in because you matter"
+  ],
+  "intro": [
+    "A thinking of you card is one of the most flexible cards there is. It can be a cheerful \"saw this and thought of you\", a gentle check-in during a tough week or a quiet note of support when someone is waiting on news. Because there's no fixed occasion, it often lands as a lovely surprise. The main job of the message is simple: let the person know they crossed your mind and that you care.",
+    "Think about why you're reaching out. If a friend is going through something hard, keep the tone warm and steady and don't push them to share. If you simply miss someone, be playful and specific about what you miss. Either way, a small invitation, like a call this weekend, keeps the connection going. YippeeWish lets you pick a design, write a note and send a link in a couple of minutes."
+  ],
+  "howTo": [
+    "Pick a thinking of you template with a soft, friendly look such as flowers, a cozy mug or a sunny sky.",
+    "Write your note. Use one of the messages below as a starting point and add something only you would say.",
+    "Add a sticker, a gentle animation or calming music to give the card a personal feel.",
+    "Download your card as a PNG, PDF, MP4 or GIF, or copy a link to send by text, email or chat."
+  ],
+  "tips": [
+    "You don't need a reason. \"You were on my mind today\" is a complete message on its own.",
+    "If they're going through a hard time, acknowledge it gently without asking for details they may not want to share.",
+    "Avoid advice. A thinking of you card is about support, not solutions.",
+    "Mention a specific memory or something that reminded you of them to make the card feel personal.",
+    "Make it easy to respond, or tell them no reply is needed if they're overwhelmed.",
+    "Suggest a simple next step, like a phone call or a coffee, if you'd like to reconnect."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a thinking of you card?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your thinking of you card, then download it as a PNG, PDF, MP4 or GIF or send it as a link in seconds."
+    },
+    {
+      "q": "What do you write in a thinking of you card?",
+      "a": "Tell the person they're on your mind and add a reason if you have one, such as a memory, something that reminded you of them or a hard time you know they're facing. Close with a warm line like \"Here if you need me\" or an invitation to talk soon."
+    },
+    {
+      "q": "When should you send a thinking of you card?",
+      "a": "Any time at all. People often send one during an illness, a stressful job search, a breakup, a long-distance stretch, a difficult anniversary or simply to say hello to someone they haven't seen in a while."
+    },
+    {
+      "q": "Is a thinking of you card the same as a sympathy card?",
+      "a": "Not quite. A sympathy card is specifically about a death. A thinking of you card is broader and can be cheerful or comforting. Some people choose a thinking of you card some weeks after a loss as a gentle follow-up."
+    },
+    {
+      "q": "How do you say \"thinking of you\" without being intrusive?",
+      "a": "Keep the message short, don't ask probing questions and let them know no reply is needed. A line like \"No need to answer. I just wanted you to know I care\" gives support without pressure."
+    }
+  ],
+  "messages": [
+    { "t": "You've been on my mind lately, and I just wanted you to know how much I care about you.", "tone": "heartfelt" },
+    { "t": "I know things have been hard. I don't have answers, but I have time, a listening ear and lots of love for you.", "tone": "heartfelt" },
+    { "t": "No need to reply. I just wanted you to know you're not alone in this.", "tone": "heartfelt" },
+    { "t": "I saw a sunset today that made me think of you. I hope there's something beautiful in your day too.", "tone": "heartfelt" },
+    { "t": "Whatever you're carrying right now, I hope you know you can set some of it down with me.", "tone": "heartfelt" },
+    { "t": "Distance hasn't changed a thing. You're still one of my favorite people.", "tone": "heartfelt" },
+    { "t": "Checking in on you. How are you really doing? I'm here whenever you want to talk.", "tone": "heartfelt" },
+    { "t": "Waiting is the hardest part. I'm thinking of you and hoping for good news soon.", "tone": "heartfelt" },
+    { "t": "I'm so proud of how you're handling everything. Please be gentle with yourself.", "tone": "heartfelt" },
+    { "t": "I was going to text, but you deserve a whole card. So here it is: hi, I miss you.", "tone": "funny" },
+    { "t": "This card is legally binding proof that you were on my mind today.", "tone": "funny" },
+    { "t": "I thought of you today. Not in a weird way. Okay, maybe a little weird. Mostly nice.", "tone": "funny" },
+    { "t": "Saw a dog wearing sunglasses and immediately wanted to tell you. That's friendship.", "tone": "funny" },
+    { "t": "This is your official reminder to drink some water and remember that you're awesome.", "tone": "funny" },
+    { "t": "If thinking of you burned calories, I'd be in incredible shape by now.", "tone": "funny" },
+    { "t": "Just a little hug in card form.", "tone": "short" },
+    { "t": "Thinking of you today.", "tone": "short" },
+    { "t": "You're on my mind and in my heart.", "tone": "short" },
+    { "t": "Missing your face!", "tone": "short" },
+    { "t": "Sending love your way.", "tone": "short" },
+    { "t": "Hope today treats you kindly.", "tone": "short" },
+    { "t": "Here if you need me.", "tone": "short" },
+    { "t": "Just a note to say you're in my thoughts and I wish you all the best.", "tone": "formal" },
+    { "t": "Thinking of you and sending warm regards. Please let me know if there's anything I can do to help.", "tone": "formal" },
+    { "t": "With kind thoughts and best wishes during this time.", "tone": "formal" },
+    { "t": "I hope this note finds you well and brings a moment of brightness to your day.", "tone": "formal" },
+    { "t": "Keeping you in my prayers today and asking God to give you peace and strength.", "tone": "religious" },
+    { "t": "May God's grace meet you right where you are and fill your heart with hope.", "tone": "religious" },
+    { "t": "Praying for you and trusting that you are held in His care through every season.", "tone": "religious" },
+    { "t": "May the Lord bless you and keep you, today and always.", "tone": "religious" },
+    { "t": "Across the miles, a thread of love ties my heart to yours. Today I gave it a little tug.", "tone": "poetic" },
+    { "t": "Like a candle in the window, I'm keeping a light on for you.", "tone": "poetic" },
+    { "t": "Some people stay in your heart no matter how far away they wander. You're one of mine.", "tone": "poetic" },
+    { "t": "On grey days and golden ones, you are in my thoughts.", "tone": "poetic" },
+    { "t": "May today bring you a soft breeze, a warm cup and a quiet moment of peace.", "tone": "poetic" },
+    { "t": "It's been far too long. Let's fix that soon. Coffee on me?", "tone": "funny" },
+    { "t": "I'm holding you in my heart and hoping each day gets a little lighter.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Thinking of You Cards for a Friend",
+      "metaDescription": "Free thinking of you cards for a friend. Send a warm check-in or a cheerful hello with a design you choose and a quick link. No signup, no watermark, no ads.",
+      "intro": "A thinking of you card for a friend can be as light or as deep as the moment calls for. If they're having a rough patch, offer steady support and a clear invitation to talk. If you simply miss them, a playful note about your shared memories and a plan to catch up will make their day.",
+      "messages": [
+        { "t": "Hey friend, just checking in. You've been on my mind and I wanted to say I'm here.", "tone": "heartfelt" },
+        { "t": "I miss our long talks. Let's catch up this week, even if it's just a quick call.", "tone": "heartfelt" },
+        { "t": "Whatever's going on, I've got your back. Always have, always will.", "tone": "heartfelt" },
+        { "t": "Heard a song in a shop today that we used to sing badly in the car. Thinking of you and laughing.", "tone": "funny" },
+        { "t": "Our friendship is overdue for a coffee. I'm buying, you're choosing the place.", "tone": "funny" },
+        { "t": "You don't have to be strong all the time. Come lean on me for a bit.", "tone": "heartfelt" },
+        { "t": "Thinking of you, friend. Hope you're doing okay.", "tone": "short" },
+        { "t": "Just a little love from your favorite friend.", "tone": "short" },
+        { "t": "I'm so grateful to have you in my life. That's all. That's the card.", "tone": "funny" },
+        { "t": "Praying for you this week, my friend. May you feel peace and know you're loved.", "tone": "religious" },
+        { "t": "Like an old song you never forget, you're always somewhere in my heart.", "tone": "poetic" },
+        { "t": "If today is a hard one, take it slow. Text me when you're ready, no pressure at all.", "tone": "heartfelt" }
+      ]
+    },
+    "mom": {
+      "title": "Thinking of You Cards for Mom",
+      "metaDescription": "Free thinking of you cards for Mom. Send a just-because message to remind her she's loved, with a sweet design and a link. No signup, no watermark, no ads.",
+      "intro": "Moms rarely get cards outside of birthdays and Mother's Day, which is exactly why a thinking of you card hits home. Tell her what reminded you of her today, thank her for something small she did years ago, or simply say you miss her voice. It's a quick way to make her whole week.",
+      "messages": [
+        { "t": "Hi Mom, no special reason for this card. I just love you and wanted you to know.", "tone": "heartfelt" },
+        { "t": "Made your recipe tonight and it wasn't quite as good as yours. Thinking of you, Mom.", "tone": "funny" },
+        { "t": "Mom, I caught myself saying one of your phrases today. I guess I'm turning into you, and I'm okay with that.", "tone": "funny" },
+        { "t": "Missing your hugs today, Mom. Let's talk this weekend.", "tone": "heartfelt" },
+        { "t": "Thank you for every small thing you've done for me that I never said thank you for. I notice them now.", "tone": "heartfelt" },
+        { "t": "Thinking of you, Mom. Love you more than words.", "tone": "short" },
+        { "t": "Just a little love from me to you, Mom.", "tone": "short" },
+        { "t": "Mom, I know you've had a lot on your plate. Please take a moment for yourself. You deserve it.", "tone": "heartfelt" },
+        { "t": "Mom, this card counts as me calling. Okay, I'll still call. Love you.", "tone": "funny" },
+        { "t": "Praying for you today, Mom, and thanking God that you're mine.", "tone": "religious" },
+        { "t": "No matter how far I go, your love is the place I come home to.", "tone": "poetic" },
+        { "t": "Mom, you've always been my safe place. Today I'm sending a little of that safety back to you.", "tone": "heartfelt" }
+      ]
+    },
+    "best-friend": {
+      "title": "Thinking of You Cards for Your Best Friend",
+      "metaDescription": "Free thinking of you cards for your best friend. Send inside jokes, real support or a just-because hello with a fun design. No signup, no watermark, no ads.",
+      "intro": "With a best friend, you can say the thing nobody else could. Reference the inside joke, the trip that went wrong, the late-night talks. If they're struggling, tell them plainly that you're in their corner. If you're far apart, count down to your next visit. Either way, make it unmistakably from you.",
+      "messages": [
+        { "t": "Best friend check-in: are you eating, sleeping and remembering how amazing you are?", "tone": "funny" },
+        { "t": "Some days I just need to remind you that you're stuck with me forever. Today is one of those days.", "tone": "funny" },
+        { "t": "I saw something ridiculous today and laughed out loud, because I knew exactly what you'd say.", "tone": "funny" },
+        { "t": "You're the person I want to tell everything to. So here I am, telling you I miss you.", "tone": "heartfelt" },
+        { "t": "Whatever you're going through, you've got a best friend ready with snacks, tissues and zero judgment.", "tone": "heartfelt" },
+        { "t": "You know me better than anyone, so you already know I'm thinking of you. Still wanted to say it.", "tone": "heartfelt" },
+        { "t": "Counting the days until we're on the same couch again.", "tone": "short" },
+        { "t": "Thinking of you, bestie. Always.", "tone": "short" },
+        { "t": "I don't say it enough: you make my life so much better. Thank you for being my person.", "tone": "heartfelt" },
+        { "t": "If you need a hype squad, a getaway driver or a hug, I'm all three.", "tone": "funny" },
+        { "t": "Praying for you today, best friend. You are loved more than you know.", "tone": "religious" },
+        { "t": "Miles can stretch between us, but they can't pull us apart.", "tone": "poetic" }
+      ]
+    }
+  }
+}

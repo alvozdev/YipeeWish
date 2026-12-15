@@ -1,0 +1,202 @@
+{
+  "slug": "thanksgiving",
+  "name": "Thanksgiving",
+  "cardsTitle": "Free Thanksgiving Cards",
+  "metaTitle": "Free Thanksgiving Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free Thanksgiving card with autumn leaves, pumpkins and your words of thanks. Send a link or print it for the table. No signup and no watermark.",
+  "writeTitle": "What to Write in a Thanksgiving Card",
+  "writeMetaDescription": "Thanksgiving messages for family, friends, coworkers and your team: grateful, funny and faith-filled. Copy a free message for your Thanksgiving card today.",
+  "headlines": [
+    "Happy Thanksgiving!",
+    "Give Thanks",
+    "Grateful for You",
+    "Thankful & Blessed",
+    "Gobble Gobble!",
+    "Harvest Blessings",
+    "Pass the Pie",
+    "Thankful Hearts",
+    "Fall Into Gratitude",
+    "So Much to Be Thankful For"
+  ],
+  "sublines": [
+    "Grateful for you this Thanksgiving and always",
+    "Wishing you a table full of food and a heart full of joy",
+    "Thankful for family, friends and second helpings",
+    "May your home be warm and your plate be full",
+    "Counting my blessings, and you're one of them",
+    "Here's to gratitude, good food and good company",
+    "Wishing you a cozy and happy Thanksgiving",
+    "From our table to yours, happy Thanksgiving",
+    "May your blessings outnumber the leaves on the trees"
+  ],
+  "intro": [
+    "Thanksgiving is built around one idea, saying thank you, which makes it one of the easiest holidays to write a card for and one of the most meaningful to receive. The best Thanksgiving messages name what you're actually grateful for: the friend who showed up during a hard month, the parent who still hosts dinner every year, the colleague who made a project possible. On this page you'll find free Thanksgiving card designs with autumn leaves, pumpkins, harvest tables and warm terracotta tones, plus messages for family, friends and work.",
+    "Thanksgiving cards are perfect for people who can't make it to dinner, for hosts you want to thank, and for teams before the long weekend. You can even print a few as place cards or table notes. With YippeeWish you can make a Thanksgiving card for free in your browser, add falling leaves and a cheerful tune, then send it as a link or download a PNG or PDF to print. No signup, no watermark, no ads."
+  ],
+  "facts": "Thanksgiving is a harvest and gratitude holiday celebrated mainly in the United States and Canada, on different dates. In the US it falls on the fourth Thursday of November and kicks off a long weekend, while Canadian Thanksgiving is held on the second Monday of October. Families and friends gather for a big meal, often with roast turkey, stuffing, cranberry sauce and pumpkin pie, and many people take a moment to share what they're thankful for. Parades, football games, volunteering and \"Friendsgiving\" dinners with friends are also popular traditions, and other countries hold their own harvest festivals at other times.",
+  "howTo": [
+    "Choose a Thanksgiving template: autumn leaves, a harvest table, pumpkins or a simple \"give thanks\" design.",
+    "Write what you're grateful for, or start with one of the messages below.",
+    "Adjust warm fall colors, fonts and stickers like leaves, apples and pies.",
+    "Add falling leaves and a cozy tune for a gentle animated card.",
+    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free. You can also print it for the table."
+  ],
+  "tips": [
+    "Be specific: say exactly what you're thankful for about this person.",
+    "If you're the guest, thank the host for opening their home and for the work behind the meal.",
+    "For people who can't be at the table, tell them they'll be missed and save them a slice of pie.",
+    "A light food joke works well with friends and family. Turkeys, leftovers and stretchy pants are all fair game.",
+    "For colleagues and teams, thank them for their work this year and wish them a restful long weekend.",
+    "Faith-filled messages suit families who say grace. A simple \"happy Thanksgiving\" works for everyone else."
+  ],
+  "faq": [
+    {
+      "q": "Are these Thanksgiving cards really free?",
+      "a": "Yes. Every Thanksgiving card on YippeeWish is 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link."
+    },
+    {
+      "q": "When is Thanksgiving?",
+      "a": "In the United States, Thanksgiving is the fourth Thursday of November. In Canada, it's the second Monday of October."
+    },
+    {
+      "q": "What should I write in a Thanksgiving card?",
+      "a": "Tell the person what you're grateful for about them, then wish them a warm holiday with the people they love. For example: \"I'm so thankful for your friendship this year. Happy Thanksgiving!\""
+    },
+    {
+      "q": "Can I print Thanksgiving cards as place cards or table notes?",
+      "a": "Yes. Download your card as a PDF or PNG and print it at any size. Many people print short gratitude notes for each guest's plate."
+    },
+    {
+      "q": "Is it okay to send a Thanksgiving card to coworkers or clients?",
+      "a": "Yes. Thanksgiving is a natural time to thank colleagues and clients. Keep it warm and professional, and wish them a restful holiday."
+    }
+  ],
+  "messages": [
+    { "t": "Happy Thanksgiving! I'm so grateful to have you in my life.", "tone": "heartfelt" },
+    { "t": "This year I'm thankful for good food, good health and people like you.", "tone": "heartfelt" },
+    { "t": "Wishing you a Thanksgiving full of warmth, laughter and second helpings.", "tone": "heartfelt" },
+    { "t": "Thank you for being one of the reasons I have so much to be thankful for.", "tone": "heartfelt" },
+    { "t": "We'll miss you at the table this year. Sending love and a virtual slice of pie.", "tone": "heartfelt" },
+    { "t": "Thank you for opening your home and your heart to us this Thanksgiving.", "tone": "heartfelt" },
+    { "t": "Grateful for every memory we made this year, and for all the ones still to come.", "tone": "heartfelt" },
+    { "t": "Happy Thanksgiving! May your turkey be juicy and your relatives be agreeable.", "tone": "funny" },
+    { "t": "I'm thankful for you, and for stretchy pants. Mostly you.", "tone": "funny" },
+    { "t": "Eat like no one's counting, because no one is. Happy Thanksgiving!", "tone": "funny" },
+    { "t": "Happy Thanksgiving! May your leftovers last all weekend.", "tone": "funny" },
+    { "t": "Thankful for family, friends and the person who brought the good pie.", "tone": "funny" },
+    { "t": "Gobble till you wobble! Happy Thanksgiving!", "tone": "funny" },
+    { "t": "Happy Thanksgiving!", "tone": "short" },
+    { "t": "Grateful for you.", "tone": "short" },
+    { "t": "Thankful, grateful, blessed.", "tone": "short" },
+    { "t": "Give thanks and enjoy the feast!", "tone": "short" },
+    { "t": "Warm wishes this Thanksgiving.", "tone": "short" },
+    { "t": "Wishing you and your family a happy Thanksgiving and a restful holiday weekend.", "tone": "formal" },
+    { "t": "With sincere thanks for your support this year. Happy Thanksgiving.", "tone": "formal" },
+    { "t": "In this season of gratitude, we're thankful for clients and partners like you.", "tone": "formal" },
+    { "t": "Warm wishes for a joyful Thanksgiving with the people who matter most.", "tone": "formal" },
+    { "t": "Give thanks to the Lord, for He is good. Wishing you a blessed Thanksgiving.", "tone": "religious" },
+    { "t": "May God bless your table, your home and everyone gathered around it.", "tone": "religious" },
+    { "t": "Counting God's blessings this Thanksgiving, and you are one of them.", "tone": "religious" },
+    { "t": "May your heart overflow with gratitude for every gift from above.", "tone": "religious" },
+    { "t": "Praying that this Thanksgiving fills your home with peace, love and thankfulness.", "tone": "religious" },
+    { "t": "Gratitude turns what we have into enough, and a full table into a feast.", "tone": "poetic" },
+    { "t": "Like autumn leaves, may your blessings fall around you in every color.", "tone": "poetic" },
+    { "t": "The best thing on the table is always the people around it.", "tone": "poetic" },
+    { "t": "May the warmth of the season linger long after the last slice of pie.", "tone": "poetic" },
+    { "t": "Happy Friendsgiving! Thanks for being the family I chose.", "tone": "heartfelt" },
+    { "t": "To our host: thank you for the incredible meal and the even better company.", "tone": "heartfelt" },
+    { "t": "Happy Thanksgiving from our family to yours. We're so grateful for your friendship.", "tone": "heartfelt" },
+    { "t": "Here's to full plates, full hearts and a very full couch afterward.", "tone": "funny" },
+    { "t": "Happy Canadian Thanksgiving! Wishing you a cozy autumn weekend.", "tone": "short" },
+    { "t": "This year has taught me how much little things matter. Thank you for being one of my big things.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Thanksgiving Cards for a Friend",
+      "metaDescription": "Free Thanksgiving cards for friends: cozy autumn designs and Friendsgiving cards with leaves and pumpkins. Add your thanks and send a link. No signup.",
+      "intro": "Thanksgiving is the perfect time to tell a friend what their friendship gave you this year. Mention a moment they showed up for you, a Friendsgiving you hosted together, or simply that life is better with them in it. Add a playful line about pie or leftovers, and send it before the big dinner.",
+      "messages": [
+        { "t": "Happy Thanksgiving! Your friendship is at the top of my gratitude list.", "tone": "heartfelt" },
+        { "t": "Thank you for showing up for me this year. I'm so lucky to call you my friend.", "tone": "heartfelt" },
+        { "t": "Friends like you are the family I'm most thankful for.", "tone": "heartfelt" },
+        { "t": "Can't wait for Friendsgiving. I'll bring the pie, you bring the stories.", "tone": "heartfelt" },
+        { "t": "Thankful for you, and for the fact that you always share your dessert.", "tone": "funny" },
+        { "t": "Happy Thanksgiving! Let's eat until we need a nap, then eat again.", "tone": "funny" },
+        { "t": "You're the stuffing to my turkey. Happy Thanksgiving!", "tone": "funny" },
+        { "t": "Grateful for you, friend!", "tone": "short" },
+        { "t": "Our friendship is my favorite harvest of all.", "tone": "poetic" },
+        { "t": "May God bless you and your family this Thanksgiving, my friend.", "tone": "religious" },
+        { "t": "Wishing you and your loved ones a warm and happy Thanksgiving.", "tone": "formal" }
+      ]
+    },
+    "mom": {
+      "title": "Thanksgiving Cards for Mom",
+      "metaDescription": "Free Thanksgiving cards for Mom: warm autumn designs to thank her for every family dinner. Add your own words and send a link or print it. No signup.",
+      "intro": "Mom may be the one who has cooked Thanksgiving dinner for years, or the one everyone gathers around. Thank her for the meals, the traditions and the love behind them, and tell her what you're grateful for about her. If you can't make it home, a card is a warm way to say you'll be thinking of her at the table.",
+      "messages": [
+        { "t": "Happy Thanksgiving, Mom! I'm thankful for you every single day.", "tone": "heartfelt" },
+        { "t": "Mom, thank you for every Thanksgiving dinner and all the love you cooked into it.", "tone": "heartfelt" },
+        { "t": "Of everything I'm grateful for, you're at the very top of the list, Mom.", "tone": "heartfelt" },
+        { "t": "I'll miss your cooking and your hugs this year, Mom. Save me some leftovers.", "tone": "heartfelt" },
+        { "t": "Mom, thanks for teaching me that pie for breakfast the next day is a tradition.", "tone": "funny" },
+        { "t": "Happy Thanksgiving to the head chef and the boss of the seating chart.", "tone": "funny" },
+        { "t": "Happy Thanksgiving, Mom! Love you.", "tone": "short" },
+        { "t": "Mom, you are the warmth at the center of every family table.", "tone": "poetic" },
+        { "t": "I thank God for you, Mom. Wishing you a blessed Thanksgiving.", "tone": "religious" },
+        { "t": "Wishing you a peaceful and happy Thanksgiving, dear Mom.", "tone": "formal" }
+      ]
+    },
+    "dad": {
+      "title": "Thanksgiving Cards for Dad",
+      "metaDescription": "Free Thanksgiving cards for Dad: classic autumn designs with a heartfelt thank-you or a funny turkey joke. Write your note and send a link. No signup.",
+      "intro": "Dad might be the turkey carver, the football fan or the one who quietly does the dishes. A Thanksgiving card is a good chance to say thank you for something you don't usually mention. Keep it short and genuine, add a joke about the carving or the post-dinner nap, and tell him you're glad to share the table.",
+      "messages": [
+        { "t": "Happy Thanksgiving, Dad! I'm so thankful for your support and your advice.", "tone": "heartfelt" },
+        { "t": "Dad, thank you for working so hard for our family. I see it, and I'm grateful.", "tone": "heartfelt" },
+        { "t": "Looking forward to sitting at the table with you this Thanksgiving, Dad.", "tone": "heartfelt" },
+        { "t": "Happy Thanksgiving to the official turkey carver and post-dinner nap champion.", "tone": "funny" },
+        { "t": "Dad, I'm thankful you taught me to never skip seconds.", "tone": "funny" },
+        { "t": "Happy Thanksgiving, Dad! Don't hog the gravy.", "tone": "funny" },
+        { "t": "Happy Thanksgiving, Dad!", "tone": "short" },
+        { "t": "You're the strong oak our family gathers under every autumn, Dad.", "tone": "poetic" },
+        { "t": "May God bless you, Dad, with health and joy this Thanksgiving and always.", "tone": "religious" },
+        { "t": "Wishing you a relaxing and happy Thanksgiving, Dad.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "Thanksgiving Cards for a Coworker",
+      "metaDescription": "Free Thanksgiving cards for coworkers: warm, professional autumn designs to thank a colleague before the long weekend. Send a link. No signup needed.",
+      "intro": "Thanksgiving is a natural moment to thank a coworker who made your job easier this year. Mention a project you tackled together or the help they gave without being asked, and wish them a restful long weekend. Keep the tone warm and professional, with a light food joke if you know them well.",
+      "messages": [
+        { "t": "Happy Thanksgiving! I'm grateful to work with someone as helpful as you.", "tone": "heartfelt" },
+        { "t": "Thank you for all your support this year. Enjoy the long weekend!", "tone": "heartfelt" },
+        { "t": "Thanks for making the hard projects easier and the long days more fun.", "tone": "heartfelt" },
+        { "t": "Wishing you and your family a happy and restful Thanksgiving.", "tone": "formal" },
+        { "t": "With thanks for a great year of working together. Happy Thanksgiving.", "tone": "formal" },
+        { "t": "Happy Thanksgiving! May your out-of-office message work perfectly.", "tone": "funny" },
+        { "t": "Thankful for you and for the snacks you keep at your desk.", "tone": "funny" },
+        { "t": "Happy Thanksgiving! Enjoy the break.", "tone": "short" },
+        { "t": "May your weekend be as full as your plate.", "tone": "poetic" },
+        { "t": "Wishing you a blessed Thanksgiving with the people you love.", "tone": "religious" }
+      ]
+    },
+    "team": {
+      "title": "Thanksgiving Cards for Your Team",
+      "metaDescription": "Free Thanksgiving cards for your team: warm autumn designs to thank everyone before the holiday weekend. Write one message, share one link. No signup.",
+      "intro": "A Thanksgiving card is a simple, genuine way for a manager or team lead to say thank you. Name a win from the year, acknowledge how people supported each other, and encourage everyone to properly switch off for the holiday. Make one card and share the link in your team channel or email before the long weekend.",
+      "messages": [
+        { "t": "Happy Thanksgiving, team! I'm truly grateful for every one of you.", "tone": "heartfelt" },
+        { "t": "This year was a lot, and you handled it brilliantly. Thank you, team.", "tone": "heartfelt" },
+        { "t": "Thank you for your hard work, your ideas and the way you look out for each other.", "tone": "heartfelt" },
+        { "t": "Wishing all of you a restful Thanksgiving with your families and friends.", "tone": "formal" },
+        { "t": "With sincere thanks for your dedication this year. Enjoy the holiday weekend.", "tone": "formal" },
+        { "t": "Happy Thanksgiving, team! Please don't check email between bites.", "tone": "funny" },
+        { "t": "I'm thankful for this team, and for the fact that nobody schedules meetings this week.", "tone": "funny" },
+        { "t": "Happy Thanksgiving, team! Rest up.", "tone": "short" },
+        { "t": "Like a good harvest, everything we achieved this year grew from shared effort.", "tone": "poetic" },
+        { "t": "Wishing you and your loved ones a blessed and peaceful Thanksgiving.", "tone": "religious" },
+        { "t": "Grateful for this team every day, and especially today.", "tone": "short" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "mom": { "name": "Mom", "for": "for Mom" },
+  "dad": { "name": "Dad", "for": "for Dad" },
+  "wife": { "name": "Wife", "for": "for your wife" },
+  "husband": { "name": "Husband", "for": "for your husband" },
+  "girlfriend": { "name": "Girlfriend", "for": "for your girlfriend" },
+  "boyfriend": { "name": "Boyfriend", "for": "for your boyfriend" },
+  "friend": { "name": "Friend", "for": "for a friend" },
+  "best-friend": { "name": "Best friend", "for": "for your best friend" },
+  "sister": { "name": "Sister", "for": "for your sister" },
+  "brother": { "name": "Brother", "for": "for your brother" },
+  "grandma": { "name": "Grandma", "for": "for Grandma" },
+  "grandpa": { "name": "Grandpa", "for": "for Grandpa" },
+  "son": { "name": "Son", "for": "for your son" },
+  "daughter": { "name": "Daughter", "for": "for your daughter" },
+  "kid": { "name": "Kids", "for": "for kids" },
+  "coworker": { "name": "Coworker", "for": "for a coworker" },
+  "boss": { "name": "Boss", "for": "for your boss" },
+  "team": { "name": "Team", "for": "for your team" },
+  "teacher": { "name": "Teacher", "for": "for your teacher" }
+}

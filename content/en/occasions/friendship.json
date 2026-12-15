@@ -1,0 +1,154 @@
+{
+  "slug": "friendship",
+  "name": "Friendship",
+  "cardsTitle": "Free Friendship Cards",
+  "metaTitle": "Free Friendship Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free friendship card to thank a friend for being there. Pick a fun design, add your message and send a link or download. No signup, no watermark.",
+  "videoTitle": "Free Friendship Video Greetings",
+  "videoMetaDescription": "Create a free friendship video greeting with your message, fun animation and music, then send a link or download MP4 or GIF. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Friendship Card",
+  "writeMetaDescription": "Friendship card messages for a friend or your best friend: funny, sweet, short and heartfelt ways to say thanks for being there, plus easy writing tips.",
+  "headlines": [
+    "Friends Forever",
+    "Thanks for Being You",
+    "Glad We're Friends",
+    "You're the Best",
+    "My Kind of People",
+    "Friendship Goals",
+    "Here's to Us",
+    "So Lucky to Know You",
+    "Partners in Crime",
+    "Cheers to Friendship"
+  ],
+  "sublines": [
+    "Life is better with you in it",
+    "Thank you for every laugh, every talk, every adventure",
+    "Some friends become family. You're one of them",
+    "No matter where life takes us",
+    "You get me like no one else does",
+    "Here's to many more years of us",
+    "Friends like you are rare treasures",
+    "Thanks for showing up, always",
+    "You make the good days better and the hard days easier"
+  ],
+  "intro": [
+    "Friendship cards are a little rare, which is what makes them special. We send cards for birthdays and holidays, but how often do we stop to tell a friend that they matter simply because they're our friend? A friendship card can thank someone for being there during a tough year, celebrate a friendship anniversary or just say \"I'm glad you're in my life.\" The best ones are specific, honest and a little bit fun.",
+    "Think about what makes this friendship yours. Maybe it's the road trip that went sideways, the way they always answer at 2 a.m., or the fact that you can go months without talking and pick up right where you left off. Name it. Friends love being reminded of shared stories. With YippeeWish you can add your message, stickers and music, or turn it into a short video greeting to share."
+  ],
+  "howTo": [
+    "Choose a friendship card template that fits your friend's style, from bright and playful to soft and sweet.",
+    "Write your message. Use one of the ideas below or tell a short story about a favorite memory together.",
+    "Add stickers, a confetti or sparkle animation and a fun song to make it feel like a celebration.",
+    "Turn the card into a video greeting if you'd like, and preview it from start to finish.",
+    "Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in a text or chat."
+  ],
+  "tips": [
+    "Name one specific thing your friend did that meant a lot to you.",
+    "Bring up a shared memory or inside joke. It instantly makes the card feel personal.",
+    "Don't be afraid to be sincere. Most friends rarely hear how much they're valued.",
+    "Keep humor kind. Teasing works best when the affection behind it is obvious.",
+    "End with something to look forward to, like a trip, a dinner or just your next long chat.",
+    "If you've drifted apart, a friendship card is a gentle way to reach out again."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a friendship card?",
+      "a": "Yes. Friendship cards and friendship video greetings on YippeeWish are 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it to your friend as a link."
+    },
+    {
+      "q": "What do you write in a friendship card?",
+      "a": "Tell your friend what they mean to you and why. Mention a specific memory, a quality you admire or a time they showed up for you. Add a playful line if that's your style and finish with something like \"Here's to many more years of us.\""
+    },
+    {
+      "q": "When should you send a friendship card?",
+      "a": "Any time. Popular moments include a friendship anniversary, after a friend has helped you through something hard, when one of you moves away or simply on an ordinary day when you want to say thank you."
+    },
+    {
+      "q": "How do you thank a friend for always being there?",
+      "a": "Be specific about what they did and how it helped. For example: \"When I lost my job, you called every day for a month. I don't think I ever told you how much that kept me going. Thank you.\""
+    },
+    {
+      "q": "How do I reconnect with an old friend through a card?",
+      "a": "Keep it light and warm. Mention a memory you share, say you've been thinking about them and suggest a simple catch-up, like a call or a coffee. Avoid apologizing at length for the gap. Most people are simply glad to hear from you."
+    }
+  ],
+  "messages": [
+    { "t": "I don't say it often enough, but I'm so grateful you're my friend. Life is better with you in it.", "tone": "heartfelt" },
+    { "t": "You've seen me at my best and my worst and you stuck around for both. Thank you.", "tone": "heartfelt" },
+    { "t": "Thank you for being the kind of friend who shows up, always, without being asked.", "tone": "heartfelt" },
+    { "t": "Friends like you are the family we get to choose. I'm so glad I chose you, and you chose me back.", "tone": "heartfelt" },
+    { "t": "Whatever happens, I know I can count on you. I hope you know you can always count on me too.", "tone": "heartfelt" },
+    { "t": "We can go months without talking and pick up mid-sentence. That's the best kind of friendship.", "tone": "heartfelt" },
+    { "t": "You make me laugh harder, think deeper and worry less. Thank you for being you.", "tone": "heartfelt" },
+    { "t": "Years from now, the stories I'll tell will have you in most of them.", "tone": "heartfelt" },
+    { "t": "Thank you for every late-night talk, every honest word and every time you made me feel less alone.", "tone": "heartfelt" },
+    { "t": "Thanks for being my friend. I know it's not always easy. Actually, I'm delightful. You're welcome.", "tone": "funny" },
+    { "t": "You're the reason our group chat has a 90% chaos rating. Never change.", "tone": "funny" },
+    { "t": "We'll be friends until we're old and grey. Then we'll be new friends with the nurses.", "tone": "funny" },
+    { "t": "You know too much about me. I have no choice but to keep you as a friend forever.", "tone": "funny" },
+    { "t": "Friends don't let friends do silly things alone. Thanks for always joining in.", "tone": "funny" },
+    { "t": "If we were in a movie, we'd definitely be the comic relief. And I love that for us.", "tone": "funny" },
+    { "t": "I'd help you move apartments. That's the highest honor I can give.", "tone": "funny" },
+    { "t": "Glad you're my friend.", "tone": "short" },
+    { "t": "Friends forever. No take-backs.", "tone": "short" },
+    { "t": "Thanks for being you.", "tone": "short" },
+    { "t": "Here's to us!", "tone": "short" },
+    { "t": "You're one of the good ones.", "tone": "short" },
+    { "t": "Life's better with you around.", "tone": "short" },
+    { "t": "With sincere thanks for your friendship and support. It has meant a great deal to me.", "tone": "formal" },
+    { "t": "Your friendship is a gift I value deeply. Thank you for your kindness over the years.", "tone": "formal" },
+    { "t": "With warmest regards and gratitude for a friendship I treasure.", "tone": "formal" },
+    { "t": "I thank God for bringing you into my life. You've been a true blessing.", "tone": "religious" },
+    { "t": "A faithful friend is a treasure, and I'm grateful to God every day that I found one in you.", "tone": "religious" },
+    { "t": "May God bless our friendship and keep it strong for many years to come.", "tone": "religious" },
+    { "t": "You've been an answer to prayers I didn't even know I'd prayed. Thank you, friend.", "tone": "religious" },
+    { "t": "Friendship is a lantern we carry for each other. Thank you for keeping mine lit.", "tone": "poetic" },
+    { "t": "Some people arrive in your life and quietly rearrange the furniture of your heart. You're one of them.", "tone": "poetic" },
+    { "t": "Through every season, sun or storm, your friendship has been my shelter.", "tone": "poetic" },
+    { "t": "Two different stories, one shared chapter, and it's my favorite one.", "tone": "poetic" },
+    { "t": "Like a good song, our friendship gets better every time we come back to it.", "tone": "poetic" },
+    { "t": "Our friendship is a porch light left on: no matter how late I arrive, it's still glowing.", "tone": "poetic" },
+    { "t": "To many more years of laughing until it hurts. Cheers, friend!", "tone": "short" },
+    { "t": "Distance, busy schedules, life changes: none of it has dimmed this friendship. Here's to the next chapter.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Friendship Cards for a Friend",
+      "metaDescription": "Free friendship cards for a friend. Say thanks for the laughs and the support with a fun or heartfelt design, then send a link. No signup, no watermark.",
+      "intro": "A friendship card for a good friend doesn't need to be grand. Thank them for a specific moment, celebrate the way they make everyday life more fun, or let them know you'd like to see them more. Light humor and a dash of sincerity is a winning combination, and a quick video greeting makes it even easier to share.",
+      "messages": [
+        { "t": "Just wanted to say thanks for being such a great friend. You make life a lot more fun.", "tone": "heartfelt" },
+        { "t": "Remember when you drove an hour just to bring me coffee? I'll never forget that. Thank you, friend.", "tone": "heartfelt" },
+        { "t": "We don't see each other as often as we should, but you're always in my corner and I'm always in yours.", "tone": "heartfelt" },
+        { "t": "Thank you for every time you listened without judging. That's a rare gift.", "tone": "heartfelt" },
+        { "t": "You're the friend who always knows the best snacks. That's an important job, and you nail it.", "tone": "funny" },
+        { "t": "Thanks for being my emergency contact, my hype person and my plus-one.", "tone": "funny" },
+        { "t": "Friendship status: still awesome.", "tone": "short" },
+        { "t": "So glad we met.", "tone": "short" },
+        { "t": "Let's stop saying \"we should hang out\" and actually do it. Lunch next week?", "tone": "funny" },
+        { "t": "With gratitude for your kindness and your friendship, which mean more than I can say.", "tone": "formal" },
+        { "t": "Thank God for friends like you. You make the road smoother.", "tone": "religious" },
+        { "t": "You're a bright window in every room of my life.", "tone": "poetic" }
+      ]
+    },
+    "best-friend": {
+      "title": "Friendship Cards for Your Best Friend",
+      "metaDescription": "Free friendship cards for your best friend. Inside jokes, big thanks and lots of love in a card or video with music. No signup, no watermark, no ads ever.",
+      "intro": "Your best friend deserves a card that couldn't be for anyone else. Bring up the inside jokes, the questionable decisions you made together and the times they pulled you through. Then say the part that's easy to leave unsaid: that they're your person and you're grateful every day. A video greeting makes it even more fun.",
+      "messages": [
+        { "t": "You're my best friend, my sounding board and my favorite person to laugh with. I'd be lost without you.", "tone": "heartfelt" },
+        { "t": "We've grown up, moved, changed jobs and changed hair, but we've never stopped being us.", "tone": "heartfelt" },
+        { "t": "You know my whole story and you still choose to be in it. Thank you, best friend.", "tone": "heartfelt" },
+        { "t": "Thank you for being the person I call first with good news and bad news alike.", "tone": "heartfelt" },
+        { "t": "We've made some questionable decisions together. I regret nothing. Here's to more.", "tone": "funny" },
+        { "t": "If anyone asks, you're my best friend. If the police ask, I've never met you.", "tone": "funny" },
+        { "t": "You're the only person who can understand me from one look across a room. Scary. Wonderful.", "tone": "funny" },
+        { "t": "Best friends forever. It's in writing now.", "tone": "short" },
+        { "t": "My person, always.", "tone": "short" },
+        { "t": "I don't need a reason to celebrate you, but here's one anyway: you're simply the best friend anyone could ask for.", "tone": "heartfelt" },
+        { "t": "Of all the blessings in my life, our friendship is one I thank God for the most.", "tone": "religious" },
+        { "t": "We are two chapters of the same book, written in the same ink.", "tone": "poetic" }
+      ]
+    }
+  }
+}

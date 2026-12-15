@@ -1,0 +1,251 @@
+{
+  "slug": "get-well",
+  "name": "Get Well",
+  "cardsTitle": "Free Get Well Soon Cards",
+  "metaTitle": "Free Get Well Soon Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free get well soon card in minutes. Pick a cheerful design, add your own message, then download or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Get Well Card",
+  "writeMetaDescription": "Get well soon messages for friends, family, coworkers and kids: warm, funny, short and faith-filled wording ideas you can copy into a free card today.",
+  "headlines": [
+    "Get Well Soon!",
+    "Feel Better Soon",
+    "Sending Healing Hugs",
+    "Thinking of You",
+    "Rest Up, Get Well",
+    "Here's to Brighter Days",
+    "On the Mend!",
+    "A Little Sunshine for You",
+    "Wishing You Strength",
+    "Take It Easy, Friend"
+  ],
+  "sublines": [
+    "Rest, recover, and let others fuss over you",
+    "Sending warm thoughts your way every single day",
+    "Wishing you a smooth and speedy recovery",
+    "One day at a time. We're right here with you",
+    "Hoping each day feels a little better than the last",
+    "A cup of tea, a cozy blanket, and lots of love",
+    "Can't wait to see you back on your feet",
+    "Healing takes time, and you have all of ours",
+    "You're missed more than you know",
+    "Get plenty of rest and let the world wait"
+  ],
+  "intro": [
+    "A get well card works best when it feels like a hand on the shoulder rather than a formality. The person reading it may be tired, sore or simply bored of lying still, so keep the tone light and kind and the message easy to take in. You don't need to mention the illness or injury in detail. What matters is that they know someone noticed, someone cares, and someone is looking forward to seeing them up and about again.",
+    "Think about where they are right now. Someone recovering from a planned surgery might enjoy a joke about hospital food, while someone facing a long or serious illness will appreciate steady, gentle words more than forced cheer. Offering something concrete, like a meal, a lift or an afternoon visit, often means more than any clever phrase. With YippeeWish you can add a sunny design, a short message and soft music, then send it as a link they can open from bed."
+  ],
+  "howTo": [
+    "Choose a get well template with a bright, calming design such as sunflowers, rainbows or a cozy mug of tea.",
+    "Click the text to write your message. Pick one of the ideas below or write something personal about the person.",
+    "Add a sticker, a gentle sparkle animation or soft background music to make the card feel warm.",
+    "Preview the card, then download it as PNG, PDF, MP4 or GIF, or copy a link to send by text, email or chat.",
+    "Print the PDF version if you want to bring a paper card along when you visit."
+  ],
+  "tips": [
+    "Keep it short. Someone who is unwell may not have the energy for a long letter, and a few warm lines are plenty.",
+    "Match the tone to the situation: jokes suit a sprained ankle or a routine operation, gentle words suit a long or serious illness.",
+    "Avoid medical advice, guesses about recovery time or stories about someone else who had the same condition.",
+    "Offer specific help, such as dropping off dinner on Thursday or walking the dog, instead of a vague \"let me know if you need anything\".",
+    "Mention something you are looking forward to doing together once they feel better.",
+    "If you're not sure how much they want shared, don't name the illness at all. \"Thinking of you\" works for every situation.",
+    "Sign off with warmth, like \"Sending love\" or \"Here whenever you need me\"."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a get well card on YippeeWish?",
+      "a": "Yes. Every get well card on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF, or send it straight to the person as a link."
+    },
+    {
+      "q": "What do you write in a get well card?",
+      "a": "Let them know you're thinking of them, wish them a smooth recovery and, if you can, offer a specific kind of help. A simple line such as \"Thinking of you and hoping each day gets a little easier\" is always appropriate. Add a personal touch, like a shared joke or a plan for when they're back on their feet."
+    },
+    {
+      "q": "What should you not say in a get well card?",
+      "a": "Skip anything that sounds like medical advice, comparisons with other people's illnesses, or promises that everything will be fine. Avoid pressuring them to recover quickly, such as asking when they'll be back at work. Keep the focus on comfort and care."
+    },
+    {
+      "q": "Is it okay to write a funny get well message?",
+      "a": "Humor can be a great lift for minor illnesses, injuries or routine surgery, especially if you already joke around with the person. For a serious or long-term illness, choose a warm, heartfelt message instead, or keep any humor very gentle."
+    },
+    {
+      "q": "Can I send a get well card to someone in the hospital?",
+      "a": "Yes. Sending a link is often easiest because they can open it on a phone or tablet from their bed. If you're visiting, you can print the PDF version and bring it with you as a paper card."
+    },
+    {
+      "q": "When should I send a get well card?",
+      "a": "As soon as you hear the news is ideal, but there's no wrong time. During a long recovery, a second card a few weeks later can mean a lot, because that's when the first wave of messages usually quiets down."
+    }
+  ],
+  "messages": [
+    { "t": "Thinking of you and sending all my love. I hope each day brings you a little more strength and a lot more comfort.", "tone": "heartfelt" },
+    { "t": "I'm so sorry you're going through this. Please rest and let the people who love you take care of you for a while.", "tone": "heartfelt" },
+    { "t": "Healing isn't a straight line, so be patient with yourself. I'm cheering you on through every small step.", "tone": "heartfelt" },
+    { "t": "The world feels a little dimmer without you in it at full speed. Take all the time you need. We'll be here.", "tone": "heartfelt" },
+    { "t": "I can't fix this, but I can bring soup, tell bad jokes and sit with you. Just say the word.", "tone": "heartfelt" },
+    { "t": "You've always been the one who looks after everyone else. Now it's your turn to be looked after.", "tone": "heartfelt" },
+    { "t": "Wishing you quiet nights, easy days and plenty of people around you who care.", "tone": "heartfelt" },
+    { "t": "I'm dropping off dinner on whichever day suits you. No need to reply with more than a time.", "tone": "heartfelt" },
+    { "t": "Just a little reminder that you are loved, missed and thought about every single day.", "tone": "heartfelt" },
+    { "t": "Get well soon. That's an order, delivered with love.", "tone": "funny" },
+    { "t": "I heard you'll do anything to get out of doing the dishes. This seems a bit extreme.", "tone": "funny" },
+    { "t": "Rest up! The couch has been waiting for a moment like this its whole life.", "tone": "funny" },
+    { "t": "Being sick is the worst. On the bright side, you now have an excellent excuse to watch everything on your list.", "tone": "funny" },
+    { "t": "Doctor's orders: lots of rest, plenty of fluids and absolutely no feeling guilty about napping.", "tone": "funny" },
+    { "t": "I'd bring you flowers, but I figured you'd prefer snacks. Snacks are on their way.", "tone": "funny" },
+    { "t": "Please hurry up and get better. Nobody else laughs at my jokes the way you do.", "tone": "funny" },
+    { "t": "Sorry you're under the weather. Hope the weather clears up soon.", "tone": "funny" },
+    { "t": "Feel better soon!", "tone": "short" },
+    { "t": "Sending healing hugs your way.", "tone": "short" },
+    { "t": "Rest, recover, repeat.", "tone": "short" },
+    { "t": "Thinking of you today and every day.", "tone": "short" },
+    { "t": "Get well soon. You're missed!", "tone": "short" },
+    { "t": "Wishing you a speedy recovery.", "tone": "short" },
+    { "t": "Here for you, always.", "tone": "short" },
+    { "t": "Wishing you a smooth and speedy recovery. Please take all the time you need to rest.", "tone": "formal" },
+    { "t": "We were sorry to hear you are unwell and send our warmest wishes for your return to good health.", "tone": "formal" },
+    { "t": "Please accept our sincere wishes for a comfortable recovery. You are in our thoughts.", "tone": "formal" },
+    { "t": "With kind regards and every good wish for your health in the weeks ahead.", "tone": "formal" },
+    { "t": "Praying for your comfort, your strength and a full recovery. May God hold you close.", "tone": "religious" },
+    { "t": "May God's peace surround you as you heal, and may you feel His care in every quiet moment.", "tone": "religious" },
+    { "t": "You are in my prayers every morning and every night. May each day bring you new strength.", "tone": "religious" },
+    { "t": "Asking God to bless your rest, guide those caring for you and restore you to good health.", "tone": "religious" },
+    { "t": "Wishing you His healing grace and a heart full of hope.", "tone": "religious" },
+    { "t": "Like the sun after a long, grey week, better days are coming. I'll be watching for them with you.", "tone": "poetic" },
+    { "t": "Slow mornings, soft blankets and the steady hum of people who love you. May healing find you there.", "tone": "poetic" },
+    { "t": "Every seed rests in the dark before it grows. Rest now. Your bloom is on its way.", "tone": "poetic" },
+    { "t": "May your days be gentle, your nights be peaceful and your recovery be as bright as your smile.", "tone": "poetic" },
+    { "t": "Little by little, day by day, may strength return and worries fade away.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Get Well Cards for a Friend",
+      "metaDescription": "Free get well cards for a friend. Cheer them up with a funny or heartfelt message, a bright design and music. No signup, no watermark, send in a link.",
+      "intro": "When a friend is sick or injured, the best card sounds exactly like you. Lean on your shared jokes, offer to bring over takeout or a movie, and remind them that plans are on hold, not cancelled. A few honest, upbeat lines can make a long day on the couch feel a lot shorter.",
+      "messages": [
+        { "t": "Our group chat has been far too quiet without you. Get well soon so things can go back to normal chaos.", "tone": "funny" },
+        { "t": "I've saved you a seat at our next dinner. Feel better soon so you can claim it.", "tone": "heartfelt" },
+        { "t": "You've been there for me through everything. Now let me be there for you. Need anything at all, just text.", "tone": "heartfelt" },
+        { "t": "Movie marathon at your place as soon as you're up for it. I'll bring snacks, you pick the films.", "tone": "funny" },
+        { "t": "Being stuck in bed is no fun, but at least you finally have time to answer my messages.", "tone": "funny" },
+        { "t": "Life is way less fun without my partner in crime. Hurry back!", "tone": "short" },
+        { "t": "I'm only a call away, day or night. Feel better, my friend.", "tone": "heartfelt" },
+        { "t": "Sending you a hug through the screen until I can give you a real one.", "tone": "short" },
+        { "t": "I'm officially appointing myself your errand runner. Groceries, pharmacy, coffee: just send the list.", "tone": "heartfelt" },
+        { "t": "Friends like you are hard to find, so please take good care of yourself. I need you around for a long time.", "tone": "heartfelt" },
+        { "t": "Praying for a quick recovery for one of the best people I know.", "tone": "religious" },
+        { "t": "Rest now, my friend. The adventures will wait, and so will I.", "tone": "poetic" }
+      ]
+    },
+    "mom": {
+      "title": "Get Well Cards for Mom",
+      "metaDescription": "Free get well cards for Mom. Send a loving message, a sunny design and soft music to help her rest easy. No signup, no watermark, download or send a link.",
+      "intro": "Moms are usually the ones handing out tea, tissues and reassurance, so being on the receiving end can feel strange to them. Use your card to return the care she has always given, remind her she is allowed to slow down, and let her know you are close by, even if you live far away.",
+      "messages": [
+        { "t": "Mom, you took care of me every time I was sick. Now it's my turn. Rest, and let me spoil you a little.", "tone": "heartfelt" },
+        { "t": "Get well soon, Mom. The family just doesn't run right without you.", "tone": "heartfelt" },
+        { "t": "I'm bringing over your favorite soup this week. No arguments, just rest.", "tone": "heartfelt" },
+        { "t": "Mom, I know you hate sitting still, but please, for once, let the dishes wait.", "tone": "funny" },
+        { "t": "You always said chicken soup fixes everything. I'm testing your theory. Delivery incoming.", "tone": "funny" },
+        { "t": "Who's going to tell me to wear a jacket if you're not feeling well? Get better soon, Mom.", "tone": "funny" },
+        { "t": "Sending you all the love you've ever given me, right back to you.", "tone": "short" },
+        { "t": "Feel better soon, Mom. I love you so much.", "tone": "short" },
+        { "t": "Even from far away, I'm holding your hand. Call me any time you want to talk.", "tone": "heartfelt" },
+        { "t": "Praying for your comfort and strength, Mom. You're in my heart every moment.", "tone": "religious" },
+        { "t": "You've been my shelter all my life. Let me be yours while you heal.", "tone": "poetic" },
+        { "t": "Mom, you are the strongest person I know, but even strong people need rest. Take it.", "tone": "heartfelt" }
+      ]
+    },
+    "dad": {
+      "title": "Get Well Cards for Dad",
+      "metaDescription": "Free get well cards for Dad. Pick a warm or funny message, add a design he'll like and send a link or print it. No signup, no watermark, no ads at all.",
+      "intro": "Plenty of dads insist they're fine long after they should be resting. A get well card that mixes gentle teasing with real affection can get through where advice won't. Thank him for always being dependable, remind him the yard or the garage can wait, and tell him plainly that you love him.",
+      "messages": [
+        { "t": "Dad, I know you think you're fine. Rest anyway. That's coming from your favorite child.", "tone": "funny" },
+        { "t": "Get well soon, Dad. The remote misses you, and so do we.", "tone": "funny" },
+        { "t": "The lawn can grow a little longer this week. Please just rest, Dad.", "tone": "funny" },
+        { "t": "You've fixed every broken thing in my life, Dad. Now let us help fix you up.", "tone": "heartfelt" },
+        { "t": "You were always my rock. I'm here to be yours now. Love you, Dad.", "tone": "heartfelt" },
+        { "t": "Take it slow, Dad. You've earned some time on the couch.", "tone": "short" },
+        { "t": "Feel better soon, Dad. Proud to be your kid.", "tone": "short" },
+        { "t": "No dad jokes allowed until you're fully recovered. Actually, never mind. Keep them coming.", "tone": "funny" },
+        { "t": "I'll come by this weekend to help out around the house. You supervise from your chair.", "tone": "heartfelt" },
+        { "t": "Praying for your full recovery, Dad. You're in good hands, and in God's.", "tone": "religious" },
+        { "t": "Strong as an old oak, but even oaks rest in winter. Rest now, Dad.", "tone": "poetic" },
+        { "t": "Thinking of you every day, Dad, and counting down until we're back out fishing together.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Get Well Cards for a Coworker",
+      "metaDescription": "Free get well cards for a coworker. Send a kind, professional message from you or the whole team, add a bright design, no signup, no watermark, no ads.",
+      "intro": "A coworker's get well card should be warm without being too personal. Let them know they're missed, reassure them that work is covered so they can rest without worrying, and keep any humor light. It's also a natural card for the whole team to sign together and send as one link.",
+      "messages": [
+        { "t": "Wishing you a speedy recovery. Everything here is under control, so please focus on resting.", "tone": "formal" },
+        { "t": "The office isn't the same without you. Take care of yourself and come back when you're truly ready.", "tone": "heartfelt" },
+        { "t": "Your projects are in good hands. Your coffee mug, however, misses you terribly.", "tone": "funny" },
+        { "t": "Meetings are twice as long without you there to keep us on track. Get well soon!", "tone": "funny" },
+        { "t": "From all of us on the team: feel better soon. We're thinking of you.", "tone": "short" },
+        { "t": "Get well soon! Your desk is waiting.", "tone": "short" },
+        { "t": "Please don't check your email. We mean it. Just rest and get better.", "tone": "funny" },
+        { "t": "We're sorry you're unwell and send our best wishes for a comfortable and complete recovery.", "tone": "formal" },
+        { "t": "You bring so much good energy to our team. We're sending some of it back to you now.", "tone": "heartfelt" },
+        { "t": "Thinking of you and wishing you strength. If you need anything at all, we're glad to help.", "tone": "heartfelt" },
+        { "t": "Keeping you in our prayers and looking forward to having you back.", "tone": "religious" }
+      ]
+    },
+    "grandma": {
+      "title": "Get Well Cards for Grandma",
+      "metaDescription": "Free get well cards for Grandma. Send big, easy-to-read wishes, a cozy design and gentle music she can open on any phone. No signup, no watermark, no ads.",
+      "intro": "Grandma will treasure a card that tells her how much she means to the whole family. Choose large, easy-to-read text and a soft design, mention a favorite memory or her famous cooking, and let her know who is thinking of her. A printed PDF is lovely for her bedside table too.",
+      "messages": [
+        { "t": "Get well soon, Grandma! The whole family is sending you hugs and kisses.", "tone": "short" },
+        { "t": "Grandma, nobody makes a house feel like home the way you do. Please rest and feel better soon.", "tone": "heartfelt" },
+        { "t": "We miss your stories, your laugh and, let's be honest, your cookies. Get well soon, Grandma!", "tone": "funny" },
+        { "t": "Grandma, you've taught me so much about being strong. Now please take it easy and let us look after you.", "tone": "heartfelt" },
+        { "t": "Sending you a big, warm, squeezy hug, Grandma. I'll come and visit very soon.", "tone": "heartfelt" },
+        { "t": "Doctor's orders, Grandma: put your feet up and let somebody else bake for once.", "tone": "funny" },
+        { "t": "Thinking of you every day, Grandma. You are so loved.", "tone": "short" },
+        { "t": "Praying that God gives you comfort, rest and strength, Grandma. We love you dearly.", "tone": "religious" },
+        { "t": "May the Lord watch over you and bring you peace as you heal.", "tone": "religious" },
+        { "t": "Your love has warmed our family for so many years. Today we wrap it all back around you.", "tone": "poetic" },
+        { "t": "Grandma, I've framed the photo from your last birthday. Let's take another one at your next party.", "tone": "heartfelt" }
+      ]
+    },
+    "grandpa": {
+      "title": "Get Well Cards for Grandpa",
+      "metaDescription": "Free get well cards for Grandpa. Share a warm or playful message with a design he will enjoy, then send a link or print it out. No signup, no watermark.",
+      "intro": "A get well card for Grandpa can carry a little gentle teasing alongside a lot of respect. Remind him of the stories he tells, the things he taught you and the plans you still have together. Big, clear text and a printed copy he can keep by his chair make the card easy to enjoy.",
+      "messages": [
+        { "t": "Get well soon, Grandpa! Who else is going to tell us how things were done in the good old days?", "tone": "funny" },
+        { "t": "Grandpa, you've always been the toughest guy I know. Rest up and show this bug who's boss.", "tone": "funny" },
+        { "t": "We miss your stories, Grandpa, even the ones we've heard a hundred times.", "tone": "funny" },
+        { "t": "You taught me to be patient and kind, Grandpa. Now be patient with yourself while you heal.", "tone": "heartfelt" },
+        { "t": "Grandpa, the whole family is thinking of you and sending lots of love. Feel better soon.", "tone": "heartfelt" },
+        { "t": "I can't wait to sit on the porch with you again and hear what you think of the world.", "tone": "heartfelt" },
+        { "t": "Feel better, Grandpa. We love you heaps.", "tone": "short" },
+        { "t": "Take it slow, Grandpa. You've earned the rest.", "tone": "short" },
+        { "t": "Praying for your strength and comfort, Grandpa. God bless you.", "tone": "religious" },
+        { "t": "Wishing you a comfortable recovery and many more happy years with the family who adores you.", "tone": "formal" },
+        { "t": "Like the old tree in your garden, you've weathered many storms. This one will pass too.", "tone": "poetic" }
+      ]
+    },
+    "kid": {
+      "title": "Get Well Cards for Kids",
+      "metaDescription": "Free get well cards for kids. Bright designs, silly messages and fun animations to make a sick child smile. No signup, no watermark, no ads, just a link.",
+      "intro": "A child who's sick or recovering wants color, silliness and something to look forward to. Use a bright template with friendly stickers and a playful animation, keep the words simple, and promise a fun plan for when they're better. Parents can read the card aloud or play it as a little video.",
+      "messages": [
+        { "t": "Get well soon, superstar! Even superheroes need a rest day.", "tone": "funny" },
+        { "t": "Sorry you're feeling yucky. Here's a big hug and a hundred high fives!", "tone": "funny" },
+        { "t": "Germs, go away! This kid has way too much fun to get back to.", "tone": "funny" },
+        { "t": "Your teddy bear says you need lots of cuddles and cartoons. Doctor Teddy knows best!", "tone": "funny" },
+        { "t": "When you feel better, let's go get ice cream. Deal?", "tone": "heartfelt" },
+        { "t": "You are so brave! I'm proud of you and I hope you feel better really soon.", "tone": "heartfelt" },
+        { "t": "Feel better soon, buddy!", "tone": "short" },
+        { "t": "Sending sunshine and smiles your way!", "tone": "short" },
+        { "t": "Even when you're sick, you're still awesome. Rest up, champ!", "tone": "short" },
+        { "t": "The playground misses you! Get lots of sleep so you can be back on the swings soon.", "tone": "heartfelt" },
+        { "t": "Dear little one, may God keep you cozy and help you feel strong again.", "tone": "religious" },
+        { "t": "Close your eyes and dream of rainbows. You'll wake up a little better every day.", "tone": "poetic" }
+      ]
+    }
+  }
+}

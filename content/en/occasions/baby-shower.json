@@ -1,0 +1,186 @@
+{
+  "slug": "baby-shower",
+  "name": "Baby Shower",
+  "cardsTitle": "Free Baby Shower Cards",
+  "metaTitle": "Free Baby Shower Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free baby shower card for the parents-to-be. Cute designs, stickers and your own message, then print or send a link. No signup, no watermark.",
+  "writeTitle": "What to Write in a Baby Shower Card",
+  "writeMetaDescription": "Baby shower card messages for a friend, sister, coworker or your daughter: sweet, funny and faith-filled wishes to copy into a free card. No signup.",
+  "headlines": [
+    "Oh Baby!",
+    "Hello, Little One",
+    "Baby on Board!",
+    "Showered with Love",
+    "Ready to Pop!",
+    "Tiny Toes Coming Soon",
+    "Welcome, Baby!",
+    "Bump, Baby, Bliss",
+    "Little Miracle",
+    "Hooray for Baby!"
+  ],
+  "sublines": [
+    "Wishing you joy as you wait for your little one",
+    "So much love for the newest member of the family",
+    "Sending hugs to the parents-to-be",
+    "Can't wait to meet your sweet baby",
+    "May the last weeks be calm and happy",
+    "Little feet, big love",
+    "Your baby already has a whole village",
+    "Here's to cuddles, giggles and tiny socks",
+    "Wishing you a safe and happy arrival",
+    "Showering you with love today"
+  ],
+  "intro": [
+    "A baby shower card usually rides along with a gift, but it's the note inside that parents-to-be tend to keep in the baby book. Good shower messages celebrate the parents as much as the baby: how ready they are, how loved this child already is, and how many people are on their side. Below you'll find sweet, funny and faith-filled messages for friends, sisters, coworkers and daughters who are expecting, plus tips for what to avoid.",
+    "Making your card is free on YippeeWish. There's no signup, no watermark and no ads. Pick a soft template with a teddy bear, baby bottle or stars, add your message, and download it as a PNG or PDF to print and slip into the gift bag. Can't make it to the shower? Send it as a link instead. Hosting for an office or friend group? Share one group card link so every guest can add their wishes, even those who can't attend."
+  ],
+  "howTo": [
+    "Choose a baby shower template with a teddy bear, bottle, chick or stars, in baby blue, mint, blush or pastel.",
+    "Type the parents' names and your message. Copy one of the wishes below or write your own.",
+    "Add stickers like balloons or a star and turn on the bubbles animation for a playful touch.",
+    "Share the group link if several guests want to sign the same card.",
+    "Download it as PNG or PDF to print for the gift, or send it as a link."
+  ],
+  "tips": [
+    "Celebrate the parents, not only the baby. Tell them they'll be wonderful at this.",
+    "Avoid scary stories about birth, sleepless nights or tantrums. Light jokes about diapers and tiny socks are plenty.",
+    "Don't comment on the bump, weight or appearance unless you're very close and it's purely kind.",
+    "If you don't know the baby's sex or name, keep the wishes neutral: 'little one' works for everyone.",
+    "Offer real help if you mean it: a meal, a babysitting night, a walk once the baby arrives.",
+    "Write something the parents might like to read again years from now, when they show the card to their child."
+  ],
+  "faq": [
+    {
+      "q": "Are the baby shower cards really free?",
+      "a": "Yes. Every baby shower template, sticker and animation is free on YippeeWish. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+    },
+    {
+      "q": "What do you write in a baby shower card?",
+      "a": "Congratulate the parents-to-be, wish them a safe and happy arrival, and add a personal touch: tell them they'll be great parents, share your excitement to meet the baby, or offer help. Keep it warm and positive, and sign with your name so they know who the gift came from."
+    },
+    {
+      "q": "What should I write in a baby shower card for a coworker?",
+      "a": "Something friendly and simple works best: congratulations on the baby, best wishes for the last weeks and the arrival, and a light line like 'we'll miss you while you're on leave'. A group card from the whole team is common and easy to make with a shared link."
+    },
+    {
+      "q": "Can all the shower guests sign one card?",
+      "a": "Yes. Create the card and share its group link. Each guest adds a message and name without making an account, including people who couldn't attend. You can then print the card or send the link to the parents-to-be."
+    },
+    {
+      "q": "Should I write the baby's name in the card?",
+      "a": "Only if the parents have shared it publicly. Many people keep the name a secret until the birth, so 'little one' or 'baby' is the safest choice."
+    }
+  ],
+  "messages": [
+    { "t": "Wishing you a joyful shower and a happy, healthy arrival for your little one. This baby is already so loved.", "tone": "heartfelt" },
+    { "t": "Congratulations! Sleep while you still can. We say that with love and a little bit of fear.", "tone": "funny" },
+    { "t": "So excited for your little one!", "tone": "short" },
+    { "t": "Warmest wishes as you prepare to welcome your new baby. May this be a season full of joy.", "tone": "formal" },
+    { "t": "May God bless your growing family and keep you and your baby safe and well.", "tone": "religious" },
+    { "t": "A tiny heartbeat, a whole lot of love, and a story about to begin.", "tone": "poetic" },
+    { "t": "You're going to be such a wonderful parent. This baby has no idea how lucky they are.", "tone": "heartfelt" },
+    { "t": "Get ready for a lifetime of cuteness and a mysteriously growing pile of tiny socks.", "tone": "funny" },
+    { "t": "Hello, baby! We can't wait to meet you.", "tone": "short" },
+    { "t": "Every gift today is a small promise: you won't be doing this alone.", "tone": "heartfelt" },
+    { "t": "Congratulations on your upcoming arrival. Wishing you calm final weeks and a happy, peaceful welcome for your baby.", "tone": "formal" },
+    { "t": "Baby clothes are tiny. Baby laundry is not. Congratulations, and good luck!", "tone": "funny" },
+    { "t": "The nursery is ready, the hearts are full, and the waiting is the sweetest part.", "tone": "poetic" },
+    { "t": "Children are a gift from the Lord. Praying for a safe arrival and endless blessings for your family.", "tone": "religious" },
+    { "t": "We can't wait to spoil this baby, babysit on date nights and watch you become a family.", "tone": "heartfelt" },
+    { "t": "Oh baby! Congratulations!", "tone": "short" },
+    { "t": "It's the only time in life when getting kicked is a reason to celebrate. Congratulations!", "tone": "funny" },
+    { "t": "Best wishes to the parents-to-be. May your home soon be filled with the happy sounds of your little one.", "tone": "formal" },
+    { "t": "I hope today reminds you just how many people are cheering you on.", "tone": "heartfelt" },
+    { "t": "Soon there'll be a little someone with your smile and a heart that already belongs to all of us.", "tone": "poetic" },
+    { "t": "You're about to meet your new boss: tiny, adorable and completely unreasonable.", "tone": "funny" },
+    { "t": "May the Lord watch over you and your baby during these last weeks and every day after.", "tone": "religious" },
+    { "t": "Showering you with love today!", "tone": "short" },
+    { "t": "However your baby arrives and whoever they turn out to be, they'll be welcomed by the kindest people.", "tone": "heartfelt" },
+    { "t": "Here's to your last few months of finishing a cup of coffee while it's still hot.", "tone": "funny" },
+    { "t": "Congratulations and every good wish for you and your growing family.", "tone": "formal" },
+    { "t": "Little feet, big dreams and so much love waiting to unfold.", "tone": "poetic" },
+    { "t": "Thank you for letting us celebrate with you. This little one already has a whole village.", "tone": "heartfelt" },
+    { "t": "Diapers: check. Onesies: check. Sense of humor at 3 a.m.: please pack extra.", "tone": "funny" },
+    { "t": "Welcome to the world soon, little one!", "tone": "short" },
+    { "t": "Praying for peace in your heart, strength for the days ahead and a joyful, safe arrival.", "tone": "religious" },
+    { "t": "May your baby's first year be full of cuddles, giggles and help whenever you need it.", "tone": "heartfelt" },
+    { "t": "The best adventures start small. This one is about to start very, very small.", "tone": "poetic" },
+    { "t": "May your baby sleep through the night early, and may the rest of us keep believing in miracles.", "tone": "funny" },
+    { "t": "Wishing you a wonderful baby shower and a smooth start to life as parents.", "tone": "formal" },
+    { "t": "Baby on board. Hooray!", "tone": "short" },
+    { "t": "You've been dreaming about this for a long time. I'm so happy the wait is almost over.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Baby Shower Cards for a Friend",
+      "metaDescription": "Free baby shower cards for a friend with sweet, funny and heartfelt messages. Print it for the gift bag or send a link. No signup, no watermark, no ads.",
+      "intro": "When a friend is expecting, your shower card can be the one that makes them laugh and tear up at the same time. Remind them how ready they are, promise to show up with meals and babysitting, and add a gentle joke about the chaos ahead. Pick a cute design, add a message below, and print it for the gift bag or send it as a link.",
+      "messages": [
+        { "t": "I've watched you take care of everyone around you for years. This baby is getting the best parent I know.", "tone": "heartfelt" },
+        { "t": "Congratulations! I call dibs on favorite auntie or uncle status. I've already started practicing.", "tone": "funny" },
+        { "t": "So happy for you, friend. Can't wait to meet your little one!", "tone": "short" },
+        { "t": "Whatever you need after the baby comes, a meal, a nap or a vent session, I'm one text away.", "tone": "heartfelt" },
+        { "t": "Our nights out are about to become nights in with snacks and a baby monitor. Honestly, I'm in.", "tone": "funny" },
+        { "t": "May God bless you and your baby with health, peace and a beautiful beginning together.", "tone": "religious" },
+        { "t": "A new little heart is about to join our circle, and it already belongs to all of us.", "tone": "poetic" },
+        { "t": "You're going to be amazing at this. And on the days you don't feel amazing, you'll still be enough.", "tone": "heartfelt" },
+        { "t": "Congratulations! I promise to teach your baby only some of my bad habits.", "tone": "funny" },
+        { "t": "Showering you and your little one with love today.", "tone": "short" },
+        { "t": "I can't wait to see you holding your little one for the very first time.", "tone": "heartfelt" }
+      ]
+    },
+    "sister": {
+      "title": "Baby Shower Cards for Your Sister",
+      "metaDescription": "Free baby shower cards for your sister: loving, funny and heartfelt messages from a future aunt or uncle. Print or send a link. No signup, no watermark.",
+      "intro": "Your sister is about to become a parent and you're about to become an aunt or uncle, which makes this card a little bit about both of you. Tell her she'll be wonderful, remember how she cared for you growing up, and promise to be the fun relative. Choose a soft design, add a message from below, and print it for her baby book.",
+      "messages": [
+        { "t": "You took care of me when we were little. Now this baby gets the same big heart. Lucky kid.", "tone": "heartfelt" },
+        { "t": "Congratulations, sis! I'm going to be the fun aunt. You can be the one with the rules.", "tone": "funny" },
+        { "t": "Can't wait to meet my niece or nephew!", "tone": "short" },
+        { "t": "You're going to make motherhood look easy, even on the days it isn't.", "tone": "heartfelt" },
+        { "t": "May God bless you and your baby, my dear sister, with health, rest and so much joy.", "tone": "religious" },
+        { "t": "Our family tree is about to grow its sweetest new branch.", "tone": "poetic" },
+        { "t": "Fair warning: I'll be telling your baby every embarrassing story about you. Strictly for educational purposes.", "tone": "funny" },
+        { "t": "Call me for anything: middle-of-the-night questions, a nap, a laugh. I'll always pick up.", "tone": "heartfelt" },
+        { "t": "Sis, you're going to be the best mom.", "tone": "short" },
+        { "t": "Congratulations! Mom is thrilled. She's already planning to spoil this baby far more than she spoiled us.", "tone": "funny" },
+        { "t": "I'm so proud of you, and I already love this little one more than words can say.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Baby Shower Cards for a Coworker",
+      "metaDescription": "Free baby shower cards for a coworker with warm, light and professional messages. Make a group card the whole team can sign. No signup, no watermark.",
+      "intro": "An office baby shower card should be warm, friendly and easy for everyone to sign. Congratulate your coworker, wish them a calm last few weeks and a happy arrival, and add a light line about missing them during their leave. Create the card, share the group link so the whole team can add their names, then print it or send it on the day.",
+      "messages": [
+        { "t": "Congratulations on your growing family! Wishing you a smooth last few weeks and a happy arrival.", "tone": "formal" },
+        { "t": "We'll miss you around here, but we're so excited for this new chapter. Congratulations!", "tone": "heartfelt" },
+        { "t": "Congratulations from the whole team!", "tone": "short" },
+        { "t": "Congratulations! Your new tiny manager will be far more demanding than any of us.", "tone": "funny" },
+        { "t": "Warmest wishes to you and your family. Enjoy every moment of your leave.", "tone": "formal" },
+        { "t": "We can't wait to see baby photos in the team chat. Lots of them. Please.", "tone": "funny" },
+        { "t": "You bring so much care to your work. Your baby is lucky to get even more of it.", "tone": "heartfelt" },
+        { "t": "Best wishes for a healthy, happy baby and a restful start to parenthood.", "tone": "formal" },
+        { "t": "Oh baby! So happy for you.", "tone": "short" },
+        { "t": "Congratulations! Don't worry about your inbox. We'll keep it warm for you.", "tone": "funny" }
+      ]
+    },
+    "daughter": {
+      "title": "Baby Shower Cards for Your Daughter",
+      "metaDescription": "Free baby shower cards for your daughter from a proud grandparent-to-be. Loving and heartfelt messages to print or send. No signup, no watermark.",
+      "intro": "When your daughter is expecting, your shower card is written from a very special place: you're about to become a grandparent. Tell her how proud you are, share a memory of when she was small, and promise your help and love. Choose a gentle design, add a message below, and print it so she can keep it with her baby's first keepsakes.",
+      "messages": [
+        { "t": "It feels like yesterday I was holding you. Now you're about to hold your own baby. I'm so proud of you, sweetheart.", "tone": "heartfelt" },
+        { "t": "You're going to be a wonderful mother. I've watched you love people your whole life.", "tone": "heartfelt" },
+        { "t": "I can't wait to meet my grandbaby!", "tone": "short" },
+        { "t": "Congratulations! Now you'll finally understand why I worried so much. Welcome to the club.", "tone": "funny" },
+        { "t": "May God bless you and the precious life you're carrying, my darling daughter.", "tone": "religious" },
+        { "t": "My baby is having a baby, and my heart has never felt so full.", "tone": "poetic" },
+        { "t": "Whatever you need, day or night, I'll be there. That's what grandparents are for.", "tone": "heartfelt" },
+        { "t": "Fair warning: I plan to spoil this child completely, and you're not allowed to stop me.", "tone": "funny" },
+        { "t": "So proud of you, darling.", "tone": "short" },
+        { "t": "Thanking God for this new blessing and praying for a safe, gentle arrival for you both.", "tone": "religious" },
+        { "t": "Watching you become a mother is the greatest gift you've ever given me.", "tone": "heartfelt" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "slug": "new-baby",
+  "name": "New Baby",
+  "cardsTitle": "Free New Baby Cards",
+  "metaTitle": "Free New Baby Cards – Congratulate the New Parents",
+  "metaDescription": "Make a free new baby card to congratulate the new parents. Sweet designs, stickers and music, then send a link or print it. No signup, no watermark.",
+  "videoTitle": "Free New Baby Video Greetings",
+  "videoMetaDescription": "Welcome a newborn with a free video greeting: soft animation, a lullaby tune and your message. Download MP4 or GIF or send a link. No signup needed.",
+  "writeTitle": "What to Write in a New Baby Card",
+  "writeMetaDescription": "New baby card messages for friends, siblings, coworkers and your own grown-up kids: sweet, funny and faith-filled wishes to copy into a free card.",
+  "headlines": [
+    "Welcome, Baby!",
+    "Hello, World!",
+    "It's a Boy!",
+    "It's a Girl!",
+    "Little Miracle",
+    "Welcome to the Family",
+    "Bundle of Joy",
+    "Sweet Baby Love",
+    "Congrats, New Parents!",
+    "Born and Already Loved"
+  ],
+  "sublines": [
+    "Congratulations on your beautiful new baby",
+    "So much love for your little one",
+    "Welcome to the world, sweet baby",
+    "Wishing your family health and happiness",
+    "Soak up every newborn snuggle",
+    "So happy to meet your newest family member",
+    "Tiny hands, huge love",
+    "Your family just grew by one little heart",
+    "Sending love to the new parents",
+    "May your baby's life be full of joy"
+  ],
+  "intro": [
+    "When a baby arrives, new parents are often running on very little sleep, so a short and warm card goes a long way. Congratulate them, welcome the baby by name if you know it, and remind them they're doing great. Below you'll find new baby messages for friends, siblings, coworkers and your own son or daughter, from gentle and faith-filled wishes to light jokes about diapers and late-night feeds.",
+    "On YippeeWish, every new baby card is free: no signup, no watermark and no ads. Choose a soft template with a baby, teddy bear or rainbow, add the baby's name, birth date and your message, and turn on the bubbles animation with a gentle lullaby-style tune. Send it as a link the parents can open on their phone during a quiet moment, or download a PDF to print. Coworkers and family groups can all sign one card through a shared group link."
+  ],
+  "howTo": [
+    "Pick a new baby template — baby blue, blush, mint, pastel or a bright rainbow — with a baby, teddy bear or star.",
+    "Add the baby's name and birth date if you know them, then write or paste your message.",
+    "Turn on the bubbles animation and a soft music track to make it extra sweet.",
+    "Share the group link if family members or coworkers want to add their own wishes.",
+    "Send the link to the new parents, or download it as PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Keep it short. New parents will appreciate warmth more than long paragraphs.",
+    "Use the baby's name if the parents have shared it. It makes the welcome feel personal.",
+    "Reassure, don't advise. Unless they ask, skip parenting tips and tell them they're doing great.",
+    "Offer specific help: a dropped-off dinner, an errand, a walk with the stroller.",
+    "Avoid comments about the birth, weight or recovery. Focus on the joy of the new arrival.",
+    "Light humor about diapers and sleep is fine; save the horror stories for later."
+  ],
+  "faq": [
+    {
+      "q": "Are new baby cards on YippeeWish really free?",
+      "a": "Yes. All new baby designs, stickers, animations and music are free. There's no signup, no watermark and no ads. You can download PNG, PDF, MP4 or GIF, or send the card as a link."
+    },
+    {
+      "q": "What do you write in a new baby card?",
+      "a": "Congratulate the parents, welcome the baby by name, and add a warm wish for the family's future. A line of reassurance, like 'you're already wonderful parents', or an offer of help makes it personal. Two or three sentences is perfect."
+    },
+    {
+      "q": "What should I write in a new baby card for a coworker?",
+      "a": "Keep it simple and kind: congratulations on the new arrival, best wishes for health and happiness, and a note that the team is thinking of them. Avoid work talk. A group card the whole team signs is a nice way to welcome the baby."
+    },
+    {
+      "q": "Can I make a baby announcement card too?",
+      "a": "Yes. The same templates work for announcing your own baby: add the name, date and a sweet sticker, then send the link to family and friends or download a PNG to share."
+    },
+    {
+      "q": "Can several people sign one new baby card?",
+      "a": "Yes. Create the card, then share its group link. Grandparents, aunts, uncles or coworkers can each add a message without making an account, and the parents receive one card with everyone's love."
+    }
+  ],
+  "messages": [
+    { "t": "Welcome to the world, little one! You've arrived in a family that has been waiting for you with open arms.", "tone": "heartfelt" },
+    { "t": "Congratulations on your new baby! May the diapers be few and the naps be many.", "tone": "funny" },
+    { "t": "Congratulations on your beautiful baby!", "tone": "short" },
+    { "t": "Warmest congratulations on the birth of your baby. Wishing your family health and happiness.", "tone": "formal" },
+    { "t": "Thanking God for this precious new life. May He bless your baby with health, joy and a long, beautiful life.", "tone": "religious" },
+    { "t": "Ten tiny fingers, ten tiny toes, and a whole new world of love.", "tone": "poetic" },
+    { "t": "The moment you hold them, everything changes. I hope these early days are full of quiet wonder.", "tone": "heartfelt" },
+    { "t": "Congratulations! You made a whole person. My proudest achievement this week was folding laundry.", "tone": "funny" },
+    { "t": "Welcome, baby!", "tone": "short" },
+    { "t": "Your baby is so lucky to be born into this much love. Congratulations to the new parents.", "tone": "heartfelt" },
+    { "t": "Congratulations on the safe arrival of your little one. May this new chapter bring you endless joy.", "tone": "formal" },
+    { "t": "Welcome to parenthood, where you'll take hundreds of photos of the same sleeping face and love every single one.", "tone": "funny" },
+    { "t": "A new star has joined the sky, and your whole world shines a little brighter.", "tone": "poetic" },
+    { "t": "Every child is a gift from heaven. May God watch over your little one and guide your family always.", "tone": "religious" },
+    { "t": "Don't worry about doing it perfectly. Your baby only needs you, and you're already exactly right.", "tone": "heartfelt" },
+    { "t": "Hello, sweet baby. You're so loved.", "tone": "short" },
+    { "t": "Congratulations! Your baby has your eyes, your nose and, let's be honest, your appetite.", "tone": "funny" },
+    { "t": "With warm wishes to you and your newborn. May your home be filled with love and laughter.", "tone": "formal" },
+    { "t": "Take it slow, accept every offer of help and soak up the newborn snuggles. Congratulations!", "tone": "heartfelt" },
+    { "t": "So small, and already the biggest part of your heart.", "tone": "poetic" },
+    { "t": "Congratulations! Buckle up: the next eighteen years are going to be a wild and wonderful ride.", "tone": "funny" },
+    { "t": "Praying God's blessing over your newborn, and rest and strength for the new parents.", "tone": "religious" },
+    { "t": "Congrats on your bundle of joy!", "tone": "short" },
+    { "t": "Watching you become parents is one of the sweetest things I've ever seen. Congratulations.", "tone": "heartfelt" },
+    { "t": "Welcome, baby! Please go easy on your parents. They're new at this.", "tone": "funny" },
+    { "t": "Your family just got its newest heartbeat, and the world feels gentler for it.", "tone": "poetic" },
+    { "t": "Congratulations on the birth of your child. We're delighted for your whole family.", "tone": "formal" },
+    { "t": "We've been waiting to meet this little one, and they're even more wonderful than we imagined.", "tone": "heartfelt" },
+    { "t": "Sleeping all day and partying all night? Your baby sounds like someone I used to know. Congratulations!", "tone": "funny" },
+    { "t": "A little miracle has arrived!", "tone": "short" },
+    { "t": "May your child grow in wisdom, grace and love, surrounded by God's blessing all their days.", "tone": "religious" },
+    { "t": "However tired you are, I hope you know you're doing an amazing job.", "tone": "heartfelt" },
+    { "t": "The house is a little louder now, and your hearts are a lot fuller.", "tone": "poetic" },
+    { "t": "Congratulations on the newest member of the family! The diaper duty rotation starts now.", "tone": "funny" },
+    { "t": "Best wishes on the arrival of your new baby. May your family share many happy moments together.", "tone": "formal" },
+    { "t": "Welcome to the family, little one. So many people can't wait to hold you.", "tone": "heartfelt" },
+    { "t": "Tiny baby, huge love. Congratulations!", "tone": "short" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "New Baby Cards for a Friend",
+      "metaDescription": "Free new baby cards for a friend: sweet, funny and supportive messages for new parents. Add a lullaby tune and send a link. No signup, no watermark.",
+      "intro": "Your friend just became a parent, and between feeds and naps they'll love a quick message that says you're thrilled and you've got their back. Welcome the baby by name, tell them they're already doing great, and offer something real like a meal drop-off. Pick a soft design, add a message below, and send it as a link they can open anytime.",
+      "messages": [
+        { "t": "Congratulations, friend! I can't wait to meet your little one and give them the first of many hugs.", "tone": "heartfelt" },
+        { "t": "Welcome to the world, baby! I'm your parent's friend, which means I know all the good stories.", "tone": "funny" },
+        { "t": "So happy for you! Congratulations on your baby.", "tone": "short" },
+        { "t": "I'm bringing dinner this week. No need to reply, just open the door when you can.", "tone": "heartfelt" },
+        { "t": "Congratulations! Our new idea of a big night out is a coffee and a stroller walk. I'm in.", "tone": "funny" },
+        { "t": "May God bless your baby and give you strength and joy in these first sweet weeks.", "tone": "religious" },
+        { "t": "You held so much love inside you for so long. Now it has a name and a face.", "tone": "poetic" },
+        { "t": "Seeing you as a parent already makes perfect sense. You were made for this.", "tone": "heartfelt" },
+        { "t": "Congrats! Please send baby photos. I promise to react to every single one.", "tone": "funny" },
+        { "t": "Welcome to the world, little one. You picked wonderful parents.", "tone": "short" },
+        { "t": "Whatever these first months bring, I'm here for the hard nights and the happy ones.", "tone": "heartfelt" }
+      ]
+    },
+    "sister": {
+      "title": "New Baby Cards for Your Sister",
+      "metaDescription": "Free new baby cards for your sister from a proud new aunt or uncle. Sweet, funny and loving messages with music. Send a link. No signup, no watermark.",
+      "intro": "Your sister just had a baby, and you just got a new title in the family. Her card can celebrate both: tell her she's amazing, welcome your niece or nephew, and promise to be the aunt or uncle who shows up with snacks and babysitting. Choose a soft design, add a message from below, and send it with a gentle tune.",
+      "messages": [
+        { "t": "Congratulations, sis! Watching you hold your baby for the first time is something I'll never forget.", "tone": "heartfelt" },
+        { "t": "I'm officially the fun relative now, and I take this job extremely seriously. Mostly the spoiling part.", "tone": "funny" },
+        { "t": "Congrats, sis! Your baby is perfect.", "tone": "short" },
+        { "t": "You're going to teach this little one everything you taught me: how to be kind, brave and a little bit stubborn.", "tone": "heartfelt" },
+        { "t": "Thanking God for my new niece or nephew and for bringing you both safely through, sis.", "tone": "religious" },
+        { "t": "Our family just got a brand new heartbeat, and it already sounds like home.", "tone": "poetic" },
+        { "t": "Congratulations! The baby clearly got their good looks from our side of the family.", "tone": "funny" },
+        { "t": "Call me anytime for a nap break, a laugh or a cry. I'm on standby for both of you.", "tone": "heartfelt" },
+        { "t": "Welcome to the family, little niece or nephew! We love you already.", "tone": "short" },
+        { "t": "Fair warning: I'll be the relative who teaches your baby every loud toy and every silly song.", "tone": "funny" },
+        { "t": "I'm so proud of you, sis. You're already an incredible mom.", "tone": "heartfelt" }
+      ]
+    },
+    "brother": {
+      "title": "New Baby Cards for Your Brother",
+      "metaDescription": "Free new baby cards for your brother: proud, funny and warm messages for a new dad. Add music and animation, then send a link. No signup, no watermark.",
+      "intro": "Your brother just became a dad, and that's a big moment to mark. His card can mix a little teasing about diapers and lost sleep with real pride in the man he's become. Welcome your new niece or nephew, send love to his partner, and offer to help. Pick a design, add a message from below, and send it as a link.",
+      "messages": [
+        { "t": "Congratulations, brother! Seeing you as a dad is one of the proudest moments of my life.", "tone": "heartfelt" },
+        { "t": "Congratulations! Your new job title is Dad, and the hours are terrible. You're going to love it.", "tone": "funny" },
+        { "t": "Congrats, bro! Welcome to fatherhood.", "tone": "short" },
+        { "t": "You were always the one looking out for everyone. This baby is so lucky to have you.", "tone": "heartfelt" },
+        { "t": "May God bless you, your partner and your little one with health, peace and joy.", "tone": "religious" },
+        { "t": "The little kid I grew up with is now holding a little kid of his own. My heart can't take it.", "tone": "poetic" },
+        { "t": "Congratulations! I can't wait to teach my niece or nephew how to annoy you properly.", "tone": "funny" },
+        { "t": "Send love to your partner from all of us. You two are going to be amazing parents.", "tone": "heartfelt" },
+        { "t": "Proud of you, Dad. Congratulations!", "tone": "short" },
+        { "t": "Welcome to the dad joke era. We've all been preparing for this.", "tone": "funny" },
+        { "t": "Whenever you need a break, a babysitter or just someone to talk to, I'm here.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "New Baby Cards for a Coworker",
+      "metaDescription": "Free new baby cards for a coworker with warm, light and professional messages. Create a group card the whole team can sign. No signup, no watermark.",
+      "intro": "When a coworker welcomes a baby, a card from the team is a kind way to share in their joy while they're on leave. Keep it warm and simple: congratulate them, welcome the baby, and let them know they're missed but shouldn't think about work. Create one card, share the group link so colleagues can sign, and send it to them at home.",
+      "messages": [
+        { "t": "Congratulations on the arrival of your baby! The whole team is so happy for you and your family.", "tone": "formal" },
+        { "t": "Welcome to the world, little one! Your parent is a wonderful colleague, and we're sure they'll be a wonderful parent too.", "tone": "heartfelt" },
+        { "t": "Congratulations from all of us!", "tone": "short" },
+        { "t": "Congratulations! Please ignore your inbox and enjoy every newborn cuddle.", "tone": "funny" },
+        { "t": "Warmest wishes to you and your growing family. Enjoy this special time together.", "tone": "formal" },
+        { "t": "We miss you around here, but nothing could be more important than what you're doing now.", "tone": "heartfelt" },
+        { "t": "Congratulations! Your newest team member already outranks all of us.", "tone": "funny" },
+        { "t": "Best wishes for health and happiness to you and your new baby.", "tone": "formal" },
+        { "t": "Welcome, baby! So happy for you.", "tone": "short" },
+        { "t": "Congratulations! We'll be expecting baby photos in the group chat. That's the only deadline that matters.", "tone": "funny" }
+      ]
+    },
+    "son": {
+      "title": "New Baby Cards for Your Son",
+      "metaDescription": "Free new baby cards for your son from a proud new grandparent. Loving, funny and faith-filled messages for a new dad. No signup, no watermark, no ads.",
+      "intro": "Your son just became a father, and you just became a grandparent. His card can carry both kinds of pride: in the man he's grown into and in the family he's starting. Share a memory of when he was a baby, welcome your grandchild, and offer your help. Choose a gentle design, pick a message below, and send it with music.",
+      "messages": [
+        { "t": "My son, a father. I've never been prouder of you than I am today.", "tone": "heartfelt" },
+        { "t": "Congratulations! Now you'll finally understand all those times I said you'll get it when you're a parent.", "tone": "funny" },
+        { "t": "Congratulations, new dad! We love you.", "tone": "short" },
+        { "t": "I remember holding you when you were this small. Watching you hold your own child is a gift I'll treasure forever.", "tone": "heartfelt" },
+        { "t": "May God bless your new family and give you wisdom, patience and joy as a father.", "tone": "religious" },
+        { "t": "The circle of our family just grew, and my heart grew right along with it.", "tone": "poetic" },
+        { "t": "Congratulations! Grandparent duty is my new favorite job. I'll bring snacks and spoil everyone.", "tone": "funny" },
+        { "t": "You and your partner are going to be wonderful parents. Lean on us whenever you need to.", "tone": "heartfelt" },
+        { "t": "Welcome, grandbaby! We love you already.", "tone": "short" },
+        { "t": "Praying God's blessing over my grandchild and strength for you both in these first months.", "tone": "religious" },
+        { "t": "Fair warning: the baby clothes we bought may outnumber the diapers.", "tone": "funny" }
+      ]
+    },
+    "daughter": {
+      "title": "New Baby Cards for Your Daughter",
+      "metaDescription": "Free new baby cards for your daughter from a proud new grandparent. Tender, funny and faith-filled messages with music. No signup, no watermark.",
+      "intro": "Your daughter has just had a baby, and you've stepped into the role of grandparent. Her card is a chance to tell her how proud you are, how strong she's been, and how much you already adore your grandchild. Offer help with meals or rest. Choose a soft design, add a message below, and send it as a link or print it for her keepsake box.",
+      "messages": [
+        { "t": "My darling daughter, seeing you with your baby fills my heart in a way I can't describe.", "tone": "heartfelt" },
+        { "t": "You were my baby, and now you have one of your own. I'm so proud of you.", "tone": "heartfelt" },
+        { "t": "Congratulations, sweetheart! Welcome, little one.", "tone": "short" },
+        { "t": "Rest, eat something warm and let me do the dishes. That's what moms are for, even grown-up moms.", "tone": "heartfelt" },
+        { "t": "May God bless you and my precious grandchild with health, peace and endless joy.", "tone": "religious" },
+        { "t": "A new little life, a new mother and a grandparent's heart that just doubled in size.", "tone": "poetic" },
+        { "t": "Congratulations! Now you know why I called you every day in college.", "tone": "funny" },
+        { "t": "Thanking God for bringing you both safely through. You are so strong, my darling.", "tone": "religious" },
+        { "t": "Welcome to the world, grandbaby! Grandma and Grandpa are ready to spoil you.", "tone": "short" },
+        { "t": "I promise to give only advice you ask for. I'll try very hard, anyway.", "tone": "funny" },
+        { "t": "You are already the kind of mother I always knew you'd be.", "tone": "heartfelt" }
+      ]
+    }
+  }
+}

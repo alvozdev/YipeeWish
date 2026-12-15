@@ -1,0 +1,243 @@
+{
+  "slug": "wedding",
+  "name": "Wedding",
+  "cardsTitle": "Free Wedding Cards",
+  "metaTitle": "Free Wedding Cards – Congratulate the Couple Online",
+  "metaDescription": "Make a free wedding card to congratulate the happy couple. Elegant designs, music and your message, then print or send a link. No signup, no watermark.",
+  "videoTitle": "Free Wedding Video Greetings",
+  "videoMetaDescription": "Send the newlyweds a free wedding video greeting with petals, music and your wishes. Download MP4 or GIF or share a link. No signup, no watermark.",
+  "writeTitle": "What to Write in a Wedding Card",
+  "writeMetaDescription": "Wedding card messages for friends, family, coworkers and your own kids: heartfelt, funny, religious and short wishes to copy into a free card online.",
+  "headlines": [
+    "Congratulations!",
+    "Just Married!",
+    "Happily Ever After",
+    "Cheers to the Newlyweds",
+    "Love Wins",
+    "Here's to Forever",
+    "Best Wishes, You Two",
+    "Mr. & Mrs.",
+    "Two Hearts, One Home",
+    "Hooray for Love!"
+  ],
+  "sublines": [
+    "Wishing you a lifetime of love and laughter",
+    "So happy for you both on your wedding day",
+    "May today be the start of your best adventure",
+    "Here's to love, patience and lazy Sunday mornings",
+    "Congratulations on finding your person",
+    "With love and best wishes for your new chapter",
+    "May your home always be full of joy",
+    "Sorry we can't be there — celebrating you from afar",
+    "Two families, one big celebration",
+    "Cheers to a long and happy marriage"
+  ],
+  "intro": [
+    "A wedding card usually sits next to a gift on a crowded table, so the words are what make it memorable. The best messages wish the couple well, say something about them as a pair, and stay short enough to read in the middle of a celebration. Below you'll find wishes for every relationship, from a coworker's polite congratulations to a parent's tearful note for their son or daughter, plus funny lines for friends who will appreciate a joke.",
+    "YippeeWish is completely free, with no signup, no watermark and no ads. Pick an elegant template with petals, rings or doves, write your message, and print it as a PDF to tuck into a gift. Can't attend the wedding? Turn your card into a short MP4 or GIF with music and send the couple a link on the day. Coworkers or a group of friends can sign one shared card through a group link, so the couple gets every message in one place."
+  ],
+  "howTo": [
+    "Pick a wedding template — elegant ivory, gold, sage or blush — with rings, doves or flowers.",
+    "Add the couple's names and edit the message. Use one of the wedding wishes below or write your own.",
+    "Turn on the falling petals animation and a gentle music track if you're sending it digitally.",
+    "Collecting wishes from a group? Share the group card link so everyone can sign.",
+    "Download a PDF to print and tuck into your gift, or send the link or MP4 on the wedding day."
+  ],
+  "tips": [
+    "Address both partners by name. A wedding card is for the couple, even if you know one of them much better.",
+    "Wish them something specific for their future: travel, a cozy home, patience on busy days.",
+    "Keep jokes kind. Light teasing about who'll do the dishes is fine; jokes about divorce or past relationships are not.",
+    "If you know their story, mention it: how they met, the moment you knew they were right for each other.",
+    "Can't make it to the wedding? Say so warmly and tell them you're celebrating from afar.",
+    "For a parent's card, it's fine to be emotional. Welcome the new partner into the family by name."
+  ],
+  "faq": [
+    {
+      "q": "Can I really make a wedding card for free?",
+      "a": "Yes. Every wedding template, animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it to the couple as a link."
+    },
+    {
+      "q": "What do you write in a wedding card?",
+      "a": "Congratulate the couple, wish them a happy life together, and add one personal touch: a memory, a compliment about them as a pair, or a hope for their future. Two to four sentences is ideal. Sign off with something warm like 'With love' or 'Best wishes always'."
+    },
+    {
+      "q": "What should I write if I can't attend the wedding?",
+      "a": "Say you're sorry to miss it, that you're thinking of them on the day, and that you can't wait to celebrate together soon. A video greeting with music is a nice way to be part of the day from far away — send the link so they can watch it later."
+    },
+    {
+      "q": "Can coworkers or friends sign one wedding card together?",
+      "a": "Yes. Create the card and share its group link. Everyone adds their own message and name — no accounts needed — and you send the finished card to the couple as one link or print it."
+    },
+    {
+      "q": "Is a digital wedding card appropriate?",
+      "a": "For many couples, yes, especially if you're a guest far away, sending wishes from the office, or adding a personal note alongside a gift from a registry. If you prefer paper, download the card as a high-quality PDF and print it at home."
+    }
+  ],
+  "messages": [
+    { "t": "Congratulations on your wedding! May your life together be full of laughter, patience and long talks that run past midnight.", "tone": "heartfelt" },
+    { "t": "Wishing you both a lifetime of love and happiness. Congratulations on your marriage.", "tone": "formal" },
+    { "t": "Marriage is mostly asking each other what you want for dinner for the rest of your lives. Enjoy every round.", "tone": "funny" },
+    { "t": "Congratulations, newlyweds!", "tone": "short" },
+    { "t": "May God bless your marriage and fill your home with grace, faith and lasting love.", "tone": "religious" },
+    { "t": "Two paths have become one road. May it be wide enough for your dreams and gentle enough for your hard days.", "tone": "poetic" },
+    { "t": "Seeing you two together makes it easy to believe in forever. Congratulations on your wedding.", "tone": "heartfelt" },
+    { "t": "Congratulations on finding the one person you'll happily let steal your fries for the rest of your life.", "tone": "funny" },
+    { "t": "Please accept our warmest congratulations on your wedding day and our best wishes for your future together.", "tone": "formal" },
+    { "t": "Here's to love, laughter and happily ever after.", "tone": "short" },
+    { "t": "May you always be each other's soft place to land and loudest cheerleader.", "tone": "heartfelt" },
+    { "t": "A cord of three strands is not quickly broken. May God be at the center of your marriage always.", "tone": "religious" },
+    { "t": "Today you said yes to a lifetime of ordinary mornings together. May every one of them feel like a quiet gift.", "tone": "poetic" },
+    { "t": "The secret to a happy marriage is two little words: you're right. Use them generously.", "tone": "funny" },
+    { "t": "Wishing you a marriage built on friendship, honesty and a shared love of really good food.", "tone": "heartfelt" },
+    { "t": "Cheers to the happy couple!", "tone": "short" },
+    { "t": "Congratulations on your marriage. May the years ahead bring you health, prosperity and deep contentment.", "tone": "formal" },
+    { "t": "May your love be like a well-tended garden: patient, growing and always making room for something new.", "tone": "poetic" },
+    { "t": "Congratulations on officially having someone to blame for every lost remote, forever.", "tone": "funny" },
+    { "t": "May the Lord bless you and keep you, and may your love reflect His faithfulness every day you share.", "tone": "religious" },
+    { "t": "You found someone who makes you more yourself. That's the best kind of love. Congratulations.", "tone": "heartfelt" },
+    { "t": "So happy for you both!", "tone": "short" },
+    { "t": "Welcome to married life, where 'we should get a dog' becomes a weekly conversation.", "tone": "funny" },
+    { "t": "Today the world got a little warmer, because two good people promised to love each other.", "tone": "poetic" },
+    { "t": "Thank you for letting us share your special day. It was a joy to see so much love in one room.", "tone": "heartfelt" },
+    { "t": "Best wishes on your wedding day. May your marriage be blessed with understanding, respect and lasting joy.", "tone": "formal" },
+    { "t": "May your arguments be short, your snacks be shared and your Wi-Fi always strong. Congratulations!", "tone": "funny" },
+    { "t": "Love wins today. Congratulations!", "tone": "short" },
+    { "t": "Praying God's blessing over your new home and every year you spend in it together.", "tone": "religious" },
+    { "t": "Marriage isn't about being perfect. It's about being a good team, and you two are an excellent team.", "tone": "heartfelt" },
+    { "t": "May your home be full of light, your table full of friends and your hearts full of each other.", "tone": "poetic" },
+    { "t": "Congratulations! Now you can finally stop planning and start eating the leftover cake.", "tone": "funny" },
+    { "t": "Wishing you a lifetime of adventures, inside jokes and slow breakfasts together.", "tone": "heartfelt" },
+    { "t": "Here's to the newlyweds!", "tone": "short" },
+    { "t": "With love and warm congratulations to you both as you begin this new chapter.", "tone": "formal" },
+    { "t": "May you never stop dating each other, even when life gets busy.", "tone": "heartfelt" },
+    { "t": "Congratulations! You now have a lifetime partner for assembling furniture. Good luck to you both.", "tone": "funny" },
+    { "t": "Love brought you here. Kindness will carry you the rest of the way.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Wedding Cards for a Friend",
+      "metaDescription": "Free wedding cards for a friend with heartfelt, funny and elegant messages. Add petals and music, then print or send a link. No signup, no watermark.",
+      "intro": "When a friend gets married, your card can be both sentimental and a little playful. Mention how happy you are to see them with their partner, recall the night they first talked about them, or wish them a lifetime of fun. Choose an elegant or cheerful design, add a message below, and print it for the gift table or send it as a link.",
+      "messages": [
+        { "t": "I've watched you find your person, and I couldn't be happier for you both. Congratulations, my friend.", "tone": "heartfelt" },
+        { "t": "Congratulations! I knew this was serious the day you started saying 'we' instead of 'I'.", "tone": "funny" },
+        { "t": "So happy for you two! Congratulations.", "tone": "short" },
+        { "t": "You deserve a love that's easy, kind and full of laughter, and it looks like you found it.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage and fill your new life with joy, my friend.", "tone": "religious" },
+        { "t": "Today your story becomes their story too. What a beautiful thing to witness.", "tone": "poetic" },
+        { "t": "Congratulations! Please still come out with us. Bring your spouse. We like them too.", "tone": "funny" },
+        { "t": "Thank you for letting me stand close enough to see how happy you are today. It's a day I won't forget.", "tone": "heartfelt" },
+        { "t": "Cheers to my friend and the love of their life!", "tone": "short" },
+        { "t": "I always said you'd find someone who gets your sense of humor. Congratulations to the brave soul who does.", "tone": "funny" },
+        { "t": "Wishing you a marriage that's every bit as warm and generous as you've been as a friend.", "tone": "heartfelt" }
+      ]
+    },
+    "best-friend": {
+      "title": "Wedding Cards for Your Best Friend",
+      "metaDescription": "Free wedding cards for your best friend: emotional, funny and personal messages with music and petals. Send a link or print. No signup, no watermark.",
+      "intro": "Your best friend's wedding card is a place for the things you may not manage to say in a toast: how far you've come together, what you love about their partner, and the promise that you'll still be there. Mix one inside joke with one teary line. Pick an elegant design, add a message from below, and send it with music or print it.",
+      "messages": [
+        { "t": "I've loved you for years, and today I get to watch someone else promise to love you forever. Congratulations, bestie.", "tone": "heartfelt" },
+        { "t": "Congratulations! I'm not losing a best friend, I'm gaining someone to blame when you're late.", "tone": "funny" },
+        { "t": "My best friend is married! So happy for you.", "tone": "short" },
+        { "t": "From late-night talks about the future to this very day, I'm so proud to stand beside you.", "tone": "heartfelt" },
+        { "t": "You found the person who gets you almost as well as I do. That's high praise. Congratulations!", "tone": "funny" },
+        { "t": "Today you start a new chapter, and I'm honored to have been part of all the ones before it.", "tone": "poetic" },
+        { "t": "Thanking God for your happiness today. May your marriage be full of grace and joy, my dearest friend.", "tone": "religious" },
+        { "t": "I'll always be your person for the hard days, the big news and the random midnight snacks. Nothing changes that.", "tone": "heartfelt" },
+        { "t": "Best friends then, best friends now, best friends at your fiftieth anniversary. Congratulations!", "tone": "short" },
+        { "t": "Congratulations! Your new spouse should know I come as part of the package. No returns.", "tone": "funny" },
+        { "t": "Seeing you this happy is one of the best moments of my life too.", "tone": "heartfelt" }
+      ]
+    },
+    "sister": {
+      "title": "Wedding Cards for Your Sister",
+      "metaDescription": "Free wedding cards for your sister with emotional, funny and loving messages. Add petals and music, then print or send a link. No signup, no watermark.",
+      "intro": "Your sister's wedding can bring up a lifetime of memories, from childhood games to late-night secrets. Her card is the place to tell her how proud you are and to welcome her new partner into the family. Choose a romantic design, add a message from below, and print it to hand her on the morning of the wedding or send it with music.",
+      "messages": [
+        { "t": "Watching you get married today is one of the proudest moments of my life. Congratulations, sis.", "tone": "heartfelt" },
+        { "t": "Congratulations! I'm thrilled for you, and also thrilled someone else will now hear all your opinions first.", "tone": "funny" },
+        { "t": "Congratulations, sis. Love you both.", "tone": "short" },
+        { "t": "We used to plan our pretend weddings in the backyard. The real one is even more beautiful.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage, my dear sister, with peace, laughter and a love that only deepens.", "tone": "religious" },
+        { "t": "You've always been my first friend. Today I'm so happy you found your forever one too.", "tone": "poetic" },
+        { "t": "Welcome to the family, new sibling-in-law! You're getting a wonderful person and an exhausting group chat.", "tone": "funny" },
+        { "t": "Thank you for every secret kept and every fight forgiven. Now go build the happiest home.", "tone": "heartfelt" },
+        { "t": "My sister, the bride! So proud of you.", "tone": "short" },
+        { "t": "Congratulations! Please keep the wedding photos where I look good. You owe me for that time in high school.", "tone": "funny" },
+        { "t": "However your life changes, you'll always have a sister cheering the loudest.", "tone": "heartfelt" }
+      ]
+    },
+    "brother": {
+      "title": "Wedding Cards for Your Brother",
+      "metaDescription": "Free wedding cards for your brother: proud, funny and heartfelt messages with music and animation. Send a link or print it. No signup, no watermark.",
+      "intro": "A wedding card for your brother is a chance to drop the usual teasing for a moment and say you're proud of him. Of course, one good joke is allowed. Welcome his partner into the family by name, recall a childhood memory, and wish them a happy life. Pick a classic design, add a message below, and print it or send it as a link.",
+      "messages": [
+        { "t": "Congratulations, brother. Seeing you this happy makes me prouder than I can put into words.", "tone": "heartfelt" },
+        { "t": "Congratulations! Your new spouse is officially the most patient person in the family. We're grateful.", "tone": "funny" },
+        { "t": "Congratulations, bro! So happy for you both.", "tone": "short" },
+        { "t": "You were the kid who couldn't sit still, and now you're a husband. Some days I still can't believe it.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage, brother, with patience, faith and joy that lasts a lifetime.", "tone": "religious" },
+        { "t": "Today you add a new name to your heart and a new member to our family. Welcome to both.", "tone": "poetic" },
+        { "t": "Congratulations! Please remember everything you learned from me about being a good partner. Actually, forget most of it.", "tone": "funny" },
+        { "t": "I hope your marriage is full of the same loyalty you've always shown me.", "tone": "heartfelt" },
+        { "t": "Big day, big love. Congratulations, brother!", "tone": "short" },
+        { "t": "Welcome to the family! Fair warning: he still can't keep a secret about surprise parties.", "tone": "funny" },
+        { "t": "However far life takes us, I'll always be in your corner, and now I'm in your new family's corner too.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Wedding Cards for a Coworker",
+      "metaDescription": "Free wedding cards for a coworker with warm, professional and light messages. Share one group card the whole office can sign. No signup, no watermark.",
+      "intro": "A coworker's wedding card should be warm, sincere and appropriate for the office. Congratulate them and their partner, wish them a wonderful day and a relaxing honeymoon, and keep jokes gentle. The easiest option is a group card: create it once, share the link so the whole team can sign, then send it or print it with the office gift.",
+      "messages": [
+        { "t": "Congratulations on your wedding! Wishing you and your partner a lifetime of happiness together.", "tone": "formal" },
+        { "t": "Warmest congratulations from all of us. We hope your big day is everything you dreamed of.", "tone": "formal" },
+        { "t": "Congratulations! Enjoy the honeymoon. We'll try to keep the office running without you. No promises.", "tone": "funny" },
+        { "t": "Congratulations on your marriage!", "tone": "short" },
+        { "t": "It's been lovely hearing about the wedding plans. We're so happy for you both.", "tone": "heartfelt" },
+        { "t": "Wishing you a wonderful wedding day and many happy years together. Congratulations from the team.", "tone": "formal" },
+        { "t": "Congratulations! Now that the planning is over, you can finally answer emails at a normal pace again.", "tone": "funny" },
+        { "t": "May your marriage bring you as much joy as you bring to the people you work with.", "tone": "heartfelt" },
+        { "t": "Best wishes to the happy couple!", "tone": "short" },
+        { "t": "Congratulations and best wishes for a beautiful life together. Enjoy every moment of the celebration.", "tone": "formal" }
+      ]
+    },
+    "son": {
+      "title": "Wedding Cards for Your Son",
+      "metaDescription": "Free wedding cards for your son with proud, loving and faith-filled messages from Mom or Dad. Print or send with music. No signup, no watermark.",
+      "intro": "Watching your son get married is a moment parents never forget, and your card can become something he keeps for life. Tell him you're proud of the man he's become, welcome his partner warmly by name, and share a hope for their future. Pick an elegant design, choose a message below, and print it to give him before the ceremony.",
+      "messages": [
+        { "t": "My son, seeing you today, I'm so proud of the man you've become. Congratulations to you both.", "tone": "heartfelt" },
+        { "t": "Today you start your own family, but you will always be my boy. All our love on your wedding day.", "tone": "heartfelt" },
+        { "t": "Congratulations, son. We love you both.", "tone": "short" },
+        { "t": "We prayed for you long before you were born, and we've prayed for the person you'd marry. Today God answered. Congratulations.", "tone": "religious" },
+        { "t": "Welcome to the family! We're thrilled you've joined us. Please keep teaching him how to fold laundry.", "tone": "funny" },
+        { "t": "Love each other generously, forgive quickly and never stop laughing together.", "tone": "heartfelt" },
+        { "t": "The little boy who held my hand is now holding someone else's. My heart is full.", "tone": "poetic" },
+        { "t": "Congratulations! We gave you our best advice for years. Now you finally have someone who'll actually listen to you.", "tone": "funny" },
+        { "t": "We couldn't have chosen a better partner for you. You chose beautifully. Congratulations.", "tone": "heartfelt" },
+        { "t": "May the Lord bless your home and your marriage all the days of your life, my son.", "tone": "religious" },
+        { "t": "So proud of you today and always.", "tone": "short" }
+      ]
+    },
+    "daughter": {
+      "title": "Wedding Cards for Your Daughter",
+      "metaDescription": "Free wedding cards for your daughter with emotional, proud and loving messages from Mom or Dad. Print or send a link. No signup, no watermark, no ads.",
+      "intro": "Your daughter's wedding card is a message she may read again on anniversaries for years to come. Tell her how proud you are, share a small memory from her childhood, and welcome her partner into the family with open arms. Choose a soft, elegant design, add a message from below, and print it so she can tuck it away with her wedding keepsakes.",
+      "messages": [
+        { "t": "My darling daughter, seeing you so happy today is a gift I'll carry for the rest of my life.", "tone": "heartfelt" },
+        { "t": "You will always be my little girl, even in that beautiful dress. Congratulations, sweetheart.", "tone": "heartfelt" },
+        { "t": "Congratulations, darling. Our hearts are full.", "tone": "short" },
+        { "t": "We asked God to bring you someone who loves you the way you deserve. Today we see He was listening.", "tone": "religious" },
+        { "t": "Welcome to the family! You've married someone wonderful. Also stubborn. Good luck, and we love you.", "tone": "funny" },
+        { "t": "Be patient with each other, choose kindness, and never go to bed without saying I love you.", "tone": "heartfelt" },
+        { "t": "Once I tied your shoes and braided your hair. Today I watch you walk toward your future. My heart is overflowing.", "tone": "poetic" },
+        { "t": "Congratulations! We're not losing a daughter. We're gaining someone to help with the holiday dishes.", "tone": "funny" },
+        { "t": "Your partner is lucky to have you, and we're lucky to welcome them into our family.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage with love, faith and a home full of joy, my precious daughter.", "tone": "religious" },
+        { "t": "So proud of the woman you've become.", "tone": "short" }
+      ]
+    }
+  }
+}

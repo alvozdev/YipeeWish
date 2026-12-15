@@ -1,0 +1,243 @@
+{
+  "slug": "thank-you",
+  "name": "Thank You",
+  "cardsTitle": "Free Thank You Cards",
+  "metaTitle": "Free Thank You Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free thank you card for a teacher, coworker, friend or family. Add your message, flowers and music, then send a link. No signup, no watermark.",
+  "videoTitle": "Free Thank You Video Greetings",
+  "videoMetaDescription": "Say thanks with a free video greeting: gentle animation, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Thank You Card",
+  "writeMetaDescription": "Thank you card messages for teachers, coworkers, bosses, friends and parents: warm, funny and formal wording ideas you can copy into a free card online.",
+  "headlines": [
+    "Thank You!",
+    "Thanks a Million",
+    "So Grateful",
+    "You're the Best",
+    "With Heartfelt Thanks",
+    "Thank You So Much",
+    "You Made My Day",
+    "Many Thanks!",
+    "Grateful for You",
+    "Couldn't Have Done It"
+  ],
+  "sublines": [
+    "Your kindness meant more than you know",
+    "Thank you for being so thoughtful",
+    "I'm lucky to have you in my life",
+    "Thank you for everything you do",
+    "Your help made all the difference",
+    "With love and gratitude",
+    "Thank you for showing up when it mattered",
+    "A small card for a big thank you",
+    "Grateful today and every day",
+    "You made it feel easy. Thank you."
+  ],
+  "intro": [
+    "A thank you card is one of the simplest kind things you can send, and one of the most remembered. The best ones are specific: instead of 'thanks for everything', say what they did and how it helped. Thank a teacher for the patience that turned a hard subject around, a coworker for covering your shift, a friend for showing up with soup. Below you'll find thank you messages for teachers, coworkers, bosses, teams, friends and parents, in warm, funny and formal tones.",
+    "On YippeeWish, thank you cards are completely free, with no signup, no watermark and no ads. Pick a template with flowers, a sunflower or folded hands, add your words, and turn on a gentle sparkle animation and music. Send it as a link the same day, or download a PNG or PDF to print and hand over in person. Saying thanks on behalf of a group, like a class thanking a teacher? Share a group card link so everyone can sign."
+  ],
+  "howTo": [
+    "Choose a thank you template with a bouquet, sunflower, heart or folded hands, in sage, blush, citrus or ocean tones.",
+    "Write your message, or copy one from below and add the specific thing you're thankful for.",
+    "Add stickers and a gentle sparkle animation, plus a soft music track if you're sending it digitally.",
+    "Share the group link if a class, team or family wants to sign the same thank you card.",
+    "Send the link, or download PNG or PDF to print, or MP4 or GIF to share."
+  ],
+  "tips": [
+    "Be specific. Name the gift, favor or moment, and say how it helped you.",
+    "Send it soon. A prompt thank you shows the gesture stayed on your mind.",
+    "Mention how you're using the gift or what changed because of their help.",
+    "Match the tone to the person: formal for a client or interviewer, warm or playful for friends and family.",
+    "Keep it short. Three or four honest sentences beat a long, generic paragraph.",
+    "End with a look forward: 'Can't wait to see you soon' or 'Let me return the favor.'"
+  ],
+  "faq": [
+    {
+      "q": "Are thank you cards on YippeeWish really free?",
+      "a": "Yes. All thank you templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF, or send your card as a link."
+    },
+    {
+      "q": "What do you write in a thank you card?",
+      "a": "Thank the person by name, mention exactly what you're grateful for, explain how it helped or how you'll use it, and close with a warm line about seeing them again. For example: 'Thank you for the cookbook! I made the lemon pasta last night and it's already a favorite.'"
+    },
+    {
+      "q": "What do you write in a thank you card for a teacher?",
+      "a": "Mention something specific they did, like making a subject click, encouraging you through a tough time or making the classroom feel welcoming. Parents can write on behalf of a young child, and a whole class can sign one card using a group link."
+    },
+    {
+      "q": "Can several people sign one thank you card?",
+      "a": "Yes. Create the card, then share its group link. Each person adds a message and name without creating an account. It's ideal for a class thanking a teacher or a team thanking a manager."
+    },
+    {
+      "q": "Is a digital thank you card okay instead of a paper one?",
+      "a": "For most situations, yes, especially when speed matters or you're far away. If you'd like a paper card, download the PDF and print it at home, then hand it over or mail it."
+    }
+  ],
+  "messages": [
+    { "t": "Thank you so much. Your kindness came at exactly the right moment, and I won't forget it.", "tone": "heartfelt" },
+    { "t": "Thank you! I'd hug you, but this card will have to do. For now.", "tone": "funny" },
+    { "t": "Thank you, truly.", "tone": "short" },
+    { "t": "Please accept my sincere thanks for your generosity and support.", "tone": "formal" },
+    { "t": "Thank you for being a blessing in my life. May God repay your kindness many times over.", "tone": "religious" },
+    { "t": "Some kindnesses are small to give and enormous to receive. Yours was one of those.", "tone": "poetic" },
+    { "t": "You didn't have to help, but you did, and it made all the difference.", "tone": "heartfelt" },
+    { "t": "Thank you! I owe you one. Possibly several. Let's not keep exact count.", "tone": "funny" },
+    { "t": "Thanks a million!", "tone": "short" },
+    { "t": "I'm so grateful for your thoughtfulness. It meant more than you know.", "tone": "heartfelt" },
+    { "t": "Thank you for your time and assistance. It is greatly appreciated.", "tone": "formal" },
+    { "t": "Thank you for the lovely gift! I've already used it, so no take-backs.", "tone": "funny" },
+    { "t": "Gratitude is a quiet word, but today it fills my whole heart.", "tone": "poetic" },
+    { "t": "I thank God for putting you in my path. Your help was an answer to prayer.", "tone": "religious" },
+    { "t": "Thank you for showing up when I needed someone most.", "tone": "heartfelt" },
+    { "t": "You're the best. Thank you!", "tone": "short" },
+    { "t": "On a scale of one to amazing, you just broke the scale. Thank you!", "tone": "funny" },
+    { "t": "With heartfelt appreciation for your thoughtful gift and kind words.", "tone": "formal" },
+    { "t": "Your generosity made a hard week feel so much lighter. Thank you.", "tone": "heartfelt" },
+    { "t": "Like sunlight through a window, your kindness brightened everything it touched.", "tone": "poetic" },
+    { "t": "Your favor has been officially logged in my file of people who are awesome. Thank you!", "tone": "funny" },
+    { "t": "May the Lord bless you for your generous heart, just as you have blessed me.", "tone": "religious" },
+    { "t": "So grateful for you.", "tone": "short" },
+    { "t": "Thank you for the gift, and even more for thinking of me.", "tone": "heartfelt" },
+    { "t": "Thank you for your hospitality. We truly enjoyed our time with you.", "tone": "formal" },
+    { "t": "Thank you for helping me move. I'd promise the next couch will be lighter, but I don't lie in thank you cards.", "tone": "funny" },
+    { "t": "Thank you for the small things that turned out to be the big things.", "tone": "poetic" },
+    { "t": "I'm lucky to have people like you in my life. Thank you for everything.", "tone": "heartfelt" },
+    { "t": "Grateful to God, and grateful to you. Thank you for your love and support.", "tone": "religious" },
+    { "t": "Thank you for everything!", "tone": "short" },
+    { "t": "I'd write a longer note, but I'm too busy enjoying what you did for me. Thank you!", "tone": "funny" },
+    { "t": "Thank you for celebrating with us. Having you there made the day complete.", "tone": "heartfelt" },
+    { "t": "We are deeply grateful for your support and wish to express our sincere thanks.", "tone": "formal" },
+    { "t": "Your kindness is the kind that lingers, long after the moment has passed.", "tone": "poetic" },
+    { "t": "Thank you for listening without judging and helping without being asked.", "tone": "heartfelt" },
+    { "t": "Many thanks!", "tone": "short" },
+    { "t": "Thank you! You've officially set the bar too high for everyone else I know.", "tone": "funny" }
+  ],
+  "recipients": {
+    "teacher": {
+      "title": "Thank You Cards for a Teacher",
+      "metaDescription": "Free thank you cards for a teacher from students, parents or a whole class. Heartfelt and fun messages, group signing by link. No signup, no watermark.",
+      "intro": "Teachers do so much that goes unseen: the extra explanations, the encouraging notes, the patience on hard days. A thank you card at the end of the year or after a big moment lets them know it mattered. Students can name a favorite lesson, and parents can thank them for their child's growth. Create one card and share the group link so the whole class can sign.",
+      "messages": [
+        { "t": "Thank you for making me feel like I could learn anything. You changed how I see myself.", "tone": "heartfelt" },
+        { "t": "Thank you for your patience. I know I asked a lot of questions. Some of them were even about the lesson.", "tone": "funny" },
+        { "t": "Thank you for a wonderful year!", "tone": "short" },
+        { "t": "Thank you for the care, creativity and hard work you brought to our classroom every single day.", "tone": "formal" },
+        { "t": "From our family: thank you for helping our child grow in confidence, kindness and curiosity this year.", "tone": "heartfelt" },
+        { "t": "Thank you for believing in me before I believed in myself.", "tone": "heartfelt" },
+        { "t": "Thanking God for teachers like you, who see the best in every child.", "tone": "religious" },
+        { "t": "You lit a spark in our class that will keep glowing for years.", "tone": "poetic" },
+        { "t": "Thank you! You made even math feel fun, which we all thought was impossible.", "tone": "funny" },
+        { "t": "Best teacher ever. Thank you!", "tone": "short" },
+        { "t": "Thank you for noticing when I needed help, even when I didn't say anything.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Thank You Cards for a Coworker",
+      "metaDescription": "Free thank you cards for a coworker with friendly, professional and funny messages. Thank them for help, a cover or a great project. No signup needed.",
+      "intro": "A thank you card for a coworker builds the kind of goodwill that makes work better for everyone. Thank them for the specific thing they did, whether it was covering a shift, untangling a spreadsheet or helping you meet a deadline, and say what it meant. Keep it friendly and professional. Pick a design, add a message below, and send it as a link.",
+      "messages": [
+        { "t": "Thank you for jumping in to help on the project. I couldn't have hit that deadline without you.", "tone": "heartfelt" },
+        { "t": "Thank you for covering for me. I owe you coffee for at least a month.", "tone": "funny" },
+        { "t": "Thanks so much for your help!", "tone": "short" },
+        { "t": "Thank you for your support and expertise. It made a real difference to the outcome.", "tone": "formal" },
+        { "t": "You make this job so much easier, and a lot more fun. Thank you for being a great teammate.", "tone": "heartfelt" },
+        { "t": "Thank you! You untangled that spreadsheet like a true wizard.", "tone": "funny" },
+        { "t": "I really appreciate your patience while I was getting up to speed. Thank you for showing me the ropes.", "tone": "heartfelt" },
+        { "t": "Your help this week was invaluable. Thank you for going above and beyond.", "tone": "formal" },
+        { "t": "Thank you for being the person everyone can count on.", "tone": "short" },
+        { "t": "Thank you! If you ever need a favor, a pen or the good stapler, I'm your person.", "tone": "funny" },
+        { "t": "Teamwork like yours turns a tough week into a good one. Thank you.", "tone": "poetic" }
+      ]
+    },
+    "boss": {
+      "title": "Thank You Cards for Your Boss",
+      "metaDescription": "Free thank you cards for your boss with respectful, sincere and lightly funny messages. Thank them for support or mentoring. No signup, no watermark.",
+      "intro": "Thanking a boss can feel tricky, but a sincere, specific card never comes across as flattery. Thank them for something concrete, like their mentoring, flexibility during a family emergency, or the opportunity to lead a project, and say what you learned. Keep it professional and brief. Pick a clean design, add a message below, and send it as a link.",
+      "messages": [
+        { "t": "Thank you for your guidance and support. I've learned so much working with you.", "tone": "formal" },
+        { "t": "Thank you for trusting me with this opportunity. It's meant more to my growth than I can say.", "tone": "heartfelt" },
+        { "t": "Thank you for being a great boss!", "tone": "short" },
+        { "t": "Thank you for your flexibility and understanding during a difficult time. It made all the difference.", "tone": "heartfelt" },
+        { "t": "Thank you for your leadership and for creating a team where people feel valued.", "tone": "formal" },
+        { "t": "Thank you! You're the reason I don't dread Monday mornings. Well, not as much.", "tone": "funny" },
+        { "t": "Thank you for mentoring me. Your advice will stay with me throughout my career.", "tone": "formal" },
+        { "t": "A good leader makes people believe in what they can do. Thank you for doing that for me.", "tone": "poetic" },
+        { "t": "Thank you for always having our backs.", "tone": "short" },
+        { "t": "Thank you for the time off. I came back rested, recharged and only slightly sunburned.", "tone": "funny" },
+        { "t": "I'm grateful to work for someone who listens. Thank you.", "tone": "heartfelt" }
+      ]
+    },
+    "team": {
+      "title": "Thank You Cards for Your Team",
+      "metaDescription": "Free thank you cards for your team: appreciation messages for a launch, busy season or great year. Share by link or on screen. No signup, no watermark.",
+      "intro": "A thank you card for your team recognizes the shared effort behind a launch, a busy season or a strong year. Name what the team achieved, credit the people who made it happen, and show genuine appreciation. Managers can send it from themselves, or colleagues can thank another team that helped them. Add confetti and music, then share the link or show it at a meeting.",
+      "messages": [
+        { "t": "Thank you, team, for your hard work, your ideas and the way you support each other. This year was a success because of you.", "tone": "formal" },
+        { "t": "Thank you for every late night and every early start. I see all of it, and I'm grateful.", "tone": "heartfelt" },
+        { "t": "Thank you, team!", "tone": "short" },
+        { "t": "Thank you! You turned an impossible deadline into a slightly less impossible one. Heroes.", "tone": "funny" },
+        { "t": "Your dedication during this busy season didn't go unnoticed. Thank you for everything.", "tone": "formal" },
+        { "t": "Working with all of you is the best part of my job. Thank you for being such a great team.", "tone": "heartfelt" },
+        { "t": "Thank you to the team that helped us cross the finish line. We couldn't have done it without you.", "tone": "formal" },
+        { "t": "Many hands, one goal and a lot of heart. Thank you.", "tone": "poetic" },
+        { "t": "Thank you! Lunch is on me. Please don't all order the most expensive thing.", "tone": "funny" },
+        { "t": "Grateful for every one of you.", "tone": "short" },
+        { "t": "Thank you for making this a place where people want to do their best work.", "tone": "heartfelt" }
+      ]
+    },
+    "friend": {
+      "title": "Thank You Cards for a Friend",
+      "metaDescription": "Free thank you cards for a friend with warm, funny and heartfelt messages. Thank them for a gift, a favor or being there. No signup, no watermark, no ads.",
+      "intro": "Friends often help without being asked, which is exactly why a thank you card means so much. Whether they hosted dinner, sent a gift, helped you move or sat with you through a hard week, name what they did and how it felt. Add a joke if that's your friendship's language. Pick a bright design, add a message below, and send it as a link.",
+      "messages": [
+        { "t": "Thank you for being there when I needed it most. I'm so lucky to call you my friend.", "tone": "heartfelt" },
+        { "t": "Thank you! I'm officially in your debt. Please don't collect anytime soon.", "tone": "funny" },
+        { "t": "Thanks, friend. You're a gem!", "tone": "short" },
+        { "t": "Thank you for the lovely dinner. Your table always feels like home.", "tone": "heartfelt" },
+        { "t": "Thank you for helping me move. Our friendship survived the stairs, which means it can survive anything.", "tone": "funny" },
+        { "t": "Thanking God for a friend like you. Your kindness is a gift I don't take for granted.", "tone": "religious" },
+        { "t": "Friends like you are the sunny days in a long year.", "tone": "poetic" },
+        { "t": "Thank you for the thoughtful gift. It's so perfectly me, which proves how well you know me.", "tone": "heartfelt" },
+        { "t": "Thank you for listening to me talk about the same problem for the twelfth time. You deserve a medal.", "tone": "funny" },
+        { "t": "Thank you for everything, friend.", "tone": "short" },
+        { "t": "Whenever you need anything, it's my turn. Thank you for always being there.", "tone": "heartfelt" }
+      ]
+    },
+    "mom": {
+      "title": "Thank You Cards for Mom",
+      "metaDescription": "Free thank you cards for Mom with loving, funny and heartfelt messages. Thank her for big help or everyday love. No signup, no watermark, no ads.",
+      "intro": "Moms rarely expect thanks, which makes a thank you card from you even more special. Thank her for something recent, like babysitting, a care package or advice that turned out right, or for the bigger, lifelong things you're only now fully appreciating. Choose a soft floral design, add a message below, and send it as a link or print it for her to keep.",
+      "messages": [
+        { "t": "Thank you, Mom, for everything you've done, and for everything you still do without being asked.", "tone": "heartfelt" },
+        { "t": "Thank you for the care package, Mom! I'm a grown adult who still gets excited about homemade cookies.", "tone": "funny" },
+        { "t": "Thanks, Mom. Love you!", "tone": "short" },
+        { "t": "Thank you for babysitting. The kids came home happy, full and slightly spoiled, exactly as planned.", "tone": "funny" },
+        { "t": "The older I get, the more I understand how much you gave us. Thank you for all of it.", "tone": "heartfelt" },
+        { "t": "Thank you, Mom. I thank God for you every day and for the love you've shown our family.", "tone": "religious" },
+        { "t": "Every good thing in me has a little of you in it. Thank you.", "tone": "poetic" },
+        { "t": "Thank you for the advice. You were right. Please don't frame this card.", "tone": "funny" },
+        { "t": "Thank you for always picking up the phone, no matter what time I call.", "tone": "heartfelt" },
+        { "t": "Thank you for being my biggest supporter.", "tone": "short" },
+        { "t": "Thank you for loving me through every phase, including the ones we don't talk about.", "tone": "heartfelt" }
+      ]
+    },
+    "dad": {
+      "title": "Thank You Cards for Dad",
+      "metaDescription": "Free thank you cards for Dad with warm, funny and heartfelt messages. Thank him for help, advice or a lifetime of support. No signup, no watermark.",
+      "intro": "Dads tend to help quietly: a fixed car, a loan without questions, a ride at midnight, advice that only made sense years later. A thank you card lets you say the words he might never ask to hear. Mention the specific thing he did, add one of his favorite jokes back at him, and send it as a link or print it for his desk.",
+      "messages": [
+        { "t": "Thank you, Dad, for always being the person I can call when something goes wrong.", "tone": "heartfelt" },
+        { "t": "Thank you for fixing my car, Dad. And for only giving me a medium-sized lecture about it.", "tone": "funny" },
+        { "t": "Thanks, Dad. Couldn't have done it without you.", "tone": "short" },
+        { "t": "Thank you for the advice you gave me years ago. I finally understand it, and you were right.", "tone": "heartfelt" },
+        { "t": "Thank you, Dad. May God bless you for the steady love you've always given us.", "tone": "religious" },
+        { "t": "You built the ground I stand on. Thank you.", "tone": "poetic" },
+        { "t": "Thank you for helping me move, Dad. Your back and I both appreciate your sacrifice.", "tone": "funny" },
+        { "t": "Thank you for showing me what hard work and honesty look like.", "tone": "heartfelt" },
+        { "t": "Thank you for always believing in me, Dad.", "tone": "short" },
+        { "t": "Thank you for the 'small loan'. I'll pay you back in gratitude and home-cooked dinners.", "tone": "funny" },
+        { "t": "Thank you for teaching me to change a tire, read a map and stand up for myself.", "tone": "heartfelt" }
+      ]
+    }
+  }
+}

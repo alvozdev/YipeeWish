@@ -1,0 +1,261 @@
+{
+  "slug": "anniversary",
+  "name": "Anniversary",
+  "cardsTitle": "Free Anniversary Cards",
+  "metaTitle": "Free Anniversary Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free anniversary card for your partner, parents or a coworker. Add hearts, music and your own words, then send a link. No signup, no watermark.",
+  "videoTitle": "Free Anniversary Video Greetings",
+  "videoMetaDescription": "Make a free anniversary video greeting with hearts, music and a heartfelt message. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in an Anniversary Card",
+  "writeMetaDescription": "Anniversary card messages for your wife, husband, parents, friends and work anniversaries: romantic, funny and short wishes to copy into a free card.",
+  "headlines": [
+    "Happy Anniversary!",
+    "Here's to Us",
+    "Still Crazy About You",
+    "Another Year of Love",
+    "Cheers to You Two",
+    "Forever Yours",
+    "Love Grows Here",
+    "Still Choosing You",
+    "Happy Work Anniversary!",
+    "Year After Year"
+  ],
+  "sublines": [
+    "Every year with you is my favorite one so far",
+    "Thank you for loving me through all of it",
+    "Here's to the next chapter of our story",
+    "Celebrating the two of you today",
+    "More in love than the day we started",
+    "Wishing you many more happy years together",
+    "Thank you for another great year on the team",
+    "Two hearts, one home, countless memories",
+    "To many more adventures side by side",
+    "Love like yours is worth celebrating"
+  ],
+  "intro": [
+    "An anniversary card is a small pause to look back at the year you've shared and say what usually goes unsaid. For a partner, that might be a memory from your first date or a thank-you for the quiet ways they show up. For parents or friends, it's a chance to celebrate a love story you've watched grow. And for a coworker, a work anniversary card recognizes years of effort that often go unnoticed. You'll find messages for all of these below.",
+    "YippeeWish is completely free: no signup, no watermark and no ads. Choose a template with hearts, roses or a clean modern look, write your message, add a gentle music track and a floating-hearts animation, and send it as a link. You can also download it as a PNG or PDF to print, or as an MP4 or GIF to share. For a parents' anniversary, share one group card so every sibling, grandchild and family friend can add a note."
+  ],
+  "howTo": [
+    "Choose an anniversary template — hearts, roses, gold or a clean modern style — and pick a palette.",
+    "Edit the headline and message. Use one of the anniversary messages below or write your own, and add the year you met or married.",
+    "Add stickers like rings, roses or clinking glasses, then turn on the hearts animation and a romantic tune.",
+    "For a family or office card, share the group link so others can sign before you send it.",
+    "Send the link or download your card as PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Name a real memory: the first apartment, the road trip that went wrong, the night you knew.",
+    "Say thank you for something specific they did this year, big or small.",
+    "Look ahead. One line about a plan or hope for the next year makes the card feel like a promise.",
+    "For parents or friends, celebrate them as a couple and mention what their relationship has shown you.",
+    "For a work anniversary, keep it professional: thank them for their contributions and mention a project or quality you value.",
+    "Humor works best when it's affectionate, like teasing about stolen blankets rather than real arguments."
+  ],
+  "faq": [
+    {
+      "q": "Are YippeeWish anniversary cards really free?",
+      "a": "Yes. All anniversary templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+    },
+    {
+      "q": "What should I write in an anniversary card for my wife or husband?",
+      "a": "Start with how you feel today, then add a memory from your time together and something you're looking forward to. Mentioning a small everyday habit you love often means more than big romantic words. A few honest sentences are enough."
+    },
+    {
+      "q": "What do you write in a work anniversary card for a coworker?",
+      "a": "Congratulate them on the milestone, thank them for something specific — a project, their help, their attitude — and wish them continued success. Keep the tone warm but professional. A group card signed by the whole team is a nice touch."
+    },
+    {
+      "q": "Can the whole family sign one anniversary card for our parents?",
+      "a": "Yes. Create the card, then share its group link with siblings, grandchildren and friends. Each person can add their own note and name without creating an account, and you send the finished card as one link."
+    },
+    {
+      "q": "Can I add music to an anniversary card?",
+      "a": "Yes. Pick one of the built-in tracks and add a hearts or sparkles animation. Send it as a link or export it as an MP4 video to keep the music; a GIF keeps the animation without sound."
+    }
+  ],
+  "messages": [
+    { "t": "Happy anniversary to the person who still makes my heart jump a little when they walk into the room.", "tone": "heartfelt" },
+    { "t": "Another year of choosing each other, on the easy days and the hard ones. I'd choose you every time.", "tone": "heartfelt" },
+    { "t": "Happy anniversary! Thanks for putting up with me for another year. Your patience deserves a trophy.", "tone": "funny" },
+    { "t": "Happy anniversary, my love.", "tone": "short" },
+    { "t": "Warmest congratulations on your anniversary. Wishing you both many more years of love and happiness.", "tone": "formal" },
+    { "t": "May God continue to bless your marriage with patience, kindness and a love that keeps growing.", "tone": "religious" },
+    { "t": "Love isn't one big moment. It's a thousand small ones, and I'm grateful for every one we've shared.", "tone": "poetic" },
+    { "t": "We've officially been together long enough to hold entire conversations with one look across the room.", "tone": "funny" },
+    { "t": "Thank you for every cup of coffee, every honest talk and every time you held my hand without saying a word.", "tone": "heartfelt" },
+    { "t": "Still you. Always you.", "tone": "short" },
+    { "t": "Congratulations to a wonderful couple on reaching another milestone together.", "tone": "formal" },
+    { "t": "Our story isn't perfect, but it's the one I'd read again and again.", "tone": "poetic" },
+    { "t": "Happy anniversary to my favorite person to do absolutely nothing with.", "tone": "funny" },
+    { "t": "What God has joined together keeps growing stronger. May He bless all the years ahead of you.", "tone": "religious" },
+    { "t": "Seeing the two of you together is a reminder of what real partnership looks like. Happy anniversary.", "tone": "heartfelt" },
+    { "t": "Here's to us, and many more years.", "tone": "short" },
+    { "t": "Happy anniversary! Another year of you stealing the blanket and me pretending not to notice.", "tone": "funny" },
+    { "t": "Every year with you is a new chapter, and I never want to skip ahead.", "tone": "poetic" },
+    { "t": "Wishing you a joyful anniversary and continued happiness in the years to come.", "tone": "formal" },
+    { "t": "We've grown up together, changed together and laughed through most of it. I can't wait for whatever comes next.", "tone": "heartfelt" },
+    { "t": "Thanking God for the gift of your love and praying He fills your home with peace for many years to come.", "tone": "religious" },
+    { "t": "Congratulations on another year of marriage! You two make it look easy, and we all know it isn't.", "tone": "funny" },
+    { "t": "Happy anniversary to my partner in everything.", "tone": "short" },
+    { "t": "Two lives, one home and more shared memories than either of us could count.", "tone": "poetic" },
+    { "t": "If I could go back, I'd find you sooner, just to have more time with you.", "tone": "heartfelt" },
+    { "t": "Congratulations on your anniversary. May your partnership keep inspiring everyone around you.", "tone": "formal" },
+    { "t": "Happy anniversary! Remember when we thought we had everything figured out? Adorable.", "tone": "funny" },
+    { "t": "More in love every single year.", "tone": "short" },
+    { "t": "Thank you for loving me on the days I wasn't easy to love.", "tone": "heartfelt" },
+    { "t": "You are the home I come back to, wherever we happen to live.", "tone": "poetic" },
+    { "t": "May the Lord who brought you together keep you close to each other and close to Him.", "tone": "religious" },
+    { "t": "Happy anniversary to the only person who knows all my strange habits and still says yes to dinner with me.", "tone": "funny" },
+    { "t": "Here's to the inside jokes, the road trips, the slow Sundays and everything we haven't done yet.", "tone": "heartfelt" },
+    { "t": "With heartfelt congratulations on your anniversary and best wishes for many happy years together.", "tone": "formal" },
+    { "t": "Cheers to another year of us!", "tone": "short" },
+    { "t": "Seasons change, the years go by, and you are still my favorite view.", "tone": "poetic" },
+    { "t": "I'd marry you all over again. This time I'd just ask for a smaller guest list.", "tone": "funny" },
+    { "t": "Your love story makes everyone around you believe a little more in their own. Happy anniversary to you both.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "wife": {
+      "title": "Anniversary Cards for Your Wife",
+      "metaDescription": "Free anniversary cards for your wife with romantic, funny and sweet messages. Add hearts, music and animation, then send a link. No signup needed.",
+      "intro": "Your wife knows you love her, but an anniversary card lets you say exactly why. Mention a moment from your wedding day, a hard season you got through together, or the small morning routine you'd never trade. Choose a romantic design, add one of these messages or your own words, and send it as a link or print it for the breakfast table.",
+      "messages": [
+        { "t": "Happy anniversary to my wife, who turned an ordinary life into one I'm proud of every single day.", "tone": "heartfelt" },
+        { "t": "Years ago I said I do. Today I'm saying I still do, and I'd say it a thousand more times.", "tone": "heartfelt" },
+        { "t": "Happy anniversary! You're still the prettiest person in every room, and the bossiest. I love both.", "tone": "funny" },
+        { "t": "Happy anniversary, beautiful wife.", "tone": "short" },
+        { "t": "You walked into my life and rearranged the furniture of my heart. I wouldn't move a thing back.", "tone": "poetic" },
+        { "t": "Thank you for building a home with me, raising our dreams with me and laughing at me when I need it.", "tone": "heartfelt" },
+        { "t": "I thank God for the day He gave me you. May He keep blessing our marriage for all the years ahead.", "tone": "religious" },
+        { "t": "Happy anniversary to the woman who still laughs at my jokes. Please never get better taste in humor.", "tone": "funny" },
+        { "t": "Every year I find something new to love about you. This year it's the way you hum when you cook.", "tone": "heartfelt" },
+        { "t": "My wife, my home, my favorite person.", "tone": "short" },
+        { "t": "With you, even the quiet years have been the best years.", "tone": "poetic" }
+      ]
+    },
+    "husband": {
+      "title": "Anniversary Cards for Your Husband",
+      "metaDescription": "Free anniversary cards for your husband: romantic, funny and short messages with music and animation. Send a link or print it. No signup needed.",
+      "intro": "An anniversary card for your husband can say what's easy to forget out loud: how much you rely on him, how he makes you laugh, how proud you are of the life you've made. Add a memory from your wedding day or a joke from your first year together. Pick a design, choose a message below and send it with a romantic tune.",
+      "messages": [
+        { "t": "Happy anniversary to my husband, my safe place and the best decision I ever made.", "tone": "heartfelt" },
+        { "t": "Another year married to you and you still can't load the dishwasher properly. I love you anyway.", "tone": "funny" },
+        { "t": "Happy anniversary, my love. Here's to forever.", "tone": "short" },
+        { "t": "Thank you for being steady when I'm not, gentle when I need it and always on my side.", "tone": "heartfelt" },
+        { "t": "With you, every season feels like spring arriving all over again.", "tone": "poetic" },
+        { "t": "I prayed for a good man, and God gave me you. May He keep our love strong for all our years.", "tone": "religious" },
+        { "t": "Happy anniversary! You're still my favorite person to argue with about where to eat.", "tone": "funny" },
+        { "t": "I love the man you were when we met, and I love the man you've become even more.", "tone": "heartfelt" },
+        { "t": "Still my husband, still my crush.", "tone": "short" },
+        { "t": "We've built so much together, and the best part is that we're nowhere near finished.", "tone": "heartfelt" },
+        { "t": "Happy anniversary to the man who promised to love me in sickness and in health, then saw me with a cold. True hero.", "tone": "funny" }
+      ]
+    },
+    "girlfriend": {
+      "title": "Anniversary Cards for Your Girlfriend",
+      "metaDescription": "Free anniversary cards for your girlfriend: cute, romantic and funny messages for one year or many. Add hearts and music. No signup, no watermark.",
+      "intro": "Whether it's your first month, first year or fifth, a dating anniversary card shows your girlfriend you're paying attention. Mention where you met, your first date, or a trip that became a favorite memory. Keep it light and sweet or go full romantic. Pick a design with hearts or sparkles, add a message below and send her a link.",
+      "messages": [
+        { "t": "Happy anniversary to the girl who made every single day of this year better than the one before.", "tone": "heartfelt" },
+        { "t": "Happy anniversary! Thank you for agreeing to that first date. My nervous rambling clearly worked.", "tone": "funny" },
+        { "t": "Happy anniversary, babe. I'm so glad it's you.", "tone": "short" },
+        { "t": "A year ago you were someone I hoped to know better. Now you're the first person I want to tell everything.", "tone": "heartfelt" },
+        { "t": "You turned my plain days into ones worth remembering.", "tone": "poetic" },
+        { "t": "Happy anniversary to my favorite person to share snacks, playlists and bad movie opinions with.", "tone": "funny" },
+        { "t": "Thanking God for bringing us together. May our love keep growing with every year.", "tone": "religious" },
+        { "t": "I love the way you laugh, the way you care and the way you make me want to be better.", "tone": "heartfelt" },
+        { "t": "One year down, so many to go.", "tone": "short" },
+        { "t": "Happy anniversary! You've officially survived a whole year of my jokes. That deserves a medal and dinner.", "tone": "funny" },
+        { "t": "Of all the paths I could have taken, I'm glad the one I chose led to you.", "tone": "poetic" }
+      ]
+    },
+    "boyfriend": {
+      "title": "Anniversary Cards for Your Boyfriend",
+      "metaDescription": "Free anniversary cards for your boyfriend with sweet, romantic and funny messages. Add music and animation, then send a link. No signup, no watermark.",
+      "intro": "A dating anniversary card for your boyfriend doesn't need grand speeches. Remind him of your first date, the moment you knew, or the silly tradition you've started together, then tell him what this year has meant to you. Pick a playful or romantic design, add a message from below, and send it as a link or an animated video.",
+      "messages": [
+        { "t": "Happy anniversary to the guy who makes even grocery shopping feel like a date.", "tone": "heartfelt" },
+        { "t": "Happy anniversary! A whole year and you still haven't figured out which side of the bed is mine.", "tone": "funny" },
+        { "t": "One more year of us. Best year yet.", "tone": "short" },
+        { "t": "Thank you for listening, for making me laugh on bad days and for always saving me the last bite.", "tone": "heartfelt" },
+        { "t": "Meeting you was the best plot twist my life has had.", "tone": "poetic" },
+        { "t": "May God bless our relationship with patience, honesty and plenty of joy.", "tone": "religious" },
+        { "t": "Happy anniversary to my boyfriend, who still pretends he isn't the one who cried at that movie.", "tone": "funny" },
+        { "t": "I'm proud of you, I'm proud of us, and I'm excited for every year still ahead.", "tone": "heartfelt" },
+        { "t": "Still falling for you.", "tone": "short" },
+        { "t": "Happy anniversary! Thanks for choosing me, and for letting me choose the restaurant. Most of the time.", "tone": "funny" },
+        { "t": "With you, I've found a kind of happy I didn't know I was missing.", "tone": "heartfelt" }
+      ]
+    },
+    "mom": {
+      "title": "Anniversary Cards for Mom",
+      "metaDescription": "Free anniversary cards for Mom: loving messages to celebrate your parents' anniversary. The whole family can sign one card. No signup, no watermark.",
+      "intro": "Your mom's wedding anniversary is a chance to thank her for the love story your family grew from. A card from you, or from all the kids together, can mention what her marriage has taught you or a favorite family memory. Choose a warm design, add a message below, and share a group link so siblings and grandkids can sign too.",
+      "messages": [
+        { "t": "Happy anniversary, Mom! Watching you and Dad all these years taught me what love really looks like.", "tone": "heartfelt" },
+        { "t": "Happy anniversary to the two people who somehow raised us and still like each other. Impressive work.", "tone": "funny" },
+        { "t": "Happy anniversary, Mom. Love you both.", "tone": "short" },
+        { "t": "Thank you for building a marriage, and a family, that we're all proud to come home to.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage with many more years of health, laughter and peace, Mom.", "tone": "religious" },
+        { "t": "Your love is the soil our whole family grew from.", "tone": "poetic" },
+        { "t": "Happy anniversary, Mom! I hope Dad finally lets you pick the movie tonight.", "tone": "funny" },
+        { "t": "The way you two still hold hands gives me hope for every relationship I'll ever have.", "tone": "heartfelt" },
+        { "t": "Congratulations on another beautiful year together, Mom.", "tone": "short" },
+        { "t": "I hope today is filled with the same warmth you've given all of us for so many years.", "tone": "heartfelt" }
+      ]
+    },
+    "dad": {
+      "title": "Anniversary Cards for Dad",
+      "metaDescription": "Free anniversary cards for Dad to celebrate your parents' marriage. Add warm or funny messages and let siblings sign too. No signup, no watermark.",
+      "intro": "Dads don't always make a fuss about anniversaries, which is exactly why a card from the kids means a lot. Thank him for the example he set as a partner, tease him about forgetting dates, or share a favorite family memory. Pick a classic design, add a message below, and use the group link so the whole family can sign.",
+      "messages": [
+        { "t": "Happy anniversary, Dad! Thank you for showing us what it means to love someone and keep showing up.", "tone": "heartfelt" },
+        { "t": "Happy anniversary, Dad! This is your official reminder. You're welcome.", "tone": "funny" },
+        { "t": "Happy anniversary, Dad. Proud of you both.", "tone": "short" },
+        { "t": "The way you look after Mom taught me more about respect than any lesson ever could.", "tone": "heartfelt" },
+        { "t": "May God keep blessing you and Mom with good health and many more happy years together.", "tone": "religious" },
+        { "t": "You and Mom built a home, and inside it you built all of us.", "tone": "poetic" },
+        { "t": "Happy anniversary! Mom says you're still the funniest guy she knows. We think she's being generous.", "tone": "funny" },
+        { "t": "Thank you for every sacrifice you made so our family could have the life it has.", "tone": "heartfelt" },
+        { "t": "Cheers to you and Mom, Dad!", "tone": "short" },
+        { "t": "However many years it's been, you still light up when she walks in. That's the best thing to grow up watching.", "tone": "heartfelt" },
+        { "t": "Happy anniversary, Dad! Same team, same jokes, same love.", "tone": "funny" }
+      ]
+    },
+    "coworker": {
+      "title": "Work Anniversary Cards for a Coworker",
+      "metaDescription": "Free work anniversary cards for a coworker with professional, warm and funny messages. Create a group card the whole team can sign. No signup needed.",
+      "intro": "A work anniversary is easy to overlook, but recognizing it tells a coworker their effort is noticed. Congratulate them on the milestone, mention a project or quality you value, and keep the tone friendly and professional. Make one card, share the group link so the whole team can add their congratulations, and send it on the day.",
+      "messages": [
+        { "t": "Happy work anniversary! Thank you for your hard work, your ideas and the good energy you bring every day.", "tone": "formal" },
+        { "t": "Congratulations on another year with the team. We're lucky to have you here.", "tone": "formal" },
+        { "t": "Happy work anniversary! Another year of meetings that could have been emails, and you survived them all.", "tone": "funny" },
+        { "t": "Happy work anniversary!", "tone": "short" },
+        { "t": "Working with you has made this job better in so many ways. Thanks for being a great colleague.", "tone": "heartfelt" },
+        { "t": "Congratulations on your work anniversary. Your dedication and skill make a real difference to all of us.", "tone": "formal" },
+        { "t": "Happy work anniversary to the person who knows where every file lives and every password hint is hidden.", "tone": "funny" },
+        { "t": "Thanks for every time you jumped in to help without being asked. Happy work anniversary!", "tone": "heartfelt" },
+        { "t": "Cheers to another great year together!", "tone": "short" },
+        { "t": "Happy work anniversary! Here's to many more years of great work and shared coffee breaks.", "tone": "funny" },
+        { "t": "Your work this year raised the bar for all of us. Congratulations on the milestone.", "tone": "formal" }
+      ]
+    },
+    "friend": {
+      "title": "Anniversary Cards for a Friend",
+      "metaDescription": "Free anniversary cards for a friend and their partner: warm, funny and romantic wishes. Add music and send a link. No signup, no watermark, no ads.",
+      "intro": "When friends celebrate their wedding anniversary, a card from you shows you've been cheering them on since the start. Mention their wedding, a fun night with the four of you, or simply how good they are together. Choose a cheerful or elegant design, add a message from below, and send it to both of them as a link.",
+      "messages": [
+        { "t": "Happy anniversary to two of my favorite people! You make love look like a team sport.", "tone": "heartfelt" },
+        { "t": "Happy anniversary! I still remember your wedding dance. Mostly because I filmed it.", "tone": "funny" },
+        { "t": "Happy anniversary, you two!", "tone": "short" },
+        { "t": "Being around you both reminds me that real love is kind, funny and a little bit messy. Happy anniversary.", "tone": "heartfelt" },
+        { "t": "May God bless your marriage with joy, patience and many more years side by side.", "tone": "religious" },
+        { "t": "Your love story is one of the best I've had a front-row seat to.", "tone": "poetic" },
+        { "t": "Congratulations on another year! Let us know when you're ready for a double date to celebrate.", "tone": "funny" },
+        { "t": "Thank you for letting me be part of your story. Here's to many more chapters together.", "tone": "heartfelt" },
+        { "t": "Wishing you both a wonderful anniversary and many more happy years.", "tone": "formal" },
+        { "t": "Cheers to the cutest couple I know.", "tone": "short" },
+        { "t": "Happy anniversary! You two are proof that opposites don't just attract, they also share dessert.", "tone": "funny" }
+      ]
+    }
+  }
+}

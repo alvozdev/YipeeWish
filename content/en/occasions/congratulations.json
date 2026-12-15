@@ -1,0 +1,224 @@
+{
+  "slug": "congratulations",
+  "name": "Congratulations",
+  "cardsTitle": "Free Congratulations Cards",
+  "metaTitle": "Free Congratulations Cards – Make & Send Online",
+  "metaDescription": "Make a free congratulations card for a promotion, new job, award or any big win. Add confetti and music, then send a link. No signup, no watermark.",
+  "videoTitle": "Free Congratulations Video Greetings",
+  "videoMetaDescription": "Celebrate any achievement with a free congratulations video: confetti, music and your message. Download MP4 or GIF or send a link. No signup needed.",
+  "writeTitle": "What to Write in a Congratulations Card",
+  "writeMetaDescription": "Congratulations card messages for friends, coworkers, your kids, your team and your boss: funny, heartfelt and formal wishes to copy into a free card.",
+  "headlines": [
+    "Congratulations!",
+    "Way to Go!",
+    "You Nailed It!",
+    "Bravo!",
+    "So Proud of You",
+    "Look at You Go!",
+    "Hooray for You!",
+    "Big Win!",
+    "Well Deserved!",
+    "You Made It Happen"
+  ],
+  "sublines": [
+    "All that hard work paid off",
+    "So happy to see your dream come true",
+    "Nobody deserves this more than you",
+    "Here's to your success and what comes next",
+    "Take a moment to feel proud. We are!",
+    "Cheering for you louder than ever",
+    "This is only the beginning",
+    "Celebrating your big news today",
+    "Your effort, your moment, your win",
+    "Raise a glass. You earned it."
+  ],
+  "intro": [
+    "A congratulations card works for almost any good news: a promotion, a new job, passing a tough exam, winning an award, finishing a marathon, buying a first home or launching a business. The most memorable messages name the achievement, recognize the effort behind it and share your genuine excitement. Below you'll find messages for friends, coworkers, bosses and whole teams, plus proud notes for a son or daughter, in tones from formal to playful.",
+    "Making your card on YippeeWish is free, with no signup, no watermark and no ads. Pick a template with confetti, a trophy or a medal, write your message, and add a celebratory tune and animation. Send it as a link the moment you hear the news, or download a PNG, PDF, MP4 or GIF to post or print. To congratulate a colleague or a team on behalf of everyone, share a group card link so each person can add a note."
+  ],
+  "howTo": [
+    "Choose a congratulations template with confetti, a trophy, medal or clapping hands, in a bright or elegant palette.",
+    "Edit the headline to name the win — 'Congrats on the promotion!' — and add your message.",
+    "Add stickers like a party popper or raised hands, and turn on confetti and a party tune.",
+    "Share the group link if colleagues, family or teammates want to sign too.",
+    "Send the link right away or download PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Name the achievement. 'Congrats on the promotion' feels much more personal than a generic 'Congrats!'.",
+    "Recognize the effort: the long hours, the setbacks, the courage it took to try.",
+    "Send it fast. Congratulations land best while the news is still fresh.",
+    "Keep envy and comparisons out of it. The card is about their moment, not yours.",
+    "For work achievements, mention the impact on the team or the project.",
+    "Add a forward-looking line: 'Can't wait to see what you do with this.'"
+  ],
+  "faq": [
+    {
+      "q": "Are congratulations cards on YippeeWish really free?",
+      "a": "Yes. Every congratulations template, sticker, animation and music track is free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF, or send your card as a link."
+    },
+    {
+      "q": "What do you write in a congratulations card?",
+      "a": "Name the achievement, acknowledge the work behind it, and share how happy you are for them. For example: 'Congratulations on the new role! All those late nights clearly paid off, and I can't wait to see what you do next.' Two or three sentences is perfect."
+    },
+    {
+      "q": "What should I write in a congratulations card for a coworker?",
+      "a": "Keep it positive and professional: congratulate them on the specific win, thank them for what they bring to the team, and wish them continued success. A light, friendly joke is fine if you know them well."
+    },
+    {
+      "q": "Can the whole team sign one congratulations card?",
+      "a": "Yes. Create the card and share its group link in your team chat or by email. Everyone adds their own message and name without an account, and you send one card full of congratulations."
+    },
+    {
+      "q": "Can I add music and confetti to a congratulations card?",
+      "a": "Yes. Turn on the confetti animation and pick a music track. Send the card as a link or export it as an MP4 to keep the sound; GIF keeps the animation only."
+    }
+  ],
+  "messages": [
+    { "t": "Congratulations! I've watched you work toward this for a long time, and I'm so happy to see it pay off.", "tone": "heartfelt" },
+    { "t": "Congratulations! Please remember us little people when you're famous.", "tone": "funny" },
+    { "t": "Way to go! Congratulations!", "tone": "short" },
+    { "t": "Please accept my warmest congratulations on this well-deserved achievement.", "tone": "formal" },
+    { "t": "God has been faithful, and so have you. Congratulations on this blessing.", "tone": "religious" },
+    { "t": "Every small step you took in the dark led you here, into the light.", "tone": "poetic" },
+    { "t": "Nobody deserves this more than you. Enjoy every second of it.", "tone": "heartfelt" },
+    { "t": "Congratulations! I'd like partial credit for this, since I once told you 'you've got this'.", "tone": "funny" },
+    { "t": "Bravo!", "tone": "short" },
+    { "t": "This is what happens when talent meets hard work and a stubborn refusal to give up.", "tone": "heartfelt" },
+    { "t": "Congratulations on your success. Your commitment and skill are an inspiration to all of us.", "tone": "formal" },
+    { "t": "Congratulations! Is this the part where you buy the celebratory pizza? I believe it is.", "tone": "funny" },
+    { "t": "Some dreams take their time. Yours arrived right when it was meant to.", "tone": "poetic" },
+    { "t": "Praising God for opening this door for you. May He bless every step that follows.", "tone": "religious" },
+    { "t": "I hope you take a moment to feel proud of yourself. I certainly am.", "tone": "heartfelt" },
+    { "t": "Huge congrats!", "tone": "short" },
+    { "t": "Congratulations! Your humble-bragging privileges are now fully unlocked.", "tone": "funny" },
+    { "t": "On behalf of all of us, congratulations on this outstanding accomplishment.", "tone": "formal" },
+    { "t": "Big wins are built on quiet days of effort. I saw those days, and I'm so happy for you.", "tone": "heartfelt" },
+    { "t": "You aimed high, and the sky said yes.", "tone": "poetic" },
+    { "t": "I told everyone you'd do it. Thank you for not making me look bad. Congratulations!", "tone": "funny" },
+    { "t": "May this success be a sign of even greater blessings to come. Congratulations, and God bless.", "tone": "religious" },
+    { "t": "So proud of you!", "tone": "short" },
+    { "t": "However you celebrate, I hope you feel how many people are cheering for you right now.", "tone": "heartfelt" },
+    { "t": "Heartfelt congratulations on reaching this important milestone.", "tone": "formal" },
+    { "t": "Congratulations! You're officially too impressive for our group chat. Please stay anyway.", "tone": "funny" },
+    { "t": "This is your moment. Stand in it a little longer.", "tone": "poetic" },
+    { "t": "You didn't get lucky. You got ready, and then you got it.", "tone": "heartfelt" },
+    { "t": "Thanking God with you today for this wonderful news. You were made for moments like this.", "tone": "religious" },
+    { "t": "Nailed it!", "tone": "short" },
+    { "t": "I'm throwing imaginary confetti right now. The real confetti is on this card.", "tone": "funny" },
+    { "t": "Whatever this news means for your next chapter, I'm excited to watch it unfold.", "tone": "heartfelt" },
+    { "t": "We are delighted to hear of your achievement and send our very best wishes for continued success.", "tone": "formal" },
+    { "t": "Hard work planted the seed. Today it's in full bloom.", "tone": "poetic" },
+    { "t": "Congratulations! Your achievement has been noted, celebrated and only slightly envied.", "tone": "funny" },
+    { "t": "Remember this feeling the next time you doubt yourself. You can do hard things.", "tone": "heartfelt" },
+    { "t": "Cheers to your success!", "tone": "short" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Congratulations Cards for a Friend",
+      "metaDescription": "Free congratulations cards for a friend's new job, promotion, exam or big win. Funny and heartfelt messages with confetti. No signup, no watermark.",
+      "intro": "When a friend shares big news, a quick card says you're genuinely thrilled for them. Name the win, whether it's a new job, a passed exam, a first home or a finish line, and remind them you've seen how hard they worked. Add a joke about celebrating properly. Pick a confetti design, choose a message below, and send it as a link today.",
+      "messages": [
+        { "t": "Congratulations, friend! I've seen how much you put into this, and I couldn't be happier for you.", "tone": "heartfelt" },
+        { "t": "Congratulations! We're celebrating this weekend, and you're buying. Kidding. Mostly.", "tone": "funny" },
+        { "t": "So proud of you, friend!", "tone": "short" },
+        { "t": "You talked about this dream over so many coffees. Seeing it come true is the best news all year.", "tone": "heartfelt" },
+        { "t": "Congratulations! I'm going to brag about you to strangers now. Fair warning.", "tone": "funny" },
+        { "t": "May God bless this new chapter and everything it brings you, my friend.", "tone": "religious" },
+        { "t": "You planted this dream a long time ago. Today it finally bloomed.", "tone": "poetic" },
+        { "t": "Thank you for showing me that going after what you want actually works.", "tone": "heartfelt" },
+        { "t": "Congratulations! Champagne, cake or both? I vote both.", "tone": "funny" },
+        { "t": "Huge news! Congrats, friend!", "tone": "short" },
+        { "t": "Whatever comes next, I'll be right here cheering, just like always.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Congratulations Cards for a Coworker",
+      "metaDescription": "Free congratulations cards for a coworker's promotion, award or new role. Professional and friendly messages, group signing by link. No signup needed.",
+      "intro": "Congratulating a coworker on a promotion, award or big project win builds goodwill across the team. Keep the message positive and specific: name the achievement, mention the work behind it, and wish them continued success. If the whole team wants to chip in, create one card and share the group link so everyone can add a note before you send it.",
+      "messages": [
+        { "t": "Congratulations on your promotion! It's well deserved, and we're excited to see what you do in your new role.", "tone": "formal" },
+        { "t": "Congratulations! You made the rest of us look good this year. Thank you.", "tone": "funny" },
+        { "t": "Congrats on the big win!", "tone": "short" },
+        { "t": "Your hard work and positive attitude made this happen. So happy for you.", "tone": "heartfelt" },
+        { "t": "Warmest congratulations on your achievement. It's a pleasure working alongside you.", "tone": "formal" },
+        { "t": "Congratulations! Does this mean you get the good chair now?", "tone": "funny" },
+        { "t": "Thank you for always helping others shine. It's great to see you in the spotlight for once.", "tone": "heartfelt" },
+        { "t": "Congratulations on this well-earned recognition. Your contributions make a real difference.", "tone": "formal" },
+        { "t": "Well done! The whole team is proud of you.", "tone": "short" },
+        { "t": "Congratulations on the new role! Please still answer our questions. We'll bring coffee.", "tone": "funny" },
+        { "t": "You raise the bar for all of us, in the best way. Congratulations.", "tone": "heartfelt" }
+      ]
+    },
+    "son": {
+      "title": "Congratulations Cards for Your Son",
+      "metaDescription": "Free congratulations cards for your son's new job, exam, game or big achievement. Proud, funny and loving messages. No signup, no watermark, no ads.",
+      "intro": "Whether your son just landed his first job, won the big game, passed his driving test or earned a promotion, a card from you tells him his effort was seen. Name the achievement, say you're proud, and add a little parental humor. Pick an energetic design with confetti or a trophy, choose a message below, and send it as a link.",
+      "messages": [
+        { "t": "Son, I'm so proud of you. You worked hard for this and you never gave up.", "tone": "heartfelt" },
+        { "t": "Congratulations! Clearly you got the talent from me. Your mom may disagree.", "tone": "funny" },
+        { "t": "Proud of you, son. Congratulations!", "tone": "short" },
+        { "t": "Watching you go after your goals with so much heart makes me prouder than any trophy could.", "tone": "heartfelt" },
+        { "t": "May God keep blessing your efforts, son, and guide you to even greater things.", "tone": "religious" },
+        { "t": "Every time you fell, you got back up. Today the whole world can see what that built.", "tone": "poetic" },
+        { "t": "Congratulations! I've told the entire family. And the neighbors. And the mail carrier.", "tone": "funny" },
+        { "t": "This is your win, but I'm going to celebrate like it's mine. That's what parents do.", "tone": "heartfelt" },
+        { "t": "Way to go, champ!", "tone": "short" },
+        { "t": "Congratulations! Dinner's on us tonight. Your choice, within reason.", "tone": "funny" },
+        { "t": "Remember this moment whenever you doubt yourself. You can do anything you set your mind to.", "tone": "heartfelt" }
+      ]
+    },
+    "daughter": {
+      "title": "Congratulations Cards for Your Daughter",
+      "metaDescription": "Free congratulations cards for your daughter's big achievement, new job or award. Proud, sweet and funny messages with confetti. No signup, no watermark.",
+      "intro": "When your daughter reaches a goal, whether it's an award, a new job, a recital or an exam, a card from you can be something she keeps. Tell her you saw the work behind it, say how proud you are, and encourage her to keep going after what she loves. Pick a bright confetti design, add a message below, and send it as a link.",
+      "messages": [
+        { "t": "Sweetheart, I'm so proud of you. You worked for every bit of this.", "tone": "heartfelt" },
+        { "t": "Congratulations! I'm already planning where to hang the certificate. You don't get a vote.", "tone": "funny" },
+        { "t": "Proud of you always, darling!", "tone": "short" },
+        { "t": "You've always been brave enough to go after what you want. Today proves it was worth it.", "tone": "heartfelt" },
+        { "t": "Thanking God for you and for this wonderful news. May He bless everything you set out to do.", "tone": "religious" },
+        { "t": "You're writing your own story, and this chapter is a good one.", "tone": "poetic" },
+        { "t": "Congratulations! I've been bragging to everyone. Please keep giving me material.", "tone": "funny" },
+        { "t": "However big your dreams get, I'll always be your biggest fan.", "tone": "heartfelt" },
+        { "t": "Way to go, superstar!", "tone": "short" },
+        { "t": "Congratulations! Let's celebrate with your favorite dessert. Make that two.", "tone": "funny" },
+        { "t": "I hope you know this isn't the peak. It's just the view from where you're standing now.", "tone": "poetic" }
+      ]
+    },
+    "team": {
+      "title": "Congratulations Cards for Your Team",
+      "metaDescription": "Free congratulations cards for your team: celebrate a launch, target or milestone with messages and confetti. Everyone can sign. No signup, no watermark.",
+      "intro": "When a team hits a big target, ships a launch or lands a client, a congratulations card is a simple way to say thank you to everyone at once. Name the milestone, credit the shared effort and point to what's next. Create the card, add confetti and music, and share it in the team chat or on screen at your next meeting.",
+      "messages": [
+        { "t": "Congratulations, team! This milestone belongs to every one of you. Thank you for your hard work.", "tone": "formal" },
+        { "t": "We did it! Celebrations start now. Productivity resumes Monday.", "tone": "funny" },
+        { "t": "Way to go, team!", "tone": "short" },
+        { "t": "Every late night, every fix and every idea added up to this. I'm proud to work with all of you.", "tone": "heartfelt" },
+        { "t": "Congratulations on a successful launch. Your dedication and teamwork made it possible.", "tone": "formal" },
+        { "t": "Congratulations! The coffee machine worked overtime, and so did you. Both deserve a break.", "tone": "funny" },
+        { "t": "Great teams aren't built on talent alone. They're built on trust, and you've shown plenty of both.", "tone": "heartfelt" },
+        { "t": "Together we went further than any of us could alone.", "tone": "poetic" },
+        { "t": "Thank you and congratulations on reaching this target. Let's carry the momentum forward.", "tone": "formal" },
+        { "t": "Teamwork for the win!", "tone": "short" },
+        { "t": "Congratulations, everyone! Snacks are on the house today. Literally, they're in the kitchen.", "tone": "funny" }
+      ]
+    },
+    "boss": {
+      "title": "Congratulations Cards for Your Boss",
+      "metaDescription": "Free congratulations cards for your boss's promotion, award or company milestone. Respectful, warm messages the team can sign. No signup, no watermark.",
+      "intro": "When your boss earns a promotion, award or major milestone, a card from the team shows appreciation without flattery. Keep it sincere and professional: congratulate them on the specific achievement and mention what their leadership means to the team. Create the card, share the group link so colleagues can add their names, then send it while the news is fresh.",
+      "messages": [
+        { "t": "Congratulations on your well-deserved promotion. Your leadership has made a real difference to all of us.", "tone": "formal" },
+        { "t": "Congratulations on this achievement! It's inspiring to work for someone who leads by example.", "tone": "formal" },
+        { "t": "Well deserved, boss. Congratulations!", "tone": "short" },
+        { "t": "Thank you for always supporting our growth. It's wonderful to see your hard work recognized.", "tone": "heartfelt" },
+        { "t": "Congratulations! We'd like to think we helped. At least a little.", "tone": "funny" },
+        { "t": "Warmest congratulations on this milestone. We're proud to be part of your team.", "tone": "formal" },
+        { "t": "Your vision got us here. Congratulations, and thank you for bringing us along.", "tone": "heartfelt" },
+        { "t": "Congratulations! Does a promotion for you mean longer coffee breaks for us? Just asking.", "tone": "funny" },
+        { "t": "May God bless you with continued success and wisdom in everything you lead.", "tone": "religious" },
+        { "t": "Bravo, boss!", "tone": "short" }
+      ]
+    }
+  }
+}

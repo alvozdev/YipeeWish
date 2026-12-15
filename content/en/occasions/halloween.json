@@ -1,0 +1,173 @@
+{
+  "slug": "halloween",
+  "name": "Halloween",
+  "cardsTitle": "Free Halloween Cards",
+  "metaTitle": "Free Halloween Cards – Spooky & Cute, No Signup",
+  "metaDescription": "Make a free Halloween card with pumpkins, ghosts and spooky music. Write a funny or cute message and send a link or download it. No signup, no watermark.",
+  "videoTitle": "Free Halloween Video Greetings",
+  "videoMetaDescription": "Create a free Halloween video greeting with floating ghosts, glowing pumpkins and spooky music. Download MP4 or GIF or send a link. No signup, no watermark.",
+  "writeTitle": "What to Write in a Halloween Card",
+  "writeMetaDescription": "Funny, cute and spooky Halloween messages for friends, kids and coworkers. Copy a free Halloween greeting, pun or party invite line for your card.",
+  "headlines": [
+    "Happy Halloween!",
+    "Trick or Treat!",
+    "Boo!",
+    "Have a Spooktacular Day",
+    "Eat, Drink & Be Scary",
+    "Ghoul Vibes Only",
+    "Hey Pumpkin!",
+    "Creep It Real",
+    "Sweet & Spooky",
+    "Witch Way to the Candy?",
+    "Fang-tastic Wishes"
+  ],
+  "sublines": [
+    "Wishing you more treats than tricks",
+    "Have a hauntingly happy Halloween",
+    "May your candy bag be heavy and your night be fun",
+    "Something wicked fun this way comes",
+    "Pumpkins glowing, ghosts floating, candy flowing",
+    "Have a boo-tiful night!",
+    "Sending you spooky hugs and sweet treats",
+    "Here's to costumes, candy and a little bit of fright",
+    "Stay spooky, stay sweet",
+    "You're my favorite little monster"
+  ],
+  "intro": [
+    "Halloween cards are all about fun: puns, pumpkins, friendly ghosts and just the right amount of spooky. They're a great way to make a friend laugh, send a grandchild a treat-filled hello, invite people to a costume party or brighten a coworker's inbox in late October. On this page you'll find free Halloween card designs, from cute and colorful for kids to dark and moody for horror fans, plus messages that range from sweet to delightfully creepy.",
+    "Halloween is also one of the best occasions for an animated card. Floating ghosts, flickering jack-o'-lanterns and a playful spooky tune turn a simple message into a little show. With YippeeWish you can make a Halloween card or video greeting for free in your browser, then send it as a link or download a PNG, PDF, MP4 or GIF to share in your group chat. No signup, no watermark, no ads."
+  ],
+  "facts": "Halloween is celebrated on October 31, the evening before All Saints' Day, which is why it was once called All Hallows' Eve. Its customs draw partly on Samhain, an old Celtic festival marking the end of the harvest, when people believed the line between the living and the dead grew thin. Today it's especially popular in the United States, Canada, Ireland and the United Kingdom, and increasingly elsewhere. Typical traditions include dressing up in costumes, trick-or-treating, carving jack-o'-lanterns, decorating homes, telling ghost stories, visiting haunted houses and hosting parties.",
+  "howTo": [
+    "Choose a Halloween template: cute pumpkins, friendly ghosts, a spooky haunted house or a party invite.",
+    "Write a pun, a sweet note or a party invitation, or copy one of the messages below.",
+    "Change colors, fonts and stickers like bats, candy, moons and jack-o'-lanterns.",
+    "Add a floating animation and a spooky tune to turn it into a Halloween video greeting.",
+    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free, with no signup."
+  ],
+  "tips": [
+    "Puns are welcome on Halloween. The cheesier, the better.",
+    "Match the scare level to the person: cute and silly for kids, spookier for horror-loving friends.",
+    "For a party invite, include the date, time, place and dress code in the message.",
+    "For coworkers, keep it light and fun, with nothing too gory.",
+    "Mention their costume, a pumpkin-carving tradition or last year's party for a personal touch.",
+    "If you're sending to young kids, add a sweet line at the end so it ends on a happy note."
+  ],
+  "faq": [
+    {
+      "q": "Are these Halloween cards really free?",
+      "a": "Yes. Every Halloween card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Download it as a PNG, PDF, MP4 or GIF, or send it as a link."
+    },
+    {
+      "q": "When is Halloween?",
+      "a": "Halloween is on October 31 every year. Many people celebrate on the nearest weekend too, with parties and events in the days leading up to it."
+    },
+    {
+      "q": "What do you write in a Halloween card?",
+      "a": "Keep it playful: a pun like \"Have a spooktacular Halloween!\", a sweet wish for lots of treats, or a party invitation. For kids, add a line about their costume or the candy haul."
+    },
+    {
+      "q": "Can I make a Halloween party invitation here?",
+      "a": "Yes. Choose a Halloween template, write the party details in the text, and send the link to all your guests or share the image in a group chat."
+    },
+    {
+      "q": "Can I make an animated Halloween card?",
+      "a": "Yes. Turn on an effect like floating bubbles or sparkles, add spooky music, and download your card as an MP4 or GIF, or send a link that plays in the browser."
+    }
+  ],
+  "messages": [
+    { "t": "Happy Halloween! Wishing you more treats than tricks.", "tone": "short" },
+    { "t": "Have a spooktacular Halloween!", "tone": "short" },
+    { "t": "Boo! Happy Halloween!", "tone": "short" },
+    { "t": "Stay spooky.", "tone": "short" },
+    { "t": "Have a fang-tastic night!", "tone": "short" },
+    { "t": "Happy haunting!", "tone": "short" },
+    { "t": "Eat, drink and be scary!", "tone": "funny" },
+    { "t": "I'm not saying you're a witch, but you've definitely put a spell on everyone. Happy Halloween!", "tone": "funny" },
+    { "t": "This is my costume. I'm a person who sends Halloween cards.", "tone": "funny" },
+    { "t": "Hope your Halloween is so fun it's scary.", "tone": "funny" },
+    { "t": "Happy Halloween! Remember: candy eaten on October 31 has zero calories. Science.", "tone": "funny" },
+    { "t": "You're my boo. Happy Halloween!", "tone": "funny" },
+    { "t": "Let's get this party started. Just ghoul with it!", "tone": "funny" },
+    { "t": "Witch way to the candy?", "tone": "funny" },
+    { "t": "I've got a skeleton crew and a fridge full of snacks. Come over!", "tone": "funny" },
+    { "t": "Happy Halloween to someone who's always worth the scare.", "tone": "funny" },
+    { "t": "I'd share my candy with you. Not the good stuff, but still.", "tone": "funny" },
+    { "t": "Hope you have a boo-tiful Halloween full of laughter and treats.", "tone": "heartfelt" },
+    { "t": "Wishing you a cozy Halloween with good friends, scary movies and a big bowl of candy.", "tone": "heartfelt" },
+    { "t": "Halloween is more fun with you around. Can't wait to see your costume!", "tone": "heartfelt" },
+    { "t": "Thinking of you this Halloween and wishing you a night full of fun.", "tone": "heartfelt" },
+    { "t": "Here's to carving pumpkins, eating too much candy and laughing until it hurts.", "tone": "heartfelt" },
+    { "t": "May your night be full of friendly ghosts and happy surprises.", "tone": "heartfelt" },
+    { "t": "Wishing you and your family a safe and happy Halloween.", "tone": "formal" },
+    { "t": "Happy Halloween from all of us! Enjoy the festivities.", "tone": "formal" },
+    { "t": "Best wishes for a fun and safe Halloween.", "tone": "formal" },
+    { "t": "You're invited to a spooky celebration! Costumes encouraged, screams optional.", "tone": "formal" },
+    { "t": "When the moon is high and the bats take flight, may your Halloween be a sweet delight.", "tone": "poetic" },
+    { "t": "Candles flicker, shadows creep, but the candy's worth the trip down the street.", "tone": "poetic" },
+    { "t": "Under a crooked moon and a sky full of stars, may every door you knock on open with treats.", "tone": "poetic" },
+    { "t": "The leaves are falling, the pumpkins are glowing and the night is calling your name.", "tone": "poetic" },
+    { "t": "Whispers in the wind, a grin on every pumpkin: Halloween has arrived.", "tone": "poetic" },
+    { "t": "Happy Halloween to the best trick-or-treat partner a person could ask for.", "tone": "heartfelt" },
+    { "t": "Have a hauntingly good time tonight!", "tone": "short" },
+    { "t": "Something wicked fun this way comes. Happy Halloween!", "tone": "funny" },
+    { "t": "Here's to another year of terrible puns and excellent costumes.", "tone": "funny" },
+    { "t": "Wishing you a Halloween full of giggles, goosebumps and good company.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Halloween Cards for a Friend",
+      "metaDescription": "Free Halloween cards for friends: funny, spooky designs with ghosts, pumpkins and music. Add a pun or party invite and send a link. No signup needed.",
+      "intro": "A Halloween card for a friend is a chance to be as silly or as spooky as you like. Bring up last year's costume disaster, invite them to a scary movie marathon, or just send a pun so bad it's frightening. Add floating ghosts and a spooky tune, and drop the link into your group chat before the party.",
+      "messages": [
+        { "t": "Happy Halloween to my favorite partner in crime and costume planning.", "tone": "heartfelt" },
+        { "t": "Friends who scream together stay together. Happy Halloween!", "tone": "funny" },
+        { "t": "You're my boo-st friend forever!", "tone": "funny" },
+        { "t": "Can't wait to see what ridiculous costume you've come up with this year.", "tone": "funny" },
+        { "t": "Still not over last year's costume. Can you top it?", "tone": "funny" },
+        { "t": "Scary movie marathon at my place? I'll bring the popcorn, you bring the courage.", "tone": "funny" },
+        { "t": "Happy Halloween, friend! You're spook-tacular.", "tone": "short" },
+        { "t": "Thanks for being the friend who holds my hand during every jump scare.", "tone": "heartfelt" },
+        { "t": "Life is less scary with a friend like you. Happy Halloween!", "tone": "heartfelt" },
+        { "t": "Two pumpkins, one porch, a lifetime of Halloweens together.", "tone": "poetic" },
+        { "t": "Ghoul friends are hard to find. Glad I found you!", "tone": "funny" }
+      ]
+    },
+    "kid": {
+      "title": "Halloween Cards for Kids",
+      "metaDescription": "Free Halloween cards for kids: cute, colorful designs with friendly ghosts, pumpkins and silly puns. Write a sweet note and send a link. No signup needed.",
+      "intro": "Kids love Halloween cards that are more cute than creepy: smiling pumpkins, friendly ghosts, bats with big eyes and puns they can giggle at. Mention their costume or the candy they're hoping for, keep it short and bright, and end with a warm note. A card with floating ghosts and music is a hit with little ones.",
+      "messages": [
+        { "t": "Happy Halloween, little pumpkin!", "tone": "short" },
+        { "t": "You're the cutest little monster I know!", "tone": "funny" },
+        { "t": "Hope your candy bag is super heavy this year!", "tone": "funny" },
+        { "t": "Can't wait to see you in your costume! Send me a picture!", "tone": "heartfelt" },
+        { "t": "Have a spook-tacular time trick-or-treating!", "tone": "short" },
+        { "t": "Boo! Did I scare you? Happy Halloween, sweetie!", "tone": "funny" },
+        { "t": "Save me a piece of candy. Just one. Okay, maybe two.", "tone": "funny" },
+        { "t": "You're my favorite ghoul! Love you lots.", "tone": "heartfelt" },
+        { "t": "Be brave, have fun and say thank you for every treat!", "tone": "heartfelt" },
+        { "t": "Little ghost, little ghost, you're the one I love the most!", "tone": "poetic" },
+        { "t": "Have a fun and safe Halloween! Big hugs from me.", "tone": "heartfelt" }
+      ]
+    },
+    "coworker": {
+      "title": "Halloween Cards for a Coworker",
+      "metaDescription": "Free Halloween cards for coworkers: fun, office-friendly designs with pumpkins and puns. Write a quick message and send a link to the team. No signup.",
+      "intro": "A Halloween card is an easy way to add a little fun to the workweek. For coworkers, stick to playful and office-friendly: puns about deadlines, candy in the break room or the office costume contest. Share one card in the team chat, or send a quick note to a colleague who always gets into the spirit.",
+      "messages": [
+        { "t": "Happy Halloween! Thanks for making work a little less scary.", "tone": "heartfelt" },
+        { "t": "The only thing scarier than Halloween is our project deadline. Happy Halloween!", "tone": "funny" },
+        { "t": "Happy Halloween to my favorite ghoul at work!", "tone": "funny" },
+        { "t": "Wishing you a meeting-free, candy-filled Halloween.", "tone": "funny" },
+        { "t": "Your costume can't be scarier than my inbox. Happy Halloween!", "tone": "funny" },
+        { "t": "Good luck in the office costume contest. My vote is already yours.", "tone": "funny" },
+        { "t": "Happy Halloween! Enjoy the candy in the break room.", "tone": "short" },
+        { "t": "Wishing you and your family a fun and safe Halloween.", "tone": "formal" },
+        { "t": "Happy Halloween from the whole team!", "tone": "formal" },
+        { "t": "May your night be sweet and your Monday be gentle.", "tone": "poetic" },
+        { "t": "Have a boo-tiful evening!", "tone": "short" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "slug": "bon-voyage",
+  "name": "Bon Voyage",
+  "cardsTitle": "Free Bon Voyage Cards",
+  "metaTitle": "Free Bon Voyage Cards – Safe Travels Cards, No Signup",
+  "metaDescription": "Make a free bon voyage card to wish someone safe travels on a trip or big move. Add your message and send a link. No signup, no watermark, no ads at all.",
+  "writeTitle": "What to Write in a Bon Voyage Card",
+  "writeMetaDescription": "Bon voyage and safe travels messages for a friend or coworker heading off on a trip, a gap year, a sabbatical or a move abroad, from funny to heartfelt.",
+  "headlines": [
+    "Bon Voyage!",
+    "Safe Travels!",
+    "Adventure Awaits",
+    "Off You Go!",
+    "Happy Trails",
+    "Have the Best Trip",
+    "See the World!",
+    "Wanderlust Mode: On",
+    "Fly High, Explore More",
+    "Postcards, Please!",
+    "Until Next Time"
+  ],
+  "sublines": [
+    "Wishing you safe travels and unforgettable memories",
+    "May every road lead somewhere wonderful",
+    "Pack light, laugh often, come back with stories",
+    "The world is waiting. Go say hello",
+    "Enjoy every sunrise in every new place",
+    "Smooth flights, sunny skies and happy days",
+    "Take lots of photos and send us a few",
+    "We'll miss you, but go have the time of your life",
+    "Adventure is calling, and you're answering"
+  ],
+  "intro": [
+    "\"Bon voyage\" is French for \"have a good journey\", and a bon voyage card sends someone off on their travels with good wishes and a little excitement. It suits a dream vacation, a honeymoon, a backpacking gap year, a work sabbatical or a move overseas. The best messages wish them safe travels, mention where they're going, and ask for stories, photos or a postcard when they get there. A touch of envy, played for laughs, is always welcome.",
+    "Think about the kind of trip. A two-week holiday calls for playful wishes about sunshine and good food, while a long stay abroad or a permanent move is more bittersweet and deserves a note about staying in touch. If you're sending a card from a group, such as coworkers before someone's sabbatical, keep each line short. With YippeeWish you can design a travel-themed card and send it as a link they can open from the airport."
+  ],
+  "howTo": [
+    "Choose a bon voyage template with a plane, suitcase, map, palm tree or a sunny beach scene.",
+    "Write your message and mention their destination to make it personal.",
+    "Add travel stickers, a fun animation and upbeat music to set the holiday mood.",
+    "Send the card as a link before they leave, so they can open it at the airport or station.",
+    "Or download it as a PNG, PDF, MP4 or GIF to print or share in a group chat."
+  ],
+  "tips": [
+    "Mention the destination or the purpose of the trip, like a honeymoon, a work assignment or a year of backpacking.",
+    "Wish them a safe journey, but avoid listing everything that could go wrong.",
+    "Ask for something specific: a postcard, a photo of the best meal or a souvenir fridge magnet.",
+    "Joke about being jealous or wanting to fit in their suitcase. It shows excitement for them.",
+    "For a long trip or move abroad, say how you'll stay in touch, like weekly video calls.",
+    "Keep group card messages short so the card is easy to read on a phone."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a bon voyage card?",
+      "a": "Yes. Bon voyage cards on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link they can open on their phone before they board."
+    },
+    {
+      "q": "What does \"bon voyage\" mean?",
+      "a": "\"Bon voyage\" is French for \"good journey\" or \"have a good trip\". English speakers have used it for a long time as a cheerful farewell to someone setting off on travels."
+    },
+    {
+      "q": "What do you write in a bon voyage card?",
+      "a": "Wish them safe travels, mention where they're going and add something fun, like a request for photos or a joke about hiding in their luggage. For example: \"Bon voyage! Eat everything, see everything and send me a postcard from the beach.\""
+    },
+    {
+      "q": "What's the difference between a bon voyage card and a farewell card?",
+      "a": "A bon voyage card is about a journey, usually a trip they'll return from or a move to a new place. A farewell card is more general and is often used when someone leaves a job or school. For a move abroad, either works."
+    },
+    {
+      "q": "What are some other ways to say \"safe travels\"?",
+      "a": "Try \"Have a wonderful trip\", \"Enjoy every moment\", \"Happy trails\", \"Travel safe and come back with stories\" or \"Wishing you smooth journeys and happy arrivals.\""
+    }
+  ],
+  "messages": [
+    { "t": "Bon voyage! Wishing you safe travels, beautiful views and memories you'll treasure forever.", "tone": "heartfelt" },
+    { "t": "I'm so excited for you. Soak up every moment and come home with a full heart and a camera roll to match.", "tone": "heartfelt" },
+    { "t": "You've dreamed about this trip for so long. I hope it's everything you imagined and more.", "tone": "heartfelt" },
+    { "t": "Go explore, get a little lost and find something wonderful. Safe travels!", "tone": "heartfelt" },
+    { "t": "We'll miss you while you're gone, but we can't wait to hear every story when you're back.", "tone": "heartfelt" },
+    { "t": "Wherever you wander, I hope you meet kind people, eat delicious food and feel completely free.", "tone": "heartfelt" },
+    { "t": "This trip is going to change you in the best way. Enjoy every minute.", "tone": "heartfelt" },
+    { "t": "Travel safe, rest often and don't forget to look up. The sky looks different everywhere.", "tone": "heartfelt" },
+    { "t": "Bon voyage! Please send photos so I can live vicariously through you.", "tone": "funny" },
+    { "t": "Have an amazing trip! Is there room for me in your suitcase? I'm very flexible.", "tone": "funny" },
+    { "t": "Safe travels! May your flights be on time and your luggage arrive with you.", "tone": "funny" },
+    { "t": "Have fun, eat everything and remember: \"I'm on vacation\" is a valid excuse for anything.", "tone": "funny" },
+    { "t": "I'm not jealous at all. Okay, I'm extremely jealous. Have the best time!", "tone": "funny" },
+    { "t": "Bon voyage! Don't forget the sunscreen, the charger and my souvenir.", "tone": "funny" },
+    { "t": "Enjoy your trip! Remember to set your out-of-office and actually mean it.", "tone": "funny" },
+    { "t": "I'll water your plants. I make no promises about keeping them alive. Have fun!", "tone": "funny" },
+    { "t": "Bon voyage!", "tone": "short" },
+    { "t": "Safe travels!", "tone": "short" },
+    { "t": "Adventure awaits. Go!", "tone": "short" },
+    { "t": "Have the best trip ever!", "tone": "short" },
+    { "t": "See you on the flip side!", "tone": "short" },
+    { "t": "Postcards, please!", "tone": "short" },
+    { "t": "Happy travels and happy landings.", "tone": "short" },
+    { "t": "Wishing you a pleasant journey and a safe return.", "tone": "formal" },
+    { "t": "Best wishes for a safe and enjoyable trip. We look forward to hearing about your travels.", "tone": "formal" },
+    { "t": "Bon voyage. May your travels be smooth and your time away truly restful.", "tone": "formal" },
+    { "t": "With warm wishes for a successful journey and every comfort along the way.", "tone": "formal" },
+    { "t": "May God watch over you on every road, in every sky and on every sea.", "tone": "religious" },
+    { "t": "Praying for safe travels and joyful days. May the Lord bring you home safely.", "tone": "religious" },
+    { "t": "May God go before you and behind you, and keep you safe until we meet again.", "tone": "religious" },
+    { "t": "Asking God to bless your journey with safety, wonder and rest.", "tone": "religious" },
+    { "t": "May the road be kind, the skies be clear and every horizon hold a new surprise.", "tone": "poetic" },
+    { "t": "Collect sunsets, not things. Come home rich in memories.", "tone": "poetic" },
+    { "t": "The world is a book, and you're about to read a few new pages. Enjoy every word.", "tone": "poetic" },
+    { "t": "Follow the map until it ends, then follow your heart.", "tone": "poetic" },
+    { "t": "Set your sails toward wonder, and let the wind do the rest.", "tone": "poetic" },
+    { "t": "Leave a little room in your heart for the places that will surprise you most.", "tone": "poetic" },
+    { "t": "It's a long trip, but I'll be counting the days. Video call me from the most beautiful place you find.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Bon Voyage Cards for a Friend",
+      "metaDescription": "Free bon voyage cards for a friend heading off on a trip, gap year or move abroad. Send safe travels and big hugs by link. No signup, no watermark, no ads.",
+      "intro": "Seeing a friend off on a big trip is exciting and a little bittersweet. A bon voyage card lets you cheer them on, beg for photos and remind them you'll be waiting with a welcome-home hug. Mention the destination, add an inside joke about their packing skills, and tell them to enjoy every second.",
+      "messages": [
+        { "t": "Bon voyage, friend! I'm so excited for you. Go make the most incredible memories.", "tone": "heartfelt" },
+        { "t": "Promise me you'll try the strange local food and send me a photo of your face when you do.", "tone": "funny" },
+        { "t": "I've added a reminder to my phone: \"Bug friend for travel photos daily.\" You've been warned.", "tone": "funny" },
+        { "t": "Did you pack everything? Passport, charger, sense of adventure? Good. Now go!", "tone": "funny" },
+        { "t": "Have the best trip! I'll be here, slightly jealous, fully happy for you.", "tone": "funny" },
+        { "t": "Safe travels, friend!", "tone": "short" },
+        { "t": "Miss you already. Have fun!", "tone": "short" },
+        { "t": "You deserve this break more than anyone I know. Rest, explore and come back glowing.", "tone": "heartfelt" },
+        { "t": "Whenever you need a voice from home, call me, whatever the time difference.", "tone": "heartfelt" },
+        { "t": "Praying for safe travels and happy days, my friend.", "tone": "religious" },
+        { "t": "May every new street feel like an adventure and every night end with a smile.", "tone": "poetic" },
+        { "t": "Wishing you a safe and wonderful journey, dear friend.", "tone": "formal" }
+      ]
+    },
+    "coworker": {
+      "title": "Bon Voyage Cards for a Coworker",
+      "metaDescription": "Free bon voyage cards for a coworker going on vacation, a sabbatical or an overseas assignment. Send team wishes by link. No signup, no watermark, no ads.",
+      "intro": "Whether a coworker is heading off on a long-awaited vacation, a sabbatical, a business posting or a move abroad, a bon voyage card from the team is a kind send-off. Keep it light and friendly, promise you'll hold the fort, and ask them to truly switch off. A single link lets everyone add a quick wish.",
+      "messages": [
+        { "t": "Have an amazing trip! Don't worry about a thing here. We've got it covered.", "tone": "heartfelt" },
+        { "t": "Enjoy your well-deserved time off. You've earned every minute of it.", "tone": "heartfelt" },
+        { "t": "Bon voyage! Please don't check your email. We'll know if you do.", "tone": "funny" },
+        { "t": "Have fun! We'll try not to break anything while you're gone. No promises about the printer.", "tone": "funny" },
+        { "t": "Safe travels! Bring back snacks for the office. It's the law.", "tone": "funny" },
+        { "t": "Safe travels from the whole team!", "tone": "short" },
+        { "t": "Enjoy the break! See you soon.", "tone": "short" },
+        { "t": "Wishing you a pleasant journey and a restful break. We look forward to your return.", "tone": "formal" },
+        { "t": "Best wishes for a successful assignment overseas. You'll represent us brilliantly.", "tone": "formal" },
+        { "t": "We'll miss you at team lunch, but we're so happy you're getting this adventure.", "tone": "heartfelt" },
+        { "t": "May God keep you safe in your travels and bring you back rested.", "tone": "religious" },
+        { "t": "Trade the inbox for the horizon. We'll keep your chair warm.", "tone": "poetic" }
+      ]
+    }
+  }
+}

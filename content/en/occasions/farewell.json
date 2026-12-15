@@ -1,0 +1,218 @@
+{
+  "slug": "farewell",
+  "name": "Farewell",
+  "cardsTitle": "Free Farewell Cards",
+  "metaTitle": "Free Farewell Cards – Goodbye Cards Online, No Signup",
+  "metaDescription": "Make a free farewell card for a coworker, boss or friend who's moving on. Add messages from everyone and send one link. No signup, no watermark and no ads.",
+  "videoTitle": "Free Farewell Video Greetings",
+  "videoMetaDescription": "Create a free farewell video greeting with heartfelt goodbyes, animation and music. Download MP4 or GIF or send one link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Farewell Card",
+  "writeMetaDescription": "Farewell and goodbye card messages for a coworker, boss, team, friend or teacher: warm, funny, short and formal wording ideas for anyone moving on.",
+  "headlines": [
+    "Farewell & Good Luck!",
+    "So Long, Not Goodbye",
+    "You'll Be Missed",
+    "Best Wishes Ahead",
+    "Onward & Upward",
+    "Until We Meet Again",
+    "Go Do Great Things",
+    "Sad to See You Go",
+    "Thanks for Everything",
+    "Bon Voyage, Friend",
+    "Next Stop: Amazing"
+  ],
+  "sublines": [
+    "Wishing you every success in your next chapter",
+    "It won't be the same without you",
+    "Thank you for all the memories we made",
+    "Goodbyes are hard when someone is this good",
+    "Wherever you go, take our best wishes with you",
+    "Keep in touch, and don't be a stranger",
+    "You leave big shoes and an empty desk to fill",
+    "Here's to new beginnings and old friends",
+    "The next place is lucky to have you"
+  ],
+  "intro": [
+    "A farewell card marks the end of one chapter and the start of another, so it can hold both gratitude and excitement. Whether a colleague is leaving for a new job, a boss is moving on, a friend is relocating or a teacher is leaving school, the best goodbye messages thank the person for what they brought, share a memory and send them off with genuine good wishes. A little humor about the empty desk or the quieter break room is usually welcome.",
+    "Group farewell cards are especially popular at work. Rather than passing a paper card around the office, you can create one design on YippeeWish, collect short notes from everyone and send a single link or video greeting. Keep each message specific: one moment, one quality, one wish. If you'd like to stay in touch, say so and add a way to reach you. That simple line often means the most."
+  ],
+  "howTo": [
+    "Choose a farewell template, such as a paper plane, a suitcase, balloons or a simple elegant design for work.",
+    "Write your goodbye message, or gather short notes from the whole group and add each one with the sender's name.",
+    "Add stickers, a confetti animation and an upbeat or nostalgic song to set the tone.",
+    "Turn it into a video greeting for a farewell party or a remote team, and preview it.",
+    "Send the card as a link on their last day, or download a PNG, PDF, MP4 or GIF to print or share."
+  ],
+  "tips": [
+    "Thank them for something specific: a project, a piece of advice, a kindness on a hard day.",
+    "Mention a favorite shared memory, like a team trip, a running joke or a late-night deadline.",
+    "Wish them well in their next step, and mention it by name if you know it, such as the new job or city.",
+    "Keep jokes affectionate. A farewell card is read by many people and often kept.",
+    "If you'd like to stay in touch, say so and include your personal email or number.",
+    "For a group card, ask everyone to keep their note to one or two sentences so the card stays easy to read.",
+    "Avoid complaints about the workplace or the reasons they're leaving. Keep the focus on them."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a farewell card?",
+      "a": "Yes. Farewell cards and video greetings on YippeeWish are 100% free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or share it with the person (and the rest of the team) as a link."
+    },
+    {
+      "q": "What do you write in a farewell card for a coworker?",
+      "a": "Thank them for something specific, mention a memory you share, and wish them success in their next role. For example: \"Thanks for always making Monday mornings bearable. Your new team is lucky. Keep in touch!\""
+    },
+    {
+      "q": "How do I make a group farewell card for someone leaving work?",
+      "a": "Create one card on YippeeWish, then collect a short message from each person and add them with their names. You can send the finished card as a single link or turn it into a video greeting to play at the farewell party or on a video call."
+    },
+    {
+      "q": "What is a good short farewell message?",
+      "a": "Short and sincere works well: \"You'll be missed. Best of luck in your next adventure!\" or \"Thanks for everything. Don't be a stranger.\" Add their name and yours and you're done."
+    },
+    {
+      "q": "What should you not write in a farewell card?",
+      "a": "Avoid office gossip, complaints about the company or comments about why they're leaving. Skip inside jokes that others might misunderstand if the card is shared widely. Keep it warm and forward-looking."
+    },
+    {
+      "q": "How do you say goodbye to a teacher who is leaving?",
+      "a": "Thank them for a specific lesson, a moment of encouragement or the way they made class feel. Students and parents can both add a line. For example: \"Thank you for believing in me before I believed in myself. Your next school is very lucky.\""
+    }
+  ],
+  "messages": [
+    { "t": "It won't be the same without you. Thank you for everything you've brought to our days, and best of luck in your next adventure.", "tone": "heartfelt" },
+    { "t": "Saying goodbye is hard when someone has made such a difference. Wishing you all the success you deserve.", "tone": "heartfelt" },
+    { "t": "Thank you for your kindness, your patience and your laugh. You'll be missed more than you know.", "tone": "heartfelt" },
+    { "t": "This isn't goodbye, just see you later. Please keep in touch.", "tone": "heartfelt" },
+    { "t": "Wherever you go next, I hope you find people who appreciate you as much as we do.", "tone": "heartfelt" },
+    { "t": "You've taught me so much, often without even meaning to. Thank you, and good luck.", "tone": "heartfelt" },
+    { "t": "Change is exciting and a little scary. I know you'll handle it beautifully, like you handle everything.", "tone": "heartfelt" },
+    { "t": "The next chapter is lucky to have you in it. Go write something wonderful.", "tone": "heartfelt" },
+    { "t": "We're sad to see you go, but so happy for what's ahead. Congratulations and farewell!", "tone": "heartfelt" },
+    { "t": "Who's going to laugh at my jokes now? Seriously, I need an answer before your last day.", "tone": "funny" },
+    { "t": "Congratulations on escaping! We'll try not to be too jealous.", "tone": "funny" },
+    { "t": "We'll miss you, but we're keeping your stapler. Fair trade.", "tone": "funny" },
+    { "t": "Leaving us? Fine. But only if you promise to brag about us to your new friends.", "tone": "funny" },
+    { "t": "Good luck finding people as fun as us. We'll wait while you try.", "tone": "funny" },
+    { "t": "Your desk plant has asked to come with you. Please take it. We can't keep it alive.", "tone": "funny" },
+    { "t": "It's official: the snack drawer has lost its greatest supporter. Farewell, legend.", "tone": "funny" },
+    { "t": "You'll be missed!", "tone": "short" },
+    { "t": "Farewell and best of luck!", "tone": "short" },
+    { "t": "Onward and upward!", "tone": "short" },
+    { "t": "Thanks for everything. Keep in touch!", "tone": "short" },
+    { "t": "Go do great things.", "tone": "short" },
+    { "t": "Not goodbye, just see you soon.", "tone": "short" },
+    { "t": "It has been a pleasure working with you. Best wishes for continued success in your new position.", "tone": "formal" },
+    { "t": "Thank you for your dedication and many contributions. We wish you every success in the future.", "tone": "formal" },
+    { "t": "Your professionalism and kindness have been an example to us all. With warm regards and best wishes.", "tone": "formal" },
+    { "t": "Please accept our sincere thanks and best wishes as you begin this new chapter.", "tone": "formal" },
+    { "t": "May God bless you and guide you in everything that lies ahead.", "tone": "religious" },
+    { "t": "Praying that your new path is filled with peace, purpose and joy.", "tone": "religious" },
+    { "t": "May the Lord go before you and open every door you need.", "tone": "religious" },
+    { "t": "Go with God, and know that you go with our prayers and our love.", "tone": "religious" },
+    { "t": "Every ending is a doorway. May the one you're walking through lead somewhere bright.", "tone": "poetic" },
+    { "t": "Ships aren't built to stay in the harbor. Set sail, and we'll wave you off with pride.", "tone": "poetic" },
+    { "t": "You leave footprints here that time won't wash away.", "tone": "poetic" },
+    { "t": "Some goodbyes are really just the start of a longer hello.", "tone": "poetic" },
+    { "t": "Wherever the road bends, may it bend toward joy.", "tone": "poetic" },
+    { "t": "We'll keep your seat warm in our memories and our hearts.", "tone": "poetic" },
+    { "t": "The best part of having worked with you is knowing we'll stay friends. Let's make sure of it.", "tone": "heartfelt" },
+    { "t": "We'll miss your energy around here. Keep in touch and let us know how the new adventure goes!", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "coworker": {
+      "title": "Farewell Cards for a Coworker",
+      "metaDescription": "Free farewell cards for a coworker who's moving on. Thank them, share a memory and send good wishes from the team by link. No signup, no watermark, no ads.",
+      "intro": "When a coworker leaves, a farewell card lets you thank them for the everyday things: covering for you, sharing snacks, making long meetings bearable. Mention a project or moment you'll remember, wish them well in the new role, and say you'd like to stay in touch. Funny is fine, as long as it's kind.",
+      "messages": [
+        { "t": "Thanks for being the best desk neighbor anyone could ask for. I'm going to miss our daily chats.", "tone": "heartfelt" },
+        { "t": "You made even the busiest weeks feel manageable. Your new team has no idea how lucky they are.", "tone": "heartfelt" },
+        { "t": "I'll never forget how you stayed late to help me finish that report. Thank you, and good luck!", "tone": "heartfelt" },
+        { "t": "Who am I supposed to send funny emails to now? Please leave a replacement.", "tone": "funny" },
+        { "t": "The coffee machine is going to miss you. So am I, slightly more.", "tone": "funny" },
+        { "t": "Congratulations on your new job! Don't forget us little people when you're famous.", "tone": "funny" },
+        { "t": "Good luck, and keep in touch!", "tone": "short" },
+        { "t": "You'll be missed around here!", "tone": "short" },
+        { "t": "It has been a real pleasure working with you. Wishing you every success in your new role.", "tone": "formal" },
+        { "t": "Thank you for being a great colleague and an even better friend. Let's grab lunch soon.", "tone": "heartfelt" },
+        { "t": "May God bless your new journey and everyone you'll work with there.", "tone": "religious" },
+        { "t": "Your chair will stay empty for a while, but your kindness will stay in this office for a long time.", "tone": "poetic" }
+      ]
+    },
+    "boss": {
+      "title": "Farewell Cards for Your Boss",
+      "metaDescription": "Free farewell cards for your boss or manager. Thank them for their leadership and wish them well with a polished card or video. No signup, no watermark.",
+      "intro": "A farewell card for a boss strikes a balance between respectful and personal. Thank them for their guidance, mention a time their support made a difference, and wish them success wherever they're headed. If you're sending it from the whole team, a short line from each person shows how widely their leadership was felt.",
+      "messages": [
+        { "t": "Thank you for being the kind of manager who listens, supports and lifts people up. We'll miss you.", "tone": "heartfelt" },
+        { "t": "Your guidance helped me grow more than I expected. Thank you for believing in me.", "tone": "heartfelt" },
+        { "t": "You set the bar high and helped all of us reach it. Wishing you the very best in your next role.", "tone": "heartfelt" },
+        { "t": "It has been a privilege to work under your leadership. Best wishes for continued success.", "tone": "formal" },
+        { "t": "Thank you for your support, your trust and your vision. We wish you every success ahead.", "tone": "formal" },
+        { "t": "We'll try to behave without you. No promises.", "tone": "funny" },
+        { "t": "Who's going to approve our expense reports now? Seriously, we're worried.", "tone": "funny" },
+        { "t": "Thanks for everything, boss!", "tone": "short" },
+        { "t": "You'll be greatly missed.", "tone": "short" },
+        { "t": "You led with kindness and that made all the difference. Thank you.", "tone": "heartfelt" },
+        { "t": "May God bless your next chapter with success and fulfillment.", "tone": "religious" },
+        { "t": "A good leader leaves a trail others can follow. Thank you for lighting ours.", "tone": "poetic" }
+      ]
+    },
+    "team": {
+      "title": "Farewell Cards for Your Team",
+      "metaDescription": "Free farewell cards for your team when you're the one leaving. Say thank you and goodbye to everyone with one card or video link. No signup, no watermark.",
+      "intro": "If you're the one moving on, a farewell card to your team is a gracious way to say thank you. Highlight what you achieved together, thank them for their support and humor, and leave them with encouragement. Sending it as a link or a short video greeting means everyone gets it, whether they're in the office or remote.",
+      "messages": [
+        { "t": "To my amazing team: thank you for everything. Working with you has been the highlight of my career so far.", "tone": "heartfelt" },
+        { "t": "I'm leaving, but I'm taking so many great memories with me. Thank you for the laughs and the hard work.", "tone": "heartfelt" },
+        { "t": "You've taught me what real teamwork looks like. I'll carry that with me wherever I go.", "tone": "heartfelt" },
+        { "t": "Please keep the team chat alive. I'll be lurking.", "tone": "funny" },
+        { "t": "I'm leaving you the last of the good pens. Use them wisely.", "tone": "funny" },
+        { "t": "Thank you, team. Keep being awesome!", "tone": "short" },
+        { "t": "I'll miss you all!", "tone": "short" },
+        { "t": "Thank you for your dedication, your support and your friendship. I wish each of you every success.", "tone": "formal" },
+        { "t": "It has been an honor to work alongside such talented people. With sincere thanks and best wishes.", "tone": "formal" },
+        { "t": "I can't wait to see everything you accomplish next. I'll be cheering from wherever I am.", "tone": "heartfelt" },
+        { "t": "May God bless each of you and the work you do together.", "tone": "religious" },
+        { "t": "Teams like this are rare constellations. I'm grateful I got to shine among you.", "tone": "poetic" }
+      ]
+    },
+    "friend": {
+      "title": "Farewell Cards for a Friend",
+      "metaDescription": "Free farewell cards for a friend moving away or starting fresh. Say goodbye with your favorite memories and a promise to visit. No signup, no watermark.",
+      "intro": "Saying goodbye to a friend who's moving away is bittersweet. Let your farewell card celebrate the memories you've made, cheer on their new adventure and make a promise: a visit, a weekly call or a trip together. A video greeting with photos and music makes a lovely keepsake for their first night in a new place.",
+      "messages": [
+        { "t": "I'm so happy for you and so sad for me. You're going to love your new city, and I'm going to visit. A lot.", "tone": "heartfelt" },
+        { "t": "Distance changes the map, not the friendship. You're stuck with me.", "tone": "heartfelt" },
+        { "t": "Thank you for every memory, every laugh and every late-night drive. Let's make more, wherever you are.", "tone": "heartfelt" },
+        { "t": "I've already started planning my first visit. Please have a spare pillow ready.", "tone": "funny" },
+        { "t": "Who's going to tell me when I have food in my teeth? Video calls, I guess.", "tone": "funny" },
+        { "t": "Go have the best adventure. I'll be your biggest fan from afar.", "tone": "short" },
+        { "t": "Miss you already!", "tone": "short" },
+        { "t": "Let's set a standing call every Sunday. Deal?", "tone": "heartfelt" },
+        { "t": "You've been home to me in so many ways. I hope your new place feels the same to you soon.", "tone": "heartfelt" },
+        { "t": "May God keep you safe in your travels and bless your new home.", "tone": "religious" },
+        { "t": "Our roads may split for a while, but they'll always find their way back together.", "tone": "poetic" },
+        { "t": "Wishing you a wonderful new beginning, my dear friend. You will be missed.", "tone": "formal" }
+      ]
+    },
+    "teacher": {
+      "title": "Farewell Cards for a Teacher",
+      "metaDescription": "Free farewell cards for a teacher who is leaving. Thank them for every lesson with words from students and parents, then send a link. No signup, no watermark.",
+      "intro": "When a teacher leaves a school, students and parents often want to say thank you for more than lessons. A farewell card can remember the encouragement, the patience and the moments that made class special. Kids can add a line or a cheerful sticker, and parents can share how much that teacher shaped the year.",
+      "messages": [
+        { "t": "Thank you for believing in me before I believed in myself. I'll never forget your class.", "tone": "heartfelt" },
+        { "t": "You made learning fun and made every student feel seen. Your next school is so lucky.", "tone": "heartfelt" },
+        { "t": "Thank you for your patience, your kindness and all the extra time you gave us. We'll miss you so much.", "tone": "heartfelt" },
+        { "t": "Who's going to remind us to put our names on our papers now?", "tone": "funny" },
+        { "t": "We promise to use our indoor voices. Sometimes. Thanks for everything!", "tone": "funny" },
+        { "t": "Best teacher ever. We'll miss you!", "tone": "short" },
+        { "t": "Thank you for everything. Good luck!", "tone": "short" },
+        { "t": "On behalf of our family, thank you for your dedication and care this year. We wish you every success.", "tone": "formal" },
+        { "t": "Your encouragement gave our child confidence that will last a lifetime. Thank you, and farewell.", "tone": "heartfelt" },
+        { "t": "May God bless you and your next classroom as much as you've blessed ours.", "tone": "religious" },
+        { "t": "A good teacher plants seeds that bloom for years. We'll be blooming because of you.", "tone": "poetic" },
+        { "t": "Thank you for every lesson, inside and outside the textbook. You've changed us for the better.", "tone": "heartfelt" }
+      ]
+    }
+  }
+}

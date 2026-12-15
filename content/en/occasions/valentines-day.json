@@ -1,0 +1,252 @@
+{
+  "slug": "valentines-day",
+  "name": "Valentine's Day",
+  "cardsTitle": "Free Valentine's Day Cards",
+  "metaTitle": "Free Valentine's Day Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free Valentine's Day card in minutes: pick a design, write your note, add music and hearts, then send a link or download. No signup, no watermark.",
+  "videoTitle": "Free Valentine's Day Video Greetings",
+  "videoMetaDescription": "Create a free Valentine's video greeting with floating hearts, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Valentine's Day Card",
+  "writeMetaDescription": "Romantic, funny and sweet Valentine's Day messages for your partner, friends, mom and kids. Copy one for free or use it to start a card in your own words.",
+  "headlines": [
+    "Happy Valentine's Day!",
+    "Be My Valentine",
+    "You Have My Heart",
+    "Love You More",
+    "Still Falling for You",
+    "My Favorite Person",
+    "XOXO",
+    "Sending You Love",
+    "You + Me",
+    "Galentine's Love",
+    "Hearts for You"
+  ],
+  "sublines": [
+    "Every day with you feels like a holiday",
+    "Thank you for being my favorite hello",
+    "You make ordinary days feel like magic",
+    "Here's to us, today and always",
+    "My heart picked you, and it still does",
+    "A little love note, delivered with a lot of love",
+    "Lucky to have you in my life",
+    "You're the best part of my day",
+    "Wishing you a day as sweet as you are",
+    "Love, laughter and lots of chocolate"
+  ],
+  "intro": [
+    "A Valentine's Day card doesn't need to be grand to land well. What people keep are the cards that sound like the person who sent them: a shared joke, a memory from your first year together, a line about why ordinary days feel better with them around. Below you'll find free card designs with hearts, roses and soft palettes, plus messages for partners, friends, moms and kids that you can use as written or tweak until they sound like you.",
+    "Valentine's Day has also grown well beyond couples. Plenty of people send cards to close friends, to a parent who is spending the day alone, or to their kids along with a small treat. With YippeeWish you can make any of these for free in your browser: choose a template, write your message, add floating hearts and a gentle tune, then send a link or download a PNG, PDF, MP4 or GIF. There's no signup, no watermark and no ads."
+  ],
+  "facts": "Valentine's Day falls on February 14 in most countries and is named after Saint Valentine, an early Christian martyr whose feast day became linked with romantic love in later centuries. Today people mark it by exchanging cards, flowers, chocolates and small gifts, going out for dinner or simply writing a love note. Customs vary: in some countries friends celebrate each other too, in others it is mostly for couples, and a few places celebrate love on a different date altogether, such as Brazil, where sweethearts celebrate in June.",
+  "howTo": [
+    "Pick a Valentine's Day template: roses, hearts, a playful pun or a minimal love note.",
+    "Click the text to write your own message, or copy one from the ideas below and make it personal.",
+    "Change colors, fonts and stickers, and add a photo of the two of you if you like.",
+    "Turn on floating hearts and choose a soft melody to make it a video greeting.",
+    "Send it as a link, or download it as a PNG, PDF, MP4 or GIF. It's free, with no signup."
+  ],
+  "tips": [
+    "Name one specific thing you love about them. \"I love how you hum while you cook\" beats \"you're amazing\".",
+    "Mention a shared memory, like your first date, an inside joke or a trip you still talk about.",
+    "Match the tone to the relationship: a new partner may prefer playful, a spouse of many years may want heartfelt.",
+    "For friends, a lighthearted Galentine's or Palentine's note keeps it warm without sounding romantic.",
+    "Keep it short if you're unsure. Two honest sentences are better than a long speech you don't mean.",
+    "Sign off with something personal, such as a pet name or \"your favorite navigator\", not just your name.",
+    "If you're sending a video card, keep the on-screen text brief and let the music and hearts do the rest."
+  ],
+  "faq": [
+    {
+      "q": "Are these Valentine's Day cards really free?",
+      "a": "Yes. Every Valentine's card and video greeting on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF, or send it as a link your Valentine can open on any phone or computer."
+    },
+    {
+      "q": "When is Valentine's Day?",
+      "a": "Valentine's Day is on February 14 every year in most countries. A few places celebrate love on another day, so if you're sending a card abroad it's worth checking the local custom."
+    },
+    {
+      "q": "What should I write in a Valentine's Day card?",
+      "a": "Say something only you could say: a specific reason you love them, a favorite memory or a plan for the year ahead. Then add a simple closing like \"Love you always\". If you get stuck, start from one of the messages on this page and make it your own."
+    },
+    {
+      "q": "Can I send a Valentine's card at the last minute?",
+      "a": "Yes. Because you send a link, your card arrives instantly by text, email or chat. It takes just a few minutes to make, so it works even late on February 14."
+    },
+    {
+      "q": "Is it okay to send a Valentine's card to a friend or family member?",
+      "a": "Absolutely. Many people send Valentine's cards to friends, parents, grandparents and children. Keep the wording warm and caring rather than romantic, and use the friend, mom and kid sections below for ideas."
+    }
+  ],
+  "messages": [
+    { "t": "Happy Valentine's Day to the person who makes every day feel like a good one.", "tone": "heartfelt" },
+    { "t": "You're my favorite notification, my favorite plan and my favorite person.", "tone": "heartfelt" },
+    { "t": "Of all the hearts in the world, I'm so glad mine found yours.", "tone": "poetic" },
+    { "t": "Thank you for loving me on my messy days as much as on my good ones.", "tone": "heartfelt" },
+    { "t": "I'd choose you again in every version of my life.", "tone": "heartfelt" },
+    { "t": "You're the calm in my busy days and the fun in my quiet ones.", "tone": "heartfelt" },
+    { "t": "Be mine? (There's only one right answer.)", "tone": "funny" },
+    { "t": "I love you more than I love the last slice of pizza, and that's saying a lot.", "tone": "funny" },
+    { "t": "Roses are red, I'm not a poet, I love you a lot and now you know it.", "tone": "funny" },
+    { "t": "You're stuck with me. Happy Valentine's Day!", "tone": "funny" },
+    { "t": "I love you even when you steal the blanket. Mostly.", "tone": "funny" },
+    { "t": "Thanks for laughing at my jokes, even the terrible ones. Especially the terrible ones.", "tone": "funny" },
+    { "t": "Things got serious the moment you offered to share dessert.", "tone": "funny" },
+    { "t": "Happy Valentine's Day! Love you lots.", "tone": "short" },
+    { "t": "Yours, always.", "tone": "short" },
+    { "t": "You + me = my favorite story.", "tone": "short" },
+    { "t": "Still crazy about you.", "tone": "short" },
+    { "t": "Sending you all my love today.", "tone": "short" },
+    { "t": "My heart is yours. No returns.", "tone": "short" },
+    { "t": "Wishing you a Valentine's Day filled with warmth, kindness and the people you love.", "tone": "formal" },
+    { "t": "With warm wishes for a happy Valentine's Day and a year full of love.", "tone": "formal" },
+    { "t": "Thinking of you fondly this Valentine's Day.", "tone": "formal" },
+    { "t": "Love is patient, love is kind. Thank you for showing me both, every single day.", "tone": "religious" },
+    { "t": "I thank God for bringing you into my life. Happy Valentine's Day, my love.", "tone": "religious" },
+    { "t": "May God bless our love and keep us close through every season.", "tone": "religious" },
+    { "t": "You are the poem I never knew how to write.", "tone": "poetic" },
+    { "t": "In a world of maybes, you are my certain yes.", "tone": "poetic" },
+    { "t": "Some people search a lifetime for home. I found it in you.", "tone": "poetic" },
+    { "t": "Like the moon to the tide, my heart keeps turning toward you.", "tone": "poetic" },
+    { "t": "Every love song makes more sense since I met you.", "tone": "poetic" },
+    { "t": "To my partner in crime, adventure and grocery runs: happy Valentine's Day!", "tone": "funny" },
+    { "t": "I still get butterflies when I hear your key in the door.", "tone": "heartfelt" },
+    { "t": "Here's to more slow mornings, long walks and late-night talks together.", "tone": "heartfelt" },
+    { "t": "You make me want to be kinder, braver and a little bit sillier.", "tone": "heartfelt" },
+    { "t": "Happy Galentine's Day to the friends who are my soulmates in a different font.", "tone": "funny" },
+    { "t": "This Valentine's Day, I'm sending love to everyone who makes my life brighter, including you.", "tone": "heartfelt" },
+    { "t": "Love isn't only for couples. Happy Valentine's Day to one of my favorite people.", "tone": "heartfelt" },
+    { "t": "No grand gesture could say it better than this: I'm really glad you're mine.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "wife": {
+      "title": "Valentine's Day Cards for Your Wife",
+      "metaDescription": "Free Valentine's Day cards for your wife: romantic and sweet designs with hearts and music. Add your own words, then send a link or download. No signup.",
+      "intro": "After years of shared calendars and school runs, a Valentine's card is a chance to tell your wife what you don't say often enough. Mention a moment that made you fall for her again, thank her for something specific, or make her laugh with an inside joke. Then add hearts and a soft song and send it in seconds.",
+      "messages": [
+        { "t": "To my wife: marrying you is still the best decision I ever made. Happy Valentine's Day.", "tone": "heartfelt" },
+        { "t": "I fall in love with you again every time I hear you laugh.", "tone": "heartfelt" },
+        { "t": "Thank you for building a life with me that feels like home.", "tone": "heartfelt" },
+        { "t": "You're my wife, my best friend and still my favorite date.", "tone": "heartfelt" },
+        { "t": "Happy Valentine's Day to the woman who knows all my flaws and loves me anyway.", "tone": "heartfelt" },
+        { "t": "Years later and you still give me butterflies. Happy Valentine's Day, my love.", "tone": "short" },
+        { "t": "I promised to love you forever. Turns out that's the easiest promise I've ever kept.", "tone": "heartfelt" },
+        { "t": "To my wife, who somehow always knows where my keys are: I love you.", "tone": "funny" },
+        { "t": "Happy Valentine's Day to my favorite person to share snacks, secrets and a mortgage with.", "tone": "funny" },
+        { "t": "I'd still say \"I do\" a thousand times over.", "tone": "poetic" },
+        { "t": "God gave me a gift when He gave me you. Happy Valentine's Day, my beautiful wife.", "tone": "religious" },
+        { "t": "Every year with you is my favorite year so far.", "tone": "short" }
+      ]
+    },
+    "husband": {
+      "title": "Valentine's Day Cards for Your Husband",
+      "metaDescription": "Free Valentine's Day cards for your husband: romantic, funny and sweet designs. Write your own message, add music and hearts, send a link. No signup.",
+      "intro": "Husbands often say they don't need a card, then keep the one you send for years. Tell yours what you love about the life you've built, thank him for the quiet things he does, or tease him about the thermostat. A few honest lines, some hearts and a song you both like are all it takes.",
+      "messages": [
+        { "t": "To my husband: you're my safe place, my best friend and my favorite adventure.", "tone": "heartfelt" },
+        { "t": "Thank you for all the quiet ways you take care of us. I see every one of them.", "tone": "heartfelt" },
+        { "t": "Happy Valentine's Day to the man who still makes me laugh until I snort.", "tone": "funny" },
+        { "t": "I love you more than you love the remote control. Almost.", "tone": "funny" },
+        { "t": "Marrying you was the smartest thing I've ever done. Don't let it go to your head.", "tone": "funny" },
+        { "t": "Every day with you is a gift I never take for granted.", "tone": "heartfelt" },
+        { "t": "You're still the one I want to tell everything to first.", "tone": "heartfelt" },
+        { "t": "Happy Valentine's Day, husband. Still yours, always.", "tone": "short" },
+        { "t": "With you, even an ordinary Tuesday feels like a love story.", "tone": "poetic" },
+        { "t": "I thank God every day for the husband He gave me. Happy Valentine's Day.", "tone": "religious" },
+        { "t": "You hold my hand, my heart and the jar I can't open. I love you.", "tone": "funny" },
+        { "t": "Here's to growing older, wiser and even more in love with you.", "tone": "heartfelt" }
+      ]
+    },
+    "girlfriend": {
+      "title": "Valentine's Day Cards for Your Girlfriend",
+      "metaDescription": "Free Valentine's Day cards for your girlfriend: cute, romantic and funny designs with hearts and music. Add your own words and send a link. No signup.",
+      "intro": "Whether it's your first Valentine's Day together or your fifth, a card for your girlfriend should feel like it came from you. Mention the moment you knew you liked her, a date you still talk about, or a silly nickname. Cute and playful works well early on, while heartfelt suits a longer relationship.",
+      "messages": [
+        { "t": "Happy Valentine's Day to the girl who makes my heart do cartwheels.", "tone": "heartfelt" },
+        { "t": "I still can't believe I get to call you my girlfriend.", "tone": "heartfelt" },
+        { "t": "You make my world brighter, louder and a lot more fun.", "tone": "heartfelt" },
+        { "t": "Thank you for being the best part of my days and the reason I smile at my phone.", "tone": "heartfelt" },
+        { "t": "Our first Valentine's Day together, and I already know it won't be the last.", "tone": "heartfelt" },
+        { "t": "You're cute, smart and you laugh at my jokes. I hit the jackpot.", "tone": "funny" },
+        { "t": "I like you more than I like sleeping in, and that's serious.", "tone": "funny" },
+        { "t": "Will you be my Valentine? Asking for my heart.", "tone": "funny" },
+        { "t": "You're my favorite hello and my hardest goodbye.", "tone": "poetic" },
+        { "t": "With you, every day feels like the start of something wonderful.", "tone": "poetic" },
+        { "t": "Happy Valentine's Day, beautiful. You're my favorite.", "tone": "short" },
+        { "t": "Can't wait to make more memories with you.", "tone": "short" }
+      ]
+    },
+    "boyfriend": {
+      "title": "Valentine's Day Cards for Your Boyfriend",
+      "metaDescription": "Free Valentine's Day cards for your boyfriend: sweet, flirty and funny designs. Write your message, add hearts and music, then send a link. No signup.",
+      "intro": "A Valentine's card for your boyfriend can be sweet, flirty or delightfully cheesy. Remind him of your first date, thank him for being your favorite person to do nothing with, or tease him about his questionable playlist. A short, personal note beats a long one, and a video card with hearts adds a nice surprise.",
+      "messages": [
+        { "t": "Happy Valentine's Day to my favorite person to do absolutely nothing with.", "tone": "heartfelt" },
+        { "t": "You make me feel safe, seen and incredibly lucky.", "tone": "heartfelt" },
+        { "t": "Thank you for being patient, kind and endlessly fun to be around.", "tone": "heartfelt" },
+        { "t": "Every day with you is better than my best day without you.", "tone": "heartfelt" },
+        { "t": "You're handsome, funny and you share your fries. Keeper.", "tone": "funny" },
+        { "t": "I love you even more than your questionable taste in movies.", "tone": "funny" },
+        { "t": "Be my Valentine? I already bought snacks.", "tone": "funny" },
+        { "t": "You're my favorite reason to smile at my phone.", "tone": "short" },
+        { "t": "Happy Valentine's Day, babe. I'm all yours.", "tone": "short" },
+        { "t": "Your hand fits in mine like it was always meant to.", "tone": "poetic" },
+        { "t": "I didn't know how good love could feel until I found you.", "tone": "poetic" },
+        { "t": "Here's to many more late-night drives, long talks and lazy Sundays together.", "tone": "heartfelt" }
+      ]
+    },
+    "friend": {
+      "title": "Valentine's Day Cards for a Friend",
+      "metaDescription": "Free Valentine's Day cards for friends: Galentine's and Palentine's designs that are fun, warm and never awkward. Add your note and send a link. No signup.",
+      "intro": "Valentine's Day is a lovely excuse to tell a friend how much they matter. A Galentine's or Palentine's card keeps things fun and clearly friendly: celebrate years of inside jokes, thank them for showing up when it counted, or simply remind them they're loved. It's especially kind for friends who might be spending the day alone.",
+      "messages": [
+        { "t": "Happy Valentine's Day to one of the best friends a person could ask for.", "tone": "heartfelt" },
+        { "t": "Friends like you are the real love story. Happy Galentine's Day!", "tone": "heartfelt" },
+        { "t": "Thank you for being my emergency contact, my hype person and my favorite chaos.", "tone": "funny" },
+        { "t": "Who needs a date when I have a friend who sends memes at 2 a.m.?", "tone": "funny" },
+        { "t": "You're my Valentine by default. No take-backs.", "tone": "funny" },
+        { "t": "Roses are red, violets are blue, I'd hide the evidence for you.", "tone": "funny" },
+        { "t": "Happy Palentine's Day, pal! Pizza is on me this year.", "tone": "funny" },
+        { "t": "Sending you a big friendly heart today.", "tone": "short" },
+        { "t": "Just a reminder that you're loved, today and every day.", "tone": "heartfelt" },
+        { "t": "Our friendship is one of my favorite things in the whole world.", "tone": "heartfelt" },
+        { "t": "Thanks for loving me like family. Happy Valentine's Day, friend.", "tone": "short" },
+        { "t": "Some friends become part of your heart. You're one of them.", "tone": "poetic" }
+      ]
+    },
+    "mom": {
+      "title": "Valentine's Day Cards for Mom",
+      "metaDescription": "Free Valentine's Day cards for Mom: sweet, loving designs to thank her for a lifetime of love. Add your words and music, then send a link. No signup.",
+      "intro": "Your mom was probably your very first Valentine, the one who packed heart-shaped sandwiches and kept every card you made at school. Sending her a Valentine now is a small way to return the love. Thank her for something specific, share a favorite childhood memory, or simply tell her she's still the first person you want to call.",
+      "messages": [
+        { "t": "Happy Valentine's Day, Mom. You were my first love and you'll always be one of my favorites.", "tone": "heartfelt" },
+        { "t": "Thank you for loving me before I knew what love was.", "tone": "heartfelt" },
+        { "t": "Every heart I've ever drawn was practice for this card. Love you, Mom!", "tone": "funny" },
+        { "t": "You taught me how to love well. Happy Valentine's Day.", "tone": "heartfelt" },
+        { "t": "Mom, you're still the person I want to call when something good happens.", "tone": "heartfelt" },
+        { "t": "To the woman who kept every glitter-covered card I ever made you: here's one without the mess.", "tone": "funny" },
+        { "t": "Sending you all the hugs I owe you, Mom.", "tone": "short" },
+        { "t": "Happy Valentine's Day to the best mom in the world.", "tone": "short" },
+        { "t": "Your love is the root of everything good in me.", "tone": "poetic" },
+        { "t": "May God bless you with as much love as you've given me, Mom.", "tone": "religious" },
+        { "t": "I may be grown now, but I'll always be your Valentine.", "tone": "heartfelt" }
+      ]
+    },
+    "kid": {
+      "title": "Valentine's Day Cards for Kids",
+      "metaDescription": "Free Valentine's Day cards for kids: cute, colorful designs with hearts, puns and music. Write a sweet note for your child and send it. No signup needed.",
+      "intro": "Kids love getting their own Valentine, especially one with bright colors, silly puns and animated hearts. A card from a parent, grandparent or aunt can tell a child exactly what makes them special. Keep the words simple and upbeat, mention something they're proud of, and finish with a big hug they can read out loud.",
+      "messages": [
+        { "t": "Happy Valentine's Day to my favorite little sweetheart!", "tone": "short" },
+        { "t": "You make my heart so happy every single day.", "tone": "heartfelt" },
+        { "t": "I love you to the moon, around the stars and back again.", "tone": "poetic" },
+        { "t": "You're one in a melon! Happy Valentine's Day!", "tone": "funny" },
+        { "t": "I think you're dino-mite! Love you lots.", "tone": "funny" },
+        { "t": "Owl always love you, no matter what.", "tone": "funny" },
+        { "t": "You're sweeter than a whole box of candy hearts.", "tone": "funny" },
+        { "t": "I'm so proud of how kind you are to everyone. Happy Valentine's Day!", "tone": "heartfelt" },
+        { "t": "Being your parent is my favorite job in the whole world.", "tone": "heartfelt" },
+        { "t": "Big hugs and lots of kisses for my Valentine!", "tone": "short" },
+        { "t": "God made you extra special, and I love you so much.", "tone": "religious" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "slug": "new-year",
+  "name": "New Year",
+  "cardsTitle": "Free New Year Cards",
+  "metaTitle": "Free New Year Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free Happy New Year card with fireworks, music and your own wishes. Send a link at midnight or download to share. No signup, no watermark, no ads.",
+  "videoTitle": "Free New Year Video Greetings",
+  "videoMetaDescription": "Create a free Happy New Year video greeting with fireworks, music and your message. Download MP4 or GIF or send a link at midnight. No signup, no watermark.",
+  "writeTitle": "What to Write in a New Year Card",
+  "writeMetaDescription": "Happy New Year wishes for friends, family, coworkers, your boss and your team: funny, formal and heartfelt. Copy a free message and send it at midnight.",
+  "headlines": [
+    "Happy New Year!",
+    "Cheers to the New Year",
+    "Hello, New Year!",
+    "New Year, New Adventures",
+    "Here's to Us",
+    "Best Wishes for the Year",
+    "Countdown to Joy",
+    "Fresh Start, Big Dreams",
+    "Pop the Confetti!",
+    "Season's Greetings"
+  ],
+  "sublines": [
+    "Wishing you 365 days of good things",
+    "May the year ahead be your best one yet",
+    "Here's to new beginnings and happy endings",
+    "Health, happiness and plenty of laughter",
+    "Thank you for being part of my year",
+    "Cheers to fresh starts and big dreams",
+    "May every month bring a new reason to smile",
+    "Out with the old, in with the bold",
+    "Sending sparkle and good luck your way",
+    "Let's make this year one to remember"
+  ],
+  "intro": [
+    "A New Year card is a small, hopeful gesture: you're closing one chapter with someone and wishing them well in the next. The best New Year messages mix a little reflection with a lot of optimism, such as thanking someone for their part in the past year, mentioning a goal you'll chase together, or simply wishing them health and happiness. On this page you'll find free New Year card designs with fireworks, confetti, gold and midnight-blue palettes, plus messages for friends, family and colleagues.",
+    "New Year greetings are often sent in a rush at midnight or in the first few days of January, so a digital card is ideal. With YippeeWish you can make one for free in your browser, add fireworks and an upbeat track, then send the link the moment the clock strikes twelve, or share it in your team chat when everyone's back at work. Download a PNG, PDF, MP4 or GIF if you prefer. No signup, no watermark, no ads."
+  ],
+  "facts": "In most of the world, the New Year begins on January 1, following the Gregorian calendar, and celebrations start on New Year's Eve, December 31. People count down to midnight, watch fireworks, raise a toast, make resolutions and send wishes to friends and family. Some Orthodox communities also mark an \"Old New Year\" in mid-January. Many cultures celebrate other new years according to their own calendars, such as Lunar New Year in late January or February, Nowruz at the spring equinox and Rosh Hashanah in the autumn, so dates differ depending on the tradition.",
+  "howTo": [
+    "Pick a New Year template: fireworks over a city, gold confetti, a midnight clock or a playful resolution card.",
+    "Write your wishes or copy one below, and add the person's name or your company's name.",
+    "Change colors, fonts and stickers to match your style or your brand.",
+    "Turn on fireworks or confetti and an upbeat tune to make a New Year video greeting.",
+    "Send the link at midnight, or download a PNG, PDF, MP4 or GIF for free. No signup."
+  ],
+  "tips": [
+    "Combine a short thank-you for the past year with a hopeful wish for the next.",
+    "Make the wish specific: a new job, a finished degree, a trip, a calmer year.",
+    "For colleagues and clients, keep it upbeat and professional, and avoid talking about resolutions they didn't share.",
+    "A playful line about resolutions or the first week of January works well with friends.",
+    "Plan ahead: have your card ready before midnight so you can send it the moment the year turns.",
+    "For people who celebrate a different New Year, send greetings on their date as well."
+  ],
+  "faq": [
+    {
+      "q": "Are these New Year cards really free?",
+      "a": "Yes. Every New Year card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Download as PNG, PDF, MP4 or GIF, or send a link that opens instantly on any device."
+    },
+    {
+      "q": "When should I send New Year greetings?",
+      "a": "You can send them from the last days of December until about mid-January. Many people send cards at midnight on New Year's Eve, and work greetings often go out in the first week of January."
+    },
+    {
+      "q": "What should I write in a New Year card?",
+      "a": "Thank the person for their part in your year, then wish them something for the next one, like health, happiness, success or adventure. One or two sincere sentences are plenty."
+    },
+    {
+      "q": "Can I combine Christmas and New Year greetings in one card?",
+      "a": "Yes. \"Merry Christmas and a happy New Year\" or \"Season's greetings and best wishes for the year ahead\" are common and work well for colleagues and clients."
+    },
+    {
+      "q": "Can I send a New Year video with fireworks?",
+      "a": "Yes. Turn on the fireworks or confetti effect and add music, then download an MP4 or GIF or share a link that plays in the browser."
+    }
+  ],
+  "messages": [
+    { "t": "Happy New Year! Thank you for being part of my story this year. Here's to the next chapter.", "tone": "heartfelt" },
+    { "t": "Wishing you a year full of good health, real laughter and plenty of small joys.", "tone": "heartfelt" },
+    { "t": "May the new year bring you peace in your heart and courage for your dreams.", "tone": "heartfelt" },
+    { "t": "Looking back, I'm so grateful for you. Looking ahead, I'm excited for us.", "tone": "heartfelt" },
+    { "t": "Here's to a year of saying yes to adventures and no to things that drain you.", "tone": "heartfelt" },
+    { "t": "Whatever last year brought, I hope this one is kinder, calmer and full of light.", "tone": "heartfelt" },
+    { "t": "May you get everything you're hoping for, and a few nice surprises too.", "tone": "heartfelt" },
+    { "t": "New year, same awesome you. Happy New Year!", "tone": "funny" },
+    { "t": "My New Year's resolution is to keep being your favorite friend. Nailed it.", "tone": "funny" },
+    { "t": "Happy New Year! May your resolutions last longer than your holiday leftovers.", "tone": "funny" },
+    { "t": "Cheers to a new year and another chance to finally use the gym membership.", "tone": "funny" },
+    { "t": "Let's make this year so good that next December we need a bigger card.", "tone": "funny" },
+    { "t": "Happy New Year! Remember to write the right year on everything. Good luck with that.", "tone": "funny" },
+    { "t": "Happy New Year!", "tone": "short" },
+    { "t": "Cheers to new beginnings.", "tone": "short" },
+    { "t": "Here's to a great year ahead.", "tone": "short" },
+    { "t": "New year, new adventures!", "tone": "short" },
+    { "t": "Wishing you 365 days of happiness.", "tone": "short" },
+    { "t": "Best wishes for a happy, healthy and prosperous New Year.", "tone": "formal" },
+    { "t": "Thank you for your trust and cooperation. Wishing you every success in the new year.", "tone": "formal" },
+    { "t": "Season's greetings and warm wishes for a successful year ahead.", "tone": "formal" },
+    { "t": "May the coming year bring you and your family health, happiness and prosperity.", "tone": "formal" },
+    { "t": "With gratitude for a great year together and best wishes for the next.", "tone": "formal" },
+    { "t": "May God bless you with health, peace and joy in the year ahead.", "tone": "religious" },
+    { "t": "May the Lord guide your steps and fill your new year with His blessings.", "tone": "religious" },
+    { "t": "Praying that this year brings you strength, hope and many answered prayers.", "tone": "religious" },
+    { "t": "May the year unfold like a blank page, and may every line you write be glad.", "tone": "poetic" },
+    { "t": "As the clock turns and the sky lights up, I'm wishing you all the brightness in the world.", "tone": "poetic" },
+    { "t": "New calendar, new sunrise, same warm wish: may you be happy.", "tone": "poetic" },
+    { "t": "Let the old year take its worries with it and leave only the lessons behind.", "tone": "poetic" },
+    { "t": "Every midnight is a doorway. May this one open onto something wonderful.", "tone": "poetic" },
+    { "t": "Happy New Year to you and your family. Can't wait to see what this year brings.", "tone": "heartfelt" },
+    { "t": "Thanks for every laugh, every talk and every adventure this year. Here's to more.", "tone": "heartfelt" },
+    { "t": "Wishing you a fresh start, a full heart and a calendar full of good things.", "tone": "heartfelt" },
+    { "t": "Happy New Year! May your coffee be strong and your Mondays be short.", "tone": "funny" },
+    { "t": "Raising a glass to you and to a year we'll want to remember.", "tone": "short" },
+    { "t": "Here's to growing, glowing and going after what you want this year.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "New Year Cards for a Friend",
+      "metaDescription": "Free New Year cards for friends: fun, sparkly designs with fireworks and music. Write your wishes and send a link right at midnight. No signup needed.",
+      "intro": "A New Year card for a friend is a chance to look back at the year you had together, like the trips, the late-night talks and the times you showed up for each other, and to promise more of the same. Funny or heartfelt both work. Add fireworks and a party tune, and send it right as the clock strikes twelve.",
+      "messages": [
+        { "t": "Happy New Year, friend! Thanks for making last year so much better.", "tone": "heartfelt" },
+        { "t": "Here's to another year of inside jokes, long chats and spontaneous plans.", "tone": "heartfelt" },
+        { "t": "You were the best part of my year. Let's make this one even better.", "tone": "heartfelt" },
+        { "t": "No matter what this year brings, I've got your back. Happy New Year!", "tone": "heartfelt" },
+        { "t": "Happy New Year! Let's keep making questionable decisions together.", "tone": "funny" },
+        { "t": "My resolution: more brunch with you. Already off to a great start.", "tone": "funny" },
+        { "t": "Happy New Year! You're still my favorite person to text at midnight.", "tone": "funny" },
+        { "t": "Cheers to us! Happy New Year.", "tone": "short" },
+        { "t": "May this year shine as brightly as the fireworks we watched together.", "tone": "poetic" },
+        { "t": "May God bless you and your family with a happy and healthy new year.", "tone": "religious" },
+        { "t": "Can't wait for our next adventure. Happy New Year!", "tone": "short" }
+      ]
+    },
+    "coworker": {
+      "title": "New Year Cards for a Coworker",
+      "metaDescription": "Free New Year cards for coworkers: friendly, professional designs with fireworks and music. Write a quick wish and send a link to a colleague. No signup.",
+      "intro": "A New Year card for a coworker keeps things warm and professional. Thank them for a project you worked on together or the help they gave, wish them success in the year ahead, and keep the jokes light and office-friendly. It's a simple way to start January on a positive note with your colleagues.",
+      "messages": [
+        { "t": "Happy New Year! It was great working with you, and I'm looking forward to the year ahead.", "tone": "heartfelt" },
+        { "t": "Thank you for being such a supportive colleague. Wishing you a fantastic new year!", "tone": "heartfelt" },
+        { "t": "Wishing you success, growth and plenty of wins this year.", "tone": "formal" },
+        { "t": "Best wishes for a happy and productive new year.", "tone": "formal" },
+        { "t": "Happy New Year! May your inbox be small and your coffee be strong.", "tone": "funny" },
+        { "t": "Here's to fewer meetings and more long weekends this year.", "tone": "funny" },
+        { "t": "New year, new projects, same great desk neighbor. Happy New Year!", "tone": "funny" },
+        { "t": "Happy New Year! Let's make it a great one.", "tone": "short" },
+        { "t": "May the year ahead open new doors for you, at work and beyond.", "tone": "poetic" },
+        { "t": "Wishing you and your family a blessed and peaceful new year.", "tone": "religious" },
+        { "t": "Cheers to another year of great teamwork!", "tone": "short" }
+      ]
+    },
+    "boss": {
+      "title": "New Year Cards for Your Boss",
+      "metaDescription": "Free New Year cards for your boss: elegant, professional designs to send respectful wishes for the year ahead. Write your note and send a link. No signup.",
+      "intro": "A New Year card for your boss should be respectful and sincere. Thank them for their guidance or support over the past year, mention something you're looking forward to achieving, and wish them health and success. Elegant gold or navy designs suit the tone, and a team card signed by everyone is always appreciated.",
+      "messages": [
+        { "t": "Happy New Year! Thank you for your guidance and support over the past year.", "tone": "formal" },
+        { "t": "Wishing you a healthy, happy and successful new year.", "tone": "formal" },
+        { "t": "Thank you for leading our team with patience and vision. Best wishes for the year ahead.", "tone": "formal" },
+        { "t": "I've learned so much from you. Looking forward to another great year together.", "tone": "heartfelt" },
+        { "t": "Thank you for believing in me. Happy New Year!", "tone": "heartfelt" },
+        { "t": "Happy New Year! I promise to read the whole email before replying this year.", "tone": "funny" },
+        { "t": "Wishing you a year of good news and easy decisions.", "tone": "funny" },
+        { "t": "Best wishes for the new year.", "tone": "short" },
+        { "t": "May the year ahead reward your hard work with success and well-earned rest.", "tone": "poetic" },
+        { "t": "Wishing you and your family God's blessings in the new year.", "tone": "religious" }
+      ]
+    },
+    "team": {
+      "title": "New Year Cards for Your Team",
+      "metaDescription": "Free New Year cards for your team: festive group designs with fireworks to thank everyone and kick off the year. Share one link with all. No signup.",
+      "intro": "A New Year card for your team is a chance to celebrate what you achieved together and set an optimistic tone for January. Name a milestone or two, thank everyone for their effort, and share your hopes for the year ahead. Make one card with fireworks and an upbeat track, then share the link in your team channel or email.",
+      "messages": [
+        { "t": "Happy New Year, team! Thank you for an incredible year. I can't wait to see what we do next.", "tone": "heartfelt" },
+        { "t": "We hit big goals last year because of every one of you. Here's to an even better year!", "tone": "heartfelt" },
+        { "t": "Thank you for your energy, ideas and kindness. Happy New Year to the best team around.", "tone": "heartfelt" },
+        { "t": "Wishing all of you health, happiness and success in the new year.", "tone": "formal" },
+        { "t": "Thank you for your dedication. Best wishes for a productive and fulfilling year ahead.", "tone": "formal" },
+        { "t": "Happy New Year, team! New goals, new projects and, yes, new spreadsheets.", "tone": "funny" },
+        { "t": "Here's to another year of great work and slightly fewer late nights.", "tone": "funny" },
+        { "t": "Happy New Year, team! Let's go!", "tone": "short" },
+        { "t": "Together we turned last year's plans into results. Let's light up this year too.", "tone": "poetic" },
+        { "t": "Wishing you and your families a blessed and peaceful new year.", "tone": "religious" },
+        { "t": "Cheers to us and to everything we'll build this year.", "tone": "short" }
+      ]
+    },
+    "mom": {
+      "title": "New Year Cards for Mom",
+      "metaDescription": "Free New Year cards for Mom: warm, sparkly designs with fireworks and music. Send her your wishes for health and happiness with a link. No signup needed.",
+      "intro": "Moms tend to wish everyone else a good year, so make sure yours hears it back. Thank her for her support over the past year, wish her health and time for herself, and mention something you'd love to do together in the months ahead. A sparkly video card makes a lovely midnight message if you're apart.",
+      "messages": [
+        { "t": "Happy New Year, Mom! Thank you for being there for me every day of last year.", "tone": "heartfelt" },
+        { "t": "Mom, I hope this year gives you as much love and care as you give everyone else.", "tone": "heartfelt" },
+        { "t": "Wishing you good health, peace and lots of time for yourself this year, Mom.", "tone": "heartfelt" },
+        { "t": "Let's make more memories together this year, Mom.", "tone": "heartfelt" },
+        { "t": "Happy New Year, Mom! I resolve to call more often. You can hold me to it.", "tone": "funny" },
+        { "t": "Mom, my resolution is to finally learn your secret recipe. Please share.", "tone": "funny" },
+        { "t": "Happy New Year, Mom! Love you.", "tone": "short" },
+        { "t": "May the new year wrap you in the same warmth you've always given me.", "tone": "poetic" },
+        { "t": "May God bless you with health and happiness all year long, Mom.", "tone": "religious" },
+        { "t": "Wishing you a joyful and peaceful new year, dear Mom.", "tone": "formal" }
+      ]
+    },
+    "dad": {
+      "title": "New Year Cards for Dad",
+      "metaDescription": "Free New Year cards for Dad: classic and fun designs with fireworks and music. Send your wishes for health and a great year in seconds. No signup needed.",
+      "intro": "A New Year card for Dad doesn't need to be long. Thank him for his advice and support over the past year, wish him good health and a few adventures, and maybe joke about his New Year's resolutions. If you're celebrating apart, send a video card with fireworks right at midnight.",
+      "messages": [
+        { "t": "Happy New Year, Dad! Thanks for always being in my corner.", "tone": "heartfelt" },
+        { "t": "Wishing you a healthy, happy year full of things that make you smile, Dad.", "tone": "heartfelt" },
+        { "t": "Dad, your advice got me through last year. Here's to a great new one together.", "tone": "heartfelt" },
+        { "t": "Happy New Year, Dad! May your favorite team win and your grill never run out of gas.", "tone": "funny" },
+        { "t": "Dad, this is the year you finally learn to use the group chat. I believe in you.", "tone": "funny" },
+        { "t": "Happy New Year, Dad!", "tone": "short" },
+        { "t": "Cheers to you, Dad, and to a great year ahead.", "tone": "short" },
+        { "t": "May this year be as steady and strong as you've always been for us.", "tone": "poetic" },
+        { "t": "May God bless you with good health and many happy days this year, Dad.", "tone": "religious" },
+        { "t": "Wishing you a peaceful and prosperous new year, Dad.", "tone": "formal" }
+      ]
+    }
+  }
+}
