@@ -10,13 +10,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-app.mjs && node scripts/postbuild.mjs",
+    "build": "astro build && node scripts/build-app.mjs && node scripts/postbuild.mjs && node scripts/sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/",
     "audit:content": "node scripts/audit-content.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:ci": "wrangler deploy && node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

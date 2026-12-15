@@ -49,3 +49,9 @@ The site deploys as a Worker named `yipeewish` that serves `./dist` (see `wrangl
 - Optional build variable: `PUBLIC_SITE_URL` (default `https://yipeewish.space`).
 - The admin preview in `preview/admin.*` is never deployed: it has no sign-in yet.
 - Static assets limit: 20,000 files per deploy and 25 MiB per file. The current build is about 1,100 files.
+
+## Sitemap and IndexNow
+
+- `scripts/sitemap.mjs` runs at the end of `npm run build`. It writes `dist/sitemap.xml` from the pages that were actually built (skipping `404.html` and any `noindex` page, so user cards never appear) and `dist/robots.txt` pointing to it.
+- Sitemap address for Google Search Console and Bing Webmaster Tools: `https://yipeewish.space/sitemap.xml`.
+- IndexNow: the key file is `public/<key>.txt`. The Workers Builds deploy command is `npm run deploy:ci`, which runs `wrangler deploy` and then `scripts/indexnow.mjs` to tell Bing, Yandex and the other IndexNow engines about the pages. It runs only for `main` and never fails a deploy.
