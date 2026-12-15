@@ -1,0 +1,1695 @@
+/**
+ * Interactive preview build of YippeeWish: home, studio and recipient view in
+ * one page, running the real scene engine. Bundled with esbuild into app.js.
+ * The production site is the Astro SSG build; this file only powers the preview.
+ */
+import { OCCASIONS, OCCASION_BY_SLUG } from '../src/data/occasions';
+import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
+import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, buildScene, type Template } from '../src/data/templates';
+import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
+import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
+import { TRACKS, renderTrack } from '../src/engine/music';
+import { EFFECT_INFO, drawEffect } from '../src/engine/particles';
+import { SITE_URL, SITE_HOST } from '../src/config/site';
+import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, type EffectLayer, type CameraMove, type AnimSpec, type AnimIn, type AnimLoop } from '../src/engine/types';
+import STICKER_DATA from '../src/data/stickers.json';
+import DATA from './data.json';
+import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, QUALITY_HIGH, QUALITY_MEDIUM, canEncodeVideo, canEncodeAudio } from 'mediabunny';
+import { GIFEncoder, quantize, applyPalette } from 'gifenc';
+import { PDFDocument } from 'pdf-lib';
+import QRCode from 'qrcode';
+import { findLinks, stripLinks, hasQRCode } from '../src/lib/safety';
+
+type Msg = { t: string; tone: string };
+const OCC: Record<string, { name: string; headlines: string[]; sublines: string[]; intro: string; messages: Msg[] }> = (DATA as any).occ;
+type StickerItem = { id: string; file: string; cat: string; tags: string[] };
+type StickerPack = { id: string; label: string; license: string; source: string; attribution?: string; items: StickerItem[] };
+const PACKS: StickerPack[] = (STICKER_DATA as any).packs;
+const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const assets: AssetMap = new Map();
+const LAYOUT_NAME: Record<string, string> = {
+  hero: 'Big Smile', framed: 'Classic Frame', bold: 'Bold Type', arch: 'Arch Window', polaroid: 'Polaroid', blob: 'Bubble Pop', minimal: 'Clean Lines', glow: 'Night Glow', burst: 'Sunburst', ribbon: 'Ribbon Banner',
+  pop3d: 'Pop Out', stack: 'Big Stack', trio: 'Trio', window: 'Glass Window', ticket: 'Invitation', neon: 'Neon Night', garland: 'Garland', postcard: 'Postcard', spotlight: 'Spotlight', orbit: 'Orbit',
+};
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const occName = (slug: string) => OCC[slug]?.name ?? cap(slug.replace(/-/g, ' '));
+
+/* ------------------------------------------------------------------ icons */
+// Line icons drawn for the preview (24px grid, 1.75 stroke). No emoji in the UI chrome.
+const ICON: Record<string, string> = {
+  text: 'M5 6V4.5h14V6M12 4.5v15M9 19.5h6',
+  sticker: 'M14 20.5H8.5a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5V14M14 20.5c0-3.6 2.9-6.5 6.5-6.5M14 20.5l6.5-6.5M9 10h.01M15 10h.01M9 14c1.5 1.3 3.5 1.3 5 0',
+  photo: 'M4 5.5h16v13H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9h.01',
+  palette: 'M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.8-1 1.4-2-.5-1.2.3-2.5 1.7-2.5H17a3.5 3.5 0 0 0 3.5-3.5c0-5-3.8-9-8.5-9zM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01',
+  effects: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM5.5 16l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z',
+  motion: 'M3.5 12c2.5-6 5-6 8.5 0s6 6 8.5 0M3.5 17c2.5-4 5-4 8.5 0',
+  music: 'M9 18V6l11-2v12M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  size: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  undo: 'M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11',
+  redo: 'M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13',
+  play: 'M7 4.5v15l12-7.5z',
+  pause: 'M8 5v14M16 5v14',
+  replay: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5',
+  download: 'M12 4v11M7 10.5l5 5 5-5M5 19.5h14',
+  send: 'M20.5 3.5L10 14M20.5 3.5L14 20.5l-4-6.5-6.5-4z',
+  menu: 'M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  font: 'M3.5 18L8.5 6l5 12M5.5 14h6M16 11.5c.6-.9 1.6-1.5 2.7-1.5 1.5 0 2.3.9 2.3 2.4V18M21 14.5c-3.8 0-5.3.8-5.3 2 0 1 .7 1.6 1.8 1.6 1.6 0 3.5-1.2 3.5-3.6',
+  drop: 'M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z',
+  scale: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',
+  style: 'M7 4.5h6a3.75 3.75 0 0 1 0 7.5H7zM7 12h7a4 4 0 0 1 0 8H7z',
+  layers: 'M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5',
+  copy: 'M8.5 8.5h11v11h-11zM15.5 8.5V4.5h-11v11h4',
+  trash: 'M4.5 7h15M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  rotate: 'M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5',
+  opacity: 'M12 3.5a8.5 8.5 0 1 0 0 17zM12 3.5a8.5 8.5 0 0 1 0 17',
+  flip: 'M12 3.5v17M8.5 7L3.5 17h5zM15.5 7l5 10h-5z',
+  close: 'M6 6l12 12M18 6L6 18',
+  chevron: 'M6 9l6 6 6-6',
+  plus: 'M12 5v14M5 12h14',
+  search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5l5 5',
+  camera: 'M3.5 8.5h4l1.5-2.5h6l1.5 2.5h4v11h-17zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+};
+const ico = (n: string, s = 20) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* ------------------------------------------------------------------ assets */
+
+/** Sticker paths are site-absolute in the engine; the preview serves them relative. */
+const rel = (u: string) => (u.startsWith('/stickers/') || u.startsWith('/packs/') ? u.slice(1) : u);
+function fixPaths(s: Scene): Scene {
+  for (const el of s.elements) if (el.type === 'sticker' || el.type === 'image') el.src = rel(el.src);
+  return s;
+}
+function sceneFonts(s: Scene) {
+  return s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.font);
+}
+async function prepare(s: Scene) {
+  await Promise.all([loadAssets(s, assets), ensureFonts(sceneFonts(s), s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text).join(' ').slice(0, 80) || 'Aa')]);
+}
+
+/* ------------------------------------------------------------------ state */
+
+interface Ov {
+  x?: number; y?: number; text?: string; font?: string; size?: number; color?: string; weight?: number; italic?: boolean; uppercase?: boolean;
+  scale?: number; rot?: number; opacity?: number; flipX?: boolean; anim?: AnimSpec; align?: 'left' | 'center' | 'right'; letterSpacing?: number; lineHeight?: number;
+  outline?: boolean; shadow?: boolean; mask?: string;
+}
+interface State {
+  tpl: string;
+  palette: string;
+  format: FormatId;
+  effects: EffectLayer[];
+  camera: CameraMove;
+  music: string;
+  ov: Record<string, Ov>;
+  removed: string[];
+  extra: El[];
+  order: string[];
+}
+let S: State = fresh('birthday-pop3d-berry');
+let selected: string | null = null;
+const undoStack: string[] = [];
+const redoStack: string[] = [];
+
+function fresh(tplId: string): State {
+  const t = TEMPLATE_BY_ID.get(tplId) ?? TEMPLATES[0];
+  const occ = OCCASION_BY_SLUG.get(t.occasion)!;
+  const base = buildScene(t, { ...tplText(t), lang: 'en', format: 'card' });
+  const effects = structuredClone(base.effects ?? (base.effect && base.effect !== 'none' ? [{ kind: base.effect }] : []));
+  return { tpl: t.id, palette: t.palette, format: 'card', effects, camera: base.camera ?? 'none', music: occ.music, ov: {}, removed: [], extra: [], order: [] };
+}
+function tplText(t: Template) {
+  const c = OCC[t.occasion];
+  return { headline: c?.headlines[t.headlineIdx % c.headlines.length] ?? 'Hello!', subline: c?.sublines[t.sublineIdx % c.sublines.length] ?? '' };
+}
+
+/** Build the scene for the current state in any format (positions are stored as fractions). */
+function makeScene(st: State = S, format: FormatId = st.format): Scene {
+  const t = TEMPLATE_BY_ID.get(st.tpl)!;
+  const base = buildScene({ ...t, palette: st.palette }, { ...tplText(t), lang: 'en', format });
+  const { w: W, h: H } = FORMATS[format];
+  const k = Math.min(W, H) / 1000;
+  const els: El[] = base.elements.filter((e) => !st.removed.includes(e.id));
+  for (const x of st.extra) {
+    const e = structuredClone(x) as El;
+    e.w *= k; e.h *= k;
+    if (e.type === 'text') e.size *= k;
+    els.push(e);
+  }
+  for (const e of els) {
+    const o = st.ov[e.id];
+    if (!o) continue;
+    if (o.x != null) e.x = o.x * W;
+    if (o.y != null) e.y = o.y * H;
+    if (o.scale != null) { e.w *= o.scale; e.h *= o.scale; if (e.type === 'text') e.size *= o.scale; }
+    if (o.rot != null) e.rot = o.rot;
+    if (o.opacity != null) e.opacity = o.opacity;
+    if (o.flipX != null) e.flipX = o.flipX;
+    if (o.anim) e.anim = { ...(e.anim ?? {}), ...o.anim };
+    if (o.mask && e.type === 'image') e.mask = o.mask as any;
+    if (e.type === 'text') {
+      if (o.text != null) e.text = o.text;
+      if (o.font) e.font = o.font;
+      if (o.size != null) e.size = o.size * k;
+      if (o.color) e.color = o.color;
+      if (o.weight != null) e.weight = o.weight;
+      if (o.italic != null) e.italic = o.italic;
+      if (o.uppercase != null) e.uppercase = o.uppercase;
+      if (o.align) e.align = o.align;
+      if (o.letterSpacing != null) e.letterSpacing = o.letterSpacing;
+      if (o.lineHeight != null) e.lineHeight = o.lineHeight;
+      if (o.outline != null) e.stroke = o.outline ? { color: contrastOf(e.color), width: Math.max(2, e.size * 0.07) } : undefined;
+      if (o.shadow != null) e.shadow = o.shadow ? { color: 'rgba(20,16,30,0.38)', blur: e.size * 0.22, x: 0, y: e.size * 0.07 } : undefined;
+    }
+  }
+  // Extra elements carry fractional positions in ov; default to centre.
+  for (const e of els) if (st.extra.some((x) => x.id === e.id) && st.ov[e.id]?.x == null) { e.x = W / 2; e.y = H / 2; }
+  if (st.order.length) els.sort((a, b) => idx(st.order, a.id) - idx(st.order, b.id));
+  base.elements = els;
+  base.effects = st.effects;
+  delete base.effect;
+  base.camera = st.camera;
+  base.music = st.music || undefined;
+  return fixPaths(base);
+}
+const idx = (arr: string[], id: string) => { const i = arr.indexOf(id); return i < 0 ? 1e6 : i; };
+function contrastOf(c: string) {
+  const h = toHex(c);
+  const n = parseInt(h.slice(1), 16);
+  const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return l > 0.6 ? '#1c1726' : '#ffffff';
+}
+function toHex(c: string) {
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+  const x = document.createElement('canvas').getContext('2d')!;
+  x.fillStyle = c;
+  const v = x.fillStyle as string;
+  return /^#[0-9a-f]{6}$/i.test(v) ? v : '#222222';
+}
+
+function commit() {
+  undoStack.push(JSON.stringify(S));
+  if (undoStack.length > 80) undoStack.shift();
+  redoStack.length = 0;
+}
+function save() {
+  try { localStorage.setItem('yw-draft2', JSON.stringify({ S: { ...S, extra: S.extra.filter((e) => !(e.type === 'image' && e.src.startsWith('blob:'))) } })); } catch {}
+}
+function restore() {
+  try {
+    const j = JSON.parse(localStorage.getItem('yw-draft2') || 'null');
+    if (j?.S && TEMPLATE_BY_ID.has(j.S.tpl)) S = { ...fresh(j.S.tpl), ...j.S };
+  } catch {}
+}
+
+/* ------------------------------------------------------------- renderers */
+
+let scene = makeScene();
+async function refresh() {
+  scene = makeScene();
+  await prepare(scene);
+  editorStart = editorStart || performance.now();
+  drawEditor();
+  renderChrome();
+  save();
+}
+
+function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number) {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const scale = Math.min(maxW / s.w, maxH / s.h);
+  const cw = Math.max(1, Math.round(s.w * scale)), ch = Math.max(1, Math.round(s.h * scale));
+  cv.style.width = cw + 'px';
+  cv.style.height = ch + 'px';
+  if (cv.width !== Math.round(cw * dpr)) cv.width = Math.round(cw * dpr);
+  if (cv.height !== Math.round(ch * dpr)) cv.height = Math.round(ch * dpr);
+  return cv.width / s.w;
+}
+
+/* Thumbnails: rendered once to a canvas when scrolled into view. */
+const thumbIO = new IntersectionObserver(async (entries) => {
+  for (const en of entries) {
+    if (!en.isIntersecting) continue;
+    thumbIO.unobserve(en.target);
+    const cv = en.target as HTMLCanvasElement;
+    const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
+    const s = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
+    await prepare(s);
+    const scale = fitCanvas(cv, s, cv.clientWidth || 180, 9999);
+    renderScene(cv.getContext('2d')!, s, { t: Infinity, scale, assets, noEffect: true });
+    cv.closest('.tile')?.classList.add('ready');
+  }
+}, { rootMargin: '300px' });
+
+function tileHTML(t: Template) {
+  return `<button class="tile" data-use="${t.id}" aria-label="${esc(LAYOUT_NAME[t.layout])} ${esc(occName(t.occasion))} card template"><canvas data-tpl="${t.id}" width="10" height="14"></canvas><span>${esc(LAYOUT_NAME[t.layout])}</span></button>`;
+}
+function mountTiles(root: HTMLElement, list: Template[]) {
+  root.innerHTML = list.map(tileHTML).join('');
+  $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.observe(c));
+}
+
+/* -------------------------------------------------------------- home view */
+
+let homeOcc = 'birthday';
+let heroScene: Scene | null = null;
+const FEATURED = ['birthday', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
+
+function renderHome() {
+  const chips = $('#occ-chips');
+  const list = FEATURED.filter((s) => OCCASION_BY_SLUG.has(s)).concat(OCCASIONS.map((o) => o.slug).filter((s) => !FEATURED.includes(s)));
+  chips.innerHTML = list.map((s) => `<button class="chip${s === homeOcc ? ' on' : ''}" data-occ="${s}" aria-pressed="${s === homeOcc}">${esc(occName(s))}</button>`).join('');
+  $('#occ-title').textContent = `Free ${occName(homeOcc).toLowerCase()} card templates`;
+  $('#occ-count').textContent = `${templatesFor(homeOcc).length} designs · ${TEMPLATES.length} in total across ${OCCASIONS.length} occasions`;
+  mountTiles($('#home-tiles'), templatesFor(homeOcc));
+  const c = OCC[homeOcc];
+  $('#write-title').textContent = `What to write in a ${occName(homeOcc).toLowerCase()} card`;
+  $('#write-intro').textContent = c?.intro ?? '';
+  $('#write-list').innerHTML = (c?.messages ?? []).slice(0, 6).map((m, i) => `<li><p>${esc(m.t)}</p><div><span class="tone">${esc(cap(m.tone))}</span><button class="link" data-copy="${i}">Copy</button><button class="link" data-usemsg="${i}">Use in a card</button></div></li>`).join('');
+}
+
+async function startHero() {
+  const t = TEMPLATE_BY_ID.get('birthday-pop3d-berry')!;
+  heroScene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
+  await prepare(heroScene);
+  const cv = $<HTMLCanvasElement>('#hero-cv');
+  const t0 = performance.now();
+  const loop = (now: number) => {
+    if (view !== 'home') return requestAnimationFrame(loop);
+    const box = cv.parentElement!.getBoundingClientRect();
+    const scale = fitCanvas(cv, heroScene!, box.width, Math.min(box.height || 560, 620));
+    const t = reduced ? Infinity : ((now - t0) / 1000) % 12;
+    renderScene(cv.getContext('2d')!, heroScene!, { t, scale, assets, noEffect: reduced });
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* ------------------------------------------------------------ studio view */
+
+let editorStart = 0;
+let playing = !reduced;
+let scrubT: number | null = null;
+let scrubbing = false;
+let tool: string | null = null;
+let hudKind: string | null = null;
+let inlineId: string | null = null;
+const DUR = () => scene.duration ?? 8;
+const isDesk = () => innerWidth >= 900;
+/** The tool panel or object panel that is open as a bottom sheet, if any. */
+function openSheet(): HTMLElement | null {
+  const hud = $('#hud');
+  if (!hud.hidden) return hud;
+  return tool ? $('#pop') : null;
+}
+function syncSheet() {
+  $('.studio').classList.toggle('sheet-open', !!openSheet());
+  drawEditor();
+}
+
+function drawEditor() {
+  const cv = $<HTMLCanvasElement>('#ed-cv');
+  if (!cv || view !== 'editor') return;
+  const stage = $('#ed-stage').getBoundingClientRect();
+  const wrap = $('#ed-wrap');
+  // Panels dock under the card on every screen, so the card is fitted into the space above them.
+  const sh = openSheet();
+  const desk = isDesk();
+  const below = sh ? sh.offsetHeight + (desk ? 14 : 72) + 12 : desk ? 56 : 84;
+  const bottom = stage.height - below;
+  const w = stage.width - (desk ? 200 : 24);
+  const h = bottom - 10;
+  const dy = (10 + bottom) / 2 - stage.height / 2;
+  wrap.style.translate = `0 ${Math.round(dy)}px`;
+  const scale = fitCanvas(cv, scene, Math.max(120, w), Math.max(120, h));
+  const t = playing ? (performance.now() - editorStart) / 1000 : scrubT ?? Infinity;
+  renderScene(cv.getContext('2d')!, scene, { t, scale, assets, noEffect: !playing && scrubT == null });
+  updateScrub(t);
+  placeOverlay();
+}
+function editorLoop(now = performance.now()) {
+  if (view === 'editor' && playing) drawEditor();
+  drawThumbs(now);
+  requestAnimationFrame(editorLoop);
+}
+function updateScrub(t: number) {
+  if (scrubbing) return;
+  const d = DUR();
+  const v = Math.min(t, d);
+  $<HTMLInputElement>('#scrub').value = String(Math.round((v / d) * 1000));
+  $('#tcode').textContent = `${(Number.isFinite(t) ? Math.min(t, d) : d).toFixed(1)}s`;
+}
+
+const cur = () => scene.elements.find((e) => e.id === selected) ?? null;
+const cssK = () => parseFloat($<HTMLCanvasElement>('#ed-cv').style.width) / scene.w;
+
+function hit(px: number, py: number): El | null {
+  for (let i = scene.elements.length - 1; i >= 0; i--) {
+    const e = scene.elements[i];
+    if (e.id === 'disc' || e.id === 'burst') continue;
+    const a = (-(e.rot ?? 0) * Math.PI) / 180;
+    const dx = px - e.x, dy = py - e.y;
+    const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+    if (Math.abs(lx) <= e.w / 2 + 12 && Math.abs(ly) <= e.h / 2 + 12) return e;
+  }
+  return null;
+}
+
+function placeOverlay() {
+  const sel = $('#sel');
+  const el = cur();
+  if (!el || inlineId) { sel.hidden = true; return; }
+  const k = cssK();
+  sel.hidden = false;
+  sel.style.width = `${el.w * k + 18}px`;
+  sel.style.height = `${el.h * k + 18}px`;
+  sel.style.transform = `translate(${el.x * k}px,${el.y * k}px) translate(-50%,-50%) rotate(${el.rot ?? 0}deg)`;
+  sel.dataset.kind = el.type;
+}
+
+function select(id: string | null) {
+  if (id !== selected) closeHud();
+  selected = id;
+  placeOverlay();
+  $('#st-hint').hidden = !!id || undoStack.length > 2;
+}
+
+function bindStage() {
+  const ov = $('#ov');
+  const toScene = (ev: { clientX: number; clientY: number }) => {
+    const r = $('#ed-cv').getBoundingClientRect();
+    return { x: ((ev.clientX - r.left) / r.width) * scene.w, y: ((ev.clientY - r.top) / r.height) * scene.h };
+  };
+  let drag: { id: string; ox: number; oy: number; moved: boolean; sx: number; sy: number; pid: number } | null = null;
+  let lp = 0;
+  ov.addEventListener('pointerdown', (ev) => {
+    if (ev.button === 2) return;
+    if (inlineId) endInline();
+    closeRadial();
+    const p = toScene(ev);
+    const e = hit(p.x, p.y);
+    if (!e) { select(null); return; }
+    select(e.id);
+    drag = { id: e.id, ox: p.x - e.x, oy: p.y - e.y, moved: false, sx: ev.clientX, sy: ev.clientY, pid: ev.pointerId };
+    ov.setPointerCapture(ev.pointerId);
+    commit();
+    clearTimeout(lp);
+    lp = window.setTimeout(() => {
+      if (!drag || drag.moved) return;
+      const d = drag;
+      drag = null;
+      undoStack.pop();
+      try { ov.releasePointerCapture(d.pid); } catch {}
+      openRadial(d.sx, d.sy, 'drag');
+    }, 430);
+  });
+  ov.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 6) return;
+    drag.moved = true;
+    clearTimeout(lp);
+    const p = toScene(ev);
+    const e = scene.elements.find((x) => x.id === drag!.id);
+    if (!e) return;
+    e.x = Math.max(0, Math.min(scene.w, p.x - drag.ox));
+    e.y = Math.max(0, Math.min(scene.h, p.y - drag.oy));
+    const o = (S.ov[e.id] ??= {});
+    o.x = e.x / scene.w;
+    o.y = e.y / scene.h;
+    if (!playing) drawEditor(); else placeOverlay();
+    if (hudKind) positionHud();
+  });
+  const end = () => {
+    clearTimeout(lp);
+    if (drag && !drag.moved) undoStack.pop();
+    if (drag?.moved) save();
+    drag = null;
+    renderChrome();
+  };
+  ov.addEventListener('pointerup', end);
+  ov.addEventListener('pointercancel', end);
+  ov.addEventListener('contextmenu', (ev) => {
+    ev.preventDefault();
+    if (rad) return;
+    const p = toScene(ev);
+    const e = hit(p.x, p.y);
+    if (!e) return;
+    select(e.id);
+    openRadial(ev.clientX, ev.clientY, 'click');
+  });
+  ov.addEventListener('dblclick', (ev) => {
+    const p = toScene(ev);
+    const e = hit(p.x, p.y);
+    if (e?.type === 'text') { closeRadial(); startInline(e.id); }
+  });
+
+  // Handles: scale (corner), rotate (top stem), dial (radial menu).
+  const sel = $('#sel');
+  let g: { mode: 'scale' | 'rot'; cx: number; cy: number; d0: number; s0: number } | null = null;
+  sel.addEventListener('pointerdown', (ev) => {
+    const h = (ev.target as HTMLElement).closest('[data-h]') as HTMLElement | null;
+    if (!h) return;
+    ev.stopPropagation();
+    ev.preventDefault();
+    const el = cur();
+    if (!el) return;
+    if (h.dataset.h === 'menu') {
+      const r = h.getBoundingClientRect();
+      openRadial(r.left + r.width / 2, r.top + r.height / 2, 'drag', ev.clientX, ev.clientY);
+      return;
+    }
+    const r = $('#ed-cv').getBoundingClientRect();
+    const k = r.width / scene.w;
+    const cx = r.left + el.x * k, cy = r.top + el.y * k;
+    commit();
+    g = { mode: h.dataset.h === 'rot' ? 'rot' : 'scale', cx, cy, d0: Math.hypot(ev.clientX - cx, ev.clientY - cy) || 1, s0: S.ov[el.id]?.scale ?? 1 };
+    h.setPointerCapture(ev.pointerId);
+  });
+  sel.addEventListener('pointermove', (ev) => {
+    if (!g || !selected) return;
+    const o = (S.ov[selected] ??= {});
+    if (g.mode === 'scale') o.scale = Math.max(0.2, Math.min(5, g.s0 * (Math.hypot(ev.clientX - g.cx, ev.clientY - g.cy) / g.d0)));
+    else {
+      let a = (Math.atan2(ev.clientY - g.cy, ev.clientX - g.cx) * 180) / Math.PI + 90;
+      if (a > 180) a -= 360;
+      for (const s of [-180, -90, 0, 90, 180]) if (Math.abs(a - s) < 4) a = s;
+      o.rot = Math.round(a);
+    }
+    quick();
+  });
+  const gEnd = () => { if (g) { g = null; save(); renderChrome(); } };
+  sel.addEventListener('pointerup', gEnd);
+  sel.addEventListener('pointercancel', gEnd);
+  sel.addEventListener('click', (ev) => {
+    // Keyboard activation of the dial (Enter/Space) arrives as a click with detail 0.
+    const h = (ev.target as HTMLElement).closest('[data-h=menu]') as HTMLElement | null;
+    if (h && ev.detail === 0) { const r = h.getBoundingClientRect(); openRadial(r.left + r.width / 2, r.top + r.height / 2, 'click'); }
+  });
+}
+
+/* --------------------------------------------------------- radial menu */
+
+type RItem = { id: string; label: string; icon: string };
+let rad: { cx: number; cy: number; mode: 'drag' | 'click'; items: RItem[]; hot: number; sx: number; sy: number; moved: boolean } | null = null;
+function radialItems(el: El): RItem[] {
+  const tail: RItem[] = [{ id: 'motion', label: 'Animation', icon: 'motion' }, { id: 'layers', label: 'Layer', icon: 'layers' }, { id: 'dup', label: 'Duplicate', icon: 'copy' }, { id: 'del', label: 'Delete', icon: 'trash' }];
+  if (el.type === 'text') return [{ id: 'edit', label: 'Edit text', icon: 'edit' }, { id: 'font', label: 'Font', icon: 'font' }, { id: 'color', label: 'Color', icon: 'drop' }, { id: 'size', label: 'Size', icon: 'scale' }, { id: 'style', label: 'Style', icon: 'style' }, ...tail];
+  const base: RItem[] = [{ id: 'size', label: 'Size', icon: 'scale' }, { id: 'rotate', label: 'Rotate', icon: 'rotate' }, { id: 'opacity', label: 'Opacity', icon: 'opacity' }];
+  if (el.type !== 'shape') base.push({ id: 'flip', label: 'Mirror', icon: 'flip' });
+  if (el.type === 'image') base.push({ id: 'mask', label: 'Shape', icon: 'photo' });
+  return [...base, ...tail];
+}
+function openRadial(x: number, y: number, mode: 'drag' | 'click', sx = x, sy = y) {
+  const el = cur();
+  if (!el) return;
+  closeHud();
+  const R = 96, m = R + 34;
+  const cx = Math.max(m, Math.min(innerWidth - m, x)), cy = Math.max(m, Math.min(innerHeight - m, y));
+  const items = radialItems(el);
+  rad = { cx, cy, mode, items, hot: -1, sx, sy, moved: false };
+  const box = $('#radial');
+  box.style.left = `${cx}px`;
+  box.style.top = `${cy}px`;
+  box.innerHTML = `<div class="r-hub"><span id="r-label">${mode === 'drag' ? 'Slide to choose' : 'Choose'}</span></div>` + items.map((it, i) => {
+    const a = -90 + (360 / items.length) * i;
+    return `<button class="r-item${it.id === 'del' ? ' danger' : ''}" data-r="${i}" style="--a:${a}deg;--i:${i}" aria-label="${it.label}">${ico(it.icon, 22)}</button>`;
+  }).join('');
+  box.hidden = false;
+  box.setAttribute('aria-label', `Options for ${el.type === 'text' ? 'text' : el.type}`);
+  requestAnimationFrame(() => box.classList.add('on'));
+  setTimeout(() => rad && box.classList.add('ready'), 380);
+  if (mode === 'click') ($('.r-item', box) as HTMLElement)?.focus({ preventScroll: true });
+}
+function closeRadial() {
+  if (!rad) return;
+  rad = null;
+  const box = $('#radial');
+  box.classList.remove('on', 'ready');
+  box.hidden = true;
+}
+function radialPick(i: number) {
+  const it = rad?.items[i];
+  closeRadial();
+  if (it) chooseAction(it.id);
+}
+function bindRadial() {
+  const box = $('#radial');
+  addEventListener('pointermove', (ev) => {
+    if (!rad || rad.mode !== 'drag') return;
+    if (Math.hypot(ev.clientX - rad.sx, ev.clientY - rad.sy) > 8) rad.moved = true;
+    const dx = ev.clientX - rad.cx, dy = ev.clientY - rad.cy;
+    let hot = -1;
+    if (Math.hypot(dx, dy) > 36) {
+      const n = rad.items.length;
+      const a = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360 + 180 / n) % 360;
+      hot = Math.floor(a / (360 / n)) % n;
+    }
+    if (hot !== rad.hot) {
+      rad.hot = hot;
+      $$('.r-item', box).forEach((b, i) => b.classList.toggle('hot', i === hot));
+      $('#r-label').textContent = hot >= 0 ? rad.items[hot].label : 'Slide to choose';
+      if (hot >= 0 && navigator.vibrate) try { navigator.vibrate(4); } catch {}
+    }
+  });
+  addEventListener('pointerup', () => {
+    if (!rad || rad.mode !== 'drag') return;
+    if (rad.hot >= 0) radialPick(rad.hot);
+    else if (!rad.moved) { rad.mode = 'click'; $('#r-label').textContent = 'Choose'; }
+    else closeRadial();
+  });
+  box.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-r]') as HTMLElement | null;
+    if (b && rad?.mode === 'click') radialPick(+b.dataset.r!);
+    else if ((ev.target as HTMLElement).closest('.r-hub')) closeRadial();
+  });
+  box.addEventListener('pointerover', (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-r]') as HTMLElement | null;
+    if (b && rad?.mode === 'click') $('#r-label').textContent = rad.items[+b.dataset.r!].label;
+  });
+  document.addEventListener('pointerdown', (ev) => {
+    if (rad?.mode === 'click' && !(ev.target as HTMLElement).closest('#radial')) closeRadial();
+  }, true);
+}
+
+/* ------------------------------------------------- actions on a selection */
+
+const ENTR: [AnimIn, string, boolean?][] = [
+  ['none', 'None'], ['fade', 'Fade'], ['pop', 'Pop'], ['rise', 'Rise'], ['drop', 'Drop'], ['zoom', 'Zoom'], ['blur', 'Focus'], ['slide', 'Slide'], ['bounce', 'Bounce'], ['swing', 'Swing in'], ['spin', 'Spin'],
+  ['flip', '3D flip'], ['tilt', '3D tilt'], ['rise3d', '3D rise'], ['unfold', '3D unfold'],
+  ['type', 'Typewriter', true], ['letters', 'Letter by letter', true], ['wave', 'Letter wave', true], ['scatter', 'Scatter in', true],
+];
+const LOOPS: [AnimLoop, string][] = [['none', 'Still'], ['float', 'Float'], ['breathe', 'Breathe'], ['pulse', 'Pulse'], ['wiggle', 'Wiggle'], ['swing', 'Sway'], ['hover3d', '3D hover'], ['glint', 'Glint'], ['shimmer', 'Shimmer'], ['spin', 'Slow spin']];
+const SWATCHES = ['#1c1726', '#ffffff', '#f4f1ea', '#e8615a', '#d94f70', '#f2a541', '#f6d35b', '#3f8f6b', '#2f7fbf', '#5b4fbf', '#8c5a3c', '#6b7280'];
+const MASKS: [string, string][] = [['polaroid', 'Polaroid'], ['rounded', 'Rounded'], ['circle', 'Circle'], ['heart', 'Heart'], ['arch', 'Arch'], ['star', 'Star'], ['none', 'Square']];
+
+function chooseAction(id: string) {
+  const el = cur();
+  if (!el) return;
+  if (id === 'edit') return startInline(el.id);
+  if (id === 'dup') return duplicate(el);
+  if (id === 'del') return removeEl(el);
+  if (id === 'flip') { commit(); const o = (S.ov[el.id] ??= {}); o.flipX = !el.flipX; refresh(); return; }
+  openHud(id);
+}
+function duplicate(el: El) {
+  const copy = structuredClone(el) as El;
+  const k = Math.min(scene.w, scene.h) / 1000;
+  copy.id = `d${Date.now()}${uid++}`;
+  const sc = S.ov[el.id]?.scale ?? 1;
+  copy.w /= k * sc; copy.h /= k * sc;
+  if (copy.type === 'text') copy.size /= k * sc;
+  commit();
+  S.extra.push(copy);
+  S.ov[copy.id] = { ...(S.ov[el.id] ?? {}), x: Math.min(0.95, (el.x + 50) / scene.w), y: Math.min(0.95, (el.y + 50) / scene.h), size: undefined };
+  selected = copy.id;
+  refresh();
+}
+function removeEl(el: El) {
+  commit();
+  S.extra = S.extra.filter((x) => x.id !== el.id);
+  if (!S.removed.includes(el.id)) S.removed.push(el.id);
+  select(null);
+  refresh();
+  toast('Deleted. Undo brings it back.');
+}
+function layer(el: El, how: string) {
+  commit();
+  const ids = scene.elements.map((e) => e.id);
+  const i = ids.indexOf(el.id);
+  ids.splice(i, 1);
+  const j = how === 'top' ? ids.length : how === 'bottom' ? 0 : how === 'up' ? Math.min(ids.length, i + 1) : Math.max(0, i - 1);
+  ids.splice(j, 0, el.id);
+  S.order = ids;
+  refresh();
+}
+
+function seg<T extends string>(name: string, opts: [T, string][], val: string) {
+  return `<div class="seg">${opts.map(([v, l]) => `<button data-${name}="${v}" aria-pressed="${v === val}">${esc(l)}</button>`).join('')}</div>`;
+}
+/** Chips in one scrolling line. */
+function chips<T extends string>(name: string, opts: [T, string][], val: string) {
+  return opts.map(([v, l]) => `<button class="chip" data-${name}="${v}" aria-pressed="${v === val}">${esc(l)}</button>`).join('');
+}
+
+/* ------------------------------------------------------------------ dock
+ * Every panel is the same compact dock under the card: a head line (title or
+ * tabs, the current value, close), at most one control line (one slider, one
+ * row of swatches or one row of choices), and a horizontal strip of things to
+ * pick. Nothing scrolls vertically, and the card stays fully visible above.
+ */
+function dk(head: string, row = '', strip = '') {
+  return `<div class="dk-head">${head}<button class="ib sm dk-x" data-dkx aria-label="Close">${ico('close', 16)}</button></div>`
+    + (row ? `<div class="dk-row">${row}</div>` : '')
+    + (strip ? `<div class="dk-strip">${strip}</div>` : '');
+}
+function tabs(name: string, opts: [string, string][], val: string) {
+  return `<div class="tabs" role="tablist">${opts.map(([v, l]) => `<button role="tab" data-${name}="${v}" aria-pressed="${v === val}">${esc(l)}</button>`).join('')}</div>`;
+}
+/** A thin slider. Detent sliders keep the normal value in the middle of the track. */
+function range(id: string, label: string, min: number, max: number, val: number, step = 1, detent = false) {
+  return `<input type="range" class="kr${detent ? ' detent' : ''}" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${esc(label)}">`;
+}
+function paintRange(r: HTMLInputElement) {
+  const p = ((+r.value - +r.min) / (+r.max - +r.min || 1)) * 100;
+  const a = r.classList.contains('detent') ? Math.min(p, 50) : 0;
+  const b = r.classList.contains('detent') ? Math.max(p, 50) : p;
+  r.style.setProperty('--lo', `${a}%`);
+  r.style.setProperty('--hi', `${b}%`);
+}
+function knobRow(id: string, label: string, pos: number) {
+  return `<span class="lo">Less</span>${range(id, label, 0, 100, pos, 1, true)}<span class="hi">More</span>`;
+}
+
+/* Knobs map 0..100 so that the effect's normal value sits at 50 with a small snap. */
+type Knob = { min: number; max: number; def: number };
+const KNOBS: Record<'amount' | 'speed' | 'size', Knob> = { amount: { min: 0.2, max: 2.5, def: 1 }, speed: { min: 0.5, max: 3, def: 1 }, size: { min: 0.4, max: 2.5, def: 1 } };
+const toPos = (v: number, k: Knob) => Math.round(v <= k.def ? (50 * (v - k.min)) / (k.def - k.min) : 50 + (50 * (v - k.def)) / (k.max - k.def));
+const fromPos = (p: number, k: Knob) => (Math.abs(p - 50) <= 3 ? k.def : p < 50 ? k.min + ((k.def - k.min) * p) / 50 : k.def + ((k.max - k.def) * (p - 50)) / 50);
+const multFmt = (v: number) => (Math.abs(v - 1) < 0.01 ? 'Normal' : `${+v.toFixed(1)}×`);
+
+let hudTab = '';
+function hudHTML(kind: string, el: El): string {
+  const o = S.ov[el.id] ?? {};
+  const k = Math.min(scene.w, scene.h) / 1000;
+  const te = el.type === 'text' ? el : null;
+  const title = (t: string) => `<b>${esc(t)}</b>`;
+  const out = (v: string) => `<output id="h-out">${esc(v)}</output>`;
+  switch (kind) {
+    case 'font': {
+      const list = FONTS.filter((f) => f.scripts.includes('latin'));
+      return dk(title('Font'), '', list.map((f) => `<button class="tile2 font" data-font="${f.id}" aria-pressed="${f.id === te!.font}"><i style="font-family:${esc(fontStack(f.id))}">Aa</i><span>${esc(f.label)}</span></button>`).join(''));
+    }
+    case 'color': {
+      const c = toHex(te!.color);
+      return dk(title('Color'), `<div class="sws row">${SWATCHES.map((s) => `<button data-color="${s}" aria-label="${s}" aria-pressed="${s === c}" style="--c:${s}"></button>`).join('')}<label class="sw-custom" aria-label="Any color"><input type="color" id="h-color" value="${c}"></label></div>`);
+    }
+    case 'size':
+      if (te) { const v = Math.round(te.size / k); return dk(title('Text size') + out(String(v)), range('h-size', 'Text size', 16, 280, v)); }
+      { const v = Math.round((o.scale ?? 1) * 100); return dk(title('Size') + out(`${v}%`), range('h-scale', 'Size', 20, 400, v)); }
+    case 'style': {
+      const tab = ['look', 'spacing', 'lines'].includes(hudTab) ? hudTab : 'look';
+      const head = tabs('htab', [['look', 'Look'], ['spacing', 'Spacing'], ['lines', 'Line height']], tab);
+      if (tab === 'spacing') { const v = Math.round((te!.letterSpacing ?? 0) * 100); return dk(head + out((v / 100).toFixed(2)), range('h-ls', 'Letter spacing', -5, 40, v)); }
+      if (tab === 'lines') { const v = Math.round((te!.lineHeight ?? 1.15) * 100); return dk(head + out(`${v}%`), range('h-lh', 'Line height', 80, 180, v)); }
+      return dk(head, `<button class="chip" data-sty="bold" aria-pressed="${(te!.weight ?? 400) >= 700}"><b>Bold</b></button><button class="chip" data-sty="italic" aria-pressed="${!!te!.italic}"><i>Italic</i></button><button class="chip" data-sty="upper" aria-pressed="${!!te!.uppercase}">ABC</button><button class="chip" data-sty="outline" aria-pressed="${!!te!.stroke}">Outline</button><button class="chip" data-sty="shadow" aria-pressed="${!!te!.shadow}">Shadow</button><span class="sep"></span>${chips('align', [['left', 'Left'], ['center', 'Center'], ['right', 'Right']], te!.align ?? 'center')}`);
+    }
+    case 'motion': {
+      const a = el.anim ?? {};
+      const tab = ['in', 'loop', 'delay', 'dur'].includes(hudTab) ? hudTab : 'in';
+      const head = tabs('htab', [['in', 'Appears'], ['loop', 'Then'], ['delay', 'Starts'], ['dur', 'Length']], tab);
+      if (tab === 'loop') return dk(head, chips('aloop', LOOPS, a.loop ?? 'none'));
+      if (tab === 'delay') { const v = Math.round((a.delay ?? 0) * 10); return dk(head + out(fmtOut('h-delay', v)!), range('h-delay', 'Starts after', 0, 40, v)); }
+      if (tab === 'dur') { const v = Math.round((a.dur ?? 0.9) * 10); return dk(head + out(fmtOut('h-dur', v)!), range('h-dur', 'Entrance length', 3, 25, v)); }
+      const ent = ENTR.filter(([, , onlyText]) => !onlyText || te).map(([v, l]) => [v, l] as [string, string]);
+      return dk(head, chips('ain', ent, a.in ?? 'none'));
+    }
+    case 'layers':
+      return dk(title('Layer'), `<button class="chip" data-lay="top">To front</button><button class="chip" data-lay="up">Forward</button><button class="chip" data-lay="down">Backward</button><button class="chip" data-lay="bottom">To back</button>`);
+    case 'rotate': {
+      const v = Math.round(el.rot ?? 0);
+      return dk(title('Rotate') + out(`${v}°`) + `<button class="chip" data-lay="straight">Straighten</button>`, range('h-rot', 'Angle', -180, 180, v));
+    }
+    case 'opacity': {
+      const v = Math.round((el.opacity ?? 1) * 100);
+      return dk(title('Opacity') + out(`${v}%`), range('h-op', 'Opacity', 10, 100, v));
+    }
+    case 'mask':
+      return dk(title('Photo shape'), chips('mask', MASKS, (el as any).mask ?? 'none'));
+  }
+  return '';
+}
+function fmtOut(id: string, v: number) {
+  if (id === 'h-delay' || id === 'h-dur') return `${(v / 10).toFixed(1)}s`;
+  if (id === 'h-ls') return (v / 100).toFixed(2);
+  if (id === 'h-scale' || id === 'h-op' || id === 'h-lh') return `${v}%`;
+  if (id === 'h-rot') return `${v}°`;
+  return null;
+}
+function openHud(kind: string) {
+  const el = cur();
+  if (!el) return;
+  if (kind !== hudKind) hudTab = '';
+  hudKind = kind;
+  const hud = $('#hud');
+  const keep = $('.dk-row', hud)?.scrollLeft ?? 0;
+  hud.innerHTML = hudHTML(kind, el);
+  hud.setAttribute('aria-label', kind);
+  $$<HTMLInputElement>('input.kr', hud).forEach(paintRange);
+  const row = $('.dk-row', hud);
+  if (row) row.scrollLeft = keep;
+  const wasHidden = hud.hidden;
+  hud.hidden = false;
+  $('.studio').classList.add('hud-open');
+  syncSheet();
+  if (wasHidden) requestAnimationFrame(() => hud.classList.add('on'));
+}
+function positionHud() {
+  /* The object panel is docked under the card, like every other panel. */
+}
+function closeHud() {
+  hudKind = null;
+  const hud = $('#hud');
+  hud.classList.remove('on');
+  hud.hidden = true;
+  $('.studio').classList.remove('hud-open');
+  syncSheet();
+}
+function restartAnim() { editorStart = performance.now(); playing = true; scrubT = null; }
+function bindHud() {
+  const hud = $('#hud');
+  hud.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).closest('input,button:not([data-dkx]):not([data-htab])')) commit(); });
+  hud.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+    const el = cur();
+    if (!b) return;
+    if (b.dataset.dkx != null) return closeHud();
+    if (b.dataset.htab) { hudTab = b.dataset.htab; return openHud(hudKind!); }
+    if (!el) return;
+    const d = b.dataset;
+    const o = (S.ov[el.id] ??= {});
+    const te = el.type === 'text' ? el : null;
+    if (d.font) o.font = d.font;
+    else if (d.color) o.color = d.color;
+    else if (d.align) o.align = d.align as Ov['align'];
+    else if (d.sty === 'bold') o.weight = (te!.weight ?? 400) >= 700 ? 400 : 700;
+    else if (d.sty === 'italic') o.italic = !te!.italic;
+    else if (d.sty === 'upper') o.uppercase = !te!.uppercase;
+    else if (d.sty === 'outline') o.outline = !te!.stroke;
+    else if (d.sty === 'shadow') o.shadow = !te!.shadow;
+    else if (d.ain) { o.anim = { ...(o.anim ?? {}), in: d.ain as AnimIn }; restartAnim(); }
+    else if (d.aloop) { o.anim = { ...(o.anim ?? {}), loop: d.aloop as AnimLoop }; restartAnim(); }
+    else if (d.mask) o.mask = d.mask;
+    else if (d.lay === 'straight') o.rot = 0;
+    else if (d.lay) { layer(el, d.lay); return; }
+    else return;
+    await refresh();
+    openHud(hudKind!);
+  });
+  hud.addEventListener('input', (ev) => {
+    const r = ev.target as HTMLInputElement;
+    const el = cur();
+    if (!el || r.type !== 'range' && r.type !== 'color') return;
+    const o = (S.ov[el.id] ??= {});
+    const v = +r.value;
+    if (r.type === 'range') paintRange(r);
+    const out = $('#h-out');
+    if (out) out.textContent = fmtOut(r.id, v) ?? `${v}`;
+    if (r.id === 'h-size') o.size = v;
+    if (r.id === 'h-scale') o.scale = v / 100;
+    if (r.id === 'h-rot') o.rot = v;
+    if (r.id === 'h-op') o.opacity = v / 100;
+    if (r.id === 'h-ls') o.letterSpacing = v / 100;
+    if (r.id === 'h-lh') o.lineHeight = v / 100;
+    if (r.id === 'h-color') o.color = r.value;
+    if (r.id === 'h-delay') o.anim = { ...(o.anim ?? {}), delay: v / 10 };
+    if (r.id === 'h-dur') o.anim = { ...(o.anim ?? {}), dur: v / 10 };
+    quick();
+  });
+  hud.addEventListener('change', (ev) => {
+    const r = ev.target as HTMLInputElement;
+    if (r.id === 'h-delay' || r.id === 'h-dur') restartAnim();
+  });
+}
+
+/* ------------------------------------------------------- inline text edit */
+
+function startInline(id: string) {
+  const el = scene.elements.find((e) => e.id === id);
+  if (!el || el.type !== 'text') return;
+  select(id);
+  closeHud();
+  commit();
+  inlineId = id;
+  const k = cssK();
+  const ta = $<HTMLTextAreaElement>('#inline-ed');
+  ta.value = el.text;
+  ta.style.font = `${el.italic ? 'italic ' : ''}${el.weight ?? 400} ${Math.max(14, el.size * k)}px/${el.lineHeight ?? 1.15} ${fontStack(el.font)}`;
+  ta.style.color = el.color;
+  ta.style.textAlign = el.align ?? 'center';
+  ta.style.width = `${Math.max(140, el.w * k + 24)}px`;
+  ta.style.left = `${el.x * k}px`;
+  ta.style.top = `${el.y * k}px`;
+  ta.style.textTransform = el.uppercase ? 'uppercase' : 'none';
+  ta.hidden = false;
+  fitInline();
+  placeOverlay();
+  ta.focus();
+  ta.select();
+}
+function fitInline() {
+  const ta = $<HTMLTextAreaElement>('#inline-ed');
+  ta.style.height = 'auto';
+  ta.style.height = `${ta.scrollHeight + 4}px`;
+}
+function endInline() {
+  if (!inlineId) return;
+  inlineId = null;
+  removeLinks();
+  $('#inline-ed').hidden = true;
+  refresh();
+}
+
+/* ------------------------------------------------------------ tool panels */
+
+let stkPack = 'fluent-3d';
+let stkQ = '';
+/** Selected effect in the effects dock: an index into S.effects, 'cam' for the camera, or null. */
+let fxSel: number | 'cam' | null = null;
+let fxParam: 'amount' | 'speed' | 'size' | 'color' = 'amount';
+let textTab: 'add' | 'ideas' = 'add';
+let lastTool: string | null = null;
+const TOOLS: [string, string, string][] = [['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['photo', 'Photo', 'photo'], ['colors', 'Colors', 'palette'], ['effects', 'Effects', 'effects'], ['music', 'Music', 'music'], ['size', 'Size', 'size']];
+const TEXT_PRESETS: { label: string; font: string; size: number; weight: number; text: string }[] = [
+  { label: 'Heading', font: 'fraunces', size: 104, weight: 700, text: 'Big news' },
+  { label: 'Handwritten', font: 'caveat', size: 72, weight: 700, text: 'Love you lots' },
+  { label: 'Signature', font: 'greatvibes', size: 80, weight: 400, text: 'With love' },
+  { label: 'Poster', font: 'bebas', size: 110, weight: 400, text: 'HOORAY' },
+  { label: 'Small print', font: 'nunito', size: 40, weight: 400, text: 'See you on Saturday at 6' },
+];
+const CAMS: [CameraMove, string][] = [['none', 'Still'], ['push', 'Push in'], ['parallax', 'Parallax'], ['orbit', 'Orbit']];
+const paletteCss = (id: string) => {
+  const p = PALETTE_BY_ID.get(id)!;
+  return p.bg.type === 'solid' ? p.bg.color : `linear-gradient(135deg,${p.bg.stops.map((s) => s[1]).join(',')})`;
+};
+
+function popHTML(t: string): string {
+  const tpl = TEMPLATE_BY_ID.get(S.tpl)!;
+  switch (t) {
+    case 'text': {
+      const head = tabs('ttab', [['add', 'Add text'], ['ideas', 'What to write']], textTab) + `<span class="hint1">or tap card text to edit</span>`;
+      if (textTab === 'ideas') {
+        const msgs = OCC[tpl.occasion]?.messages ?? [];
+        return dk(head, '', msgs.slice(0, 16).map((m, i) => `<button class="msg" data-msg="${i}"><small>${esc(cap(m.tone))}</small>${esc(m.t)}</button>`).join(''));
+      }
+      return dk(head, '', TEXT_PRESETS.map((p, i) => `<button class="tile2 preset" data-preset="${i}"><i style="font-family:${esc(fontStack(p.font))};font-weight:${p.weight}">${esc(p.text.split(' ').slice(0, 2).join(' '))}</i><span>${esc(p.label)}</span></button>`).join(''));
+    }
+    case 'stickers': {
+      const pack = PACKS.find((p) => p.id === stkPack) ?? PACKS[0];
+      const q = stkQ.trim().toLowerCase();
+      const items = pack.items.filter((i) => !q || i.id.includes(q) || i.tags.some((g) => g.includes(q)));
+      const head = tabs('pack', PACKS.map((p) => [p.id, p.label] as [string, string]), pack.id)
+        + `<label class="search sm">${ico('search', 16)}<input id="stk-q" type="search" placeholder="Search" value="${esc(stkQ)}" aria-label="Search stickers"></label>`;
+      const grid = items.length
+        ? `<div class="stk2">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img src="${esc(i.file)}" alt="" loading="lazy" width="44" height="44"></button>`).join('')}</div><p class="credit">${esc(pack.attribution ?? pack.source)}</p>`
+        : '<p class="hint1">Nothing found. Try another word.</p>';
+      return dk(head, '', grid);
+    }
+    case 'photo':
+      return dk('<b>Photo</b>', `<label class="btn file sm">${ico('photo', 18)} Add a photo<input type="file" accept="image/*" id="photo-in" hidden></label><span class="hint1 wrap">It stays on this device unless you send the card. Photos with QR codes or links can't be used.</span>`);
+    case 'colors':
+      return dk('<b>Card colors</b>', '', PALETTES.map((p) => `<button class="pal" data-pal="${p.id}" aria-pressed="${p.id === S.palette}" style="background:${paletteCss(p.id)}" aria-label="${p.id} colors"><i style="background:${p.accent}"></i></button>`).join(''));
+    case 'effects': {
+      const kinds = Object.keys(EFFECT_INFO) as Exclude<Effect, 'none'>[];
+      if (typeof fxSel === 'number' && !S.effects[fxSel]) fxSel = null;
+      const f = typeof fxSel === 'number' ? S.effects[fxSel] : null;
+      let head: string;
+      let row = '';
+      if (fxSel === 'cam') {
+        head = `<b>Camera move</b><span class="hint1">Moves the whole card for depth</span>`;
+        row = chips('cam', CAMS, S.camera);
+      } else if (f) {
+        const info = EFFECT_INFO[f.kind as Exclude<Effect, 'none'>];
+        const params: [string, string][] = [['amount', 'Amount'], ['speed', 'Speed'], ['size', 'Size']];
+        if (info?.tint) params.push(['color', 'Color']);
+        if (fxParam === 'color' && !info?.tint) fxParam = 'amount';
+        const val = fxParam === 'color' ? '' : multFmt((f as any)[fxParam] ?? 1);
+        head = tabs('fxp', params, fxParam) + `<span class="sp"></span><button class="ib sm" data-fxdel aria-label="Remove ${esc(info?.label ?? f.kind)}">${ico('trash', 17)}</button>`;
+        row = fxParam === 'color'
+          ? `<div class="sws row"><button data-fxc="" aria-pressed="${!f.color}" class="festive" aria-label="Its own colors"></button>${SWATCHES.slice(1, 12).map((c) => `<button data-fxc="${c}" aria-pressed="${f.color === c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}</div>`
+          : knobRow('knob', EFFECT_INFO[f.kind as Exclude<Effect, 'none'>]?.label + ' ' + fxParam, toPos((f as any)[fxParam] ?? 1, KNOBS[fxParam])) + `<output id="k-out">${val}</output>`;
+      } else {
+        head = `<b>Effects</b><span class="hint1">${S.effects.length ? 'Tap one on your card to adjust it, or add more to stack them' : 'Tap one to add it to your card'}</span>`;
+      }
+      const camLabel = CAMS.find((c) => c[0] === S.camera)?.[1] ?? 'Still';
+      const strip = `<button class="fxc" data-fxcam aria-pressed="${fxSel === 'cam'}" data-on="${S.camera !== 'none'}"><i class="th cam">${ico('camera', 22)}<b></b></i><span>${esc(camLabel)}</span></button>`
+        + kinds.map((kd) => {
+          const i = S.effects.findIndex((e) => e.kind === kd);
+          return `<button class="fxc" data-fx="${kd}" aria-pressed="${i >= 0 && i === fxSel}" data-on="${i >= 0}"><i class="th"><canvas data-fxthumb="${kd}" width="112" height="112"></canvas><b></b></i><span>${esc(EFFECT_INFO[kd].label)}</span></button>`;
+        }).join('');
+      return dk(head, row, strip);
+    }
+    case 'music': {
+      const head = `<b>Music</b><span class="hint1">Free tunes, safe to post anywhere</span>` + (S.music ? `<button class="chip" id="play-music">${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? 'Stop' : 'Listen'}</button>` : '');
+      return dk(head, '', `<button class="chip big" data-mus="" aria-pressed="${!S.music}">No music</button>${TRACKS.map((m) => `<button class="chip big" data-mus="${m.id}" aria-pressed="${m.id === S.music}">${ico('music', 14)} ${esc(m.label)}</button>`).join('')}`);
+    }
+    case 'size':
+      return dk('<b>Card size</b><span class="hint1">Videos can use any size when you download</span>', '', (Object.keys(FORMATS) as FormatId[]).map((f) => { const F = FORMATS[f]; const r = F.w / F.h; return `<button class="tile2 fmt" data-fmt="${f}" aria-pressed="${f === S.format}"><i><em style="aspect-ratio:${F.w}/${F.h};${r >= 1 ? 'width:34px' : 'height:34px'}"></em></i><span>${esc(F.label)}</span></button>`; }).join(''));
+  }
+  return '';
+}
+function renderPop(force = false) {
+  const pop = $('#pop');
+  $('#ed-stage').classList.toggle('pop-open', !!tool);
+  $$('#rail button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+  if (!tool) { pop.classList.remove('on'); pop.hidden = true; lastTool = null; syncSheet(); return; }
+  if (!force && pop.contains(document.activeElement) && document.activeElement !== pop && !(document.activeElement as HTMLElement).matches('button')) return;
+  const same = lastTool === tool;
+  const keep = same ? $('.dk-strip', pop)?.scrollLeft ?? 0 : 0;
+  const keepRow = same ? $('.dk-row', pop)?.scrollLeft ?? 0 : 0;
+  pop.setAttribute('aria-label', TOOLS.find((x) => x[0] === tool)![1]);
+  pop.dataset.tool = tool;
+  pop.innerHTML = popHTML(tool);
+  $$<HTMLInputElement>('input.kr', pop).forEach(paintRange);
+  const strip = $('.dk-strip', pop);
+  if (strip) {
+    strip.scrollLeft = keep;
+    const on = $('[aria-pressed=true]', strip) as HTMLElement | null;
+    if (on && (on.offsetLeft < strip.scrollLeft || on.offsetLeft + on.offsetWidth > strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = on.offsetLeft - 12;
+  }
+  const row = $('.dk-row', pop);
+  if (row) row.scrollLeft = keepRow;
+  lastTool = tool;
+  thumbDirty = true;
+  if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
+  syncSheet();
+}
+function setTool(t: string | null) {
+  tool = t === tool ? null : t;
+  if (tool) closeHud();
+  if (tool === 'effects') fxSel = null;
+  renderPop(true);
+  drawEditor();
+}
+
+/* Live previews in the effect strip: each chip plays its own effect. */
+let thumbDirty = true;
+let thumbLast = 0;
+function drawThumbs(now: number) {
+  if (tool !== 'effects' || view !== 'editor') return;
+  const live = playing && !reduced;
+  if (!live && !thumbDirty) return;
+  if (live && now - thumbLast < 40) return;
+  thumbLast = now;
+  thumbDirty = false;
+  const t = live ? (now / 1000) % 8 : 2.2;
+  for (const cv of $$<HTMLCanvasElement>('#pop canvas[data-fxthumb]')) {
+    const kind = cv.dataset.fxthumb as Exclude<Effect, 'none'>;
+    const x = cv.getContext('2d')!;
+    const W = cv.width;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const g = x.createLinearGradient(0, 0, W * 0.4, W);
+    const light = kind === 'confetti' || kind === 'streamers' || kind === 'balloons' || kind === 'hearts';
+    const mid = kind === 'shine' || kind === 'petals';
+    g.addColorStop(0, light ? '#fbe4dc' : mid ? '#8a4f86' : '#2b2240');
+    g.addColorStop(1, light ? '#f1b7ab' : mid ? '#3a2148' : '#13111c');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, W);
+    x.scale(W / 160, W / 160);
+    const on = S.effects.find((e) => e.kind === kind);
+    const amt = kind === 'balloons' || kind === 'lanterns' || kind === 'bokeh' ? 0.5 : kind === 'petals' ? 1.6 : 0.7;
+    drawEffect(x, { kind, amount: amt, size: kind === 'aurora' || kind === 'fireworks' ? 1 : 2.2, color: on?.color }, 160, 160, t, 8, 5);
+  }
+}
+
+let uid = 1;
+function addExtra(el: El) {
+  commit();
+  S.extra.push(el);
+  S.ov[el.id] = { x: 0.5, y: el.type === 'text' ? 0.86 : 0.5 };
+  selected = el.id;
+  restartAnim();
+  refresh();
+}
+
+function bindPop() {
+  const body = $('#pop');
+  body.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+    if (!b) return;
+    const d = b.dataset;
+    if (d.dkx != null) { setTool(null); return; }
+    if (d.pal) { commit(); S.palette = d.pal; await refresh(); renderPop(true); }
+    else if (d.fmt) { commit(); S.format = d.fmt as FormatId; select(null); await refresh(); renderPop(true); }
+    else if (d.mus != null) { commit(); S.music = d.mus; if (musicOn) startMusic(); await refresh(); renderPop(true); }
+    else if (d.ttab) { textTab = d.ttab as typeof textTab; renderPop(true); }
+    else if (d.msg) {
+      const m = OCC[TEMPLATE_BY_ID.get(S.tpl)!.occasion].messages[+d.msg];
+      commit();
+      (S.ov.subline ??= {}).text = m.t;
+      await refresh();
+      renderPop(true);
+      toast('Added to your card. Tap the words on the card to change them.');
+    } else if (d.preset) {
+      const p = TEXT_PRESETS[+d.preset];
+      addExtra({ type: 'text', id: `t${Date.now()}${uid++}`, role: 'text', text: p.text, font: p.font, size: p.size, weight: p.weight, color: contrastOf(paletteBg()), align: 'center', x: 0, y: 0, w: 800, h: p.size * 1.4, anim: { in: 'rise3d', delay: 0.2 } } as TextEl);
+      setTimeout(() => startInline(selected!), 60);
+    } else if (d.stk) {
+      const icon = d.stk.startsWith('packs/icons/');
+      addExtra({ type: 'sticker', id: `s${Date.now()}${uid++}`, src: d.stk, x: 0, y: 0, w: icon ? 170 : 240, h: icon ? 170 : 240, anim: { in: 'pop', delay: 0.15, loop: icon ? 'none' : 'hover3d' } });
+    } else if (d.pack) { stkPack = d.pack; renderPop(true); }
+    else if (d.fxcam != null) { fxSel = fxSel === 'cam' ? null : 'cam'; renderPop(true); }
+    else if (d.fx) {
+      const i = S.effects.findIndex((e) => e.kind === d.fx);
+      if (i < 0) {
+        commit();
+        S.effects.push({ kind: d.fx as Effect });
+        fxSel = S.effects.length - 1;
+        fxParam = 'amount';
+        restartAnim();
+        await refresh();
+      } else fxSel = fxSel === i ? null : i;
+      renderPop(true);
+    }
+    else if (d.fxp) { fxParam = d.fxp as typeof fxParam; renderPop(true); }
+    else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; await refresh(); renderPop(true); }
+    else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; thumbDirty = true; await refresh(); renderPop(true); }
+    else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
+    else if (b.id === 'play-music') { musicOn ? stopMusic() : startMusic(); renderPop(true); }
+  });
+  body.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).matches('#knob')) commit(); });
+  body.addEventListener('input', (ev) => {
+    const tgt = ev.target as HTMLInputElement;
+    if (tgt.id === 'stk-q') { stkQ = tgt.value; const pos = tgt.selectionStart; renderPop(true); const n = $<HTMLInputElement>('#stk-q'); n.focus(); n.setSelectionRange(pos, pos); return; }
+    if (tgt.id === 'knob' && typeof fxSel === 'number' && fxParam !== 'color') {
+      const f = S.effects[fxSel];
+      const v = fromPos(+tgt.value, KNOBS[fxParam]);
+      (f as any)[fxParam] = Math.round(v * 100) / 100;
+      if (v === 1 && Math.abs(+tgt.value - 50) <= 3) tgt.value = '50';
+      paintRange(tgt);
+      const out = $('#k-out');
+      if (out) out.textContent = multFmt(v);
+      tgt.setAttribute('aria-valuetext', multFmt(v));
+      quick();
+    }
+  });
+  body.addEventListener('change', (ev) => {
+    const tgt = ev.target as HTMLInputElement;
+    if (tgt.id === 'photo-in' && tgt.files?.[0]) addPhoto(tgt.files[0]).finally(() => { tgt.value = ''; });
+  });
+}
+/** Adds a photo after checking it holds no QR code: a card may only carry our own QR. */
+async function addPhoto(file: File) {
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url;
+  try {
+    await img.decode();
+  } catch {
+    URL.revokeObjectURL(url);
+    toast("That file isn't a photo this browser can open. Try a JPG or PNG.");
+    return;
+  }
+  toast('Checking your photo…');
+  if (await hasQRCode(img)) {
+    URL.revokeObjectURL(url);
+    toast("This photo has a QR code in it, so it can't go on a card. Please pick another photo.");
+    return;
+  }
+  addExtra({ type: 'image', id: `p${Date.now()}`, src: url, mask: 'polaroid', x: 0, y: 0, w: 520, h: 520, rot: -3, anim: { in: 'flip', delay: 0.2, loop: 'hover3d' } });
+  toast('Photo added. Tap it to change its shape or animation.');
+}
+function paletteBg() {
+  const p = PALETTE_BY_ID.get(S.palette)!;
+  return p.bg.type === 'solid' ? p.bg.color : p.bg.stops[0][1];
+}
+
+/* ----------------------------------------------------------- bottom strip */
+
+let stripOcc = '';
+function renderStrip() {
+  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  $('#occ-name').textContent = occName(occ);
+  if (stripOcc !== occ) {
+    stripOcc = occ;
+    mountTiles($('#strip'), templatesFor(occ));
+    $('#strip-count').textContent = `${templatesFor(occ).length} designs`;
+  }
+  $$('#strip .tile').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === S.tpl)));
+}
+function renderOccPop() {
+  $('#occ-list').innerHTML = OCCASIONS.map((o) => `<button data-socc="${o.slug}" aria-pressed="${o.slug === stripOcc}">${esc(occName(o.slug))}<small>${templatesFor(o.slug).length}</small></button>`).join('');
+}
+
+function renderChrome() {
+  if (view !== 'editor') return;
+  $('#undo').toggleAttribute('disabled', !undoStack.length);
+  $('#redo').toggleAttribute('disabled', !redoStack.length);
+  $('#play').innerHTML = ico(playing ? 'pause' : 'play', 18);
+  $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  renderPop();
+  renderStrip();
+  if (hudKind && cur() && !$('#hud').contains(document.activeElement)) openHud(hudKind);
+  placeOverlay();
+}
+
+function setTemplate(id: string, keepText = true) {
+  const t = TEMPLATE_BY_ID.get(id);
+  if (!t) return;
+  commit();
+  const prev = S;
+  const occChanged = TEMPLATE_BY_ID.get(prev.tpl)?.occasion !== t.occasion;
+  S = fresh(id);
+  if (keepText && !occChanged) {
+    for (const r of ['headline', 'subline']) if (prev.ov[r]?.text != null) S.ov[r] = { text: prev.ov[r].text };
+    S.extra = prev.extra;
+    for (const x of prev.extra) if (prev.ov[x.id]) S.ov[x.id] = prev.ov[x.id];
+    S.format = prev.format;
+    S.music = prev.music;
+  }
+  select(null);
+  restartAnim();
+  refresh();
+}
+
+let qTimer = 0;
+function quick() {
+  scene = makeScene();
+  drawEditor();
+  if (inlineId) placeOverlay();
+  clearTimeout(qTimer);
+  qTimer = window.setTimeout(async () => { await prepare(scene); drawEditor(); save(); }, 250);
+}
+
+function bindStudio() {
+  bindStage();
+  bindRadial();
+  bindHud();
+  bindPop();
+  $('#rail').addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-tool]') as HTMLElement | null;
+    if (b) setTool(b.dataset.tool!);
+  });
+  const ta = $<HTMLTextAreaElement>('#inline-ed');
+  ta.addEventListener('input', () => { if (inlineId) { (S.ov[inlineId] ??= {}).text = ta.value; warnLinks(ta.value); fitInline(); quick(); } });
+  ta.addEventListener('blur', endInline);
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); ta.blur(); } });
+  const sc = $<HTMLInputElement>('#scrub');
+  sc.addEventListener('pointerdown', () => (scrubbing = true));
+  sc.addEventListener('input', () => {
+    playing = false;
+    scrubT = (+sc.value / 1000) * DUR();
+    scrubbing = false;
+    drawEditor();
+    scrubbing = true;
+    renderChrome();
+  });
+  sc.addEventListener('change', () => (scrubbing = false));
+  $('#strip').addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-use]') as HTMLElement | null;
+    if (!b) return;
+    ev.stopPropagation();
+    setTemplate(b.dataset.use!, true);
+  });
+  $('#occ-btn').addEventListener('click', () => {
+    const p = $('#occ-pop');
+    if (p.hidden) { renderOccPop(); p.hidden = false; requestAnimationFrame(() => p.classList.add('on')); }
+    else { p.classList.remove('on'); p.hidden = true; }
+  });
+  $('#occ-list').addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-socc]') as HTMLElement | null;
+    if (!b) return;
+    const first = templatesFor(b.dataset.socc!)[0];
+    $('#occ-pop').hidden = true;
+    if (first) setTemplate(first.id, false);
+  });
+  new ResizeObserver(() => { if (view === 'editor') { drawEditor(); positionHud(); } }).observe($('#ed-stage'));
+}
+
+/* ------------------------------------------------------------------ music */
+
+let actx: AudioContext | null = null;
+let musicNode: AudioBufferSourceNode | null = null;
+let musicOn = false;
+async function startMusic(id = S.music) {
+  stopMusic();
+  if (!id) return;
+  musicOn = true;
+  actx ??= new AudioContext();
+  await actx.resume().catch(() => {});
+  const buf = await renderTrack(id, 16);
+  if (!buf || !musicOn) return;
+  musicNode = actx.createBufferSource();
+  musicNode.buffer = buf;
+  musicNode.loop = true;
+  musicNode.connect(actx.destination);
+  musicNode.start();
+}
+function stopMusic() {
+  musicOn = false;
+  try { musicNode?.stop(); } catch {}
+  musicNode = null;
+}
+
+/* ---------------------------------------------------------------- exports */
+
+let dl: any = null;
+let dlTried = false;
+async function downloads() {
+  if (dlTried) return dl;
+  dlTried = true;
+  try {
+    const c = (window as any).claude;
+    dl = c?.use ? await Promise.race([c.use('downloads'), new Promise((r) => setTimeout(() => r(null), 4000))]) : null;
+  } catch { dl = null; }
+  return dl;
+}
+
+async function deliver(filename: string, blob: Blob, kind: 'image' | 'video' | 'file') {
+  const d = await downloads();
+  if (d) {
+    try {
+      await d.save({ filename, data: blob });
+      toast('Saved. Check your downloads.');
+      return;
+    } catch (e: any) {
+      if (e?.code === 'declined') { toast('Download cancelled.'); return; }
+    }
+  }
+  // Fallback: show the file so it can be saved with right-click or long-press.
+  const url = URL.createObjectURL(blob);
+  const box = $('#result');
+  box.innerHTML = kind === 'video' ? `<video src="${url}" controls autoplay loop playsinline></video>` : kind === 'image' ? `<img src="${url}" alt="Your card">` : `<p>Your ${esc(filename.split('.').pop()!.toUpperCase())} is ready (${(blob.size / 1024).toFixed(0)} KB). Downloads open on the live site; this preview can show it only.</p>`;
+  $('#result-note').textContent = kind === 'file' ? '' : 'Right-click or long-press to save it. On the live site this downloads straight away.';
+  openDialog('#dlg-result');
+}
+
+function progress(label: string, p: number) {
+  const bar = $('#exp-bar');
+  bar.hidden = p >= 1;
+  $('#exp-label').textContent = label;
+  $<HTMLProgressElement>('#exp-prog').value = Math.round(p * 100);
+}
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+async function exportPNG() {
+  const s = makeScene();
+  await prepare(s);
+  const cv = document.createElement('canvas');
+  const k = 1600 / Math.max(s.w, s.h);
+  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
+  const blob = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
+  await deliver(`yippeewish-${S.tpl}.png`, blob, 'image');
+}
+
+async function exportPDF() {
+  const s = makeScene();
+  await prepare(s);
+  const cv = document.createElement('canvas');
+  // 300 dpi on a 5x7 in card plus bleed-free trim.
+  const k = 2100 / Math.max(s.w, s.h);
+  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
+  const png = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
+  const pdf = await PDFDocument.create();
+  pdf.setTitle('Greeting card');
+  pdf.setCreator('YippeeWish (free)');
+  const img = await pdf.embedPng(await png.arrayBuffer());
+  const long = 7 * 72, short = (7 * 72 * Math.min(s.w, s.h)) / Math.max(s.w, s.h);
+  const [pw, ph] = s.w >= s.h ? [long, short] : [short, long];
+  const page = pdf.addPage([pw, ph]);
+  page.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
+  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 300, color: { dark: '#2a0f3d', light: '#ffffff' } });
+  const back = pdf.addPage([pw, ph]);
+  const q = await pdf.embedPng(qr);
+  back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
+  const bytes = await pdf.save();
+  await deliver(`yippeewish-${S.tpl}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
+}
+
+async function exportGIF(fmt: FormatId) {
+  const s = makeScene(S, fmt);
+  await prepare(s);
+  const k = 420 / Math.max(s.w, s.h);
+  const w = Math.round(s.w * k), h = Math.round(s.h * k);
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently: true })!;
+  const fps = 15, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const gif = GIFEncoder();
+  for (let i = 0; i < n; i++) {
+    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const pal = quantize(data, 256);
+    gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay: Math.round(1000 / fps) });
+    if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+  }
+  gif.finish();
+  progress('', 1);
+  await deliver(`yippeewish-${S.tpl}-${fmt}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
+}
+
+async function exportMP4(fmt: FormatId) {
+  const s = makeScene(S, fmt);
+  await prepare(s);
+  const long = 1280;
+  const k = long / Math.max(s.w, s.h);
+  const w = Math.round((s.w * k) / 2) * 2, h = Math.round((s.h * k) / 2) * 2;
+  if (!(await canEncodeVideo('avc', { width: w, height: h }).catch(() => false))) {
+    toast("This browser can't create MP4 videos. Try Chrome, Edge or Safari 17+, or download a GIF.");
+    return;
+  }
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d')!;
+  const fps = 30, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
+  const video = new CanvasSource(cv, { codec: 'avc', bitrate: QUALITY_HIGH });
+  output.addVideoTrack(video, { frameRate: fps });
+  let audio: AudioBufferSource | null = null;
+  let audioBuf: AudioBuffer | null = null;
+  if (S.music) {
+    audioBuf = await renderTrack(S.music, dur);
+    const codec = (await canEncodeAudio('aac').catch(() => false)) ? 'aac' : (await canEncodeAudio('opus').catch(() => false)) ? 'opus' : null;
+    if (audioBuf && codec) {
+      audio = new AudioBufferSource({ codec, bitrate: QUALITY_MEDIUM });
+      output.addAudioTrack(audio);
+    }
+  }
+  await output.start();
+  for (let i = 0; i < n; i++) {
+    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+    await video.add(i / fps, 1 / fps);
+    if (i % 4 === 0) { progress(`Creating your video… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+  }
+  video.close();
+  if (audio && audioBuf) { await audio.add(audioBuf); audio.close(); }
+  await output.finalize();
+  progress('', 1);
+  const buf = (output.target as BufferTarget).buffer!;
+  await deliver(`yippeewish-${S.tpl}-${fmt}.mp4`, new Blob([buf], { type: 'video/mp4' }), 'video');
+}
+
+async function runExport(kind: string, fmt: FormatId) {
+  removeLinks();
+  closeDialogs();
+  const busy = $('#exp-bar');
+  busy.hidden = false;
+  progress(`Creating your ${kind.toUpperCase()}…`, 0);
+  try {
+    if (kind === 'png') await exportPNG();
+    if (kind === 'pdf') await exportPDF();
+    if (kind === 'gif') await exportGIF(fmt);
+    if (kind === 'mp4') await exportMP4(fmt);
+  } catch (e) {
+    console.error(e);
+    toast(`Sorry, ${kind.toUpperCase()} didn't work in this browser. PNG always works.`);
+  }
+  busy.hidden = true;
+}
+
+/* -------------------------------------------------------------- send flow */
+
+/* ------------------------------------------------------------ link guard */
+// Owner decision: cards carry no web links at all, not even as text.
+let linkWarned = 0;
+function warnLinks(text: string) {
+  if (!findLinks(text).length || Date.now() - linkWarned < 6000) return;
+  linkWarned = Date.now();
+  toast("Cards can't hold web links or e-mail addresses, so they'll be left out.");
+}
+/** Removes links from every text on the card. Returns how many were removed. */
+function removeLinks(): number {
+  let n = 0;
+  for (const e of scene.elements) {
+    if (e.type !== 'text') continue;
+    const { text, removed } = stripLinks(S.ov[e.id]?.text ?? e.text);
+    if (!removed.length) continue;
+    if (!n) commit();
+    n += removed.length;
+    (S.ov[e.id] ??= {}).text = text;
+  }
+  if (n) refresh();
+  return n;
+}
+
+async function openSend() {
+  if (removeLinks()) toast("Links and e-mail addresses were taken out of your card. Undo brings them back, but they can't be sent.");
+  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 240, color: { dark: '#2a0f3d', light: '#ffffff' } });
+  $<HTMLImageElement>('#qr-img').src = qr;
+  openDialog('#dlg-send');
+}
+
+function icsFor(dateStr: string, name: string) {
+  const d = dateStr.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YippeeWish//Free cards//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@${SITE_HOST}`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, 'RRULE:FREQ=YEARLY', `SUMMARY:${name.replace(/[,;\\]/g, ' ')}: send a free card`, `DESCRIPTION:Make a free card at ${SITE_URL}/`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Card reminder', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+
+/* --------------------------------------------------------- recipient view */
+
+let rcpRaf = 0;
+async function showRecipient() {
+  removeLinks();
+  stopMusic();
+  const s = makeScene();
+  await prepare(s);
+  const scratch = $<HTMLInputElement>('#opt-scratch').checked;
+  const when = $<HTMLInputElement>('#opt-date').value;
+  const env = $('#env');
+  env.className = 'env';
+  $('#rcp-after').hidden = true;
+  $('#rcp-hint').hidden = false;
+  const cv = $<HTMLCanvasElement>('#rcp-cv');
+  const box = $('#rcp-stage').getBoundingClientRect();
+  const scale = fitCanvas(cv, s, Math.min(box.width - 32, 520), Math.min(innerHeight * 0.62, 700));
+  const ctx = cv.getContext('2d')!;
+  renderScene(ctx, s, { t: 0, scale, assets, noEffect: true });
+  $('#env').style.setProperty('--cw', cv.style.width);
+  $('#env').style.setProperty('--ch', cv.style.height);
+  const sealed = $('#rcp-sealed');
+  const target = when ? new Date(when + 'T00:00:00') : null;
+  cancelAnimationFrame(rcpRaf);
+  if (target && target.getTime() > Date.now()) {
+    sealed.hidden = false;
+    env.hidden = true;
+    const upd = () => {
+      const ms = Math.max(0, target.getTime() - Date.now());
+      const dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
+      $('#rcp-count').textContent = `${dd}d ${hh}h ${mm}m ${ss}s`;
+      $('#rcp-date').textContent = target.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      if (view === 'card' && !sealed.hidden) setTimeout(upd, 1000);
+    };
+    upd();
+  } else {
+    sealed.hidden = true;
+    env.hidden = false;
+  }
+  env.onclick = async () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    { const r = env.getBoundingClientRect(); setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * 0.35), reduced ? 0 : 700); }
+    $('#rcp-hint').hidden = true;
+    if (s.music && sound) startMusic(s.music);
+    const t0 = performance.now() + (reduced ? 0 : 900);
+    const loop = (now: number) => {
+      const t = reduced ? Infinity : Math.max(0, (now - t0) / 1000);
+      renderScene(ctx, s, { t, scale, assets, noEffect: reduced });
+      if (view === 'card') rcpRaf = requestAnimationFrame(loop);
+    };
+    rcpRaf = requestAnimationFrame(loop);
+    if (scratch) setTimeout(() => startScratch(cv), reduced ? 0 : 900);
+    setTimeout(() => ($('#rcp-after').hidden = false), reduced ? 0 : 1800);
+  };
+}
+let sound = true;
+
+function startScratch(card: HTMLCanvasElement) {
+  const sc = $<HTMLCanvasElement>('#scratch');
+  sc.hidden = false;
+  sc.width = card.width; sc.height = card.height;
+  sc.style.width = card.style.width; sc.style.height = card.style.height;
+  const x = sc.getContext('2d', { willReadFrequently: true })!;
+  const g = x.createLinearGradient(0, 0, sc.width, sc.height);
+  g.addColorStop(0, '#d9d9e3'); g.addColorStop(0.5, '#f4f4f8'); g.addColorStop(1, '#b9b9c9');
+  x.fillStyle = g;
+  x.fillRect(0, 0, sc.width, sc.height);
+  x.fillStyle = '#6b6680';
+  x.font = `700 ${Math.round(sc.width / 12)}px Nunito, sans-serif`;
+  x.textAlign = 'center';
+  x.fillText('Scratch to reveal', sc.width / 2, sc.height / 2);
+  x.globalCompositeOperation = 'destination-out';
+  let down = false, n = 0;
+  const r = sc.width / 11;
+  const at = (e: PointerEvent) => {
+    const b = sc.getBoundingClientRect();
+    x.beginPath();
+    x.arc(((e.clientX - b.left) / b.width) * sc.width, ((e.clientY - b.top) / b.height) * sc.height, r, 0, Math.PI * 2);
+    x.fill();
+    if (++n % 12 === 0) {
+      const d = x.getImageData(0, 0, sc.width, sc.height).data;
+      let clear = 0;
+      for (let i = 3; i < d.length; i += 64) if (d[i] < 20) clear++;
+      if (clear / (d.length / 64) > 0.5) { sc.classList.add('gone'); setTimeout(() => { sc.hidden = true; sc.classList.remove('gone'); }, 600); }
+    }
+  };
+  sc.onpointerdown = (e) => { down = true; sc.setPointerCapture(e.pointerId); at(e); };
+  sc.onpointermove = (e) => { if (down) at(e); };
+  sc.onpointerup = () => (down = false);
+}
+
+
+/* ---------------------------------------------------- confetti burst (DOM) */
+
+function burst(x: number, y: number) {
+  if (reduced) return;
+  const cv = $<HTMLCanvasElement>('#burst');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cv.hidden = false;
+  const ctx = cv.getContext('2d')!;
+  const cols = ['#e8615a', '#f6d35b', '#3f8f6b', '#2f7fbf', '#f2a541', '#ffffff', '#d94f70'];
+  const P = Array.from({ length: 160 }, () => {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, v = 7 + Math.random() * 11;
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 5 + Math.random() * 6, h: 8 + Math.random() * 10, c: cols[(Math.random() * cols.length) | 0] };
+  });
+  const t0 = performance.now();
+  const step = (now: number) => {
+    const age = (now - t0) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of P) {
+      p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 1.6) / 0.8);
+      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.r * 3));
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (age < 2.4) requestAnimationFrame(step); else cv.hidden = true;
+  };
+  requestAnimationFrame(step);
+}
+function bindTilt() {
+  const env = $('#env');
+  if (reduced) return;
+  env.addEventListener('pointermove', (e) => {
+    const r = env.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    env.style.setProperty('--rx', `${(-py * 12).toFixed(2)}deg`);
+    env.style.setProperty('--ry', `${(px * 16).toFixed(2)}deg`);
+  });
+  env.addEventListener('pointerleave', () => { env.style.setProperty('--rx', '0deg'); env.style.setProperty('--ry', '0deg'); });
+}
+
+/* ------------------------------------------------------------ app shell */
+
+// Views are switched in-page. The hash is only a bookmark: header buttons do not rely on
+// link navigation, so pressing "Studio" while already in the studio still works.
+let view = 'home';
+function show(v: string, scrollTo?: string) {
+  view = v === 'editor' || v === 'card' ? v : 'home';
+  $$('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
+  $$('[data-go]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.go === view && !a.dataset.to)));
+  document.body.dataset.page = view;
+  $('#cta').hidden = view === 'editor';
+  $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
+  try { history.replaceState(null, '', `#${view}`); } catch {}
+  if (view !== 'card') { cancelAnimationFrame(rcpRaf); $('#scratch').hidden = true; }
+  if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
+  if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
+  else { closeRadial(); closeHud(); }
+  if (view === 'card') showRecipient();
+  if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+  else window.scrollTo(0, 0);
+}
+const go = (v: string) => show(v);
+
+function openDialog(sel: string) {
+  const d = $<HTMLDialogElement>(sel);
+  if (!d.open) d.showModal();
+}
+function closeDialogs() {
+  $$<HTMLDialogElement>('dialog[open]').forEach((d) => d.close());
+}
+let toastT = 0;
+function toast(msg: string) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastT);
+  toastT = window.setTimeout(() => (t.hidden = true), 3800);
+}
+
+function bind() {
+  document.addEventListener('click', async (ev) => {
+    const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
+    if (!b || b.closest('#pop,#hud,#strip,#radial')) return;
+    const d = b.dataset;
+    if (d.go) { ev.preventDefault(); show(d.go, d.to); return; }
+    if (d.close != null) { closeDialogs(); return; }
+    if (d.use) { setTemplate(d.use, false); go('editor'); return; }
+    if (d.occ) { homeOcc = d.occ; renderHome(); return; }
+    if (d.copy) {
+      const m = OCC[homeOcc].messages[+d.copy];
+      try { await navigator.clipboard.writeText(m.t); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); }
+      return;
+    }
+    if (d.usemsg) {
+      const first = templatesFor(homeOcc)[0];
+      setTemplate(first.id, false);
+      S.ov.subline = { text: OCC[homeOcc].messages[+d.usemsg].t };
+      go('editor');
+      return;
+    }
+    switch (d.act) {
+      case 'make': go('editor'); break;
+      case 'undo': if (undoStack.length) { redoStack.push(JSON.stringify(S)); S = JSON.parse(undoStack.pop()!); refresh(); } break;
+      case 'redo': if (redoStack.length) { undoStack.push(JSON.stringify(S)); S = JSON.parse(redoStack.pop()!); refresh(); } break;
+      case 'play':
+        if (playing) { scrubT = (performance.now() - editorStart) / 1000; playing = false; }
+        else { const from = scrubT != null && scrubT < DUR() - 0.05 ? scrubT : 0; editorStart = performance.now() - from * 1000; playing = true; scrubT = null; }
+        drawEditor(); renderChrome(); break;
+      case 'replay': restartAnim(); renderChrome(); break;
+      case 'reset': commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
+      case 'download': openDialog('#dlg-dl'); break;
+      case 'send': openSend(); break;
+      case 'exp': runExport(d.kind!, ($<HTMLSelectElement>('#vid-fmt').value || 'story') as FormatId); break;
+      case 'preview': closeDialogs(); stopMusic(); go('card'); break;
+      case 'ics': {
+        const date = $<HTMLInputElement>('#rem-date').value;
+        if (!date) { toast('Pick a date first.'); break; }
+        const occ = occName(TEMPLATE_BY_ID.get(S.tpl)!.occasion);
+        await deliver('card-reminder.ics', new Blob([icsFor(date, occ)], { type: 'text/calendar' }), 'file');
+        break;
+      }
+      case 'qr': {
+        const blob = await (await fetch($<HTMLImageElement>('#qr-img').src)).blob();
+        await deliver('yippeewish-qr.png', blob, 'image');
+        break;
+      }
+      case 'sound': sound = !sound; b.textContent = sound ? 'Sound on' : 'Sound off'; if (!sound) stopMusic(); else if ($('#env').classList.contains('open')) startMusic(); break;
+      case 'rcp-replay': showRecipient(); break;
+      case 'report': openDialog('#dlg-report'); break;
+      case 'terms': openDialog('#dlg-terms'); break;
+      case 'report-send': closeDialogs(); toast('Thank you. In the live version this goes to our moderators.'); break;
+      case 'open-anyway': $('#rcp-sealed').hidden = true; $('#env').hidden = false; break;
+    }
+  });
+  addEventListener('resize', () => { if (view === 'editor') drawEditor(); });
+  addEventListener('keydown', (e) => {
+    if (view !== 'editor') return;
+    if (e.key === 'Escape') { if (rad) closeRadial(); else if (hudKind) closeHud(); else if (tool) setTool(null); else select(null); return; }
+    if ((e.target as HTMLElement).matches('input,textarea,select')) return;
+    const el = cur();
+    if ((e.key === 'Delete' || e.key === 'Backspace') && el) { removeEl(el); e.preventDefault(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { (document.querySelector(e.shiftKey ? '#redo' : '#undo') as HTMLElement).click(); e.preventDefault(); }
+    if (el && e.key.startsWith('Arrow')) {
+      const st = e.shiftKey ? 40 : 8;
+      const o = (S.ov[el.id] ??= {});
+      o.x = (el.x + (e.key === 'ArrowLeft' ? -st : e.key === 'ArrowRight' ? st : 0)) / scene.w;
+      o.y = (el.y + (e.key === 'ArrowUp' ? -st : e.key === 'ArrowDown' ? st : 0)) / scene.h;
+      quick();
+      e.preventDefault();
+    }
+    if (el && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { const r = $('[data-h=menu]').getBoundingClientRect(); openRadial(r.left + r.width / 2, r.top + r.height / 2, 'click'); e.preventDefault(); }
+  });
+}
+
+$$('[data-ico]').forEach((n) => (n.innerHTML = ico(n.dataset.ico!, +(n.dataset.s || 20)) + n.innerHTML));
+$('#rail').innerHTML = TOOLS.map(([id, label, icon]) => `<button data-tool="${id}" aria-pressed="false" aria-label="${label}">${ico(icon, 22)}<span>${label}</span></button>`).join('');
+restore();
+bind();
+bindStudio();
+bindTilt();
+renderHome();
+startHero();
+show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
+requestAnimationFrame(editorLoop);
+$('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
+$('#stat-occ').textContent = String(OCCASIONS.length);
+$('#stat-stk').textContent = String(PACKS.reduce((n, p) => n + p.items.length, 0));
+void LAYOUTS;
