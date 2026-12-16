@@ -178,3 +178,30 @@ test('group signatures remain hidden behind a scheduled opening and expiry', asy
   assert.equal((await call(invite)).status,404);
   assert.equal((await call(organizer)).status,404);
 });
+
+test('only opted-in open invitations show the exact card and visible text without management data', async () => {
+  const { call } = setup();
+  const card = sample();
+  const opensAt = Date.now() + 60_000;
+  assert.equal((await call('/api/cards', 'POST', { card, group: true, showOnInvite: 'true' })).status, 400);
+  assert.equal((await call('/api/cards', 'POST', { card, showOnInvite: true })).status, 400);
+  for (const opts of [{}, { showOnInvite: false }, { showOnInvite: true }]) {
+    const created = await call('/api/cards', 'POST', { card, group: true, opensAt, ...opts });
+    assert.equal(created.status, 201);
+    const { inviteId, organizerId, organizerToken } = await created.json();
+    const path = '/api/cards/' + organizerId;
+    const invite = '/api/cards/' + inviteId + '/invite';
+    const admin = { Authorization: 'Bearer ' + organizerToken };
+    const signature = { name: 'Ира', message: 'С днём рождения!' };
+    assert.equal((await call(invite, 'POST', { ...signature, requestId: 'a'.repeat(32) })).status, 201);
+    const reply = await call(invite);
+    assert.equal(reply.headers.get('Cache-Control'), 'private, no-store');
+    assert.deepEqual(await reply.json(), opts.showOnInvite === true ? {
+      status: 'collecting', preview: { card: JSON.parse(JSON.stringify(card)), signatures: [signature] },
+    } : { status: 'collecting' });
+    assert.equal((await call(path)).status, 404);
+    assert.equal((await call(path + '/finish', 'POST', undefined, admin)).status, 200);
+    assert.deepEqual(await (await call(path)).json(), { locked: true, opensAt });
+    assert.deepEqual(await (await call(invite)).json(), { status: 'published' });
+  }
+});

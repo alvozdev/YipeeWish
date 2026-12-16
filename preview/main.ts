@@ -1370,33 +1370,169 @@ function progress(label: string, p: number) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-async function exportPNG() {
-  const s = makeScene();
-  await prepare(s);
+type ExportCard = { scene: Scene; signatures: Signature[]; name: string; link?: string };
+const notePaper = '#fcf8f3', noteInk = '#262121', noteAccent = '#a13d37', noteRule = '#e7dedb';
+const noteFont = 'Outfit, system-ui, sans-serif';
+const noteTitleFont = 'Fraunces, Outfit, system-ui, sans-serif';
+async function prepareExport({ scene, signatures }: ExportCard) {
+  const tasks: Promise<unknown>[] = [prepare(scene)];
+  if (signatures.length && 'fonts' in document) {
+    tasks.push(document.fonts.load('400 24px Fraunces', 'Wishes for you'));
+    tasks.push(document.fonts.load('400 16px Outfit', signatures.map(({ message }) => message).join(' ').slice(0, 120)));
+  }
+  await Promise.allSettled(tasks);
+}
+type NoteBlock = { name: string; lines: string[]; continued: boolean };
+type NoteSheet = { blocks: NoteBlock[]; lines: number };
+
+function exportCanvas(w: number, h: number) {
   const cv = document.createElement('canvas');
-  const k = 1600 / Math.max(s.w, s.h);
-  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
-  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const blob = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
-  await deliver(`yippeewish-${S.tpl}.png`, blob, 'image');
+  cv.width = w; cv.height = h;
+  return cv;
 }
 
-async function exportPDF(s = makeScene(), link?: string) {
-  await prepare(s);
-  const cv = document.createElement('canvas');
-  // 300 dpi on a 5x7 in card plus bleed-free trim.
-  const k = 2100 / Math.max(s.w, s.h);
-  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
+function canvasPNG(cv: HTMLCanvasElement) {
+  return new Promise<Blob>((resolve, reject) => cv.toBlob((b) => b ? resolve(b) : reject(new Error('Could not render the paper')), 'image/png'));
+}
+
+function wraps(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  const glyphs = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  for (const paragraph of text.split(/\r?\n/)) {
+    let line = '';
+    for (const word of paragraph.split(/[\t ]+/).filter(Boolean)) {
+      if (line && ctx.measureText(line + ' ' + word).width <= maxWidth) { line += ' ' + word; continue; }
+      if (line) { lines.push(line); line = ''; }
+      for (const { segment } of glyphs?.segment(word) ?? Array.from(word, (segment) => ({ segment }))) {
+        if (line && ctx.measureText(line + segment).width > maxWidth) { lines.push(line); line = ''; }
+        line += segment;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+function noteMetrics(w: number, h: number) {
+  const unit = Math.min(w, h);
+  const pad = Math.round(unit * .085), top = Math.round(unit * .235), bottom = Math.round(unit * .09);
+  const font = Math.max(12, Math.round(unit * .043)), line = Math.ceil(font * 1.36), nameHeight = Math.ceil(line * 1.35);
+  return { pad, top, bottom, font, line, nameHeight, gap: Math.round(line * .52) };
+}
+
+function noteSheets(notes: Signature[], w: number, h: number): NoteSheet[] {
+  if (!notes.length) return [];
+  const ctx = exportCanvas(1, 1).getContext('2d')!;
+  const { pad, top, bottom, font, line, nameHeight, gap } = noteMetrics(w, h);
+  ctx.font = `${font}px ${noteFont}`;
+  const result: NoteSheet[] = [];
+  let sheet: NoteSheet = { blocks: [], lines: 0 }, y = top;
+  const advance = () => { if (sheet.blocks.length) result.push(sheet); sheet = { blocks: [], lines: 0 }; y = top; };
+  for (const note of notes) {
+    const paragraphs = wraps(ctx, note.message, w - 2 * pad);
+    let continued = false, offset = 0;
+    while (offset < paragraphs.length) {
+      const room = Math.floor((h - bottom - y - nameHeight - gap) / line);
+      if (sheet.blocks.length && (room < 2 || (!continued && room < paragraphs.length && paragraphs.length - room < 2))) { advance(); continue; }
+      const lines = paragraphs.slice(offset, offset + Math.max(1, room));
+      sheet.blocks.push({ name: note.name, lines, continued });
+      sheet.lines += lines.length;
+      y += nameHeight + line * lines.length + gap;
+      offset += lines.length;
+      continued = true;
+      if (offset < paragraphs.length) advance();
+    }
+  }
+  advance();
+  return result;
+}
+
+function drawNoteSheet(ctx: CanvasRenderingContext2D, sheet: NoteSheet, index: number, total: number,
+  w = ctx.canvas.width, h = ctx.canvas.height) {
+  const { pad, top, bottom, font, line, nameHeight, gap } = noteMetrics(w, h);
+  ctx.save();
+  ctx.scale(ctx.canvas.width / w, ctx.canvas.height / h);
+  ctx.fillStyle = notePaper; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = noteRule; ctx.lineWidth = Math.max(1, pad / 24);
+  ctx.strokeRect(pad * .45, pad * .45, w - pad * .9, h - pad * .9);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = noteAccent; ctx.font = `600 ${Math.round(font * .63)}px ${noteFont}`;
+  ctx.fillText('S I G N E D   W I T H   L O V E', pad, pad * .9);
+  ctx.fillStyle = noteInk; ctx.font = `italic ${Math.round(font * 1.52)}px ${noteTitleFont}`;
+  ctx.fillText('Wishes for you', pad, pad + font * .9, w - 2 * pad);
+  let y = top;
+  for (const block of sheet.blocks) {
+    ctx.fillStyle = noteAccent;
+    ctx.font = `600 ${Math.round(font * .8)}px ${noteFont}`;
+    ctx.fillText(block.name + (block.continued ? ' · continued' : ''), pad, y, w - pad * 2);
+    y += nameHeight;
+    ctx.fillStyle = noteInk; ctx.font = `${font}px ${noteFont}`;
+    for (const text of block.lines) { ctx.fillText(text, pad, y); y += line; }
+    y += gap;
+  }
+  ctx.fillStyle = noteAccent; ctx.font = `600 ${Math.round(font * .65)}px ${noteFont}`;
+  ctx.fillText(`${String(index + 1).padStart(2, '0')}  /  ${String(total).padStart(2, '0')}`, pad, h - bottom * .82);
+  ctx.restore();
+}
+
+async function exportPNG({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  if (signatures.length) {
+    // Set signature pages behind the card in reading order, adapting the
+    // contact sheet to remain below Safari's canvas area/dimension limits.
+    const w = 620, h = 850, gap = 20;
+    const pages = noteSheets(signatures, w, h);
+    const count = pages.length + 1;
+    const cols = count <= 3 ? 1 : Math.min(4, Math.ceil(Math.sqrt(count)));
+    const rows = Math.ceil(count / cols);
+    const fullW = w * cols + gap * (cols + 1), fullH = h * rows + gap * (rows + 1);
+    const ratio = Math.min(1.45, 7800 / fullW, 7800 / fullH, Math.sqrt(12_000_000 / (fullW * fullH)));
+    const cv = exportCanvas(Math.floor(fullW * ratio), Math.floor(fullH * ratio));
+    const ctx = cv.getContext('2d')!;
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = noteRule; ctx.fillRect(0, 0, fullW, fullH);
+    ctx.fillStyle = notePaper; ctx.fillRect(gap, gap, w, h);
+    const k = Math.min(w / s.w, h / s.h);
+    const art = exportCanvas(Math.ceil(s.w * k * ratio), Math.ceil(s.h * k * ratio));
+    renderScene(art.getContext('2d')!, s, { t: Infinity, scale: k * ratio, assets, noEffect: true });
+    ctx.drawImage(art, gap + (w - s.w * k) / 2, gap + (h - s.h * k) / 2, s.w * k, s.h * k);
+    const sheetCanvas = exportCanvas(Math.round(w * ratio), Math.round(h * ratio));
+    const sheetCtx = sheetCanvas.getContext('2d')!;
+    pages.forEach((page, i) => {
+      drawNoteSheet(sheetCtx, page, i, pages.length, w, h);
+      const pageIndex = i + 1;
+      ctx.drawImage(sheetCanvas, gap + (pageIndex % cols) * (w + gap), gap + Math.floor(pageIndex / cols) * (h + gap), w, h);
+    });
+    await deliver(`${name}.png`, await canvasPNG(cv), 'image');
+    return;
+  }
+  const k = 1600 / Math.max(s.w, s.h);
+  const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
   renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const png = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
+  await deliver(`${name}.png`, await canvasPNG(cv), 'image');
+}
+
+async function exportPDF({ scene: s, signatures, name, link }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = 2100 / Math.max(s.w, s.h);
+  const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
   const pdf = await PDFDocument.create();
   pdf.setTitle('Greeting card');
   pdf.setCreator('YippeeWish (free)');
-  const img = await pdf.embedPng(await png.arrayBuffer());
+  const img = await pdf.embedPng(await (await canvasPNG(cv)).arrayBuffer());
   const long = 7 * 72, short = (7 * 72 * Math.min(s.w, s.h)) / Math.max(s.w, s.h);
   const [pw, ph] = s.w >= s.h ? [long, short] : [short, long];
   const page = pdf.addPage([pw, ph]);
   page.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
+  const sheets = noteSheets(signatures, 840, 1176);
+  const notePage = exportCanvas(840, 1176);
+  for (const [i, sheet] of sheets.entries()) {
+    drawNoteSheet(notePage.getContext('2d')!, sheet, i, sheets.length);
+    const paper = pdf.addPage([360, 504]);
+    const artwork = await pdf.embedPng(await (await canvasPNG(notePage)).arrayBuffer());
+    paper.drawImage(artwork, { x: 0, y: 0, width: 360, height: 504 });
+  }
   if (link) {
     const qr = await makeQr(link);
     const back = pdf.addPage([pw, ph]);
@@ -1404,52 +1540,59 @@ async function exportPDF(s = makeScene(), link?: string) {
     back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
   }
   const bytes = await pdf.save();
-  await deliver(`yippeewish-${S.tpl}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
+  await deliver(`${name}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
 }
 
-async function exportGIF(fmt: FormatId) {
-  const s = makeScene(S, fmt);
-  await prepare(s);
-  const k = 420 / Math.max(s.w, s.h);
+async function exportGIF({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = (signatures.length ? 590 : 420) / Math.max(s.w, s.h);
   const w = Math.round(s.w * k), h = Math.round(s.h * k);
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
+  const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d', { willReadFrequently: true })!;
   const fps = 15, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const notes = noteSheets(signatures, w, h);
   const gif = GIFEncoder();
-  for (let i = 0; i < n; i++) {
-    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+  const frame = (delay: number) => {
     const data = ctx.getImageData(0, 0, w, h).data;
     const pal = quantize(data, 256);
-    gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay: Math.round(1000 / fps) });
-    if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+    gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay });
+  };
+  for (let i = 0; i < n; i++) {
+    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+    frame(Math.round(1000 / fps));
+    if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / (n + notes.length)) * 100)}%`, i / (n + notes.length)); await tick(); }
+  }
+  for (const [i, note] of notes.entries()) {
+    drawNoteSheet(ctx, note, i, notes.length);
+    frame(Math.round(Math.min(13, Math.max(3.6, 1.6 + note.lines * .75)) * 1000));
   }
   gif.finish();
   progress('', 1);
-  await deliver(`yippeewish-${S.tpl}-${fmt}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
+  await deliver(`${name}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
 }
 
-async function exportMP4(fmt: FormatId) {
-  const s = makeScene(S, fmt);
-  await prepare(s);
-  const long = 1280;
-  const k = long / Math.max(s.w, s.h);
+async function exportMP4({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = 1280 / Math.max(s.w, s.h);
   const w = Math.round((s.w * k) / 2) * 2, h = Math.round((s.h * k) / 2) * 2;
   if (!(await canEncodeVideo('avc', { width: w, height: h }).catch(() => false))) {
-    toast("This browser can't create MP4 videos. Try Chrome, Edge or Safari 17+, or download a GIF.");
+    toast("This browser can't make MP4. Try Chrome, Edge or Safari 17+, or choose GIF.");
     return;
   }
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
+  const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d')!;
-  const fps = 30, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const fps = 30, n = Math.round(fps * (s.duration ?? 8)), dur = n / fps;
+  // A held encoded frame preserves each note sheet without spending RAM/CPU
+  // on thirty identical frames per second. Keep the original soundtrack.
+  const sheets = noteSheets(signatures, w, h);
+  const hold = sheets.map((sheet) => Math.min(13, Math.max(3.6, 1.6 + sheet.lines * .75)));
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
   const video = new CanvasSource(cv, { codec: 'avc', bitrate: QUALITY_HIGH });
   output.addVideoTrack(video, { frameRate: fps });
   let audio: AudioBufferSource | null = null;
   let audioBuf: AudioBuffer | null = null;
-  if (S.music) {
-    audioBuf = await renderTrack(S.music, dur);
+  if (s.music) {
+    audioBuf = await renderTrack(s.music, dur);
     const codec = (await canEncodeAudio('aac').catch(() => false)) ? 'aac' : (await canEncodeAudio('opus').catch(() => false)) ? 'opus' : null;
     if (audioBuf && codec) {
       audio = new AudioBufferSource({ codec, bitrate: QUALITY_MEDIUM });
@@ -1460,32 +1603,55 @@ async function exportMP4(fmt: FormatId) {
   for (let i = 0; i < n; i++) {
     renderScene(ctx, s, { t: i / fps, scale: k, assets });
     await video.add(i / fps, 1 / fps);
-    if (i % 4 === 0) { progress(`Creating your video… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+    if (i % 4 === 0) { progress(`Creating your video… ${Math.round((i / (n + sheets.length)) * 100)}%`, i / (n + sheets.length)); await tick(); }
+  }
+  let at = dur;
+  for (let i = 0; i < sheets.length; i++) {
+    drawNoteSheet(ctx, sheets[i], i, sheets.length);
+    await video.add(at, hold[i], { keyFrame: true });
+    at += hold[i];
   }
   video.close();
   if (audio && audioBuf) { await audio.add(audioBuf); audio.close(); }
   await output.finalize();
   progress('', 1);
   const buf = (output.target as BufferTarget).buffer!;
-  await deliver(`yippeewish-${S.tpl}-${fmt}.mp4`, new Blob([buf], { type: 'video/mp4' }), 'video');
+  await deliver(`${name}.mp4`, new Blob([buf], { type: 'video/mp4' }), 'video');
 }
 
+let exportTarget: ExportCard | null = null;
+let isExporting = false;
+function openDownloads(target: ExportCard | null = null) {
+  if (isExporting) { toast('An export is already running.'); return; }
+  exportTarget = target;
+  $('#download-note').textContent = target?.signatures.length
+    ? 'Every format includes the finished card and all its signed wishes.'
+    : 'Made on your device. No watermark.';
+  $('#vid-fmt-label').hidden = !!target;
+  $('#print-qr-option').hidden = !target?.link;
+  $<HTMLInputElement>('#print-with-qr').checked = false;
+  openDialog('#dlg-dl');
+}
 async function runExport(kind: string, fmt: FormatId) {
-  removeLinks();
+  if (isExporting) return;
+  const target = exportTarget;
+  if (!target) removeLinks();
+  const animated = kind === 'mp4' || kind === 'gif';
+  const card: ExportCard = target
+    ? { ...target, link: kind === 'pdf' && $<HTMLInputElement>('#print-with-qr').checked ? target.link : undefined }
+    : { scene: animated ? makeScene(S, fmt) : makeScene(), signatures: [], name: `yippeewish-${S.tpl}${kind === 'png' || kind === 'pdf' ? '' : '-' + fmt}` };
   closeDialogs();
-  const busy = $('#exp-bar');
-  busy.hidden = false;
+  isExporting = true;
   progress(`Creating your ${kind.toUpperCase()}…`, 0);
   try {
-    if (kind === 'png') await exportPNG();
-    if (kind === 'pdf') await exportPDF();
-    if (kind === 'gif') await exportGIF(fmt);
-    if (kind === 'mp4') await exportMP4(fmt);
+    if (kind === 'png') await exportPNG(card);
+    if (kind === 'pdf') await exportPDF(card);
+    if (kind === 'gif') await exportGIF(card);
+    if (kind === 'mp4') await exportMP4(card);
   } catch (e) {
     console.error(e);
-    toast(`Sorry, ${kind.toUpperCase()} didn't work in this browser. PNG always works.`);
-  }
-  busy.hidden = true;
+    toast(`${kind.toUpperCase()} didn’t work in this browser. Try PNG or PDF instead.`);
+  } finally { progress('', 1); isExporting = false; }
 }
 
 /* -------------------------------------------------------------- send flow */
@@ -1516,7 +1682,7 @@ function removeLinks(): number {
 let issued: { url: string; qr: string; scene: Scene; manageUrl: string; expiresAt: number; snapshot: string } | null = null;
 let groupIssued: { invite: string; manage: string; snapshot: string } | null = null;
 const makeQr = (url: string) => QRCode.toDataURL(url, { margin: 4, width: 512, errorCorrectionLevel: 'M' });
-const shareStatus = (msg: string) => { $('#card-share-status').textContent = msg; };
+const shareStatus = (msg: string, group = false) => { $(group ? '#group-share-status' : '#card-share-status').textContent = msg; };
 
 function setShareResult() {
   $('#group-share-result').hidden = !groupIssued;
@@ -1544,21 +1710,20 @@ function openSend() {
   $<HTMLInputElement>('#opt-from').value = S.from ?? '';
   $('#send-dlv').textContent = REVEALS.find((r) => r.id === S.delivery.kind)!.label;
   shareStatus('');
+  shareStatus('', true);
   refreshShareResult();
+  $<HTMLDetailsElement>('#send-group-options').open = !!groupIssued;
   openDialog('#dlg-send');
 }
 
-const shareSnapshot = () => JSON.stringify([S, $<HTMLInputElement>('#opt-date').value, $<HTMLInputElement>('#opt-group').checked]);
+const shareSnapshot = () => JSON.stringify([S, $<HTMLInputElement>('#opt-date').value]);
 function refreshShareResult() {
   const snapshot = shareSnapshot();
   if (issued?.snapshot !== snapshot) issued = null;
   if (groupIssued?.snapshot !== snapshot) groupIssued = null;
-  $('#create-card-link').textContent = $<HTMLInputElement>('#opt-group').checked ? 'Create signing link' : 'Create link';
   setShareResult();
 }
-for (const field of ['#opt-group', '#opt-date']) {
-  $(field).addEventListener('change', () => { refreshShareResult(); shareStatus(''); });
-}
+$('#opt-date').addEventListener('change', () => { refreshShareResult(); shareStatus(''); shareStatus('', true); });
 
 async function prepareShareScene(s: Scene) {
   const photos = new Map<string, string>();
@@ -1586,29 +1751,29 @@ async function prepareShareScene(s: Scene) {
   return s;
 }
 
-async function createCardLink() {
+async function createCardLink(group = false) {
   const button = $<HTMLButtonElement>('#create-card-link');
-  if (button.disabled) return;
+  const groupButton = $<HTMLButtonElement>('#create-group-link');
+  if (button.disabled || groupButton.disabled) return;
   removeLinks();
   const snapshot = shareSnapshot();
-  if (issued?.snapshot === snapshot || groupIssued?.snapshot === snapshot) { setShareResult(); shareStatus('Your link is ready.'); return; }
-  issued = groupIssued = null;
+  if ((group ? groupIssued : issued)?.snapshot === snapshot) {
+    setShareResult();
+    shareStatus(group ? 'Your signing link is ready.' : 'Your recipient link is ready.', group);
+    return;
+  }
+  if (group) groupIssued = null; else issued = null;
   setShareResult();
-  button.disabled = true;
   const date = $<HTMLInputElement>('#opt-date');
-  const groupInput = $<HTMLInputElement>('#opt-group');
-  const group = groupInput.checked;
-  groupInput.disabled = true;
-  date.disabled = true;
   const fromInput = $<HTMLInputElement>('#opt-from');
-  fromInput.disabled = true;
-  shareStatus('Creating a link…');
+  button.disabled = groupButton.disabled = date.disabled = fromInput.disabled = true;
+  shareStatus(group ? 'Creating a signing link…' : 'Creating a recipient link…', group);
   try {
     const opensAt = date.value ? new Date(date.value + 'T00:00:00').getTime() : undefined;
     const card: SharedCard = { version: 1, scene: structuredClone(makeScene()), occasion: TEMPLATE_BY_ID.get(S.tpl)!.occasion,
       palette: S.palette, delivery: structuredClone(S.delivery), from: stripLinks(S.from ?? '').text.trim().slice(0, 40) };
     await prepareShareScene(card.scene);
-    const body = JSON.stringify({ card, opensAt, group });
+    const body = JSON.stringify({ card, opensAt, group, ...(group ? { showOnInvite: true } : {}) });
     if (new TextEncoder().encode(body).byteLength > MAX_CARD_BYTES) throw new Error('This card is too large to share. Try fewer photos.');
     let response: Response;
     try { response = await fetch('/api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); }
@@ -1629,7 +1794,7 @@ async function createCardLink() {
       if (![inviteId, organizerId, organizerToken].every((v) => typeof v === 'string' && CARD_ID.test(v))) throw new Error('Could not read the group links.');
       groupIssued = { invite: inviteUrl(inviteId, location.origin), manage: groupOrganizerUrl(organizerId, organizerToken, location.origin), snapshot };
       setShareResult();
-      shareStatus('The signing link is ready. Keep the organizer link private.');
+      shareStatus('The signing link is ready. Keep the organizer link private.', true);
       return;
     }
     const { id, deleteToken, expiresAt } = data;
@@ -1639,17 +1804,18 @@ async function createCardLink() {
     setShareResult();
     shareStatus('Your link is ready. Changes to the draft won’t change this shared version.');
   } catch (error) {
-    shareStatus(error instanceof Error ? error.message : 'Could not create your link.');
+    shareStatus(error instanceof Error ? error.message : 'Could not create your link.', group);
   } finally {
-    button.disabled = fromInput.disabled = date.disabled = groupInput.disabled = false;
+    button.disabled = groupButton.disabled = fromInput.disabled = date.disabled = false;
   }
 }
 
 async function copyField(selector: string) {
   const field = $<HTMLInputElement>(selector);
   if (!field.value) return;
-  try { await navigator.clipboard.writeText(field.value); shareStatus('Link copied.'); }
-  catch { field.focus(); field.select(); shareStatus('Copy the selected link.'); }
+  const group = selector.startsWith('#group-');
+  try { await navigator.clipboard.writeText(field.value); shareStatus('Link copied.', group); }
+  catch { field.focus(); field.select(); shareStatus('Copy the selected link.', group); }
 }
 async function nativeCardShare(url: string) {
   if (navigator.share) {
@@ -1751,10 +1917,11 @@ async function showRecipient() {
   const notes = $('#rcp-signatures-list');
   notes.replaceChildren();
   for (const signature of incomingSignatures) {
-    const li = document.createElement('li'), name = document.createElement('b'), message = document.createElement('p');
+    const li = document.createElement('li'), name = document.createElement('cite'), message = document.createElement('blockquote');
     name.textContent = signature.name;
     message.textContent = signature.message;
-    li.append(name, message);
+    message.dir = name.dir = 'auto';
+    li.append(message, name);
     notes.append(li);
   }
   $('#rcp-signatures').hidden = !incomingSignatures.length;
@@ -1879,17 +2046,6 @@ function setSound(on: boolean) {
   else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8);
 }
 
-async function saveCardImage() {
-  const s = rcpScene ?? makeScene();
-  await prepare(s);
-  const k = Math.min(2, 2000 / Math.max(s.w, s.h));
-  const c = document.createElement('canvas');
-  c.width = Math.round(s.w * k);
-  c.height = Math.round(s.h * k);
-  renderScene(c.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png'));
-  if (blob) await deliver('yippeewish-card.png', blob, 'image');
-}
 
 const THANKS = [
   'Thank you so much for the card{n}! It made my day.',
@@ -2040,9 +2196,10 @@ function bind() {
         drawEditor(); renderChrome(); break;
       case 'replay': restartAnim(); renderChrome(); break;
       case 'reset': commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
-      case 'download': openDialog('#dlg-dl'); break;
+      case 'download': openDownloads(); break;
       case 'send': openSend(); break;
       case 'create-card-link': await createCardLink(); break;
+      case 'create-group-link': await createCardLink(true); break;
       case 'copy-group-invite': await copyField('#group-invite-link'); break;
       case 'copy-group-manage': await copyField('#group-manage-link'); break;
       case 'copy-card-link': await copyField('#card-share-link'); break;
@@ -2052,7 +2209,7 @@ function bind() {
         if (issued) {
           const version = issued;
           closeDialogs();
-          try { await exportPDF(version.scene, version.url); }
+          try { await exportPDF({ scene: version.scene, signatures: [], name: `yippeewish-${S.tpl}`, link: version.url }); }
           catch { toast('Could not create the PDF. Please try again.'); }
         }
         break;
@@ -2078,7 +2235,10 @@ function bind() {
       case 'rcp-sound': setSound(!soundOn); break;
       case 'rcp-open': openCard(); break;
       case 'rcp-replay': showRecipient(); break;
-      case 'rcp-save': saveCardImage(); break;
+      case 'rcp-download':
+        if (rcpScene) openDownloads({ scene: rcpScene, signatures: [...incomingSignatures], name: 'yippeewish-card',
+          link: sharedPage && CARD_ID.test(incomingId) ? cardUrl(incomingId, location.origin) : undefined });
+        break;
       case 'rcp-share': if (sharedPage && CARD_ID.test(incomingId) && !managementToken) await nativeCardShare(cardUrl(incomingId, location.origin)); break;
       case 'rcp-thanks': openThanks(); break;
       case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); } break;
@@ -2133,6 +2293,7 @@ $('#opt-from').addEventListener('input', (ev) => {
   S.from = v.slice(0, 40);
   refreshShareResult();
   shareStatus('');
+  shareStatus('', true);
   save();
 });
 $('#rail').innerHTML = TOOLS.map(([id, label, icon]) => `<button data-tool="${id}" aria-pressed="false" aria-label="${label}">${ico(icon, 22)}<span>${label}</span></button>`).join('');

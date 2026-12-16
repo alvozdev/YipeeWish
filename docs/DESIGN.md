@@ -123,3 +123,17 @@ Rules:
 - Filler such as "Scroll to explore" or bouncing chevrons.
 - Copywriting clichés such as "Elevate", "Seamless", "Unleash", "Next-Gen".
 - Fake round statistics. Every number on the site is counted from real data.
+
+## Group invitation: the shared desk
+
+The artwork, not a form, is the first thing an invited signer sees. The
+asymmetric desktop spread sets the complete card on a neutral zinc mat and
+a single correspondence list beside it. On narrow screens the complete
+card leads the wishes, with no crop or horizontal overflow. Offer the option
+to write a wish as a compact disclosure rather than an open form. Use one
+subtle type treatment in the headline: Outfit with a Fraunces accent word.
+The calm neutral chrome uses deep coral (#A13D37 light, #F58F86 dark) for
+accessible links, signing and ink rules. Notes are chronological with
+line breaks preserved, not pasted banner text. The mat settles with a short
+perspective spring and can replay the existing card animation on request;
+loaded notes stagger into place once. All animation respects reduced motion.

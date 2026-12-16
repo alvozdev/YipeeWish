@@ -1,6 +1,9 @@
 import QRCode from 'qrcode';
-import { CARD_ID, MAX_SIGNATURES, cardUrl, inviteUrl, type Signature } from '../src/lib/shared-card';
+import { CARD_ID, MAX_SIGNATURES, cardUrl, inviteUrl, type Signature, type SharedCard } from '../src/lib/shared-card';
 import { findLinks } from '../src/lib/safety';
+import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
+import { ensureFonts } from '../src/engine/fonts';
+import type { TextEl } from '../src/engine/types';
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -15,8 +18,14 @@ const key = new URLSearchParams(location.hash.slice(1)).get('key') || sessionSto
 const say = (message: string) => {
   get('status').textContent = message;
 };
-const heading = (title: string, intro = '') => {
-  get('title').textContent = title;
+const heading = (title: string, intro = '', accent = '') => {
+  const h = get('title');
+  h.textContent = title;
+  if (accent) {
+    const em = document.createElement('em');
+    em.textContent = accent;
+    h.append(document.createTextNode(' '), em, document.createTextNode('.'));
+  }
   get('intro').textContent = intro;
 };
 let inFlight = false;
@@ -53,7 +62,117 @@ function errorMessage(error: unknown) {
   return messages[code] ?? 'Could not complete that request. Please try again.';
 }
 
-async function renderOrganizer(data: { status: string; recipientId?: string; inviteId?: string; notes?: (Signature & { id: string })[]; opensAt?: number }) {
+type InvitePreview = { card: SharedCard; signatures: Signature[] };
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const cardAssets: AssetMap = new Map();
+let drawing: InvitePreview['card']['scene'] | undefined;
+let previewRenderKey: string | undefined;
+let animationFrame = 0;
+let renderVersion = 0;
+
+function drawArt(t = Infinity) {
+  if (!drawing) return;
+  const canvas = get<HTMLCanvasElement>('art-canvas');
+  const ctx = canvas.getContext('2d');
+  if (ctx) renderScene(ctx, drawing, { t, scale: canvas.width / drawing.w, assets: cardAssets, noEffect: !Number.isFinite(t) });
+}
+
+async function renderArt(card: SharedCard) {
+  const scene = card.scene;
+  const key = JSON.stringify(scene);
+  if (key === previewRenderKey) return;
+  previewRenderKey = key;
+  const version = ++renderVersion;
+  cancelAnimationFrame(animationFrame);
+  const canvas = get<HTMLCanvasElement>('art-canvas');
+  get('art').hidden = false;
+  get('art-mat').dataset.loading = 'true';
+  canvas.hidden = true;
+  const cap = Math.min(1, 1400 / Math.max(scene.w, scene.h));
+  canvas.width = Math.round(scene.w * cap);
+  canvas.height = Math.round(scene.h * cap);
+  // Constrain the taller cards by height without ever cropping a scene.
+  canvas.style.setProperty('--canvas-limit', `clamp(8rem, ${(56 * scene.w / scene.h).toFixed(2)}dvh, 37rem)`);
+  const texts = scene.elements.filter((el): el is TextEl => el.type === 'text');
+  const words = texts.map((el) => el.text).filter(Boolean).join('. ');
+  canvas.setAttribute('aria-label', words ? 'Full card preview: ' + words : 'Full card preview');
+  await Promise.all([loadAssets(scene, cardAssets), ensureFonts(texts.map((el) => el.font), words.slice(0, 120) || 'Aa')]);
+  if (version !== renderVersion) return;
+  drawing = scene;
+  drawArt();
+  get('art-mat').dataset.loading = 'false';
+  canvas.hidden = false;
+  get('replay-art').hidden = reducedMotion.matches;
+}
+
+function renderGuest(data: { status: string; preview?: InvitePreview }) {
+  const isOpen = data.status === 'collecting';
+  get('sign').hidden = !isOpen;
+  get('eyebrow').hidden = !isOpen;
+  if (!isOpen) {
+    cancelAnimationFrame(animationFrame);
+    heading('Signing is closed', 'The organizer has finished this card.');
+    return;
+  }
+  const preview = data.preview;
+  get('eyebrow').textContent = preview?.card.from ? `Invited by ${preview.card.from}` : 'An invitation to sign';
+  heading('One card.', 'See the whole card and what others have written. Add a wish if you’d like.', 'Many wishes');
+  get('sign').classList.toggle('no-art', !preview);
+  get('art').hidden = !preview;
+  get('guest-wishes').hidden = !preview;
+  get('sign-disclosure').textContent = preview
+    ? 'People with the invitation and the recipient can read your name and wish. Leave out links and personal details.'
+    : 'Your name and message appear on the finished card. Please do not include links or personal details.';
+  if (!preview) {
+    get('intro').textContent = 'This invitation doesn’t include a card preview. You can still leave a wish for the recipient.';
+    return;
+  }
+  const signatures = preview.signatures;
+  get('wish-count').textContent = signatures.length === 1 ? '1 note' : `${signatures.length} notes`;
+  get('wish-empty').hidden = signatures.length > 0;
+  const list = get('guest-notes');
+  const frag = document.createDocumentFragment();
+  for (const [i, wish] of signatures.entries()) {
+    const li = document.createElement('li');
+    li.className = 'wish';
+    li.style.setProperty('--note-delay', Math.min(i, 4) * 55 + 'ms');
+    const body = document.createElement('p');
+    body.className = 'wish-text';
+    body.dir = 'auto';
+    body.textContent = wish.message;
+    const name = document.createElement('p');
+    name.className = 'wish-author';
+    name.dir = 'auto';
+    name.textContent = wish.name;
+    li.append(body, name);
+    frag.append(li);
+  }
+  list.replaceChildren(frag);
+  void renderArt(preview.card).catch(() => {
+    get('art-mat').dataset.loading = 'false';
+    get('art-caption').textContent = 'The preview could not load. Try refreshing the page.';
+  });
+}
+
+get('replay-art').addEventListener('click', () => {
+  if (!drawing || reducedMotion.matches) return;
+  cancelAnimationFrame(animationFrame);
+  const time = performance.now();
+  const duration = drawing.duration ?? 8;
+  const tick = (now: number) => {
+    const elapsed = (now - time) / 1000;
+    if (elapsed >= duration || reducedMotion.matches) { drawArt(); return; }
+    drawArt(elapsed);
+    animationFrame = requestAnimationFrame(tick);
+  };
+  animationFrame = requestAnimationFrame(tick);
+});
+reducedMotion.addEventListener('change', () => {
+  get('replay-art').hidden = reducedMotion.matches;
+  if (reducedMotion.matches) { cancelAnimationFrame(animationFrame); drawArt(); }
+});
+
+async function renderOrganizer(data: { status: string; recipientId?: string; inviteId?: string; notes?: (Signature & { id: string })[]; opensAt?: number; showOnInvite?: boolean }) {
   get('manage').hidden = false;
   const finished = data.status === 'published' && data.recipientId && CARD_ID.test(data.recipientId);
   get('collecting').hidden = !!finished;
@@ -74,6 +193,9 @@ async function renderOrganizer(data: { status: string; recipientId?: string; inv
   } else {
     if (!data.inviteId || !CARD_ID.test(data.inviteId)) throw new Error('unavailable');
     get<HTMLInputElement>('invite-link').value = inviteUrl(data.inviteId, location.origin);
+    get('invite-disclosure').textContent = data.showOnInvite
+      ? 'Anyone with the signing link can see the card, read existing wishes and add their own. Keep this organizer page private.'
+      : 'Anyone with the signing link can add a wish. Keep this organizer page private.';
     const list = get('notes');
     list.replaceChildren();
     for (const note of data.notes ?? []) {
@@ -101,13 +223,7 @@ async function load() {
   try {
     if (CARD_ID.test(invite) && !organizer) {
       const data = await api('invite');
-      if (data.status === 'published') {
-        get('sign').hidden = true;
-        heading('Signing is closed', 'The organizer has finished this card.');
-      } else {
-        heading('Sign the group card', 'Add a wish. The organizer will send the finished card.');
-        get('sign').hidden = false;
-      }
+      renderGuest(data);
       say('');
       return;
     }
@@ -142,22 +258,32 @@ get('sign-form').addEventListener('submit', async (event) => {
   if (inFlight) return;
   const name = get<HTMLInputElement>('name').value.trim(), message = get<HTMLTextAreaElement>('message').value.trim();
   if (!name || !message || findLinks(name).length || findLinks(message).length) {
-    say(errorMessage(new Error('signature'))); return;
+    get('sign-status').textContent = errorMessage(new Error('signature')); return;
   }
   if (!pending || pending.name !== name || pending.message !== message) {
     const requestId = [...crypto.getRandomValues(new Uint8Array(16))].map((n) => n.toString(16).padStart(2, '0')).join('');
     pending = { name, message, requestId };
   }
   const panel = get('sign');
+  get('sign-status').textContent = '';
   panel.inert = true;
   try {
     await mutate(async () => {
       await api('invite', 'POST', pending);
-      panel.hidden = true;
-      heading('Your message was added', 'The organizer will send the finished card.');
-      say('Thanks for signing!');
+      get('join').hidden = true;
+      get('sent-guest').hidden = false;
+      get('sent-guest').textContent = 'Your wish was added. The organizer will send the finished card.';
+      say('');
+      try { renderGuest(await api('invite')); } catch { /* the confirmed post stays confirmed */ }
+      if (panel.hidden) say('Your wish was added before signing closed.');
     }, false);
-  } finally { panel.inert = false; }
+  } finally {
+    panel.inert = false;
+    if (!get('join').hidden) {
+      get('sign-status').textContent = get('status').textContent;
+      say('');
+    }
+  }
 });
 get('refresh').addEventListener('click', () => void mutate(async () => {}));
 get('retry').addEventListener('click', () => void load());

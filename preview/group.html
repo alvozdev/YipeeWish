@@ -8,50 +8,121 @@
  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
  <title>Group card · YippeeWish</title>
  <link rel="stylesheet" href="/fonts/outfit.css">
+ <link rel="stylesheet" href="/fonts/fonts.css">
  <style>
-  [hidden]{display:none!important}*{box-sizing:border-box}
-  body{margin:0;padding:30px 16px;font-family:Outfit,system-ui,sans-serif;color:#261c31;background:linear-gradient(145deg,#f6dfed,#fff9f2 70%);min-height:100vh}
-  main{max-width:640px;margin:auto}header{padding:0 8px;text-align:center}
-  h1{line-height:1.1;font-size:clamp(2rem,8vw,3.25rem);margin:12px 0}h2{font-size:1.25rem}
-  .panel{background:#fff;padding:clamp(16px,5vw,30px);border:1px solid #efe0eb;border-radius:20px;margin:18px 0;box-shadow:0 6px 30px #5224460b}
+  :root{color-scheme:light dark;--paper:light-dark(#f4f4f5,#0d0d10);--surface:light-dark(#fff,#18181b);--ink:light-dark(#18181b,#f4f4f5);--muted:light-dark(#605c62,#b2adb5);--line:light-dark(#dedce0,#38363d);--accent:light-dark(#a13d37,#f58f86);--on-accent:light-dark(#fff,#231316);--shelf:light-dark(#e9e8eb,#202024);--lift:0 24px 48px -32px light-dark(#1e172a6e,#0009);--ease:cubic-bezier(.22,1,.36,1)}
+  [hidden]{display:none!important}*,*::before,*::after{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);font:400 1rem/1.55 Outfit,sans-serif}
+  main{max-width:1160px;width:min(100% - 2rem,1160px);margin:0 auto;padding:0 0 clamp(2.5rem,9vw,6rem)}
+  .mast{height:clamp(3.8rem,7vw,5.3rem);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:inline-flex;min-height:44px;align-items:center;gap:.7rem;font-weight:700;text-decoration:none;color:inherit;letter-spacing:-.04em;font-size:1.23rem}
+  .brand-mark{display:grid;place-items:center;width:29px;height:29px;border:1px solid currentColor;border-radius:9px;letter-spacing:0;color:var(--accent);font-size:.95rem}
+  .mast-note,.eyebrow{font-size:.72rem;letter-spacing:.105em;text-transform:uppercase;font-weight:650;color:var(--muted)}
+  .mast-note{text-align:right}
+  .heading{max-width:740px;padding:clamp(1.65rem,4vw,3.35rem) 0 clamp(1.25rem,3.2vw,2.4rem);animation:arrive .55s var(--ease) both}
+  .heading .eyebrow{margin:0 0 .4rem;color:var(--accent)}
+  h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,6.3vw,4.1rem);font-weight:600;letter-spacing:-.058em;line-height:1.04;overflow-wrap:anywhere}
+  h1 em{font-family:Fraunces,Outfit,sans-serif;font-weight:500;letter-spacing:-.045em}
+  #intro{color:var(--muted);max-width:52ch;margin-top:.65rem}
+  #intro:empty{display:none}
+  .desk{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);align-items:start;gap:clamp(1.25rem,4vw,3.4rem)}
+  .desk.no-art{grid-template-columns:minmax(0,620px)}
+  .art{margin:0;min-width:0;animation:arrive .72s var(--ease) .045s both}
+  .mat{min-height:7rem;display:grid;place-items:center;background:var(--shelf);border:1px solid var(--line);border-radius:24px;padding:clamp(.8rem,3vw,2rem)}
+  .mat canvas{display:block;width:min(100%,37rem,var(--canvas-limit,37rem));height:auto;object-fit:contain;background:var(--surface);border-radius:9px;box-shadow:var(--lift);animation:unfold .72s var(--ease) both;transform-origin:50% 90%}
+  .mat[data-loading=true]{aspect-ratio:1/1.08}
+  .mat[data-loading=true]::before{content:"";display:block;width:67%;height:75%;border-radius:10px;background:var(--surface);opacity:.54;animation:breathe 1.9s ease-in-out infinite alternate}
+  figcaption{display:flex;justify-content:space-between;gap:.6rem;align-items:center;margin-top:.35rem;color:var(--muted);font-size:.87rem}
+  figcaption button{margin-left:auto}
+  .desk-side{min-width:0;display:grid;gap:.8rem;animation:arrive .64s var(--ease) .11s both}
+  .letter,.panel,.join{min-width:0;border:1px solid var(--line);border-radius:19px;background:var(--surface)}
+  .letter,.panel{padding:clamp(1.05rem,3vw,1.65rem)}
+  .letter-head{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+  h2{font-size:1.34rem;font-weight:650;letter-spacing:-.035em;line-height:1.2}
+  .letter-count{font-size:.8rem;color:var(--muted);white-space:nowrap}
+  .empty,.muted,.panel p{color:var(--muted);max-width:60ch}
+  .empty{padding:.9rem 0 .1rem}
+  .note-list,.manage-list{margin:0;padding:0;list-style:none}
+  .wish{padding:.93rem 0 .83rem;border-bottom:1px solid var(--line);animation:arrive .52s var(--ease) var(--note-delay,0ms) both}
+  .wish:last-child{border-bottom:0;padding-bottom:.15rem}
+  .wish-text,.manage-list p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .wish-author{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-weight:650;color:var(--accent);font-size:.84rem;overflow-wrap:anywhere}
+  .wish-author::before{content:"";width:.9rem;height:1px;background:currentColor;flex:none}
+  .join>summary{list-style:none;position:relative;display:flex;align-items:center;gap:.75rem;min-height:3.4rem;padding:.65rem 1.15rem;cursor:pointer;font-weight:650}
+  .join>summary::-webkit-details-marker{display:none}
+  .join>summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:1.25rem;font-weight:400;transition:transform .34s var(--ease)}
+  .join[open]>summary::after{transform:rotate(45deg)}
+  .join form{padding:0 1.15rem 1.1rem;animation:arrive .34s var(--ease) both}
   label,input,textarea{display:block;width:100%}
-  label{font-weight:600;margin-top:12px}
-  input,textarea{font:inherit;margin-top:6px;padding:10px 12px;border:1px solid #aa97ad;border-radius:9px;color:inherit;background:#fff}
-  textarea{resize:vertical}
-  button,.btn{display:inline-block;width:auto;text-decoration:none;border:1px solid transparent;border-radius:50px;padding:10px 16px;cursor:pointer;font:inherit;font-weight:600;color:#fff;background:#9c333c}
-  button:disabled{opacity:.55;cursor:wait}
-  button.secondary,.btn.secondary{background:#fff;color:#713047;border-color:#cbb1bd}
-  a{color:#713047}ul{padding:0}li{list-style:none;border-bottom:1px solid #eee1e9;padding:12px 0}
-  li p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
-  li b{overflow-wrap:anywhere}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-  #qr{display:block;width:152px;height:152px;margin:12px auto;image-rendering:pixelated}
+  label{font-weight:600;margin-top:.72rem;font-size:.93rem}
+  input,textarea{min-height:44px;font:inherit;font-weight:400;margin-top:.3rem;padding:.6rem .76rem;border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--surface)}
+  textarea{resize:vertical;min-height:6rem}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .form-copy{font-size:.83rem;margin:.65rem 0 .8rem;color:var(--muted)}
+  button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;min-height:44px;max-width:100%;text-decoration:none;border:1px solid transparent;border-radius:50px;padding:.54rem .88rem;cursor:pointer;font:inherit;font-weight:650;color:var(--on-accent);background:var(--accent);transition:transform .27s var(--ease),background-color .2s}
+  button:active,.btn:active{transform:translateY(2px) scale(.98)}
+  button:disabled{opacity:.58;cursor:default}
+  button.secondary,.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+  .plain{color:var(--accent);background:transparent;padding-inline:.45rem;font-size:.87rem}
+  .manage-list li{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .manage-list li b{display:block;color:var(--accent);font-size:.9rem;overflow-wrap:anywhere}
+  .manage-list li button{margin-top:.35rem}
+  .panel{max-width:690px;margin-top:.75rem}
+  .panel h2{margin:.75rem 0 .4rem}
+  .panel p{margin:.45rem 0}
+  .row{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;margin-top:.75rem}
+  #status-panel:not(:has(#retry:not([hidden]))){background:transparent;border:0;padding:.35rem 0;box-shadow:none}
+  #status-panel:has(#status:empty):not(:has(#retry:not([hidden]))){display:none}
+  #status{margin:0}
+  #qr{display:block;width:152px;height:152px;margin:12px 0;image-rendering:pixelated}
+  @keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes unfold{from{opacity:0;transform:perspective(780px) rotateX(10deg) translateY(11px) scale(.98)}to{opacity:1;transform:perspective(780px) rotateX(0) translateY(0) scale(1)}}
+  @keyframes breathe{from{opacity:.46}to{opacity:.78}}
+  @media(max-width:767px){.desk{grid-template-columns:minmax(0,1fr);gap:1.1rem}.mat{border-radius:17px}.heading{padding-bottom:1.25rem}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
  </style>
 </head>
 <body>
  <main>
- <header><a href="/">YippeeWish</a><h1 id="title">Opening your group card…</h1><p id="intro"></p></header>
- <section hidden class="panel" id="sign">
-  <form id="sign-form">
-   <label>Your name <input id="name" maxlength="40" required autocomplete="nickname"></label>
-   <label>Your message <textarea id="message" maxlength="500" rows="5" required></textarea></label>
-   <p>Your name and message will be shown on the finished card. Please do not include links or private details.</p>
-   <button type="submit">Sign the card</button>
-  </form>
+ <div class="mast"><a class="brand" href="/" aria-label="YippeeWish home"><span class="brand-mark" aria-hidden="true">Y</span> YippeeWish</a><span class="mast-note">Group card</span></div>
+ <header class="heading"><p id="eyebrow" class="eyebrow" hidden></p><h1 id="title">Opening your group card…</h1><p id="intro"></p></header>
+ <section hidden class="desk" id="sign">
+  <figure id="art" class="art" hidden>
+   <div class="mat" id="art-mat" data-loading="true"><canvas id="art-canvas" role="img" hidden></canvas></div>
+   <figcaption><span id="art-caption">Full card preview</span><button type="button" class="plain" id="replay-art" hidden>Replay animation</button></figcaption>
+  </figure>
+  <div class="desk-side">
+   <section class="letter" id="guest-wishes" aria-labelledby="wishes-title" hidden>
+    <div class="letter-head"><h2 id="wishes-title">Wishes so far</h2><span id="wish-count" class="letter-count"></span></div>
+    <p class="empty" id="wish-empty">No wishes yet. You can be the first.</p>
+    <ul class="note-list" id="guest-notes"></ul>
+   </section>
+   <details class="join" id="join">
+    <summary>Add a wish <span class="muted">(optional)</span></summary>
+    <form id="sign-form">
+     <label>Your name <input id="name" maxlength="40" required autocomplete="nickname"></label>
+     <label>Your message <textarea id="message" maxlength="500" rows="3" required></textarea></label>
+     <p class="form-copy" id="sign-disclosure">Your name and message appear on the finished card. Please do not include links or private details.</p>
+     <button type="submit">Add my wish</button>
+     <p class="form-copy" id="sign-status" role="status"></p>
+    </form>
+   </details>
+   <p class="muted" id="sent-guest" hidden role="status">Your wish was added.</p>
+  </div>
  </section>
  <section hidden class="panel" id="manage">
   <div id="collecting">
    <label>Invite people to sign <input readonly id="invite-link" type="url"></label>
    <div class="row"><button type="button" data-copy="invite-link" class="secondary">Copy signing link</button><button type="button" id="refresh" class="secondary">Refresh messages</button></div>
-   <p>Send this link to the people you want to invite. Anyone with it can add a message. Share this private page only with organizers.</p>
-   <h2>Messages</h2><ul id="notes"></ul><p id="count"></p>
+   <p id="invite-disclosure">Share this private page only with organizers.</p>
+   <h2>Messages</h2><ul class="manage-list" id="notes"></ul><p id="count"></p>
    <button type="button" id="finish">Finish card</button>
   </div>
   <div id="finished" hidden>
    <h2>Your finished card is ready</h2>
    <p>Signing has closed. Send this link to the recipient.</p>
    <label>Recipient link <input readonly id="recipient-link" type="url"></label>
-   <div class="row"><button type="button" data-copy="recipient-link">Copy recipient link</button><a id="open" class="btn secondary" target="_blank" rel="noopener noreferrer">Open card</a></div>
+   <div class="row"><button type="button" data-copy="recipient-link">Copy recipient link</button><a id="open" class="btn secondary" target="_blank" rel="noopener noreferrer">Open or download card</a></div>
    <img hidden id="qr" alt="QR code for the recipient link">
    <a hidden class="btn secondary" id="download" download="yippeewish-group-qr.png">Download QR</a>
   </div>

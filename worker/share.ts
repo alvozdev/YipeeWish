@@ -136,6 +136,7 @@ async function readJson(request: Request, limit: number) {
 
 interface Group {
   inviteId: string;
+  showOnInvite?: true;
   status: 'collecting' | 'published' | 'revoked';
   notes: (Signature & { requestId: string; id: string })[];
   removed?: string[];
@@ -204,8 +205,14 @@ async function groupRequest(request: Request, bucket: Bucket, routeId: string, a
     }
 
     if (method === 'GET') {
-      return isInvite ? json({ status: group.status }) : json({
-        status: group.status, inviteId: group.inviteId,
+      if (isInvite) {
+        if (group.status !== 'collecting' || group.showOnInvite !== true) return json({ status: group.status });
+        const scene = await bucket.get(key + '/scene');
+        if (!scene) return ERR('not_found', 404);
+        return json({ status: 'collecting', preview: { card: JSON.parse(await scene.text()), signatures: visibleNotes(group) } });
+      }
+      return json({
+        status: group.status, inviteId: group.inviteId, showOnInvite: group.showOnInvite === true,
         notes: group.notes.map(({ name, message, id }) => ({ name, message, id })),
         opensAt: saved.opensAt, expiresAt: saved.expiresAt,
         ...(group.status === 'published' ? { recipientId: cardId } : {}),
@@ -275,7 +282,12 @@ export default {
         if (opensAt != null && (!Number.isSafeInteger(opensAt) || opensAt < now - 86_400_000 || opensAt > now + CARD_LIFE - 86_400_000)) return ERR('date', 400);
         const id = random(), deleteToken = random(), expiresAt = now + CARD_LIFE;
         if (body.group != null && typeof body.group !== 'boolean') return ERR('invalid', 400);
-        const group: Group | undefined = body.group ? { inviteId: random(), status: 'collecting', notes: [] } : undefined;
+        if (body.showOnInvite != null && typeof body.showOnInvite !== 'boolean') return ERR('invalid', 400);
+        if (body.showOnInvite === true && body.group !== true) return ERR('invalid', 400);
+        const group: Group | undefined = body.group ? {
+          inviteId: random(), status: 'collecting', notes: [],
+          ...(body.showOnInvite === true ? { showOnInvite: true } : {}),
+        } : undefined;
         const key = 'cards/' + id;
         const deleteHash = await hash(deleteToken);
         if (group) {

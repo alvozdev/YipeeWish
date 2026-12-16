@@ -1,16 +1,18 @@
 # Sharing a card
 
-In the studio, select **Send → Create link**. The link and downloadable QR both open the same snapshot in a separate browser, without an account or local draft. **Print PDF with this QR** adds a back page with that same link. A regular PDF export remains local and has no QR. Editing the draft does not edit a shared copy; create a new link to send a revision.
+In the studio, select **Send → Create recipient link** (no sender name or signatures required). The link and downloadable QR both open the same snapshot in a separate browser, without an account or local draft. **Print PDF with this QR** adds a back page with that same link. A regular PDF export remains local and has no QR. Editing the draft does not edit a shared copy; create a new link to send a revision.
 
 Anyone with the recipient link can view it. Keep the separate management link if you need to disable it. Revocation removes the stored card and invalidates its QR, but cannot erase copies someone already saved. A scheduled card is withheld by the API until midnight on the selected date in the sender's time zone (the viewer sees the equivalent local time). Up to four browser-normalized JPEG photos travel with the shared card. Cards can contain the site's art, but no external image references or links in the card text. QR checks are automated and do not replace abuse review.
 
 ## Group cards
 
-1. In **Send**, select **Group card** and choose **Create signing link**. Give the signing link only to people you invite; keep the separate organizer link private and save it for later.
-2. Each guest can leave a name and plain-text message without an account. The private organizer page can refresh and remove messages before release. There are up to 30 visible messages; no contributor photos, attachments or external links.
+1. In **Send**, expand **Invite people to sign** and choose **Create signing link**. Give the signing link only to people you invite; keep the separate organizer link private and save it for later.
+2. Each guest can preview the complete card and read prior wishes. Signing is optional; the name and plain-text message are visible to people with the signing link and to the recipient. The private organizer page can refresh and remove messages before release. There are up to 30 visible messages; no contributor photos, attachments or external links.
 3. Select **Finish card** when ready. This closes signing and reveals the distinct recipient URL and QR. Messages appear after the card is opened. The finished snapshot cannot be edited. As with individual cards, anyone with the final link can open it; use the private organizer link to disable it.
 
-The invitation is an independent random ID, not a derivation of the recipient ID. The signing page exposes neither the saved scene nor any other messages. The Worker uses conditional R2 writes to serialize concurrent signatures, removal, finalization and revocation on a single record. The immutable scene is stored separately under the same expiry policy, so adding a signature never reads or rewrites photos. A retried submission cannot duplicate a message.
+The invitation is an independent random ID, not a derivation of the recipient ID. Only newly created, explicitly opted-in invitations show the read-only card preview and prior public wishes. Older invitations retain the privacy expectations under which they were issued. No invitation exposes the management credential or the recipient link. The Worker uses conditional R2 writes to serialize concurrent signatures, removal, finalization and revocation on a single record. The immutable scene is stored separately under the same expiry policy, so adding a signature never reads or rewrites photos. A retried submission cannot duplicate a message.
+
+After opening a finished card, **Download card** offers PNG and PDF, plus animated GIF and MP4 on supported browsers. Signed exports include the wishes on designed correspondence sheets. The animation runs first, followed by the wishes; MP4 supports the card soundtrack, while GIF has no audio.
 
 ## Local verification
 
