@@ -8,7 +8,7 @@ import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
 import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, buildScene, type Template } from '../src/data/templates';
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
 import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
-import { TRACKS, renderTrack } from '../src/engine/music';
+import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
 import { EFFECT_INFO, drawEffect } from '../src/engine/particles';
 import { SITE_URL, SITE_HOST } from '../src/config/site';
 import { analyticsEnabled, getConsent, setConsent, loadAnalytics } from '../src/lib/analytics';
@@ -16,6 +16,8 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
+import { gsap } from 'gsap';
+import { REVEALS, MATERIALS, ACCENTS, FOILS, LINERS, QUIET, defaultDelivery, normDelivery, mountReveal, makeSfx, celebrate, type Delivery, type RevealKind, type RevealRun } from './reveal';
 import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, QUALITY_HIGH, QUALITY_MEDIUM, canEncodeVideo, canEncodeAudio } from 'mediabunny';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
@@ -74,6 +76,11 @@ const ICON: Record<string, string> = {
   plus: 'M12 5v14M5 12h14',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5l5 5',
   camera: 'M3.5 8.5h4l1.5-2.5h6l1.5 2.5h4v11h-17zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+  gift: 'M4 9.5h16v4H4zM5.5 13.5V20h13v-6.5M12 9.5V20M12 9.5c-1.5-3.5-6-4-6-1.5 0 1.5 3 1.5 6 1.5zM12 9.5c1.5-3.5 6-4 6-1.5 0 1.5-3 1.5-6 1.5z',
+  volume: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',
+  mute: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5',
+  share: 'M12 15V4M8 7.5l4-3.5 4 3.5M6 11.5H5v8.5h14v-8.5h-1',
+  heart: 'M12 19.5s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.5 2.2c0 5-7.5 9.6-7.5 9.6z',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
 };
 const ico = (n: string, s = 20) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
@@ -111,6 +118,11 @@ interface State {
   removed: string[];
   extra: El[];
   order: string[];
+  delivery: Delivery;
+  /** The sender changed the delivery by hand, so a new template keeps it. */
+  dlvSet?: boolean;
+  /** Sender name shown on the envelope (optional). */
+  from?: string;
 }
 let S: State = fresh('birthday-pop3d-berry');
 let selected: string | null = null;
@@ -122,7 +134,7 @@ function fresh(tplId: string): State {
   const occ = OCCASION_BY_SLUG.get(t.occasion)!;
   const base = buildScene(t, { ...tplText(t), lang: 'en', format: 'card' });
   const effects = structuredClone(base.effects ?? (base.effect && base.effect !== 'none' ? [{ kind: base.effect }] : []));
-  return { tpl: t.id, palette: t.palette, format: 'card', effects, camera: base.camera ?? 'none', music: occ.music, ov: {}, removed: [], extra: [], order: [] };
+  return { tpl: t.id, palette: t.palette, format: 'card', effects, camera: base.camera ?? 'none', music: occ.music, ov: {}, removed: [], extra: [], order: [], delivery: defaultDelivery(t.occasion) };
 }
 function tplText(t: Template) {
   const c = OCC[t.occasion];
@@ -204,7 +216,7 @@ function save() {
 function restore() {
   try {
     const j = JSON.parse(localStorage.getItem('yw-draft2') || 'null');
-    if (j?.S && TEMPLATE_BY_ID.has(j.S.tpl)) S = { ...fresh(j.S.tpl), ...j.S };
+    if (j?.S && TEMPLATE_BY_ID.has(j.S.tpl)) { S = { ...fresh(j.S.tpl), ...j.S }; S.delivery = normDelivery(S.delivery, TEMPLATE_BY_ID.get(S.tpl)!.occasion); }
   } catch {}
 }
 
@@ -863,7 +875,8 @@ let fxSel: number | 'cam' | null = null;
 let fxParam: 'amount' | 'speed' | 'size' | 'color' = 'amount';
 let textTab: 'add' | 'ideas' = 'add';
 let lastTool: string | null = null;
-const TOOLS: [string, string, string][] = [['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['photo', 'Photo', 'photo'], ['colors', 'Colors', 'palette'], ['effects', 'Effects', 'effects'], ['music', 'Music', 'music'], ['size', 'Size', 'size']];
+const TOOLS: [string, string, string][] = [['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['photo', 'Photo', 'photo'], ['colors', 'Colors', 'palette'], ['effects', 'Effects', 'effects'], ['music', 'Music', 'music'], ['delivery', 'Delivery', 'gift'], ['size', 'Size', 'size']];
+let rvTab: 'color' | 'accent' | 'liner' = 'color';
 const TEXT_PRESETS: { label: string; font: string; size: number; weight: number; text: string }[] = [
   { label: 'Heading', font: 'fraunces', size: 104, weight: 700, text: 'Big news' },
   { label: 'Handwritten', font: 'caveat', size: 72, weight: 700, text: 'Love you lots' },
@@ -937,6 +950,28 @@ function popHTML(t: string): string {
       const head = `<b>Music</b><span class="hint1">Free tunes, safe to post anywhere</span>` + (S.music ? `<button class="chip" id="play-music">${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? 'Stop' : 'Listen'}</button>` : '');
       return dk(head, '', `<button class="chip big" data-mus="" aria-pressed="${!S.music}">No music</button>${TRACKS.map((m) => `<button class="chip big" data-mus="${m.id}" aria-pressed="${m.id === S.music}">${ico('music', 14)} ${esc(m.label)}</button>`).join('')}`);
     }
+    case 'delivery': {
+      const D = S.delivery;
+      const tabsFor: Record<RevealKind, [string, string][]> = {
+        envelope: [['color', 'Paper'], ['liner', 'Liner'], ['accent', 'Seal']],
+        giftbox: [['color', 'Box'], ['accent', 'Ribbon']],
+        curtain: [['color', 'Curtain'], ['accent', 'Trim']],
+        polaroid: [],
+        scratch: [['color', 'Foil']],
+      };
+      const tb = tabsFor[D.kind];
+      if (!tb.some((x) => x[0] === rvTab)) rvTab = 'color';
+      const head = (tb.length > 1 ? tabs('rvtab', tb, rvTab) : `<b>Delivery</b><span class="hint1">${esc(REVEALS.find((r) => r.id === D.kind)!.hint)}</span>`)
+        + `<span class="sp"></span><button class="chip" data-rvprev>${ico('play', 14)} Preview</button>`;
+      let row = '';
+      const sw = (list: [string, string][], key: string, val: string) => `<div class="sws row">${list.map(([c, n]) => `<button data-${key}="${c}" aria-pressed="${c === val}" style="--c:${c}" aria-label="${esc(n)}"></button>`).join('')}</div>`;
+      if (D.kind === 'polaroid') row = `<span class="hint1 wrap">The photo shows your name if you add it when you send the card.</span>`;
+      else if (rvTab === 'liner') row = LINERS.map(([id, l]) => `<button class="chip" data-rvl="${id}" aria-pressed="${id === D.liner}">${esc(l)}</button>`).join('');
+      else if (rvTab === 'accent') row = sw(ACCENTS, 'rva', D.accent) + (D.kind === 'envelope' ? `<label class="seal-in">Letter<input id="rv-seal" maxlength="2" value="${esc(D.seal)}" aria-label="Letter on the seal"></label>` : '');
+      else row = sw(D.kind === 'scratch' ? FOILS : MATERIALS, 'rvc', D.color);
+      const strip = REVEALS.map((r) => `<button class="fxc" data-rv="${r.id}" aria-pressed="${r.id === D.kind}" title="${esc(r.hint)}"><i class="th rvth" data-rvth="${r.id}"></i><span>${esc(r.label)}</span></button>`).join('');
+      return dk(head, row, strip);
+    }
     case 'size':
       return dk('<b>Card size</b><span class="hint1">Videos can use any size when you download</span>', '', (Object.keys(FORMATS) as FormatId[]).map((f) => { const F = FORMATS[f]; const r = F.w / F.h; return `<button class="tile2 fmt" data-fmt="${f}" aria-pressed="${f === S.format}"><i><em style="aspect-ratio:${F.w}/${F.h};${r >= 1 ? 'width:34px' : 'height:34px'}"></em></i><span>${esc(F.label)}</span></button>`; }).join(''));
   }
@@ -965,6 +1000,7 @@ function renderPop(force = false) {
   if (row) row.scrollLeft = keepRow;
   lastTool = tool;
   thumbDirty = true;
+  if (tool === 'delivery') paintRevealThumbs();
   if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
   syncSheet();
 }
@@ -1060,6 +1096,16 @@ function bindPop() {
     else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; thumbDirty = true; await refresh(); renderPop(true); }
     else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
     else if (b.id === 'play-music') { musicOn ? stopMusic() : startMusic(); renderPop(true); }
+    else if (d.rv) { commit(); const k = d.rv as RevealKind; const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion; const def = defaultDelivery(occ); S.delivery = k === 'scratch' ? { ...S.delivery, kind: k, color: FOILS[1][0] } : { ...(def.kind === k ? def : S.delivery), kind: k, ...(S.delivery.kind === 'scratch' ? { color: def.color } : {}) }; S.dlvSet = true; save(); renderPop(true); }
+    else if (d.rvtab) { rvTab = d.rvtab as typeof rvTab; renderPop(true); }
+    else if (d.rvc) { commit(); S.delivery = { ...S.delivery, color: d.rvc }; S.dlvSet = true; save(); renderPop(true); }
+    else if (d.rva) { commit(); S.delivery = { ...S.delivery, accent: d.rva }; S.dlvSet = true; save(); renderPop(true); }
+    else if (d.rvl) { commit(); S.delivery = { ...S.delivery, liner: d.rvl as Delivery['liner'] }; S.dlvSet = true; save(); renderPop(true); }
+    else if (d.rvprev != null) { stopMusic(); go('card'); }
+  });
+  body.addEventListener('change', (ev) => {
+    const tgt = ev.target as HTMLInputElement;
+    if (tgt.id === 'rv-seal') { commit(); S.delivery = { ...S.delivery, seal: [...tgt.value.trim()].slice(0, 2).join('') || 'Y' }; S.dlvSet = true; save(); renderPop(true); }
   });
   body.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).matches('#knob')) commit(); });
   body.addEventListener('input', (ev) => {
@@ -1151,6 +1197,8 @@ function setTemplate(id: string, keepText = true) {
     S.format = prev.format;
     S.music = prev.music;
   }
+  S.from = prev.from;
+  if (!occChanged || prev.dlvSet) { S.delivery = prev.delivery; S.dlvSet = prev.dlvSet; }
   select(null);
   restartAnim();
   refresh();
@@ -1215,25 +1263,49 @@ function bindStudio() {
 let actx: AudioContext | null = null;
 let musicNode: AudioBufferSourceNode | null = null;
 let musicOn = false;
-async function startMusic(id = S.music) {
+let musicGain: GainNode | null = null;
+const loopCache = new Map<string, Promise<AudioBuffer | null>>();
+function loopFor(id: string) {
+  if (!loopCache.has(id)) loopCache.set(id, renderLoop(id, 16));
+  return loopCache.get(id)!;
+}
+function audio() {
+  actx ??= new AudioContext();
+  return actx;
+}
+/** Starts the card's music with a short fade-in. Must follow a tap or click (browser autoplay rules). */
+async function startMusic(id = S.music, fade = 0.25) {
   stopMusic();
   if (!id) return;
   musicOn = true;
-  actx ??= new AudioContext();
-  await actx.resume().catch(() => {});
-  const buf = await renderTrack(id, 16);
+  const a = audio();
+  await a.resume().catch(() => {});
+  const buf = await loopFor(id);
   if (!buf || !musicOn) return;
-  musicNode = actx.createBufferSource();
+  musicNode = a.createBufferSource();
   musicNode.buffer = buf;
   musicNode.loop = true;
-  musicNode.connect(actx.destination);
+  musicGain = a.createGain();
+  musicGain.gain.setValueAtTime(0.0001, a.currentTime);
+  musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + Math.max(0.05, fade));
+  musicNode.connect(musicGain).connect(a.destination);
   musicNode.start();
 }
 function stopMusic() {
   musicOn = false;
-  try { musicNode?.stop(); } catch {}
+  const n = musicNode, g = musicGain;
   musicNode = null;
+  musicGain = null;
+  if (!n) return;
+  try {
+    const t = actx!.currentTime;
+    g?.gain.cancelScheduledValues(t);
+    g?.gain.setValueAtTime(g.gain.value, t);
+    g?.gain.linearRampToValueAtTime(0, t + 0.3);
+    n.stop(t + 0.32);
+  } catch { try { n.stop(); } catch {} }
 }
+const sfx = makeSfx(() => (soundOn ? actx : null));
 
 /* ---------------------------------------------------------------- exports */
 
@@ -1422,6 +1494,8 @@ async function openSend() {
   if (removeLinks()) toast("Links and e-mail addresses were taken out of your card. Undo brings them back, but they can't be sent.");
   const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 240, color: { dark: '#2a0f3d', light: '#ffffff' } });
   $<HTMLImageElement>('#qr-img').src = qr;
+  $<HTMLInputElement>('#opt-from').value = S.from ?? '';
+  $('#send-dlv').textContent = REVEALS.find((r) => r.id === S.delivery.kind)!.label;
   openDialog('#dlg-send');
 }
 
@@ -1434,30 +1508,79 @@ function icsFor(dateStr: string, name: string) {
 /* --------------------------------------------------------- recipient view */
 
 let rcpRaf = 0;
+let rcpRun: RevealRun | null = null;
+let rcpOpen = false;
+let rcpScene: Scene | null = null;
+let rcpToken = 0;
+let soundOn = true;
+const HINTS: Record<RevealKind, string> = {
+  envelope: 'Tap the seal to open it',
+  giftbox: 'Tap the box to unwrap it',
+  curtain: 'Tap to open the curtain',
+  polaroid: 'Tap the photo to develop it',
+  scratch: 'Scratch the foil to see your card',
+};
+const senderName = () => (S.from ?? '').trim().slice(0, 40);
+const cardText = (s: Scene) => s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text.trim()).filter(Boolean).join('. ');
+function burstColors() {
+  const p = PALETTE_BY_ID.get(S.palette);
+  return [p?.accent ?? '#e8615a', '#e8615a', '#f6d35b', '#ffffff', '#2f7fbf', '#3f8f6b', '#d94f70', '#f2a541'];
+}
+
 async function showRecipient() {
+  const token = ++rcpToken;
   removeLinks();
   stopMusic();
-  const s = makeScene();
-  await prepare(s);
-  const scratch = $<HTMLInputElement>('#opt-scratch').checked;
-  const when = $<HTMLInputElement>('#opt-date').value;
-  const env = $('#env');
-  env.className = 'env';
-  $('#rcp-after').hidden = true;
-  $('#rcp-hint').hidden = false;
-  const cv = $<HTMLCanvasElement>('#rcp-cv');
-  const box = $('#rcp-stage').getBoundingClientRect();
-  const scale = fitCanvas(cv, s, Math.min(box.width - 32, 520), Math.min(innerHeight * 0.62, 700));
-  const ctx = cv.getContext('2d')!;
-  renderScene(ctx, s, { t: 0, scale, assets, noEffect: true });
-  $('#env').style.setProperty('--cw', cv.style.width);
-  $('#env').style.setProperty('--ch', cv.style.height);
-  const sealed = $('#rcp-sealed');
-  const target = when ? new Date(when + 'T00:00:00') : null;
   cancelAnimationFrame(rcpRaf);
+  rcpRun?.destroy();
+  rcpRun = null;
+  rcpOpen = false;
+  const head = $('#rcp-head');
+  gsap.killTweensOf(head);
+  gsap.set(head, { clearProps: 'all' });
+  const after = $('#rcp-after');
+  after.hidden = true;
+  const stage = $('#rcp-stage');
+  const hit = $<HTMLButtonElement>('#rv-hit');
+  const card = $('#rcp-card');
+  gsap.killTweensOf(card);
+  gsap.set(card, { clearProps: 'all' });
+  card.classList.remove('lit');
+  const from = senderName();
+  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  const D = S.delivery;
+  $('#rcp-eyebrow').textContent = `${occName(occ)} card`;
+  $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
+  $('#rcp-hint').textContent = HINTS[D.kind];
+  $('#rcp-live').textContent = '';
+  $('#rcp-make').textContent = from ? `Send ${from} a card back` : 'Make your own free card';
+  stage.classList.add('loading');
+  hit.hidden = false;
+  hit.disabled = true;
+  hit.classList.toggle('pass', D.kind === 'scratch');
+  const s = makeScene();
+  rcpScene = s;
+  const cv = $<HTMLCanvasElement>('#rcp-cv');
+  const maxW = Math.min(innerWidth - 32, 460);
+  const maxH = Math.max(300, innerHeight - 64 - 210);
+  const scale = fitCanvas(cv, s, maxW, maxH);
+  const W = parseFloat(cv.style.width), H = parseFloat(cv.style.height);
+  stage.style.width = W + 'px';
+  stage.style.height = H + 'px';
+  card.style.width = W + 'px';
+  card.style.height = H + 'px';
+  await prepare(s);
+  if (token !== rcpToken) return;
+  const ctx = cv.getContext('2d')!;
+  renderScene(ctx, s, { t: D.kind === 'scratch' ? Infinity : 0, scale, assets, noEffect: true });
+  card.setAttribute('aria-label', `Your card: ${cardText(s) || occName(occ)}`);
+  const sealed = $('#rcp-sealed');
+  const when = $<HTMLInputElement>('#opt-date').value;
+  const target = when ? new Date(when + 'T00:00:00') : null;
   if (target && target.getTime() > Date.now()) {
     sealed.hidden = false;
-    env.hidden = true;
+    stage.hidden = true;
+    $('#rcp-hint').hidden = true;
     const upd = () => {
       const ms = Math.max(0, target.getTime() - Date.now());
       const dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
@@ -1468,103 +1591,149 @@ async function showRecipient() {
     upd();
   } else {
     sealed.hidden = true;
-    env.hidden = false;
+    stage.hidden = false;
+    $('#rcp-hint').hidden = false;
   }
-  env.onclick = async () => {
-    if (env.classList.contains('open')) return;
-    env.classList.add('open');
-    { const r = env.getBoundingClientRect(); setTimeout(() => burst(r.left + r.width / 2, r.top + r.height * 0.35), reduced ? 0 : 700); }
-    $('#rcp-hint').hidden = true;
-    if (s.music && sound) startMusic(s.music);
-    const t0 = performance.now() + (reduced ? 0 : 900);
-    const loop = (now: number) => {
-      const t = reduced ? Infinity : Math.max(0, (now - t0) / 1000);
-      renderScene(ctx, s, { t, scale, assets, noEffect: reduced });
-      if (view === 'card') rcpRaf = requestAnimationFrame(loop);
-    };
-    rcpRaf = requestAnimationFrame(loop);
-    if (scratch) setTimeout(() => startScratch(cv), reduced ? 0 : 900);
-    setTimeout(() => ($('#rcp-after').hidden = false), reduced ? 0 : 1800);
-  };
-}
-let sound = true;
-
-function startScratch(card: HTMLCanvasElement) {
-  const sc = $<HTMLCanvasElement>('#scratch');
-  sc.hidden = false;
-  sc.width = card.width; sc.height = card.height;
-  sc.style.width = card.style.width; sc.style.height = card.style.height;
-  const x = sc.getContext('2d', { willReadFrequently: true })!;
-  const g = x.createLinearGradient(0, 0, sc.width, sc.height);
-  g.addColorStop(0, '#d9d9e3'); g.addColorStop(0.5, '#f4f4f8'); g.addColorStop(1, '#b9b9c9');
-  x.fillStyle = g;
-  x.fillRect(0, 0, sc.width, sc.height);
-  x.fillStyle = '#6b6680';
-  x.font = `700 ${Math.round(sc.width / 12)}px Nunito, sans-serif`;
-  x.textAlign = 'center';
-  x.fillText('Scratch to reveal', sc.width / 2, sc.height / 2);
-  x.globalCompositeOperation = 'destination-out';
-  let down = false, n = 0;
-  const r = sc.width / 11;
-  const at = (e: PointerEvent) => {
-    const b = sc.getBoundingClientRect();
-    x.beginPath();
-    x.arc(((e.clientX - b.left) / b.width) * sc.width, ((e.clientY - b.top) / b.height) * sc.height, r, 0, Math.PI * 2);
-    x.fill();
-    if (++n % 12 === 0) {
-      const d = x.getImageData(0, 0, sc.width, sc.height).data;
-      let clear = 0;
-      for (let i = 3; i < d.length; i += 64) if (d[i] < 20) clear++;
-      if (clear / (d.length / 64) > 0.5) { sc.classList.add('gone'); setTimeout(() => { sc.hidden = true; sc.classList.remove('gone'); }, 600); }
-    }
-  };
-  sc.onpointerdown = (e) => { down = true; sc.setPointerCapture(e.pointerId); at(e); };
-  sc.onpointermove = (e) => { if (down) at(e); };
-  sc.onpointerup = () => (down = false);
+  rcpRun = mountReveal({
+    root: stage, card, W, H, d: D, reduced, from,
+    sfx: (n) => sfx(n),
+    requestOpen: () => openCard(),
+    onBurst: (x, y) => celebrate($<HTMLCanvasElement>('#burst'), x, y, burstColors(), QUIET.has(occ)),
+  });
+  stage.classList.remove('loading');
+  hit.disabled = false;
+  hit.setAttribute('aria-label', D.kind === 'scratch' ? 'Reveal the card without scratching' : from ? `Open the card from ${from}` : 'Open your card');
+  $('#rcp-sound').hidden = !s.music;
 }
 
-
-/* ---------------------------------------------------- confetti burst (DOM) */
-
-function burst(x: number, y: number) {
-  if (reduced) return;
-  const cv = $<HTMLCanvasElement>('#burst');
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  cv.hidden = false;
+async function openCard() {
+  if (rcpOpen || !rcpRun || !rcpScene) return;
+  rcpOpen = true;
+  const s = rcpScene, run = rcpRun, token = rcpToken;
+  const hit = $<HTMLButtonElement>('#rv-hit');
+  const byKeyboard = hit.matches(':focus-visible');
+  hit.hidden = true;
+  try { navigator.vibrate?.(12); } catch {}
+  if (soundOn) audio().resume().catch(() => {});
+  if (s.music && soundOn) startMusic(s.music, 2.2);
+  $('#rcp-hint').hidden = true;
+  gsap.to('#rcp-head', { opacity: 0, height: 0, marginBottom: 0, duration: reduced ? 0 : 0.6, ease: 'power2.inOut', delay: reduced ? 0 : 0.35 });
+  const cv = $<HTMLCanvasElement>('#rcp-cv');
   const ctx = cv.getContext('2d')!;
-  const cols = ['#e8615a', '#f6d35b', '#3f8f6b', '#2f7fbf', '#f2a541', '#ffffff', '#d94f70'];
-  const P = Array.from({ length: 160 }, () => {
-    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, v = 7 + Math.random() * 11;
-    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 5 + Math.random() * 6, h: 8 + Math.random() * 10, c: cols[(Math.random() * cols.length) | 0] };
-  });
-  const t0 = performance.now();
-  const step = (now: number) => {
-    const age = (now - t0) / 1000;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (const p of P) {
-      p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 1.6) / 0.8);
-      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.r * 3));
-      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-    }
-    if (age < 2.4) requestAnimationFrame(step); else cv.hidden = true;
+  const scale = cv.width / s.w;
+  const t0 = performance.now() + Math.max(0, run.cardAt) * 1000;
+  const loop = (now: number) => {
+    const t = reduced ? Infinity : Math.max(0, (now - t0) / 1000);
+    renderScene(ctx, s, { t, scale, assets, noEffect: reduced });
+    if (view === 'card' && token === rcpToken) rcpRaf = requestAnimationFrame(loop);
   };
-  requestAnimationFrame(step);
+  cancelAnimationFrame(rcpRaf);
+  rcpRaf = requestAnimationFrame(loop);
+  await run.open();
+  if (token !== rcpToken) return;
+  rcpRun = null;
+  const after = $('#rcp-after');
+  after.hidden = false;
+  if (!reduced) gsap.from(after.children, { y: 14, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
+  $('#rcp-live').textContent = 'Your card is open.';
+  if (byKeyboard) $('#rcp-card').focus({ preventScroll: true });
 }
+
+function setSound(on: boolean) {
+  soundOn = on;
+  const b = $('#rcp-sound');
+  b.innerHTML = ico(on ? 'volume' : 'mute', 20);
+  b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+  b.setAttribute('aria-pressed', String(!on));
+  if (!on) stopMusic();
+  else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8);
+}
+
+async function saveCardImage() {
+  const s = rcpScene ?? makeScene();
+  await prepare(s);
+  const k = Math.min(2, 2000 / Math.max(s.w, s.h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(s.w * k);
+  c.height = Math.round(s.h * k);
+  renderScene(c.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png'));
+  if (blob) await deliver('yippeewish-card.png', blob, 'image');
+}
+
+const THANKS = [
+  'Thank you so much for the card{n}! It made my day.',
+  'This made me smile. Thank you{n}!',
+  'What a lovely surprise. Thank you for thinking of me{n}.',
+  'Thank you{n}! Sending a big hug back.',
+];
+function openThanks() {
+  const from = senderName();
+  const n = from ? `, ${from}` : '';
+  const list = $('#thx-list');
+  list.innerHTML = THANKS.map((t, i) => `<button class="chip" data-thx="${i}">${esc(t.replace('{n}', n))}</button>`).join('');
+  $<HTMLTextAreaElement>('#thx-text').value = THANKS[0].replace('{n}', n);
+  $('#thx-share').hidden = !navigator.share;
+  openDialog('#dlg-thanks');
+}
+
+/* Card tilt and light after it opens (mouse only; touch keeps scrolling). */
 function bindTilt() {
-  const env = $('#env');
   if (reduced) return;
-  env.addEventListener('pointermove', (e) => {
-    const r = env.getBoundingClientRect();
+  const stage = $('#rcp-stage');
+  const card = $('#rcp-card');
+  const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });
+  const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3' });
+  stage.addEventListener('pointermove', (e) => {
+    if (!rcpOpen || rcpRun || e.pointerType !== 'mouse') return;
+    const r = stage.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-    env.style.setProperty('--rx', `${(-py * 12).toFixed(2)}deg`);
-    env.style.setProperty('--ry', `${(px * 16).toFixed(2)}deg`);
+    gsap.set(card, { transformPerspective: 1200 });
+    rx(-py * 8);
+    ry(px * 10);
+    card.style.setProperty('--sx', `${(px + 0.5) * 100}%`);
+    card.style.setProperty('--sy', `${(py + 0.5) * 100}%`);
+    card.classList.add('lit');
   });
-  env.addEventListener('pointerleave', () => { env.style.setProperty('--rx', '0deg'); env.style.setProperty('--ry', '0deg'); });
+  stage.addEventListener('pointerleave', () => { rx(0); ry(0); card.classList.remove('lit'); });
+}
+
+/* Delivery thumbnails in the studio dock: each one is the real reveal in miniature, played on hover. */
+const thumbRuns = new Map<HTMLElement, RevealRun>();
+function paintRevealThumbs() {
+  for (const r of thumbRuns.values()) r.destroy();
+  thumbRuns.clear();
+  const bg = paletteCss(S.palette);
+  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  for (const th of $$<HTMLElement>('#pop [data-rvth]')) {
+    const kind = th.dataset.rvth as RevealKind;
+    const d: Delivery = kind === S.delivery.kind ? S.delivery
+      : kind === 'scratch' ? { ...S.delivery, kind, color: FOILS[1][0] }
+      : { ...(defaultDelivery(occ).kind === kind ? defaultDelivery(occ) : S.delivery.kind === 'scratch' ? defaultDelivery(occ) : S.delivery), kind };
+    const mount = () => {
+      thumbRuns.get(th)?.destroy();
+      th.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'rv-box';
+      th.appendChild(box);
+      const card = document.createElement('div');
+      card.className = 'rv-mini';
+      card.style.cssText = `position:absolute;left:0;top:0;width:30px;height:42px;border-radius:3px;background:${bg}`;
+      box.appendChild(card);
+      const run = mountReveal({ root: box, card, W: 30, H: 42, d, reduced, thumb: true });
+      thumbRuns.set(th, run);
+      return run;
+    };
+    mount();
+    const btn = th.closest('button')!;
+    let busy = false;
+    btn.addEventListener('pointerenter', async () => {
+      if (busy || reduced) return;
+      busy = true;
+      await thumbRuns.get(th)?.open();
+      setTimeout(() => { if (th.isConnected) mount(); busy = false; }, 900);
+    });
+  }
 }
 
 /* ------------------------------------------------------------ app shell */
@@ -1580,7 +1749,7 @@ function show(v: string, scrollTo?: string) {
   $('#cta').hidden = view === 'editor';
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
   try { history.replaceState(null, '', `#${view}`); } catch {}
-  if (view !== 'card') { cancelAnimationFrame(rcpRaf); $('#scratch').hidden = true; }
+  if (view !== 'card') { cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
   if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
   else { closeRadial(); closeHud(); }
@@ -1653,12 +1822,26 @@ function bind() {
         await deliver('yippeewish-qr.png', blob, 'image');
         break;
       }
-      case 'sound': sound = !sound; b.textContent = sound ? 'Sound on' : 'Sound off'; if (!sound) stopMusic(); else if ($('#env').classList.contains('open')) startMusic(); break;
+      case 'rcp-sound': setSound(!soundOn); break;
+      case 'rcp-open': openCard(); break;
       case 'rcp-replay': showRecipient(); break;
+      case 'rcp-save': saveCardImage(); break;
+      case 'rcp-share': {
+        const url = location.href.split('#')[0];
+        try {
+          if (navigator.share) await navigator.share({ title: 'A card for you', url });
+          else { await navigator.clipboard.writeText(url); toast('Link copied.'); }
+        } catch {}
+        break;
+      }
+      case 'rcp-thanks': openThanks(); break;
+      case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); } break;
+      case 'thx-share': try { await navigator.share({ text: $<HTMLTextAreaElement>('#thx-text').value }); } catch {} break;
+      case 'change-dlv': closeDialogs(); setTool('delivery'); break;
       case 'report': openDialog('#dlg-report'); break;
       case 'terms': openDialog('#dlg-terms'); break;
       case 'report-send': closeDialogs(); toast('Thank you. In the live version this goes to our moderators.'); break;
-      case 'open-anyway': $('#rcp-sealed').hidden = true; $('#env').hidden = false; break;
+      case 'open-anyway': $('#rcp-sealed').hidden = true; $('#rcp-stage').hidden = false; $('#rcp-hint').hidden = false; break;
     }
   });
   addEventListener('resize', () => { if (view === 'editor') drawEditor(); });
@@ -1682,6 +1865,16 @@ function bind() {
 }
 
 $$('[data-ico]').forEach((n) => (n.innerHTML = ico(n.dataset.ico!, +(n.dataset.s || 20)) + n.innerHTML));
+$('#thx-list').addEventListener('click', (ev) => {
+  const b = (ev.target as HTMLElement).closest('[data-thx]') as HTMLElement | null;
+  if (!b) return;
+  $<HTMLTextAreaElement>('#thx-text').value = b.textContent ?? '';
+});
+$('#opt-from').addEventListener('input', (ev) => {
+  const v = (ev.target as HTMLInputElement).value.replace(/(https?:\/\/|www\.)\S*/gi, '').replace(/\S+@\S+/g, '').replace(/[<>]/g, '');
+  S.from = v.slice(0, 40);
+  save();
+});
 $('#rail').innerHTML = TOOLS.map(([id, label, icon]) => `<button data-tool="${id}" aria-pressed="false" aria-label="${label}">${ico(icon, 22)}<span>${label}</span></button>`).join('');
 restore();
 bind();

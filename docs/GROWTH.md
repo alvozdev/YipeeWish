@@ -165,6 +165,14 @@ Every MP4 users post on WhatsApp, Instagram, TikTok or YouTube Shorts can carry 
 - Wikidata item only if independent coverage exists.
 - Review KPIs at day 90; decide which languages/occasions get more content.
 
+### Product roadmap after the SEO pages: animate your own picture
+
+Approved by the owner on Dec 16, 2026. Build after the SEO pages, in this order.
+
+1. **In the browser, free (build first).** The person uploads a picture; the background is removed on the device with a client-side WASM model; they place 2 to 4 pins (head, hands) and pick a motion: wave, nod, dance, bounce, wobble. We generate the keyframes and bend the picture with a mesh (puppet) warp in WebGL. It becomes an animated sticker on the card and exports to GIF and MP4 through our engine. No server, no cost, works on phones. Advanced users get a hidden keyframe timeline behind a "More" button: position, rotation, scale, easing.
+2. **Automatic rig on our own server.** Meta Animated Drawings finds arms, legs and head and applies motion-capture moves (walk, jump, dance). Check its licence before launch; needs a server of our own.
+3. **AI image to video.** Only if a free or very cheap source appears (pixPLace, or the owner's shared-GPU idea), since every generation costs money and the product is free.
+
 ---
 
 ## 4. Seasonal calendar 2027
@@ -258,3 +266,4 @@ Day-90 targets (process targets, not traffic promises): all 18 language sitemaps
 - [ ] Export end frame with switch; "Make your own free card" on received cards
 - [ ] Texts for directories, MCP registry, GitHub README, Product Hunt
 - [ ] KPI dashboard (monthly export from the sources above into one sheet)
+- [ ] After the SEO pages: animate-your-picture, phase 1 (see §3, product roadmap)

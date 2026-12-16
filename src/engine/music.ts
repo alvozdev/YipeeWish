@@ -277,7 +277,12 @@ function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: numbe
   const vel = (note.vel ?? 0.8) * 0.5;
   const dur = note.d * spb;
   const g = ctx.createGain();
-  g.connect(out);
+  // Spread notes a little across the stereo field so the mix sounds wider and less boxy.
+  if (typeof (ctx as any).createStereoPanner === 'function' && note.v !== 'kick' && note.v !== 'bass') {
+    const pan = ctx.createStereoPanner();
+    pan.pan.value = Math.max(-0.45, Math.min(0.45, ((note.n % 12) - 5.5) / 14 + (note.v === 'hat' ? 0.25 : 0)));
+    g.connect(pan).connect(out);
+  } else g.connect(out);
   const env = (attack: number, decay: number, peak = vel) => {
     g.gain.setValueAtTime(0.0001, when);
     g.gain.exponentialRampToValueAtTime(peak, when + attack);
@@ -381,29 +386,76 @@ function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: numbe
 export async function renderTrack(id: string, seconds: number, sampleRate = 44100): Promise<AudioBuffer | null> {
   const track = trackById(id);
   if (!track || typeof OfflineAudioContext === 'undefined') return null;
+  return render(track, seconds, sampleRate, true);
+}
+
+/**
+ * Render a whole number of loops for live playback with `loop = true`. The
+ * reverb tail of the last bars is folded back onto the start, so the loop
+ * point is seamless: no fade, no gap, no click.
+ */
+export async function renderLoop(id: string, minSeconds = 16, sampleRate = 44100): Promise<AudioBuffer | null> {
+  const track = trackById(id);
+  if (!track || typeof OfflineAudioContext === 'undefined') return null;
+  const loopSec = track.loopBeats * (60 / track.bpm);
+  const len = loopSec * Math.max(1, Math.ceil(minSeconds / loopSec));
+  const tail = 2.5;
+  const full = await render(track, len + tail, sampleRate, false, len);
+  const n = Math.round(len * sampleRate);
+  const out = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate });
+  for (let c = 0; c < 2; c++) {
+    const src = full.getChannelData(c), dst = out.getChannelData(c);
+    dst.set(src.subarray(0, n));
+    for (let i = n; i < src.length && i - n < n; i++) dst[i - n] += src[i];
+  }
+  return out;
+}
+
+async function render(track: Track, seconds: number, sampleRate: number, fadeOut: boolean, notesUntil = seconds): Promise<AudioBuffer> {
   const ctx = new OfflineAudioContext(2, Math.ceil(seconds * sampleRate), sampleRate);
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.8, 0);
-  master.gain.setValueAtTime(0.8, Math.max(0, seconds - 0.8));
-  master.gain.linearRampToValueAtTime(0, seconds);
+  if (fadeOut) {
+    master.gain.setValueAtTime(0.8, Math.max(0, seconds - 0.8));
+    master.gain.linearRampToValueAtTime(0, seconds);
+  }
   const comp = ctx.createDynamicsCompressor();
-  // Small room reverb from a synthetic impulse.
+  comp.threshold.value = -18;
+  comp.ratio.value = 3;
+  // Warmer top end: synth partials get harsh above ~7 kHz.
+  const warm = ctx.createBiquadFilter();
+  warm.type = 'highshelf';
+  warm.frequency.value = 6500;
+  warm.gain.value = -5;
+  const body = ctx.createBiquadFilter();
+  body.type = 'lowshelf';
+  body.frequency.value = 220;
+  body.gain.value = 2;
+  // Hall reverb from a synthetic stereo impulse with a short pre-delay.
   const conv = ctx.createConvolver();
-  const irLen = Math.floor(sampleRate * 1.4);
+  const irLen = Math.floor(sampleRate * 2.4);
   const ir = ctx.createBuffer(2, irLen, sampleRate);
   for (let c = 0; c < 2; c++) {
     const d = ir.getChannelData(c);
-    for (let i = 0; i < irLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 3);
+    for (let i = 0; i < irLen; i++) {
+      const t = i / irLen;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 3.2) * (i < sampleRate * 0.012 ? i / (sampleRate * 0.012) : 1);
+    }
   }
   conv.buffer = ir;
+  const pre = ctx.createDelay(0.1);
+  pre.delayTime.value = 0.022;
+  const damp = ctx.createBiquadFilter();
+  damp.type = 'lowpass';
+  damp.frequency.value = 5200;
   const wet = ctx.createGain();
-  wet.gain.value = 0.22;
+  wet.gain.value = 0.3;
   const dry = ctx.createGain();
-  dry.gain.value = 0.9;
+  dry.gain.value = 0.85;
   const bus = ctx.createGain();
-  bus.connect(dry).connect(comp);
-  bus.connect(conv).connect(wet).connect(comp);
-  comp.connect(master).connect(ctx.destination);
+  bus.connect(dry).connect(body);
+  bus.connect(pre).connect(conv).connect(damp).connect(wet).connect(body);
+  body.connect(warm).connect(comp).connect(master).connect(ctx.destination);
 
   const noise = ctx.createBuffer(1, sampleRate, sampleRate);
   const nd = noise.getChannelData(0);
@@ -412,10 +464,10 @@ export async function renderTrack(id: string, seconds: number, sampleRate = 4410
   const spb = 60 / track.bpm;
   const notes = track.build();
   const loopSec = track.loopBeats * spb;
-  for (let offset = 0; offset < seconds; offset += loopSec) {
+  for (let offset = 0; offset < notesUntil; offset += loopSec) {
     for (const n of notes) {
       const when = offset + n.b * spb;
-      if (when < seconds - 0.05) playNote(ctx, bus, n, when, spb, noise);
+      if (when < notesUntil - 0.05) playNote(ctx, bus, n, when, spb, noise);
     }
   }
   return ctx.startRendering();
