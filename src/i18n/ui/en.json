@@ -117,7 +117,7 @@
   "faq.data.q": "Do you collect my data?",
   "faq.data.a": "No. Cards are made in your browser, there are no accounts or cookies, and we use only cookieless, aggregated analytics. If you share a link, only the card itself is stored so the recipient can open it.",
   "faq.group.q": "Can several people sign one card?",
-  "faq.group.a": "Yes. Create a group card and share its link. Everyone can add a message and photo without an account.",
+  "faq.group.a": "Yes. Create a group card and share its link. Everyone can sign with their name and message without an account. Finish the card to get a separate recipient link.",
   "faq.schedule.q": "Can I schedule a card for a later date?",
   "faq.schedule.a": "Yes. Choose a date when you share and the card stays sealed with a countdown until then. Send the link whenever you like.",
   "editor.loading": "Loading the editor…",

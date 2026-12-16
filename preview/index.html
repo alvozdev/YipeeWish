@@ -388,7 +388,21 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
 .check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .qr{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-.qr img{width:96px;height:96px;border-radius:10px;background:#fff}
+.qr img{width:112px;height:112px;border-radius:10px;background:#fff}
+.share-result{display:grid;gap:10px;margin-top:12px}
+.share-result .row{flex-wrap:wrap;gap:8px}
+.share-result input{min-width:0;width:100%;font:inherit}
+.group-toggle{display:flex;align-items:center;gap:8px;margin:12px 0}
+.group-toggle input{margin:0}
+.group-notes{max-width:460px;margin:22px auto;text-align:left}
+.group-notes ul{padding:0;list-style:none}
+.group-notes li{padding:12px;margin-top:8px;border-radius:12px;background:#fff}
+.group-notes li b,.group-notes li p{overflow-wrap:anywhere}
+.group-notes p{white-space:pre-wrap;margin:6px 0 0}
+#rcp-status{width:min(100%,400px);margin:22px auto;padding:20px}
+#rcp-locked-date{display:block;margin-top:8px;font-weight:600}
+body[data-shared-card] #privacy-settings{display:none}
+
 .note{font-size:14px;background:var(--tint);border-radius:14px;padding:10px 12px;margin:10px 0}
 .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 #result img,#result video{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:12px}
@@ -542,12 +556,20 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
    <b id="rcp-count"></b>
    <button class="link" data-act="open-anyway">Preview it anyway</button>
   </div>
+  <div id="rcp-status" class="sealed glass" hidden>
+   <p id="rcp-status-text" role="status"></p>
+   <time id="rcp-locked-date" hidden></time>
+   <button class="btn ghost" data-act="card-retry" hidden>Try again</button>
+   <button class="btn ghost" data-act="card-delete" hidden>Disable this link</button>
+   <a class="btn ghost" href="/">Make a free card</a>
+  </div>
   <div id="rcp-stage" class="loading">
    <div id="rcp-card" role="img" tabindex="-1" aria-label="Your card"><canvas id="rcp-cv" width="10" height="14"></canvas></div>
    <button id="rv-hit" data-act="rcp-open" aria-label="Open your card" disabled></button>
   </div>
   <p class="sr-only" id="rcp-live" aria-live="polite"></p>
   <div class="rcp-actions" id="rcp-after" hidden>
+   <section id="rcp-signatures" class="group-notes" hidden aria-label="Messages from the group"><h2>Messages from the group</h2><ul id="rcp-signatures-list"></ul></section>
    <div class="rcp-tools">
     <button class="ib glass" data-act="rcp-replay" aria-label="Open it again" title="Open it again" data-ico="replay"></button>
     <button class="ib glass" data-act="rcp-save" aria-label="Save as a picture" title="Save as a picture" data-ico="download"></button>
@@ -574,7 +596,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
  <p class="hint">Made on your device. No watermark.</p>
  <div class="opts">
   <button data-act="exp" data-kind="png"><b>Image</b><span>PNG, high resolution</span></button>
-  <button data-act="exp" data-kind="pdf"><b>Print</b><span>PDF, 5×7 in, with QR on the back</span></button>
+  <button data-act="exp" data-kind="pdf"><b>Print</b><span>Print-ready PDF · for a QR, use Send</span></button>
   <button data-act="exp" data-kind="mp4"><b>Video</b><span>MP4 with music</span></button>
   <button data-act="exp" data-kind="gif"><b>Animated GIF</b><span>Loops anywhere</span></button>
  </div>
@@ -584,13 +606,30 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 <dialog id="dlg-send"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Send your card</h2>
- <p class="note">Share links go live once the site is deployed. In this preview you can see exactly what the recipient will get.</p>
+ <p class="note">Create a link to this version of your card. Anyone with the link or QR code can open it. Your card and photos are uploaded only when you create the link.</p>
  <label class="fld">Your name on the card (optional)<input id="opt-from" maxlength="40" autocomplete="nickname" placeholder="For example, Sam"></label>
  <p class="dlv-line">How it arrives: <b id="send-dlv"></b> <button class="link" data-act="change-dlv">Change</button></p>
  <label class="fld">Open on a date (optional)<input type="date" id="opt-date"></label>
- <button class="btn wide" data-act="preview">See it as the recipient</button>
+ <label class="group-toggle"><input type="checkbox" id="opt-group"> Group card · invite other people to sign before sending</label>
+ <div class="row" style="flex-wrap:wrap;gap:8px">
+  <button class="btn" id="create-card-link" data-act="create-card-link">Create link</button>
+  <button class="btn ghost" data-act="preview">Preview for recipient</button>
+ </div>
+ <p id="card-share-status" class="hint" role="status"></p>
+ <div id="group-share-result" class="share-result" hidden data-private>
+  <label class="fld">Send this link to people who will sign<input id="group-invite-link" type="url" readonly></label>
+  <button class="btn" data-act="copy-group-invite">Copy signing link</button>
+  <label class="fld">Private organizer link<input id="group-manage-link" type="url" readonly></label>
+  <div class="row"><button class="btn ghost" data-act="copy-group-manage">Copy organizer link</button><a class="link" id="open-group-manage" target="_blank" rel="noopener noreferrer">Manage and finish</a></div>
+  <p class="hint">Save the organizer link for yourself. Finish the card there when everyone has signed, then copy the separate recipient link or QR.</p>
+ </div>
+ <div id="card-share-result" class="share-result" hidden>
+  <label class="fld">Recipient link<input id="card-share-link" type="url" readonly></label>
+  <div class="row"><button class="btn" data-act="copy-card-link">Copy link</button><button class="btn ghost" data-act="native-card-share" hidden>Share…</button><a class="link" id="open-card-link" target="_blank" rel="noopener noreferrer">Open link</a></div>
+  <div class="qr"><img id="qr-img" alt="QR code for this greeting card"><div><b>QR for this card</b><p class="hint">Opens the same card when scanned.</p><button class="link" data-act="qr">Download QR</button><br><button class="link" data-act="card-qr-pdf">Print PDF with this QR</button></div></div>
+  <details><summary>Manage access</summary><p class="hint" id="card-link-expiry"></p><p class="hint">Save the private management link if you want to disable this card later. Don't send it to the recipient.</p><label class="fld">Private management link<input id="card-manage-link" type="url" readonly></label><button class="link" data-act="copy-manage-link">Copy management link</button></details>
+ </div>
  <p class="hint legal">By sending, you agree to our <button class="link" data-act="terms">Terms of Use</button>. You're responsible for what you put on your card. Cards can't hold links or other QR codes.</p>
- <div class="qr"><img id="qr-img" alt="QR code"><div><b>QR code for printed cards</b><p class="hint">Opens the animated card when scanned.</p><button class="link" data-act="qr">Download QR</button></div></div>
  <div class="qr" style="display:block"><b>Never miss it next year</b><div class="row"><label class="fld" style="flex:1">Date<input type="date" id="rem-date"></label><button class="btn ghost small" data-act="ics" style="margin-bottom:10px">Save reminder (.ics)</button></div></div>
 </div></dialog>
 
@@ -620,7 +659,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 <dialog id="dlg-report"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Report this card</h2>
- <div class="chipset" style="margin:14px 0"><button>Spam or scam</button><button>Harassment or hate</button><button>Sexual content</button><button>Violence or harm</button><button>Copyright</button><button>Something else</button></div>
+ <label class="fld">Reason<select id="report-reason"><option value="scam">Spam or scam</option><option value="harassment">Harassment or hate</option><option value="sexual">Sexual content</option><option value="violence">Violence or harm</option><option value="copyright">Copyright</option><option value="other">Something else</option></select></label>
  <button class="btn" data-act="report-send">Send report</button>
 </div></dialog>
 

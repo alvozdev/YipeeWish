@@ -22,6 +22,7 @@ import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource,
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
+import { BUNDLED_ART, CARD_ID, MAX_CARD_BYTES, MAX_PHOTOS, MAX_PHOTO_SIDE, cardUrl, inviteUrl, groupOrganizerUrl, type SharedCard, type Signature } from '../src/lib/shared-card';
 import { findLinks, stripLinks, hasQRCode } from '../src/lib/safety';
 
 type Msg = { t: string; tone: string };
@@ -34,6 +35,12 @@ const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = docu
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const assets: AssetMap = new Map();
+const sharedPage = /^\/card\/?$/.test(location.pathname);
+const incomingId = sharedPage ? new URLSearchParams(location.search).get('id') ?? '' : '';
+const managementToken = sharedPage ? new URLSearchParams(location.hash.slice(1)).get('manage') ?? '' : '';
+let incomingCard: SharedCard | null = null;
+let incomingSignatures: Signature[] = [];
+let incomingTimer = 0;
 const LAYOUT_NAME: Record<string, string> = {
   hero: 'Big Smile', framed: 'Classic Frame', bold: 'Bold Type', arch: 'Arch Window', polaroid: 'Polaroid', blob: 'Bubble Pop', minimal: 'Clean Lines', glow: 'Night Glow', burst: 'Sunburst', ribbon: 'Ribbon Banner',
   pop3d: 'Pop Out', stack: 'Big Stack', trio: 'Trio', window: 'Glass Window', ticket: 'Invitation', neon: 'Neon Night', garland: 'Garland', postcard: 'Postcard', spotlight: 'Spotlight', orbit: 'Orbit',
@@ -1343,8 +1350,15 @@ async function deliver(filename: string, blob: Blob, kind: 'image' | 'video' | '
   // Fallback: show the file so it can be saved with right-click or long-press.
   const url = URL.createObjectURL(blob);
   const box = $('#result');
-  box.innerHTML = kind === 'video' ? `<video src="${url}" controls autoplay loop playsinline></video>` : kind === 'image' ? `<img src="${url}" alt="Your card">` : `<p>Your ${esc(filename.split('.').pop()!.toUpperCase())} is ready (${(blob.size / 1024).toFixed(0)} KB). Downloads open on the live site; this preview can show it only.</p>`;
-  $('#result-note').textContent = kind === 'file' ? '' : 'Right-click or long-press to save it. On the live site this downloads straight away.';
+  box.innerHTML = kind === 'video' ? `<video src="${url}" controls autoplay loop playsinline></video>` : kind === 'image' ? `<img src="${url}" alt="Your card">` : '<p>Your file is ready.</p>';
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = filename;
+  download.textContent = 'Download ' + filename.split('.').pop()!.toUpperCase();
+  download.className = 'btn';
+  box.append(download);
+  $('#result-note').textContent = kind === 'file' ? '' : 'You can also save the image by right-clicking or long-pressing it.';
+  $('#dlg-result').addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60_000), { once: true });
   openDialog('#dlg-result');
 }
 
@@ -1367,8 +1381,7 @@ async function exportPNG() {
   await deliver(`yippeewish-${S.tpl}.png`, blob, 'image');
 }
 
-async function exportPDF() {
-  const s = makeScene();
+async function exportPDF(s = makeScene(), link?: string) {
   await prepare(s);
   const cv = document.createElement('canvas');
   // 300 dpi on a 5x7 in card plus bleed-free trim.
@@ -1384,10 +1397,12 @@ async function exportPDF() {
   const [pw, ph] = s.w >= s.h ? [long, short] : [short, long];
   const page = pdf.addPage([pw, ph]);
   page.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
-  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 300, color: { dark: '#2a0f3d', light: '#ffffff' } });
-  const back = pdf.addPage([pw, ph]);
-  const q = await pdf.embedPng(qr);
-  back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
+  if (link) {
+    const qr = await makeQr(link);
+    const back = pdf.addPage([pw, ph]);
+    const q = await pdf.embedPng(qr);
+    back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
+  }
   const bytes = await pdf.save();
   await deliver(`yippeewish-${S.tpl}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
 }
@@ -1498,13 +1513,207 @@ function removeLinks(): number {
   return n;
 }
 
-async function openSend() {
+let issued: { url: string; qr: string; scene: Scene; manageUrl: string; expiresAt: number; snapshot: string } | null = null;
+let groupIssued: { invite: string; manage: string; snapshot: string } | null = null;
+const makeQr = (url: string) => QRCode.toDataURL(url, { margin: 4, width: 512, errorCorrectionLevel: 'M' });
+const shareStatus = (msg: string) => { $('#card-share-status').textContent = msg; };
+
+function setShareResult() {
+  $('#group-share-result').hidden = !groupIssued;
+  if (groupIssued) {
+    $<HTMLInputElement>('#group-invite-link').value = groupIssued.invite;
+    $<HTMLInputElement>('#group-manage-link').value = groupIssued.manage;
+    $<HTMLAnchorElement>('#open-group-manage').href = groupIssued.manage;
+  } else {
+    $<HTMLInputElement>('#group-invite-link').value = '';
+    $<HTMLInputElement>('#group-manage-link').value = '';
+    $<HTMLAnchorElement>('#open-group-manage').removeAttribute('href');
+  }
+  $('#card-share-result').hidden = !issued;
+  if (!issued) return;
+  $<HTMLInputElement>('#card-share-link').value = issued.url;
+  $<HTMLInputElement>('#card-manage-link').value = issued.manageUrl;
+  $<HTMLAnchorElement>('#open-card-link').href = issued.url;
+  $<HTMLImageElement>('#qr-img').src = issued.qr;
+  $('[data-act=native-card-share]').hidden = !navigator.share;
+  $('#card-link-expiry').textContent = 'Available until ' + new Date(issued.expiresAt).toLocaleDateString(undefined, { dateStyle: 'long' }) + '.';
+}
+
+function openSend() {
   if (removeLinks()) toast("Links and e-mail addresses were taken out of your card. Undo brings them back, but they can't be sent.");
-  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 240, color: { dark: '#2a0f3d', light: '#ffffff' } });
-  $<HTMLImageElement>('#qr-img').src = qr;
   $<HTMLInputElement>('#opt-from').value = S.from ?? '';
   $('#send-dlv').textContent = REVEALS.find((r) => r.id === S.delivery.kind)!.label;
+  shareStatus('');
+  refreshShareResult();
   openDialog('#dlg-send');
+}
+
+const shareSnapshot = () => JSON.stringify([S, $<HTMLInputElement>('#opt-date').value, $<HTMLInputElement>('#opt-group').checked]);
+function refreshShareResult() {
+  const snapshot = shareSnapshot();
+  if (issued?.snapshot !== snapshot) issued = null;
+  if (groupIssued?.snapshot !== snapshot) groupIssued = null;
+  $('#create-card-link').textContent = $<HTMLInputElement>('#opt-group').checked ? 'Create signing link' : 'Create link';
+  setShareResult();
+}
+for (const field of ['#opt-group', '#opt-date']) {
+  $(field).addEventListener('change', () => { refreshShareResult(); shareStatus(''); });
+}
+
+async function prepareShareScene(s: Scene) {
+  const photos = new Map<string, string>();
+  for (const el of s.elements) {
+    if (el.type !== 'sticker' && el.type !== 'image') continue;
+    if (BUNDLED_ART.test(el.src)) { el.src = '/' + el.src.replace(/^\//, ''); continue; }
+    if (el.type !== 'image' || !el.src.startsWith('blob:')) throw new Error("This card contains an image that can't be shared.");
+    if (!photos.has(el.src)) {
+      if (photos.size >= MAX_PHOTOS) throw new Error('For a shareable link, use up to four photos.');
+      const img = new Image();
+      img.src = el.src;
+      await img.decode();
+      const k = Math.min(1, MAX_PHOTO_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * k));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const ctx = cv.getContext('2d', { alpha: false })!;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      photos.set(el.src, cv.toDataURL('image/jpeg', 0.82));
+    }
+    el.src = photos.get(el.src)!;
+  }
+  return s;
+}
+
+async function createCardLink() {
+  const button = $<HTMLButtonElement>('#create-card-link');
+  if (button.disabled) return;
+  removeLinks();
+  const snapshot = shareSnapshot();
+  if (issued?.snapshot === snapshot || groupIssued?.snapshot === snapshot) { setShareResult(); shareStatus('Your link is ready.'); return; }
+  issued = groupIssued = null;
+  setShareResult();
+  button.disabled = true;
+  const date = $<HTMLInputElement>('#opt-date');
+  const groupInput = $<HTMLInputElement>('#opt-group');
+  const group = groupInput.checked;
+  groupInput.disabled = true;
+  date.disabled = true;
+  const fromInput = $<HTMLInputElement>('#opt-from');
+  fromInput.disabled = true;
+  shareStatus('Creating a link…');
+  try {
+    const opensAt = date.value ? new Date(date.value + 'T00:00:00').getTime() : undefined;
+    const card: SharedCard = { version: 1, scene: structuredClone(makeScene()), occasion: TEMPLATE_BY_ID.get(S.tpl)!.occasion,
+      palette: S.palette, delivery: structuredClone(S.delivery), from: stripLinks(S.from ?? '').text.trim().slice(0, 40) };
+    await prepareShareScene(card.scene);
+    const body = JSON.stringify({ card, opensAt, group });
+    if (new TextEncoder().encode(body).byteLength > MAX_CARD_BYTES) throw new Error('This card is too large to share. Try fewer photos.');
+    let response: Response;
+    try { response = await fetch('/api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); }
+    catch { throw new Error('Could not reach YippeeWish. Check your connection and try again.'); }
+    if (!response.ok) {
+      const errors: Record<number, string> = {
+        400: 'This card could not be shared. Check for links or QR codes on the card or try fewer photos.',
+        413: 'This card is too large to share. Try fewer photos.',
+        429: 'Too many attempts. Wait a minute and try again.',
+        503: 'Link sharing is temporarily unavailable. You can still download your card.',
+      };
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error === 'date' ? 'Choose an opening date within the next two years.' : errors[response.status] ?? 'Could not create the link. Please try again.');
+    }
+    const data = await response.json();
+    if (group) {
+      const { inviteId, organizerId, organizerToken } = data;
+      if (![inviteId, organizerId, organizerToken].every((v) => typeof v === 'string' && CARD_ID.test(v))) throw new Error('Could not read the group links.');
+      groupIssued = { invite: inviteUrl(inviteId, location.origin), manage: groupOrganizerUrl(organizerId, organizerToken, location.origin), snapshot };
+      setShareResult();
+      shareStatus('The signing link is ready. Keep the organizer link private.');
+      return;
+    }
+    const { id, deleteToken, expiresAt } = data;
+    if (!CARD_ID.test(id) || !CARD_ID.test(deleteToken) || !Number.isFinite(expiresAt)) throw new Error('Could not read the new link.');
+    const url = cardUrl(id, location.origin);
+    issued = { url, manageUrl: url + '#manage=' + deleteToken, expiresAt, qr: await makeQr(url), scene: card.scene, snapshot };
+    setShareResult();
+    shareStatus('Your link is ready. Changes to the draft won’t change this shared version.');
+  } catch (error) {
+    shareStatus(error instanceof Error ? error.message : 'Could not create your link.');
+  } finally {
+    button.disabled = fromInput.disabled = date.disabled = groupInput.disabled = false;
+  }
+}
+
+async function copyField(selector: string) {
+  const field = $<HTMLInputElement>(selector);
+  if (!field.value) return;
+  try { await navigator.clipboard.writeText(field.value); shareStatus('Link copied.'); }
+  catch { field.focus(); field.select(); shareStatus('Copy the selected link.'); }
+}
+async function nativeCardShare(url: string) {
+  if (navigator.share) {
+    try { await navigator.share({ title: 'A card for you', url }); return; }
+    catch (error) { if ((error as Error).name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link copied.'); }
+  catch { if (!sharedPage) await copyField('#card-share-link'); else toast('Copy the card link from your address bar.'); }
+}
+
+function incomingStatus(title: string, msg: string, opts: { retry?: boolean; manage?: boolean; date?: Date } = {}) {
+  $('#rcp-title').textContent = title;
+  $('#rcp-hint').hidden = true;
+  $('#rcp-stage').hidden = true;
+  $('#rcp-after').hidden = true;
+  $('#rcp-sealed').hidden = true;
+  $('#rcp-status').hidden = false;
+  $('#rcp-status-text').textContent = msg;
+  $('[data-act=card-retry]').hidden = !opts.retry;
+  $('[data-act=card-delete]').hidden = !opts.manage;
+  const date = $<HTMLTimeElement>('#rcp-locked-date');
+  date.hidden = !opts.date;
+  date.textContent = opts.date?.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }) ?? '';
+  date.dateTime = opts.date?.toISOString() ?? '';
+}
+
+async function loadIncoming() {
+  clearTimeout(incomingTimer);
+  if (!CARD_ID.test(incomingId)) { incomingStatus('Card not found', 'Check the link and try again.'); return; }
+  if (managementToken) {
+    if (!CARD_ID.test(managementToken)) { incomingStatus('Invalid management link', 'Check that you copied the whole link.'); return; }
+    incomingStatus('Manage your card', 'Disabling this link also stops its QR code from opening the card.', { manage: true });
+    return;
+  }
+  incomingStatus('Opening your card…', 'One moment.');
+  try {
+    const r = await fetch('/api/cards/' + incomingId);
+    if (r.status === 404) { incomingStatus('This card is no longer available', 'The sender may have disabled it, or the link may have expired.'); return; }
+    if (!r.ok) throw new Error();
+    const body = await r.json();
+    if (body.locked) {
+      const date = new Date(body.opensAt);
+      incomingStatus('You have a card waiting', 'You can open it on:', { date });
+      incomingTimer = window.setTimeout(() => void loadIncoming(), Math.max(500, Math.min(60_000, +date - Date.now())));
+      return;
+    }
+    if (body.card?.version !== 1) throw new Error();
+    incomingCard = body.card;
+    incomingSignatures = Array.isArray(body.signatures) ? body.signatures : [];
+    await showRecipient();
+  } catch { incomingStatus('Could not open this card', 'Check your connection and try again.', { retry: true }); }
+}
+
+async function deleteIncoming(btn: HTMLButtonElement) {
+  if (!CARD_ID.test(incomingId) || !CARD_ID.test(managementToken) || !confirm('Disable this link and its QR code permanently?')) return;
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/cards/' + incomingId, { method: 'DELETE', headers: { Authorization: 'Bearer ' + managementToken } });
+    if (r.status === 404) { incomingStatus('Could not disable this card', 'This link is unavailable or the management link is invalid.'); return; }
+    if (!r.ok) throw new Error();
+    history.replaceState(null, '', location.pathname + location.search);
+    incomingStatus('Link disabled', 'The card and its QR code can no longer be opened.');
+  } catch { incomingStatus('Could not disable this card', 'Check your connection and try again.', { manage: true }); }
+  finally { btn.disabled = false; }
 }
 
 function icsFor(dateStr: string, name: string) {
@@ -1528,16 +1737,29 @@ const HINTS: Record<RevealKind, string> = {
   polaroid: 'Tap the photo to develop it',
   scratch: 'Scratch the foil to see your card',
 };
-const senderName = () => (S.from ?? '').trim().slice(0, 40);
+const senderName = () => (incomingCard?.from ?? S.from ?? '').trim().slice(0, 40);
 const cardText = (s: Scene) => s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text.trim()).filter(Boolean).join('. ');
 function burstColors() {
-  const p = PALETTE_BY_ID.get(S.palette);
+  const p = PALETTE_BY_ID.get(incomingCard?.palette ?? S.palette);
   return [p?.accent ?? '#e8615a', '#e8615a', '#f6d35b', '#ffffff', '#2f7fbf', '#3f8f6b', '#d94f70', '#f2a541'];
 }
 
 async function showRecipient() {
   const token = ++rcpToken;
-  removeLinks();
+  if (!sharedPage) removeLinks();
+  $('#rcp-status').hidden = true;
+  const notes = $('#rcp-signatures-list');
+  notes.replaceChildren();
+  for (const signature of incomingSignatures) {
+    const li = document.createElement('li'), name = document.createElement('b'), message = document.createElement('p');
+    name.textContent = signature.name;
+    message.textContent = signature.message;
+    li.append(name, message);
+    notes.append(li);
+  }
+  $('#rcp-signatures').hidden = !incomingSignatures.length;
+  $('[data-act=rcp-share]').hidden = !sharedPage;
+  $('[data-act=report]').hidden = !sharedPage;
   stopMusic();
   cancelAnimationFrame(rcpRaf);
   rcpRun?.destroy();
@@ -1555,8 +1777,8 @@ async function showRecipient() {
   gsap.set(card, { clearProps: 'all' });
   card.classList.remove('lit');
   const from = senderName();
-  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
-  const D = S.delivery;
+  const occ = incomingCard?.occasion ?? TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  const D = incomingCard?.delivery ?? S.delivery;
   $('#rcp-eyebrow').textContent = `${occName(occ)} card`;
   $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
   $('#rcp-hint').textContent = HINTS[D.kind];
@@ -1566,7 +1788,7 @@ async function showRecipient() {
   hit.hidden = false;
   hit.disabled = true;
   hit.classList.toggle('pass', D.kind === 'scratch');
-  const s = makeScene();
+  const s = incomingCard?.scene ?? makeScene();
   rcpScene = s;
   const cv = $<HTMLCanvasElement>('#rcp-cv');
   const maxW = Math.min(innerWidth - 32, 460);
@@ -1583,7 +1805,7 @@ async function showRecipient() {
   renderScene(ctx, s, { t: D.kind === 'scratch' ? Infinity : 0, scale, assets, noEffect: true });
   card.setAttribute('aria-label', `Your card: ${cardText(s) || occName(occ)}`);
   const sealed = $('#rcp-sealed');
-  const when = $<HTMLInputElement>('#opt-date').value;
+  const when = sharedPage ? '' : $<HTMLInputElement>('#opt-date').value;
   const target = when ? new Date(when + 'T00:00:00') : null;
   if (target && target.getTime() > Date.now()) {
     sealed.hidden = false;
@@ -1750,18 +1972,22 @@ function paintRevealThumbs() {
 // link navigation, so pressing "Studio" while already in the studio still works.
 let view = 'home';
 function show(v: string, scrollTo?: string) {
+  if (sharedPage && v !== 'card') {
+    location.assign(v === 'editor' ? '/#editor' : '/' + (scrollTo ? '#' + encodeURIComponent(scrollTo) : ''));
+    return;
+  }
   view = v === 'editor' || v === 'card' ? v : 'home';
   $$('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
   $$('[data-go]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.go === view && !a.dataset.to)));
   document.body.dataset.page = view;
   $('#cta').hidden = view === 'editor';
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
-  try { history.replaceState(null, '', `#${view}`); } catch {}
+  if (!sharedPage) try { history.replaceState(null, '', `#${view}`); } catch {}
   if (view !== 'card') { cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
   if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
   else { closeRadial(); closeHud(); }
-  if (view === 'card') showRecipient();
+  if (view === 'card' && (!sharedPage || incomingCard)) showRecipient();
   if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
 }
@@ -1816,6 +2042,22 @@ function bind() {
       case 'reset': commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
       case 'download': openDialog('#dlg-dl'); break;
       case 'send': openSend(); break;
+      case 'create-card-link': await createCardLink(); break;
+      case 'copy-group-invite': await copyField('#group-invite-link'); break;
+      case 'copy-group-manage': await copyField('#group-manage-link'); break;
+      case 'copy-card-link': await copyField('#card-share-link'); break;
+      case 'copy-manage-link': await copyField('#card-manage-link'); break;
+      case 'native-card-share': if (issued) await nativeCardShare(issued.url); break;
+      case 'card-qr-pdf':
+        if (issued) {
+          const version = issued;
+          closeDialogs();
+          try { await exportPDF(version.scene, version.url); }
+          catch { toast('Could not create the PDF. Please try again.'); }
+        }
+        break;
+      case 'card-retry': await loadIncoming(); break;
+      case 'card-delete': await deleteIncoming(b as HTMLButtonElement); break;
       case 'exp': runExport(d.kind!, ($<HTMLSelectElement>('#vid-fmt').value || 'story') as FormatId); break;
       case 'preview': closeDialogs(); stopMusic(); go('card'); break;
       case 'ics': {
@@ -1826,29 +2068,37 @@ function bind() {
         break;
       }
       case 'qr': {
-        const blob = await (await fetch($<HTMLImageElement>('#qr-img').src)).blob();
-        await deliver('yippeewish-qr.png', blob, 'image');
+        if (!issued) break;
+        const a = document.createElement('a');
+        a.href = issued.qr;
+        a.download = 'yippeewish-qr.png';
+        a.click();
         break;
       }
       case 'rcp-sound': setSound(!soundOn); break;
       case 'rcp-open': openCard(); break;
       case 'rcp-replay': showRecipient(); break;
       case 'rcp-save': saveCardImage(); break;
-      case 'rcp-share': {
-        const url = location.href.split('#')[0];
-        try {
-          if (navigator.share) await navigator.share({ title: 'A card for you', url });
-          else { await navigator.clipboard.writeText(url); toast('Link copied.'); }
-        } catch {}
-        break;
-      }
+      case 'rcp-share': if (sharedPage && CARD_ID.test(incomingId) && !managementToken) await nativeCardShare(cardUrl(incomingId, location.origin)); break;
       case 'rcp-thanks': openThanks(); break;
       case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); } break;
       case 'thx-share': try { await navigator.share({ text: $<HTMLTextAreaElement>('#thx-text').value }); } catch {} break;
       case 'change-dlv': closeDialogs(); setTool('delivery'); break;
       case 'report': openDialog('#dlg-report'); break;
       case 'terms': openDialog('#dlg-terms'); break;
-      case 'report-send': closeDialogs(); toast('Thank you. In the live version this goes to our moderators.'); break;
+      case 'report-send': {
+        if (!sharedPage || !incomingCard) break;
+        const btn = b as HTMLButtonElement;
+        btn.disabled = true;
+        try {
+          const response = await fetch('/api/cards/' + incomingId + '/report', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reason: $<HTMLSelectElement>('#report-reason').value }) });
+          if (!response.ok) throw new Error();
+          closeDialogs(); toast('Report sent. Thank you.');
+        } catch { toast('Report not sent. Please try again.'); }
+        finally { btn.disabled = false; }
+        break;
+      }
       case 'open-anyway': $('#rcp-sealed').hidden = true; $('#rcp-stage').hidden = false; $('#rcp-hint').hidden = false; break;
     }
   });
@@ -1881,25 +2131,33 @@ $('#thx-list').addEventListener('click', (ev) => {
 $('#opt-from').addEventListener('input', (ev) => {
   const v = (ev.target as HTMLInputElement).value.replace(/(https?:\/\/|www\.)\S*/gi, '').replace(/\S+@\S+/g, '').replace(/[<>]/g, '');
   S.from = v.slice(0, 40);
+  refreshShareResult();
+  shareStatus('');
   save();
 });
 $('#rail').innerHTML = TOOLS.map(([id, label, icon]) => `<button data-tool="${id}" aria-pressed="false" aria-label="${label}">${ico(icon, 22)}<span>${label}</span></button>`).join('');
-restore();
 bind();
-bindStudio();
 bindTilt();
-renderHome();
-startHero();
-// Deep link from the card pages: /?t=<templateId>#editor opens that design.
-{
-  const t = new URLSearchParams(location.search).get('t');
-  if (t && TEMPLATE_BY_ID.has(t)) {
-    setTemplate(t, false);
-    history.replaceState(null, '', location.pathname + location.hash);
+if (sharedPage) {
+  document.body.dataset.sharedCard = '';
+  show('card');
+  void loadIncoming();
+} else {
+  restore();
+  bindStudio();
+  renderHome();
+  startHero();
+  // Deep link from the card pages: /?t=<templateId>#editor opens that design.
+  {
+    const t = new URLSearchParams(location.search).get('t');
+    if (t && TEMPLATE_BY_ID.has(t)) {
+      setTemplate(t, false);
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
   }
+  show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
+  requestAnimationFrame(editorLoop);
 }
-show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
-requestAnimationFrame(editorLoop);
 $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
 $('#stat-occ').textContent = String(OCCASIONS.length);
 $('#stat-stk').textContent = String(PACKS.reduce((n, p) => n + p.items.length, 0));
@@ -1923,6 +2181,5 @@ function consentBanner() {
   if (!demo && (!analyticsEnabled() || getConsent() !== null)) { loadAnalytics(); return; }
   setTimeout(open, 1200);
 }
-consentBanner();
-installHorizontalScroll();
+if (!sharedPage) { consentBanner(); installHorizontalScroll(); }
 

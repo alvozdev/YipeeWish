@@ -2,7 +2,7 @@
 
 The free greeting card and video greeting maker. No signup, no watermark, no paywall. Make a card in the browser, then download it (PNG, print-ready PDF, MP4, GIF) or send it by a private link.
 
-Status: early build. The card studio runs as a standalone preview (`preview/`); the Astro site, Pages Functions and translations are in progress.
+Status: early build. The studio in `preview/` builds alongside the Astro pages. Card sharing uses a Cloudflare Worker and private R2 storage; see [sharing setup and tests](docs/SHARING.md).
 
 ## Stack
 
@@ -41,7 +41,7 @@ Code: all rights reserved (UNLICENSED). Bundled assets keep their own licenses, 
 
 ## Deploy (Cloudflare Workers, static assets)
 
-The site deploys as a Worker named `yipeewish` that serves `./dist` (see `wrangler.jsonc`). There is no server code yet.
+The site deploys as a Worker named `yipeewish` that serves `./dist` and the card-sharing API (see `wrangler.jsonc`). Set up the private R2 bucket and expiry rules in [the sharing guide](docs/SHARING.md) before deploying.
 
 - Build command: `npm run build` (Astro, then the card studio from `preview/` as the home page, then `{{SITE_URL}}` filled in).
 - Deploy command: `npx wrangler deploy`.
