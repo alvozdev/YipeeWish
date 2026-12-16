@@ -15,6 +15,7 @@ import { analyticsEnabled, getConsent, setConsent, loadAnalytics } from '../src/
 import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, type EffectLayer, type CameraMove, type AnimSpec, type AnimIn, type AnimLoop } from '../src/engine/types';
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
+import { installHorizontalScroll } from './hscroll';
 import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, QUALITY_HIGH, QUALITY_MEDIUM, canEncodeVideo, canEncodeAudio } from 'mediabunny';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
@@ -1714,4 +1715,5 @@ function consentBanner() {
   setTimeout(open, 1200);
 }
 consentBanner();
+installHorizontalScroll();
 
