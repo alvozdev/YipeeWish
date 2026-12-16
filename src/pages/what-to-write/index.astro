@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { OCCASIONS, GROUPS } from '../../lib/pages';
+import { COPY } from '../../lib/content';
+
+const list = OCCASIONS.filter((o) => (COPY.get(o.slug)?.messages.length ?? 0) >= 24);
+const count = (slug: string) => { const c = COPY.get(slug)!; return c.messages.length + Object.values(c.recipients).reduce((n, r) => n + r.messages.length, 0); };
+const total = list.reduce((n, o) => n + count(o.slug), 0);
+---
+<Base title="What to Write in a Card: Messages for Every Occasion" description={`${total.toLocaleString('en')} free card messages for ${list.length} occasions, sorted by tone and recipient: heartfelt, funny, short and formal wishes to copy into a card. No signup.`} path="/what-to-write/" crumbs={[{ name: 'What to write', path: '/what-to-write/' }]}>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <h1>What to write in a card</h1>
+      <p class="lead">{total.toLocaleString('en')} messages for {list.length} occasions, written to sound like a person, not a greeting card aisle. Pick an occasion to see wishes by tone and by who they're for, plus a few tips.</p>
+    </div>
+  </section>
+  {GROUPS.map((g) => (
+    <section class="hub-group">
+      <h2>{g.label}</h2>
+      <ul class="chips">
+        {list.filter(g.test).map((o) => <li><a href={`/what-to-write/${o.slug}/`}>{COPY.get(o.slug)!.name}<small>{count(o.slug)}</small></a></li>)}
+      </ul>
+    </section>
+  ))}
+</Base>

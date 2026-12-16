@@ -3,9 +3,9 @@
   "name": "Good Luck",
   "cardsTitle": "Free Good Luck Cards",
   "metaTitle": "Free Good Luck Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free good luck card for an exam, interview, race or big move. Add your message, stickers and music, then send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free good luck card for an exam, interview, race or big move. Add your message, stickers and music, then download it. No signup, no watermark, no ads.",
   "videoTitle": "Free Good Luck Video Greetings",
-  "videoMetaDescription": "Send a free good luck video greeting before an exam, interview or big day. Add words, animation and music, then share a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Send a free good luck video greeting before an exam, interview or big day. Add words, animation and music, then share the MP4. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Good Luck Card",
   "writeMetaDescription": "Good luck messages for exams, interviews, competitions and new adventures, for friends, coworkers, kids and grown children: encouraging and funny ideas.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A good luck card is a pep talk in your pocket. Whether someone is sitting an exam, going to a job interview, running a race, performing on stage or starting something brand new, a few encouraging words can steady their nerves and remind them how prepared they really are. The most helpful messages focus on effort and character rather than outcome, so the person feels supported no matter how things turn out.",
-    "Tailor your card to the challenge. Mention the hours of practice you've watched them put in, the courage it took to apply or a quality that will carry them through, like calm, grit or a sense of humor. Humor can ease nerves, but keep it kind. With YippeeWish you can create a card or short video greeting and send it as a link right before the big moment."
+    "Tailor your card to the challenge. Mention the hours of practice you've watched them put in, the courage it took to apply or a quality that will carry them through, like calm, grit or a sense of humor. Humor can ease nerves, but keep it kind. With YippeeWish you can create a card or short video greeting, download it and send it in a chat right before the big moment."
   ],
   "howTo": [
     "Choose a good luck template with an upbeat design, like stars, a four-leaf clover or a rocket.",
     "Write your message. Pick an idea below and add a line about the specific exam, interview or event.",
     "Add a confetti or sparkle animation, fun stickers and an energetic song.",
     "Turn it into a short video greeting if you like, then preview it.",
-    "Send it as a link the morning of the big day, or download it as a PNG, PDF, MP4 or GIF."
+    "Download it as a PNG, PDF, MP4 or GIF and send it in a chat the morning of the big day."
   ],
   "tips": [
     "Mention the specific challenge, like the driving test, the audition or the interview, so the card feels personal.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to send a good luck card?",
-      "a": "Yes. Good luck cards and video greetings on YippeeWish are completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in seconds, even minutes before the big moment."
+      "a": "Yes. Good luck cards and video greetings on YippeeWish are completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and send it in seconds, even minutes before the big moment."
     },
     {
       "q": "What do you write in a good luck card?",
@@ -119,8 +119,8 @@
   "recipients": {
     "friend": {
       "title": "Good Luck Cards for a Friend",
-      "metaDescription": "Free good luck cards for a friend facing an exam, interview, race or big move. Send cheers with a fun design and music by link. No signup, no watermark.",
-      "intro": "When a friend has a big moment coming up, be their loudest cheerleader. Name the challenge, remind them of everything they've already done to get here, and promise a celebration afterwards. A good luck card from a friend can be playful and sincere at the same time, and sending it as a link means it arrives right on time.",
+      "metaDescription": "Free good luck cards for a friend facing an exam, interview, race or big move. Send cheers with a fun design and music in any chat. No signup, no watermark.",
+      "intro": "When a friend has a big moment coming up, be their loudest cheerleader. Name the challenge, remind them of everything they've already done to get here, and promise a celebration afterwards. A good luck card from a friend can be playful and sincere at the same time, and dropping it into your chat that morning means it lands right on time.",
       "messages": [
         { "t": "Good luck, friend! You've put in the work and I've seen it. Go show them what you've got.", "tone": "heartfelt" },
         { "t": "Whatever happens today, you're still my favorite person and I'm still buying the drinks after.", "tone": "funny" },
@@ -138,8 +138,8 @@
     },
     "coworker": {
       "title": "Good Luck Cards for a Coworker",
-      "metaDescription": "Free good luck cards for a coworker. Wish them well on a new role, a big pitch or a fresh start elsewhere with a friendly card link. No signup, no watermark.",
-      "intro": "Whether a coworker is pitching a big client, presenting to leadership, taking a new position or moving on to another company, a good luck card is a thoughtful gesture. Keep it professional but warm, highlight a strength you've seen in action, and, if it's a team card, let everyone add a short line of support.",
+      "metaDescription": "Free good luck cards for a coworker. Wish them well on a new role, a big pitch or a fresh start elsewhere with a friendly card. No signup, no watermark, no ads.",
+      "intro": "Whether a coworker is pitching a big client, presenting to leadership, taking a new position or moving on to another company, a good luck card is a thoughtful gesture. Keep it professional but warm, highlight a strength you've seen in action, and, if the whole team is chipping in, collect a short line of support from each person and add them to the card.",
       "messages": [
         { "t": "Good luck with the presentation! You know this material better than anyone, and it shows.", "tone": "heartfelt" },
         { "t": "Wishing you the best of luck in your new role. They're lucky to have you.", "tone": "formal" },
@@ -176,8 +176,8 @@
     },
     "daughter": {
       "title": "Good Luck Cards for Your Daughter",
-      "metaDescription": "Free good luck cards for your daughter. Cheer her on before a test, recital, match or interview with a loving card or video link. No signup, no watermark.",
-      "intro": "When your daughter has a big day ahead, a good luck card is a reminder that her biggest fans are always in her corner. Praise the work and courage you've seen, tell her you're proud of her whatever the outcome, and add a dash of fun. It's a lovely card to send as a link she can reread before she walks in.",
+      "metaDescription": "Free good luck cards for your daughter. Cheer her on before a test, recital, match or interview with a loving card or short video. No signup, no watermark.",
+      "intro": "When your daughter has a big day ahead, a good luck card is a reminder that her biggest fans are always in her corner. Praise the work and courage you've seen, tell her you're proud of her whatever the outcome, and add a dash of fun. Send it as an image she can save on her phone and reread before she walks in.",
       "messages": [
         { "t": "Sweetheart, you are capable of so much more than you know. Go in there and shine. We love you.", "tone": "heartfelt" },
         { "t": "I'm so proud of the young woman you've become. Whatever happens today, that won't change.", "tone": "heartfelt" },

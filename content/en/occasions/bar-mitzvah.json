@@ -3,7 +3,7 @@
   "name": "Bar Mitzvah",
   "cardsTitle": "Free Bar Mitzvah Cards",
   "metaTitle": "Free Bar Mitzvah Cards – Mazel Tov Wishes, No Signup",
-  "metaDescription": "Make a free bar mitzvah card with a Star of David, Torah scroll or blue and gold design. Add your mazel tov, then print or send a link. No signup, no watermark.",
+  "metaDescription": "Make a free bar mitzvah card with a Star of David, Torah scroll or blue and gold design. Add your mazel tov, then print it or share it. No signup, no watermark.",
   "writeTitle": "What to Write in a Bar Mitzvah Card",
   "writeMetaDescription": "Bar mitzvah messages for a son, grandson, friend or family: mazel tov wishes, blessings and proud words to copy into a free card. No signup, no watermark.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A bar mitzvah marks the moment a Jewish boy, at 13, becomes responsible for observing the commandments; the words mean 'son of the commandment'. Many families celebrate with a service where he is called up to the Torah, often chants his Torah portion and haftarah, and may give a d'var Torah, a short talk on what the portion means to him, followed by a festive meal or party. A good card says mazel tov, recognizes the months of preparation and speaks to the young man he is becoming.",
-    "Keep the tone warm and respectful, and use his name. Guests usually write to him directly, while close family may add a blessing or a note about family tradition. YippeeWish lets you make the card free, with no signup, no watermark and no ads. Choose a design with a Star of David, a Torah scroll, tallit stripes or blue and gold confetti, then print a PDF to go with your gift or send a link before the celebration. Relatives can also sign one group card together."
+    "Keep the tone warm and respectful, and use his name. Guests usually write to him directly, while close family may add a blessing or a note about family tradition. YippeeWish lets you make the card free, with no signup, no watermark and no ads. Choose a design with a Star of David, a Torah scroll, tallit stripes or blue and gold confetti, then print a PDF to go with your gift or download the image to send before the celebration. To make one card from several relatives, collect their wishes and add each one with a name."
   ],
   "howTo": [
     "Choose a bar mitzvah template with a Star of David, a Torah scroll, tallit stripes or blue and gold confetti.",
     "Add his name to the headline, then write your message or paste one below. 'Mazel tov' is the classic opening.",
-    "Add stickers or music, and choose how the card arrives, such as an envelope or a gift box.",
-    "Print it as a PDF or PNG to tuck in with your gift, or send the link to him or his family."
+    "Add stickers, music or a festive animation if you'd like to send it as a short video.",
+    "Print it as a PDF or PNG to tuck in with your gift, or send the image or video to him or his family."
   ],
   "tips": [
     "Open with 'Mazel tov' and his name. It's the traditional congratulation and always appropriate.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to make a bar mitzvah card?",
-      "a": "Yes. Every bar mitzvah template, sticker and font is free, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or send it as a link."
+      "a": "Yes. Every bar mitzvah template, sticker and font is free, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or as MP4 or GIF to send in a chat."
     },
     {
       "q": "What do you write in a bar mitzvah card?",
@@ -71,8 +71,8 @@
       "a": "Hebrew letters also have number values, and the letters of chai, meaning 'life', add up to 18. Giving in multiples of 18 is a way of wishing someone a long and good life."
     },
     {
-      "q": "Can several family members sign one bar mitzvah card?",
-      "a": "Yes. Share the group link and each person can add their own message and name, with no accounts needed. It's an easy way to gather wishes from relatives who live far away."
+      "q": "How can several family members sign one bar mitzvah card?",
+      "a": "Ask each person to send you a short message by chat or email, then add them all, with names, to one card. It's an easy way to gather wishes from relatives who live far away. Or print the PDF and pass it around to sign by hand."
     }
   ],
   "messages": [
@@ -232,7 +232,7 @@
   "recipients": {
     "son": {
       "title": "Bar Mitzvah Cards for Your Son",
-      "metaDescription": "Free bar mitzvah cards for your son: proud, loving mazel tov messages from parents and grandparents. Print or send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free bar mitzvah cards for your son: proud, loving mazel tov messages from parents and grandparents. Print it or share it. No signup, no watermark, no ads.",
       "intro": "Your son's bar mitzvah closes months of study and opens his life as a Jewish adult. A card from you can say what a speech can't: how proud you are of his effort, what you see in him and the hopes you carry for him. Write something he'll want to reread years from now, and print it to keep with his tallit or photos.",
       "messages": [
         {
@@ -287,7 +287,7 @@
     },
     "friend": {
       "title": "Bar Mitzvah Cards for a Friend",
-      "metaDescription": "Free bar mitzvah cards for a friend or their family: warm mazel tov wishes for the young man and his parents. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free bar mitzvah cards for a friend or their family: warm mazel tov wishes for the young man and his parents. Print it or share it. No signup, no watermark.",
       "intro": "Your card may go to a young friend celebrating his bar mitzvah, or to friends whose son is becoming bar mitzvah. Either way, start with 'Mazel tov', mention the service or his preparation, and wish him a meaningful future. Writing to the parents? Share their pride and thank them for including you. A Star of David or Torah scroll design keeps it classic.",
       "messages": [
         {

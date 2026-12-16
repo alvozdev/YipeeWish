@@ -3,7 +3,7 @@
   "name": "Cheer Up",
   "cardsTitle": "Free Cheer Up Cards",
   "metaTitle": "Free Cheer Up Cards – Send Online, No Signup",
-  "metaDescription": "Make a free cheer up card for someone having a hard time. Choose a bright design, write a kind word and send a link in minutes. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free cheer up card for someone having a hard time. Choose a bright design, write a kind word and send it in minutes. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Cheer Up Card",
   "writeMetaDescription": "Cheer up messages for a friend, your best friend or a coworker: kind, encouraging and gently funny words for a free card. No signup and no watermark.",
   "headlines": [
@@ -37,9 +37,9 @@
   "howTo": [
     "Choose a cheer up template with a bright, friendly look, like sunshine, a rainbow, a silly animal or bold \"You've got this\" lettering.",
     "Write your message. Start with a line below and add something specific, such as what you admire about them or a plan to get together.",
-    "Add a sticker, a playful animation or upbeat music, then pick how it arrives: a scratch-off, a curtain reveal or a gift box adds a small surprise.",
-    "Want more voices? Share the group link so friends or coworkers can each add a short note.",
-    "Send the link by text or chat, or download the card as a PNG, PDF, MP4 or GIF."
+    "Add a sticker, a playful animation or upbeat music, or a photo of a happy day you spent together.",
+    "Want more voices? Ask friends or coworkers to send you a short note and add each one, with their name, to the card.",
+    "Download the card as a PNG, PDF, MP4 or GIF and send it by text or chat."
   ],
   "tips": [
     "Acknowledge what happened in plain words. \"That news really stinks\" feels more honest than pretending nothing happened.",
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Is it really free to send a cheer up card?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make a cheer up card in a couple of minutes, then send a link or download it as a PNG, PDF, MP4 or GIF."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make a cheer up card in a couple of minutes, then download it as a PNG, PDF, MP4 or GIF and send it in any chat."
     },
     {
       "q": "What do you write in a cheer up card?",
@@ -73,7 +73,7 @@
     },
     {
       "q": "Can a team send a cheer up card to a coworker?",
-      "a": "Yes. Share the card's group link and each colleague can add a short note and their name, with no accounts needed. Keep the messages kind and general, and leave out private details about what the person is going through."
+      "a": "Yes. Collect a short note from each colleague by chat or email and add them, with names, to one card, or print it and pass it around the office to sign. Keep the messages kind and general, and leave out private details about what the person is going through."
     }
   ],
   "messages": [
@@ -343,8 +343,8 @@
     },
     "coworker": {
       "title": "Cheer Up Cards for a Coworker",
-      "metaDescription": "Free cheer up cards for a coworker having a tough time. Send a kind, professional note of support and let the team sign it. No signup, no watermark.",
-      "intro": "A cheer up card for a coworker should be kind, brief and respectful of privacy. Acknowledge that it's been a hard stretch without mentioning details they haven't shared, thank them for something they bring to the team and offer practical support, like covering a task or grabbing lunch. A group link lets the whole team add a note.",
+      "metaDescription": "Free cheer up cards for a coworker having a tough time. Send a kind, professional note of support with words from the whole team. No signup, no watermark.",
+      "intro": "A cheer up card for a coworker should be kind, brief and respectful of privacy. Acknowledge that it's been a hard stretch without mentioning details they haven't shared, thank them for something they bring to the team and offer practical support, like covering a task or grabbing lunch. Collect a note from each teammate and add them all to one card.",
       "messages": [
         {
           "t": "Sorry you're having a tough week. Just wanted you to know the team has your back.",

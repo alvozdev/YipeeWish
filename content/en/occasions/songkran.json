@@ -3,7 +3,7 @@
   "name": "Songkran",
   "cardsTitle": "Free Songkran Cards",
   "metaTitle": "Free Songkran Cards – Thai New Year Greetings",
-  "metaDescription": "Make free Songkran cards with water splashes, jasmine and sunny colors for Thai New Year. No signup, no watermark, no ads. Download it or send a link.",
+  "metaDescription": "Make free Songkran cards with water splashes, jasmine and sunny colors for Thai New Year. No signup, no watermark, no ads. Download it and send it by chat.",
   "writeTitle": "What to Write in a Songkran Card",
   "writeMetaDescription": "Songkran wishes for family, friends and coworkers: fun, heartfelt and respectful Thai New Year messages, plus what Sawasdee Pi Mai means and how to use it.",
   "headlines": [
@@ -30,7 +30,7 @@
     "Wishing you sunshine, smiles and good fortune"
   ],
   "intro": [
-    "Songkran is the Thai New Year, and it's one of the most joyful festivals anywhere: streets turn into friendly water fights, families gather at temples to make merit, and younger generations pour fragrant water over their elders' hands to ask for blessings. A card lets you share that fresh-start feeling with people near and far. With YippeeWish you can make a free Songkran card with water splashes, jasmine and sunny colors, write your own wish and send it as a link, with no signup, no watermark and no ads.",
+    "Songkran is the Thai New Year, and it's one of the most joyful festivals anywhere: streets turn into friendly water fights, families gather at temples to make merit, and younger generations pour fragrant water over their elders' hands to ask for blessings. A card lets you share that fresh-start feeling with people near and far. With YippeeWish you can make a free Songkran card with water splashes, jasmine and sunny colors, write your own wish and download it to send in any chat, with no signup, no watermark and no ads.",
     "Songkran messages can be as playful as a water gun or as gentle as a grandparent's blessing. On this page you'll find fun wishes for friends, respectful messages for parents and elders, polite greetings for coworkers and a few poetic lines about water, renewal and good luck. You'll also learn how to use \"Sawasdee Pi Mai\" and other Thai greetings. Choose a message, add a personal memory of the holiday and send it before the celebrations begin in mid-April."
   ],
   "facts": "Songkran is the traditional Thai New Year, celebrated on 13 to 15 April each year. Its name comes from a Sanskrit word meaning a passing or transition, referring to the sun's move into a new sign of the zodiac. The festival is all about renewal: people clean their homes, visit temples to make merit and give alms to monks, build small sand stupas in temple grounds and gently pour water over Buddha images. In the custom of rod nam dam hua, younger family members pour fragrant jasmine water over the hands of parents and elders and receive their blessings in return, and Thailand also observes 13 April as National Elderly Day and 14 April as Family Day. In towns and cities, the gentle water blessing has grown into joyful public water fights with water guns, buckets and dabs of white powder paste. Similar new year festivals are held in Laos (Pi Mai), Myanmar (Thingyan) and Cambodia (Choul Chnam Thmey). The usual greetings are \"Sawasdee Pi Mai\" (Happy New Year) and \"Suk San Wan Songkran\" (Happy Songkran Day).",
@@ -38,7 +38,7 @@
     "Choose a Songkran template with water splashes, tropical flowers, sunshine or a cool ocean-blue design.",
     "Write your greeting, such as Sawasdee Pi Mai or Happy Songkran, or paste one from the lists below, then add names.",
     "Add stickers such as suns, palm trees and coconuts, and switch on the bubbles animation with cheerful music.",
-    "Download your card as PNG, PDF, MP4 or GIF, or send a link before the water fights begin."
+    "Download your card as PNG, PDF, MP4 or GIF and send it in a chat before the water fights begin."
   ],
   "tips": [
     "Playful is good. Water jokes and wishes to \"stay cool\" suit friends and younger relatives.",
@@ -51,7 +51,7 @@
   "faq": [
     {
       "q": "Is it really free to make a Songkran card?",
-      "a": "Yes. Songkran cards on YippeeWish are 100% free, with no signup, no watermark and no ads. Make your card in the browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Songkran cards on YippeeWish are 100% free, with no signup, no watermark and no ads. Make your card in the browser, then download it as PNG, PDF, MP4 or GIF to print or send."
     },
     {
       "q": "What does Sawasdee Pi Mai mean?",
@@ -67,7 +67,7 @@
     },
     {
       "q": "Can I add animation to my Songkran card?",
-      "a": "Yes. Switch on the bubbles animation and cheerful music, then export your card as a GIF or MP4, or share it as a link. It's free and has no watermark."
+      "a": "Yes. Switch on the bubbles animation and cheerful music, then export your card as a GIF or MP4 and share it in any chat. It's free and has no watermark."
     }
   ],
   "messages": [
@@ -113,7 +113,7 @@
   "recipients": {
     "friend": {
       "title": "Songkran Cards for a Friend",
-      "metaDescription": "Free Songkran cards for friends with water splashes, sunshine and fun Thai New Year wishes. No signup, no watermark, no ads. Download it or send a link.",
+      "metaDescription": "Free Songkran cards for friends with water splashes, sunshine and fun Thai New Year wishes. No signup, no watermark, no ads. Download it and share it.",
       "intro": "Songkran is the perfect festival for friends: water fights, street food and the kind of chaos you'll laugh about all year. A card for a friend can be a playful warning, a thank-you for the good times or a wish for a lucky new year. If they're far away, remind them of last year's soaking and promise them a rematch.",
       "messages": [
         { "t": "Happy Songkran! I've filled the water gun. You've been warned.", "tone": "funny" },
@@ -131,7 +131,7 @@
     },
     "mom": {
       "title": "Songkran Cards for Mom",
-      "metaDescription": "Make a free Songkran card for Mom with jasmine, gentle water designs and loving Thai New Year wishes. No signup, no watermark, no ads. Download or send a link.",
+      "metaDescription": "Make a free Songkran card for Mom with jasmine, gentle water designs and loving Thai New Year wishes. No signup, no watermark, no ads. Download it to send or print.",
       "intro": "At Songkran, many families pour fragrant water over their mother's hands to thank her and ask for her blessing. A card carries that same respect and love, especially if you can't be home for the holiday. Thank her for her care, wish her good health and a peaceful new year, and choose a soft jasmine design she'll want to keep.",
       "messages": [
         { "t": "Happy Songkran, Mom! Thank you for your endless love and blessings. I wish you good health all year.", "tone": "heartfelt" },
@@ -149,7 +149,7 @@
     },
     "dad": {
       "title": "Songkran Cards for Dad",
-      "metaDescription": "Free Songkran cards for Dad with sunny water designs and respectful, warm Thai New Year wishes. No signup, no watermark, no ads. Download it or send a link.",
+      "metaDescription": "Free Songkran cards for Dad with sunny water designs and respectful, warm Thai New Year wishes. No signup, no watermark, no ads. Download it and send it.",
       "intro": "Songkran is a time to honor parents, and Dad deserves a card that says thank you. Maybe he was the one who filled the water buckets, took you to the temple in the morning or blessed you after the water-pouring ceremony. Wish him health, happiness and a peaceful new year, and add a playful line if he loves a good water fight.",
       "messages": [
         { "t": "Happy Songkran, Dad! Thank you for your guidance and blessings. Wishing you good health all year.", "tone": "heartfelt" },
@@ -167,7 +167,7 @@
     },
     "coworker": {
       "title": "Songkran Cards for a Coworker",
-      "metaDescription": "Send a free Songkran card to a coworker: bright, friendly Thai New Year wishes and fun water designs. No signup, no watermark, no ads. Download or share a link.",
+      "metaDescription": "Send a free Songkran card to a coworker: bright, friendly Thai New Year wishes and fun water designs. No signup, no watermark, no ads. Download it and share it.",
       "intro": "Before the Songkran holiday, a quick card is a friendly way to wish a coworker a happy, safe break. Keep it light and polite: wish them a relaxing holiday, a refreshing start to the new year and safe travels if they're heading home. A splash-themed card with a joke about water guns works well for colleagues who enjoy a laugh.",
       "messages": [
         { "t": "Happy Songkran! Wishing you a joyful holiday and a prosperous new year.", "tone": "formal" },

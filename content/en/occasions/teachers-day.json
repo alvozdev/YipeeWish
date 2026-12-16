@@ -3,7 +3,7 @@
   "name": "Teachers' Day",
   "cardsTitle": "Free Teachers' Day Cards",
   "metaTitle": "Free Teachers' Day Cards – Thank a Teacher, No Signup",
-  "metaDescription": "Make a free Teachers' Day card to thank a teacher, from one student or the whole class. Add your message, send a link or print it. No signup, no watermark.",
+  "metaDescription": "Make a free Teachers' Day card to thank a teacher, from one student or the whole class. Add your message, then download it to send or print. No signup.",
   "writeTitle": "What to Write in a Teachers' Day Card",
   "writeMetaDescription": "Thank-you messages for Teachers' Day from students, parents, classes and colleagues. Copy a free message for any teacher, from preschool to university.",
   "headlines": [
@@ -32,7 +32,7 @@
   ],
   "intro": [
     "Teachers rarely hear how much they've helped, and a short card on Teachers' Day can make their whole week. The thank-yous teachers treasure most are specific: the lesson that finally clicked, the extra help after class, the encouragement that came at exactly the right time. Here you'll find free Teachers' Day card designs with apples, books, stars and chalkboard themes, plus messages from students, parents and colleagues.",
-    "A card from the whole class is a popular way to celebrate. Make one design, share the link in the parents' group, and everyone can send it, or print a PDF and let the children sign it by hand. Former students can use Teachers' Day to reconnect with a teacher who changed their path. YippeeWish is free in your browser: choose a template, write your note, add a cheerful tune, then send a link or download a PNG, PDF, MP4 or GIF. No signup, no watermark, no ads."
+    "A card from the whole class is a popular way to celebrate. One parent can collect a short note from each family in the parents' chat and add them, with names, to one card, or print a PDF and let the children sign it by hand. Former students can use Teachers' Day to reconnect with a teacher who changed their path. YippeeWish is free in your browser: choose a template, write your note, add a cheerful tune, then download a PNG, PDF, MP4 or GIF to send or print. No signup, no watermark, no ads."
   ],
   "facts": "Teachers' Day falls on different dates around the world. UNESCO marks World Teachers' Day on October 5, and many countries celebrate on or near that date. In the United States, National Teacher Day is held on the Tuesday of Teacher Appreciation Week in early May, while India celebrates on September 5, and other countries choose dates tied to their own history. Common traditions include cards and drawings from students, flowers, class performances, small gifts and special assemblies, and in some schools older students take over lessons for the day.",
   "howTo": [
@@ -40,7 +40,7 @@
     "Write your own message or start from one below, and add the teacher's name and your class.",
     "Change colors, fonts and school-themed stickers to match the teacher or the subject.",
     "Add an animation and a cheerful tune, or keep it simple for printing.",
-    "Send the link to the teacher or share it with the class, or download a PNG, PDF, MP4 or GIF for free."
+    "Download a PNG, PDF, MP4 or GIF for free, then send it to the teacher or print it for the class."
   ],
   "tips": [
     "Mention a specific lesson, project or moment that stuck with you.",
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Are these Teachers' Day cards really free?",
-      "a": "Yes. Every Teachers' Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Download it as a PNG, PDF, MP4 or GIF, or send it as a link to the teacher or the class group."
+      "a": "Yes. Every Teachers' Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Download it as a PNG, PDF, MP4 or GIF and send it to the teacher or share it in the class chat."
     },
     {
       "q": "When is Teachers' Day?",
@@ -65,7 +65,7 @@
     },
     {
       "q": "How can a whole class send one card?",
-      "a": "Make a single card and share its link in the class or parents' group so everyone can send it, or download a PDF, print it and let each student sign by hand."
+      "a": "One person collects a short message from each student or family by chat or email and adds them, with names, to a single card, then downloads it and sends it. Or download a PDF, print it and let each student sign by hand."
     },
     {
       "q": "Can I send a card to a teacher I had years ago?",
@@ -114,7 +114,7 @@
   "recipients": {
     "teacher": {
       "title": "Teachers' Day Cards for Your Teacher",
-      "metaDescription": "Free Teachers' Day cards for your teacher, from a student, parent or whole class. Add a personal thank-you and send a link or print it. No signup needed.",
+      "metaDescription": "Free Teachers' Day cards for your teacher, from a student, parent or whole class. Add a personal thank-you, then download it to send or print. No signup needed.",
       "intro": "Whether you're a student, a parent or a former pupil, a Teachers' Day card for your teacher works best when it mentions something real: a project you loved, a subject they made fun, or a time they helped you through a hard week. Keep it warm and respectful, and add the class name if the card is from everyone.",
       "messages": [
         { "t": "Thank you for making me love reading. I've finished three books this month because of you.", "tone": "heartfelt" },

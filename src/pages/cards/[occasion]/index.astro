@@ -1,0 +1,129 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { OCCASIONS, pickTemplates, makeLink, related, holiday2027, rowText, groupOf, aOrAn } from '../../../lib/pages';
+import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../lib/content';
+import { SITE_URL } from '../../../config/site';
+
+export function getStaticPaths() {
+  return OCCASIONS.filter((o) => COPY.has(o.slug)).map((o) => ({ params: { occasion: o.slug } }));
+}
+
+const slug = Astro.params.occasion!;
+const occ = OCCASIONS.find((o) => o.slug === slug)!;
+const c = COPY.get(slug)!;
+const path = `/cards/${slug}/`;
+const tpls = pickTemplates(slug);
+const hol = holiday2027(slug);
+const rel = related(occ);
+const recips = Object.entries(c.recipients);
+// 12 messages, spread across tones.
+const byTone = new Map<string, typeof c.messages>();
+for (const m of c.messages) byTone.set(m.tone, [...(byTone.get(m.tone) ?? []), m]);
+const sample: typeof c.messages = [];
+for (let i = 0; sample.length < 12 && i < 20; i++) for (const list of byTone.values()) if (list[i] && sample.length < 12) sample.push(list[i]);
+const nameLc = c.name;
+const alt = (i: number) => `${c.headlines[tpls[i].headlineIdx % c.headlines.length]}: ${nameLc} card design`;
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}${path}#page`,
+    url: SITE_URL + path,
+    name: c.cardsTitle,
+    description: c.metaDescription,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    breadcrumb: { '@id': `${SITE_URL}${path}#breadcrumb` },
+    primaryImageOfPage: `${SITE_URL}/thumbs/${tpls[0].id}.webp`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: tpls.length,
+      itemListElement: tpls.map((t, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'CreativeWork', name: alt(i), image: `${SITE_URL}/thumbs/${t.id}.webp`, isAccessibleForFree: true },
+      })),
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE_URL}${path}#faq`,
+    mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={c.metaTitle} description={c.metaDescription} path={path} ogImage={`/thumbs/${tpls[0].id}.webp`} crumbs={[{ name: 'Cards', path: '/cards/' }, { name: c.name, path }]} jsonLd={jsonLd}>
+  <section class="hero">
+    <div>
+      <h1>{c.cardsTitle}</h1>
+      <p class="lead">{c.intro[0]}</p>
+      <div class="cta">
+        <a class="btn" href={makeLink(tpls[0].id)} rel="nofollow">Make {aOrAn(nameLc)} {nameLc} card</a>
+        <a class="btn ghost" href={`/what-to-write/${slug}/`}>What to write</a>
+      </div>
+      <ul class="pills"><li>Free</li><li>No signup</li><li>No watermark</li><li>PNG, PDF, MP4, GIF</li></ul>
+    </div>
+    <div class="hero-cards" aria-hidden="true">
+      {tpls.slice(0, 3).map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
+    </div>
+  </section>
+
+  {hol && (
+    <section class="date-box" aria-labelledby="when">
+      <h2 id="when">When is {c.name} in 2027?</h2>
+      <ul>
+        {hol.rows.map((r) => <li><strong>{rowText(r)}</strong>{r.where && <span class="where">{r.where}</span>}</li>)}
+      </ul>
+      {hol.rows.some((r) => r.expected) && <p class="note">Expected dates depend on the sighting of the moon and can move by a day. Check with your local mosque or community.</p>}
+      <p class="note"><a href="/calendar/2027/">See every holiday in the 2027 calendar</a></p>
+    </section>
+  )}
+
+  <h2>{tpls.length} free {nameLc} card designs</h2>
+  <p>Pick a design to open it in the card maker. You can change every word, the colors, stickers, music and animation, then download it or send it.</p>
+  <ul class="grid">
+    {tpls.map((t, i) => (
+      <li class="tpl"><a href={makeLink(t.id)} rel="nofollow"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" loading="lazy" decoding="async" alt={alt(i)} /><span>Use this design</span></a></li>
+    ))}
+  </ul>
+
+  <div class="cols">
+    <section>
+      <h2>Make it yours</h2>
+      <p>{c.intro[1]}</p>
+    </section>
+    <section>
+      <h2>How to make {aOrAn(nameLc)} {nameLc} card</h2>
+      <ol class="steps">{c.howTo.map((s) => <li>{s}</li>)}</ol>
+    </section>
+  </div>
+
+  {c.facts && (
+    <section class="facts"><h2>About {c.name}</h2><p>{c.facts}</p></section>
+  )}
+
+  <h2>{c.name} messages to copy</h2>
+  <ul class="msgs">
+    {sample.map((m) => <li>{m.t}<span class="tone">{TONE_LABEL[m.tone] ?? m.tone}</span></li>)}
+  </ul>
+  <p style="margin-top:16px"><a href={`/what-to-write/${slug}/`}>See all {c.messages.length} {nameLc} messages and writing tips</a></p>
+
+  {recips.length > 0 && (
+    <>
+      <h2>{c.name} cards by recipient</h2>
+      <ul class="chips">
+        {recips.map(([k]) => <li><a href={`/cards/${slug}/${k}/`}>{c.name} cards {RECIPIENT_NAMES[k]?.for ?? k}</a></li>)}
+      </ul>
+    </>
+  )}
+
+  <section class="faq">
+    <h2>{c.name} cards: questions</h2>
+    {c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  </section>
+
+  <h2>More {groupOf(occ).label.toLowerCase()}</h2>
+  <ul class="chips">
+    {rel.map((r) => <li><a href={`/cards/${r.slug}/`}>{COPY.get(r.slug)?.name ?? r.slug} cards</a></li>)}
+  </ul>
+</Base>

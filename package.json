@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-app.mjs && node scripts/postbuild.mjs && node scripts/sitemap.mjs",
+    "build": "astro build && node scripts/build-app.mjs && node scripts/render-thumbs.mjs && node scripts/postbuild.mjs && node scripts/sitemap.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/",

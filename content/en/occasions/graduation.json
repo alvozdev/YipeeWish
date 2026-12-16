@@ -3,9 +3,9 @@
   "name": "Graduation",
   "cardsTitle": "Free Graduation Cards",
   "metaTitle": "Free Graduation Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free graduation card for high school, college or kindergarten grads. Add confetti, music and your message, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free graduation card for high school, college or kindergarten grads. Add confetti, music and your message, then download it. No signup, no watermark.",
   "videoTitle": "Free Graduation Video Greetings",
-  "videoMetaDescription": "Celebrate a graduate with a free video greeting: confetti, music and your proud message. Download MP4 or GIF or send a link. No signup, no watermark.",
+  "videoMetaDescription": "Celebrate a graduate with a free video greeting: confetti, music and your proud message. Download it as MP4 or GIF to share. No signup, no watermark.",
   "writeTitle": "What to Write in a Graduation Card",
   "writeMetaDescription": "Graduation card messages for your son, daughter, friends, siblings and little kids: proud, funny and inspiring wishes to copy into a free card.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "Graduation cards do two jobs at once: they celebrate the work behind the diploma and cheer the graduate toward whatever comes next. The best messages name a quality you saw along the way, like persistence through a tough year or curiosity that never quit, and add a hopeful word about the future. Below you'll find messages for high school and college grads, for kids finishing kindergarten or elementary school, and for the sons, daughters, siblings and friends you've been cheering on.",
-    "Every graduation card on YippeeWish is free: no signup, no watermark and no ads. Pick a template with a cap, trophy or shooting star, add the graduate's name, school and year, and turn on confetti with a celebratory tune. Print a PDF to slip in with a gift, or send a link that pops up on their phone on the big day. Family members and classmates can sign a single group card through a shared link, even from different cities."
+    "Every graduation card on YippeeWish is free: no signup, no watermark and no ads. Pick a template with a cap, trophy or shooting star, add the graduate's name, school and year, and turn on confetti with a celebratory tune. Print a PDF to slip in with a gift, or send the image or video to their phone on the big day. Want family and classmates on one card, even from different cities? Collect a short message from each person by chat or email and add them all, with names, to one card."
   ],
   "howTo": [
     "Choose a graduation template with a cap, trophy, books or a rocket, in navy, gold, midnight or citrus.",
     "Add the graduate's name, school and class year, then write or paste a message from below.",
     "Add stickers like a medal or party popper, and turn on confetti and a celebratory music track.",
-    "Share the group link so family, friends or classmates can add their own congratulations.",
-    "Send the link on graduation day or download PNG, PDF, MP4 or GIF to print or post."
+    "Collect a short note from family, friends or classmates by chat or email and add each one, with names, to the card.",
+    "Download PNG, PDF, MP4 or GIF to print, post or send on graduation day."
   ],
   "tips": [
     "Name the effort, not only the result: the late nights, the comeback after a hard semester, the courage to switch majors.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make a graduation card?",
-      "a": "Yes. Every graduation template, sticker, confetti animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF, or send your card as a link."
+      "a": "Yes. Every graduation template, sticker, confetti animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF and send your card in any chat."
     },
     {
       "q": "What do you write in a graduation card?",
@@ -66,11 +66,11 @@
     },
     {
       "q": "Can I make a card for a kindergarten or elementary graduation?",
-      "a": "Yes. Choose a bright template, use big friendly text and turn on confetti and music. Kids love seeing the card move, so send a link the family can play on a phone or tablet, or print it for the party."
+      "a": "Yes. Choose a bright template, use big friendly text and turn on confetti and music. Kids love seeing the card move, so send an MP4 the family can play on a phone or tablet, or print it for the party."
     },
     {
       "q": "Can several people sign one graduation card?",
-      "a": "Yes. Create the card and share its group link. Grandparents, teachers, classmates or teammates can each add a message without an account, and the graduate gets one card full of congratulations."
+      "a": "Yes. One person collects a short message from grandparents, teachers, classmates or teammates by chat or email and adds them, with names, to one card, then downloads and sends it. Or print the PDF and pass it around to sign by hand. Either way the graduate gets one card full of congratulations."
     }
   ],
   "messages": [
@@ -116,7 +116,7 @@
   "recipients": {
     "son": {
       "title": "Graduation Cards for Your Son",
-      "metaDescription": "Free graduation cards for your son with proud, funny and heartfelt messages from Mom or Dad. Add confetti and music, then send a link. No signup needed.",
+      "metaDescription": "Free graduation cards for your son with proud, funny and heartfelt messages from Mom or Dad. Add confetti and music, then download and send. No signup needed.",
       "intro": "Your son's graduation is a milestone you've been quietly working toward together for years. His card is the place to tell him you're proud, not only of the diploma but of the young man he's become. Mention his first day of school or a hard year he pushed through, and cheer on what comes next. Pick a design and a message below.",
       "messages": [
         { "t": "Son, I remember your first day of school like it was yesterday. Today you walked out a graduate. I couldn't be prouder.", "tone": "heartfelt" },
@@ -152,7 +152,7 @@
     },
     "friend": {
       "title": "Graduation Cards for a Friend",
-      "metaDescription": "Free graduation cards for a friend with funny, proud and inspiring messages. Add confetti and music, then send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free graduation cards for a friend with funny, proud and inspiring messages. Add confetti and music, then download and send. No signup, no watermark, no ads.",
       "intro": "You've seen your friend through study sessions, deadline panic and maybe a few questionable all-nighters. Their graduation card can celebrate all of it. Mix a joke about the late nights with real pride in what they've achieved, and say you can't wait to see what's next. Pick a fun design, add a message below, and send it on graduation day.",
       "messages": [
         { "t": "We survived it! Congratulations, friend. I couldn't have done it without you, and you probably couldn't have done it without my snacks.", "tone": "funny" },
@@ -170,7 +170,7 @@
     },
     "sister": {
       "title": "Graduation Cards for Your Sister",
-      "metaDescription": "Free graduation cards for your sister: proud, funny and heartfelt messages with confetti and music. Send a link or print. No signup, no watermark.",
+      "metaDescription": "Free graduation cards for your sister: proud, funny and heartfelt messages with confetti and music. Download to send or print. No signup, no watermark.",
       "intro": "Your sister just graduated, and you've had a front-row seat to the whole journey. Her card can tease her about the stress and celebrate how far she's come. Remind her you're proud, tell her she inspires you, and cheer her on to whatever's next. Choose a bright design, pick a message from below, and send it with confetti and music.",
       "messages": [
         { "t": "Congratulations, sis! Watching you work this hard has been an inspiration to me.", "tone": "heartfelt" },
@@ -188,8 +188,8 @@
     },
     "brother": {
       "title": "Graduation Cards for Your Brother",
-      "metaDescription": "Free graduation cards for your brother with funny, proud and short messages. Add confetti, a trophy and music, then send a link. No signup, no watermark.",
-      "intro": "Brothers may shrug off compliments, but a graduation card from a sibling usually gets kept. Tease him about all the times he said he'd start studying tomorrow, then tell him you're genuinely proud. Mention what you think he'll do great at next. Pick a bold design with a trophy or rocket, add a message below, and send it as a link.",
+      "metaDescription": "Free graduation cards for your brother with funny, proud and short messages. Add confetti, a trophy and music, then download it. No signup, no watermark.",
+      "intro": "Brothers may shrug off compliments, but a graduation card from a sibling usually gets kept. Tease him about all the times he said he'd start studying tomorrow, then tell him you're genuinely proud. Mention what you think he'll do great at next. Pick a bold design with a trophy or rocket, add a message below, and send it in your family chat.",
       "messages": [
         { "t": "Congratulations, bro! You actually did it, and I'm honestly so proud of you.", "tone": "heartfelt" },
         { "t": "Congratulations! All those times you said you'd study tomorrow, tomorrow apparently came.", "tone": "funny" },
@@ -207,7 +207,7 @@
     "kid": {
       "title": "Graduation Cards for Kids",
       "metaDescription": "Free graduation cards for kids finishing preschool, kindergarten or elementary school. Fun animation, music and big letters. No signup, no watermark.",
-      "intro": "Preschool, kindergarten and elementary graduations are huge milestones for little ones, and a card that moves and plays music will thrill them. Keep the words short and sweet: their name, how proud you are and something fun about the next grade. Print it for the party or send a link to the parents so the graduate can watch it again and again.",
+      "intro": "Preschool, kindergarten and elementary graduations are huge milestones for little ones, and a card that moves and plays music will thrill them. Keep the words short and sweet: their name, how proud you are and something fun about the next grade. Print it for the party or send the video to the parents so the graduate can watch it again and again.",
       "messages": [
         { "t": "Congratulations, graduate! You're ready for big-kid school!", "tone": "short" },
         { "t": "You learned your letters, your numbers and how to be a great friend. We're so proud of you!", "tone": "heartfelt" },

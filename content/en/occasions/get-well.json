@@ -3,7 +3,7 @@
   "name": "Get Well",
   "cardsTitle": "Free Get Well Soon Cards",
   "metaTitle": "Free Get Well Soon Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free get well soon card in minutes. Pick a cheerful design, add your own message, then download or send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free get well soon card in minutes. Pick a cheerful design, add your own message, then download it to send in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Get Well Card",
   "writeMetaDescription": "Get well soon messages for friends, family, coworkers and kids: warm, funny, short and faith-filled wording ideas you can copy into a free card today.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A get well card works best when it feels like a hand on the shoulder rather than a formality. The person reading it may be tired, sore or simply bored of lying still, so keep the tone light and kind and the message easy to take in. You don't need to mention the illness or injury in detail. What matters is that they know someone noticed, someone cares, and someone is looking forward to seeing them up and about again.",
-    "Think about where they are right now. Someone recovering from a planned surgery might enjoy a joke about hospital food, while someone facing a long or serious illness will appreciate steady, gentle words more than forced cheer. Offering something concrete, like a meal, a lift or an afternoon visit, often means more than any clever phrase. With YippeeWish you can add a sunny design, a short message and soft music, then send it as a link they can open from bed."
+    "Think about where they are right now. Someone recovering from a planned surgery might enjoy a joke about hospital food, while someone facing a long or serious illness will appreciate steady, gentle words more than forced cheer. Offering something concrete, like a meal, a lift or an afternoon visit, often means more than any clever phrase. With YippeeWish you can add a sunny design, a short message and soft music, then send it as an image or short video they can open on their phone from bed."
   ],
   "howTo": [
     "Choose a get well template with a bright, calming design such as sunflowers, rainbows or a cozy mug of tea.",
     "Click the text to write your message. Pick one of the ideas below or write something personal about the person.",
     "Add a sticker, a gentle sparkle animation or soft background music to make the card feel warm.",
-    "Preview the card, then download it as PNG, PDF, MP4 or GIF, or copy a link to send by text, email or chat.",
+    "Preview the card, then download it as PNG, PDF, MP4 or GIF and send it by text, email or chat.",
     "Print the PDF version if you want to bring a paper card along when you visit."
   ],
   "tips": [
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Is it really free to make a get well card on YippeeWish?",
-      "a": "Yes. Every get well card on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF, or send it straight to the person as a link."
+      "a": "Yes. Every get well card on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF and send it to the person in any chat or email."
     },
     {
       "q": "What do you write in a get well card?",
@@ -69,7 +69,7 @@
     },
     {
       "q": "Can I send a get well card to someone in the hospital?",
-      "a": "Yes. Sending a link is often easiest because they can open it on a phone or tablet from their bed. If you're visiting, you can print the PDF version and bring it with you as a paper card."
+      "a": "Yes. Sending the image or video in a chat is often easiest because they can open it on a phone or tablet from their bed. If you're visiting, you can print the PDF version and bring it with you as a paper card."
     },
     {
       "q": "When should I send a get well card?",
@@ -119,7 +119,7 @@
   "recipients": {
     "friend": {
       "title": "Get Well Cards for a Friend",
-      "metaDescription": "Free get well cards for a friend. Cheer them up with a funny or heartfelt message, a bright design and music. No signup, no watermark, send in a link.",
+      "metaDescription": "Free get well cards for a friend. Cheer them up with a funny or heartfelt message, a bright design and music. No signup, no watermark, send it in any chat.",
       "intro": "When a friend is sick or injured, the best card sounds exactly like you. Lean on your shared jokes, offer to bring over takeout or a movie, and remind them that plans are on hold, not cancelled. A few honest, upbeat lines can make a long day on the couch feel a lot shorter.",
       "messages": [
         { "t": "Our group chat has been far too quiet without you. Get well soon so things can go back to normal chaos.", "tone": "funny" },
@@ -138,7 +138,7 @@
     },
     "mom": {
       "title": "Get Well Cards for Mom",
-      "metaDescription": "Free get well cards for Mom. Send a loving message, a sunny design and soft music to help her rest easy. No signup, no watermark, download or send a link.",
+      "metaDescription": "Free get well cards for Mom. Send a loving message, a sunny design and soft music to help her rest easy. No signup, no watermark, download it and send it.",
       "intro": "Moms are usually the ones handing out tea, tissues and reassurance, so being on the receiving end can feel strange to them. Use your card to return the care she has always given, remind her she is allowed to slow down, and let her know you are close by, even if you live far away.",
       "messages": [
         { "t": "Mom, you took care of me every time I was sick. Now it's my turn. Rest, and let me spoil you a little.", "tone": "heartfelt" },
@@ -157,7 +157,7 @@
     },
     "dad": {
       "title": "Get Well Cards for Dad",
-      "metaDescription": "Free get well cards for Dad. Pick a warm or funny message, add a design he'll like and send a link or print it. No signup, no watermark, no ads at all.",
+      "metaDescription": "Free get well cards for Dad. Pick a warm or funny message, add a design he'll like, then send it or print it. No signup, no watermark, no ads at all.",
       "intro": "Plenty of dads insist they're fine long after they should be resting. A get well card that mixes gentle teasing with real affection can get through where advice won't. Thank him for always being dependable, remind him the yard or the garage can wait, and tell him plainly that you love him.",
       "messages": [
         { "t": "Dad, I know you think you're fine. Rest anyway. That's coming from your favorite child.", "tone": "funny" },
@@ -177,7 +177,7 @@
     "coworker": {
       "title": "Get Well Cards for a Coworker",
       "metaDescription": "Free get well cards for a coworker. Send a kind, professional message from you or the whole team, add a bright design, no signup, no watermark, no ads.",
-      "intro": "A coworker's get well card should be warm without being too personal. Let them know they're missed, reassure them that work is covered so they can rest without worrying, and keep any humor light. It's also a natural card for the whole team to sign together and send as one link.",
+      "intro": "A coworker's get well card should be warm without being too personal. Let them know they're missed, reassure them that work is covered so they can rest without worrying, and keep any humor light. It's also a natural card from the whole team: collect a short note from each person by chat or email, add them with names to one card, then send it or print it.",
       "messages": [
         { "t": "Wishing you a speedy recovery. Everything here is under control, so please focus on resting.", "tone": "formal" },
         { "t": "The office isn't the same without you. Take care of yourself and come back when you're truly ready.", "tone": "heartfelt" },
@@ -194,7 +194,7 @@
     },
     "grandma": {
       "title": "Get Well Cards for Grandma",
-      "metaDescription": "Free get well cards for Grandma. Send big, easy-to-read wishes, a cozy design and gentle music she can open on any phone. No signup, no watermark, no ads.",
+      "metaDescription": "Free get well cards for Grandma. Send big, easy-to-read wishes, a cozy design and gentle music she can play on any phone. No signup, no watermark, no ads.",
       "intro": "Grandma will treasure a card that tells her how much she means to the whole family. Choose large, easy-to-read text and a soft design, mention a favorite memory or her famous cooking, and let her know who is thinking of her. A printed PDF is lovely for her bedside table too.",
       "messages": [
         { "t": "Get well soon, Grandma! The whole family is sending you hugs and kisses.", "tone": "short" },
@@ -212,7 +212,7 @@
     },
     "grandpa": {
       "title": "Get Well Cards for Grandpa",
-      "metaDescription": "Free get well cards for Grandpa. Share a warm or playful message with a design he will enjoy, then send a link or print it out. No signup, no watermark.",
+      "metaDescription": "Free get well cards for Grandpa. Share a warm or playful message with a design he will enjoy, then send it in a chat or print it out. No signup, no watermark.",
       "intro": "A get well card for Grandpa can carry a little gentle teasing alongside a lot of respect. Remind him of the stories he tells, the things he taught you and the plans you still have together. Big, clear text and a printed copy he can keep by his chair make the card easy to enjoy.",
       "messages": [
         { "t": "Get well soon, Grandpa! Who else is going to tell us how things were done in the good old days?", "tone": "funny" },
@@ -230,7 +230,7 @@
     },
     "kid": {
       "title": "Get Well Cards for Kids",
-      "metaDescription": "Free get well cards for kids. Bright designs, silly messages and fun animations to make a sick child smile. No signup, no watermark, no ads, just a link.",
+      "metaDescription": "Free get well cards for kids. Bright designs, silly messages and fun animations to make a sick child smile. No signup, no watermark, no ads, free to download.",
       "intro": "A child who's sick or recovering wants color, silliness and something to look forward to. Use a bright template with friendly stickers and a playful animation, keep the words simple, and promise a fun plan for when they're better. Parents can read the card aloud or play it as a little video.",
       "messages": [
         { "t": "Get well soon, superstar! Even superheroes need a rest day.", "tone": "funny" },

@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { calendar2027, monthOf, longDate, shortDate } from '../../../lib/pages';
+import { COPY } from '../../../lib/content';
+import { SITE_URL } from '../../../config/site';
+
+const rows = calendar2027();
+const months = [...new Set(rows.map((r) => monthOf(r.date)))];
+const names = [...new Set(rows.map((r) => r.slug))];
+const jsonLd = [{
+  '@type': 'WebPage',
+  '@id': `${SITE_URL}/calendar/2027/#page`,
+  url: `${SITE_URL}/calendar/2027/`,
+  name: 'Holiday calendar 2027',
+  inLanguage: 'en',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: names.length,
+    itemListElement: names.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: COPY.get(s)?.name ?? s, url: `${SITE_URL}/cards/${s}/` })),
+  },
+}];
+---
+<Base title="Holiday Calendar 2027: Dates for Cards and Wishes" description={`When is Lunar New Year, Ramadan, Easter or Diwali in 2027? Dates of ${names.length} holidays by country, with free cards for each. No signup, no watermark.`} path="/calendar/2027/" crumbs={[{ name: 'Calendar 2027', path: '/calendar/2027/' }]} jsonLd={jsonLd} updated="2026-12-16">
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <h1>Holiday calendar 2027</h1>
+      <p class="lead">The dates of {names.length} holidays people send cards for, month by month. Where a holiday falls on different days in different countries, each date is listed. Every holiday links to free cards you can make in a minute.</p>
+      <p class="note">Islamic dates are expected dates from astronomical calculation. The actual day depends on the sighting of the moon and can differ by a day between countries. Hindu dates follow the Indian calendar (drikpanchang); in the Americas some fall a day earlier.</p>
+    </div>
+  </section>
+  {months.map((m) => (
+    <section class="cal-month" id={m.toLowerCase()}>
+      <h2>{m} 2027</h2>
+      <table class="cal">
+        <thead><tr><th scope="col">Date</th><th scope="col">Holiday</th></tr></thead>
+        <tbody>
+          {rows.filter((r) => monthOf(r.date) === m).map((r) => (
+            <tr>
+              <td><time datetime={r.date} title={longDate(r.date)}>{shortDate(r.date)}</time>{r.end && <> to <time datetime={r.end}>{shortDate(r.end)}</time></>}</td>
+              <td><a href={`/cards/${r.slug}/`}>{COPY.get(r.slug)?.name ?? r.slug}</a>{r.expected && ' (expected)'}{r.where && <div class="where">{r.where}</div>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Base>

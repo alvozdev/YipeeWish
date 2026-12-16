@@ -3,9 +3,9 @@
   "name": "Friendship",
   "cardsTitle": "Free Friendship Cards",
   "metaTitle": "Free Friendship Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free friendship card to thank a friend for being there. Pick a fun design, add your message and send a link or download. No signup, no watermark.",
+  "metaDescription": "Make a free friendship card to thank a friend for being there. Pick a fun design, add your message and download it to send in any chat. No signup, no watermark.",
   "videoTitle": "Free Friendship Video Greetings",
-  "videoMetaDescription": "Create a free friendship video greeting with your message, fun animation and music, then send a link or download MP4 or GIF. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free friendship video greeting with your message, fun animation and music, then download it as an MP4 or GIF to share. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Friendship Card",
   "writeMetaDescription": "Friendship card messages for a friend or your best friend: funny, sweet, short and heartfelt ways to say thanks for being there, plus easy writing tips.",
   "headlines": [
@@ -40,7 +40,7 @@
     "Write your message. Use one of the ideas below or tell a short story about a favorite memory together.",
     "Add stickers, a confetti or sparkle animation and a fun song to make it feel like a celebration.",
     "Turn the card into a video greeting if you'd like, and preview it from start to finish.",
-    "Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in a text or chat."
+    "Download your card as a PNG, PDF, MP4 or GIF and drop it into a text or chat."
   ],
   "tips": [
     "Name one specific thing your friend did that meant a lot to you.",
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Is it really free to make a friendship card?",
-      "a": "Yes. Friendship cards and friendship video greetings on YippeeWish are 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it to your friend as a link."
+      "a": "Yes. Friendship cards and friendship video greetings on YippeeWish are 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and send it to your friend in any chat or email."
     },
     {
       "q": "What do you write in a friendship card?",
@@ -114,7 +114,7 @@
   "recipients": {
     "friend": {
       "title": "Friendship Cards for a Friend",
-      "metaDescription": "Free friendship cards for a friend. Say thanks for the laughs and the support with a fun or heartfelt design, then send a link. No signup, no watermark.",
+      "metaDescription": "Free friendship cards for a friend. Say thanks for the laughs and the support with a fun or heartfelt design, then download and send it. No signup, no watermark.",
       "intro": "A friendship card for a good friend doesn't need to be grand. Thank them for a specific moment, celebrate the way they make everyday life more fun, or let them know you'd like to see them more. Light humor and a dash of sincerity is a winning combination, and a quick video greeting makes it even easier to share.",
       "messages": [
         { "t": "Just wanted to say thanks for being such a great friend. You make life a lot more fun.", "tone": "heartfelt" },

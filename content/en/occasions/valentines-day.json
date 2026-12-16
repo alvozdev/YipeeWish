@@ -3,9 +3,9 @@
   "name": "Valentine's Day",
   "cardsTitle": "Free Valentine's Day Cards",
   "metaTitle": "Free Valentine's Day Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Valentine's Day card in minutes: pick a design, write your note, add music and hearts, then send a link or download. No signup, no watermark.",
+  "metaDescription": "Make a free Valentine's Day card in minutes: pick a design, write your note, add music and hearts, then download it to send. No signup, no watermark.",
   "videoTitle": "Free Valentine's Day Video Greetings",
-  "videoMetaDescription": "Create a free Valentine's video greeting with floating hearts, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free Valentine's video greeting with floating hearts, music and your own words. Download MP4 or GIF to send by chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Valentine's Day Card",
   "writeMetaDescription": "Romantic, funny and sweet Valentine's Day messages for your partner, friends, mom and kids. Copy one for free or use it to start a card in your own words.",
   "headlines": [
@@ -35,7 +35,7 @@
   ],
   "intro": [
     "A Valentine's Day card doesn't need to be grand to land well. What people keep are the cards that sound like the person who sent them: a shared joke, a memory from your first year together, a line about why ordinary days feel better with them around. Below you'll find free card designs with hearts, roses and soft palettes, plus messages for partners, friends, moms and kids that you can use as written or tweak until they sound like you.",
-    "Valentine's Day has also grown well beyond couples. Plenty of people send cards to close friends, to a parent who is spending the day alone, or to their kids along with a small treat. With YippeeWish you can make any of these for free in your browser: choose a template, write your message, add floating hearts and a gentle tune, then send a link or download a PNG, PDF, MP4 or GIF. There's no signup, no watermark and no ads."
+    "Valentine's Day has also grown well beyond couples. Plenty of people send cards to close friends, to a parent who is spending the day alone, or to their kids along with a small treat. With YippeeWish you can make any of these for free in your browser: choose a template, write your message, add floating hearts and a gentle tune, then download a PNG, PDF, MP4 or GIF to send or print. There's no signup, no watermark and no ads."
   ],
   "facts": "Valentine's Day falls on February 14 in most countries and is named after Saint Valentine, an early Christian martyr whose feast day became linked with romantic love in later centuries. Today people mark it by exchanging cards, flowers, chocolates and small gifts, going out for dinner or simply writing a love note. Customs vary: in some countries friends celebrate each other too, in others it is mostly for couples, and a few places celebrate love on a different date altogether, such as Brazil, where sweethearts celebrate in June.",
   "howTo": [
@@ -43,7 +43,7 @@
     "Click the text to write your own message, or copy one from the ideas below and make it personal.",
     "Change colors, fonts and stickers, and add a photo of the two of you if you like.",
     "Turn on floating hearts and choose a soft melody to make it a video greeting.",
-    "Send it as a link, or download it as a PNG, PDF, MP4 or GIF. It's free, with no signup."
+    "Download it as a PNG, PDF, MP4 or GIF and send it by text or chat. It's free, with no signup."
   ],
   "tips": [
     "Name one specific thing you love about them. \"I love how you hum while you cook\" beats \"you're amazing\".",
@@ -57,7 +57,7 @@
   "faq": [
     {
       "q": "Are these Valentine's Day cards really free?",
-      "a": "Yes. Every Valentine's card and video greeting on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF, or send it as a link your Valentine can open on any phone or computer."
+      "a": "Yes. Every Valentine's card and video greeting on YippeeWish is completely free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF and send it in any chat, or print it to hand over."
     },
     {
       "q": "When is Valentine's Day?",
@@ -69,7 +69,7 @@
     },
     {
       "q": "Can I send a Valentine's card at the last minute?",
-      "a": "Yes. Because you send a link, your card arrives instantly by text, email or chat. It takes just a few minutes to make, so it works even late on February 14."
+      "a": "Yes. Download it as an image or video and send it right away by text, email or chat. It takes just a few minutes to make, so it works even late on February 14."
     },
     {
       "q": "Is it okay to send a Valentine's card to a friend or family member?",
@@ -119,7 +119,7 @@
   "recipients": {
     "wife": {
       "title": "Valentine's Day Cards for Your Wife",
-      "metaDescription": "Free Valentine's Day cards for your wife: romantic and sweet designs with hearts and music. Add your own words, then send a link or download. No signup.",
+      "metaDescription": "Free Valentine's Day cards for your wife: romantic and sweet designs with hearts and music. Add your own words, then download it to send. No signup.",
       "intro": "After years of shared calendars and school runs, a Valentine's card is a chance to tell your wife what you don't say often enough. Mention a moment that made you fall for her again, thank her for something specific, or make her laugh with an inside joke. Then add hearts and a soft song and send it in seconds.",
       "messages": [
         { "t": "To my wife: marrying you is still the best decision I ever made. Happy Valentine's Day.", "tone": "heartfelt" },
@@ -138,7 +138,7 @@
     },
     "husband": {
       "title": "Valentine's Day Cards for Your Husband",
-      "metaDescription": "Free Valentine's Day cards for your husband: romantic, funny and sweet designs. Write your own message, add music and hearts, send a link. No signup.",
+      "metaDescription": "Free Valentine's Day cards for your husband: romantic, funny and sweet designs. Write your own message, add music and hearts, then send it. No signup.",
       "intro": "Husbands often say they don't need a card, then keep the one you send for years. Tell yours what you love about the life you've built, thank him for the quiet things he does, or tease him about the thermostat. A few honest lines, some hearts and a song you both like are all it takes.",
       "messages": [
         { "t": "To my husband: you're my safe place, my best friend and my favorite adventure.", "tone": "heartfelt" },
@@ -157,7 +157,7 @@
     },
     "girlfriend": {
       "title": "Valentine's Day Cards for Your Girlfriend",
-      "metaDescription": "Free Valentine's Day cards for your girlfriend: cute, romantic and funny designs with hearts and music. Add your own words and send a link. No signup.",
+      "metaDescription": "Free Valentine's Day cards for your girlfriend: cute, romantic and funny designs with hearts and music. Add your own words and send it by text. No signup.",
       "intro": "Whether it's your first Valentine's Day together or your fifth, a card for your girlfriend should feel like it came from you. Mention the moment you knew you liked her, a date you still talk about, or a silly nickname. Cute and playful works well early on, while heartfelt suits a longer relationship.",
       "messages": [
         { "t": "Happy Valentine's Day to the girl who makes my heart do cartwheels.", "tone": "heartfelt" },
@@ -176,7 +176,7 @@
     },
     "boyfriend": {
       "title": "Valentine's Day Cards for Your Boyfriend",
-      "metaDescription": "Free Valentine's Day cards for your boyfriend: sweet, flirty and funny designs. Write your message, add hearts and music, then send a link. No signup.",
+      "metaDescription": "Free Valentine's Day cards for your boyfriend: sweet, flirty and funny designs. Write your message, add hearts and music, then send it. No signup.",
       "intro": "A Valentine's card for your boyfriend can be sweet, flirty or delightfully cheesy. Remind him of your first date, thank him for being your favorite person to do nothing with, or tease him about his questionable playlist. A short, personal note beats a long one, and a video card with hearts adds a nice surprise.",
       "messages": [
         { "t": "Happy Valentine's Day to my favorite person to do absolutely nothing with.", "tone": "heartfelt" },
@@ -195,7 +195,7 @@
     },
     "friend": {
       "title": "Valentine's Day Cards for a Friend",
-      "metaDescription": "Free Valentine's Day cards for friends: Galentine's and Palentine's designs that are fun, warm and never awkward. Add your note and send a link. No signup.",
+      "metaDescription": "Free Valentine's Day cards for friends: Galentine's and Palentine's designs that are fun, warm and never awkward. Add your note and send it in a chat. No signup.",
       "intro": "Valentine's Day is a lovely excuse to tell a friend how much they matter. A Galentine's or Palentine's card keeps things fun and clearly friendly: celebrate years of inside jokes, thank them for showing up when it counted, or simply remind them they're loved. It's especially kind for friends who might be spending the day alone.",
       "messages": [
         { "t": "Happy Valentine's Day to one of the best friends a person could ask for.", "tone": "heartfelt" },
@@ -214,7 +214,7 @@
     },
     "mom": {
       "title": "Valentine's Day Cards for Mom",
-      "metaDescription": "Free Valentine's Day cards for Mom: sweet, loving designs to thank her for a lifetime of love. Add your words and music, then send a link. No signup.",
+      "metaDescription": "Free Valentine's Day cards for Mom: sweet, loving designs to thank her for a lifetime of love. Add your words and music, then send it. No signup.",
       "intro": "Your mom was probably your very first Valentine, the one who packed heart-shaped sandwiches and kept every card you made at school. Sending her a Valentine now is a small way to return the love. Thank her for something specific, share a favorite childhood memory, or simply tell her she's still the first person you want to call.",
       "messages": [
         { "t": "Happy Valentine's Day, Mom. You were my first love and you'll always be one of my favorites.", "tone": "heartfelt" },

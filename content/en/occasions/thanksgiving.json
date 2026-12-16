@@ -3,7 +3,7 @@
   "name": "Thanksgiving",
   "cardsTitle": "Free Thanksgiving Cards",
   "metaTitle": "Free Thanksgiving Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Thanksgiving card with autumn leaves, pumpkins and your words of thanks. Send a link or print it for the table. No signup and no watermark.",
+  "metaDescription": "Make a free Thanksgiving card with autumn leaves, pumpkins and your words of thanks. Download it to send or print it for the table. No signup and no watermark.",
   "writeTitle": "What to Write in a Thanksgiving Card",
   "writeMetaDescription": "Thanksgiving messages for family, friends, coworkers and your team: grateful, funny and faith-filled. Copy a free message for your Thanksgiving card today.",
   "headlines": [
@@ -31,7 +31,7 @@
   ],
   "intro": [
     "Thanksgiving is built around one idea, saying thank you, which makes it one of the easiest holidays to write a card for and one of the most meaningful to receive. The best Thanksgiving messages name what you're actually grateful for: the friend who showed up during a hard month, the parent who still hosts dinner every year, the colleague who made a project possible. On this page you'll find free Thanksgiving card designs with autumn leaves, pumpkins, harvest tables and warm terracotta tones, plus messages for family, friends and work.",
-    "Thanksgiving cards are perfect for people who can't make it to dinner, for hosts you want to thank, and for teams before the long weekend. You can even print a few as place cards or table notes. With YippeeWish you can make a Thanksgiving card for free in your browser, add falling leaves and a cheerful tune, then send it as a link or download a PNG or PDF to print. No signup, no watermark, no ads."
+    "Thanksgiving cards are perfect for people who can't make it to dinner, for hosts you want to thank, and for teams before the long weekend. You can even print a few as place cards or table notes. With YippeeWish you can make a Thanksgiving card for free in your browser, add falling leaves and a cheerful tune, then download a GIF or MP4 to send in a chat or a PNG or PDF to print. No signup, no watermark, no ads."
   ],
   "facts": "Thanksgiving is a harvest and gratitude holiday celebrated mainly in the United States and Canada, on different dates. In the US it falls on the fourth Thursday of November and kicks off a long weekend, while Canadian Thanksgiving is held on the second Monday of October. Families and friends gather for a big meal, often with roast turkey, stuffing, cranberry sauce and pumpkin pie, and many people take a moment to share what they're thankful for. Parades, football games, volunteering and \"Friendsgiving\" dinners with friends are also popular traditions, and other countries hold their own harvest festivals at other times.",
   "howTo": [
@@ -39,7 +39,7 @@
     "Write what you're grateful for, or start with one of the messages below.",
     "Adjust warm fall colors, fonts and stickers like leaves, apples and pies.",
     "Add falling leaves and a cozy tune for a gentle animated card.",
-    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free. You can also print it for the table."
+    "Download a PNG, PDF, MP4 or GIF for free and send it by text or chat. You can also print it for the table."
   ],
   "tips": [
     "Be specific: say exactly what you're thankful for about this person.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Are these Thanksgiving cards really free?",
-      "a": "Yes. Every Thanksgiving card on YippeeWish is 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every Thanksgiving card on YippeeWish is 100% free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF to send or print."
     },
     {
       "q": "When is Thanksgiving?",
@@ -113,7 +113,7 @@
   "recipients": {
     "friend": {
       "title": "Thanksgiving Cards for a Friend",
-      "metaDescription": "Free Thanksgiving cards for friends: cozy autumn designs and Friendsgiving cards with leaves and pumpkins. Add your thanks and send a link. No signup.",
+      "metaDescription": "Free Thanksgiving cards for friends: cozy autumn designs and Friendsgiving cards with leaves and pumpkins. Add your thanks and send it by chat. No signup.",
       "intro": "Thanksgiving is the perfect time to tell a friend what their friendship gave you this year. Mention a moment they showed up for you, a Friendsgiving you hosted together, or simply that life is better with them in it. Add a playful line about pie or leftovers, and send it before the big dinner.",
       "messages": [
         { "t": "Happy Thanksgiving! Your friendship is at the top of my gratitude list.", "tone": "heartfelt" },
@@ -131,7 +131,7 @@
     },
     "mom": {
       "title": "Thanksgiving Cards for Mom",
-      "metaDescription": "Free Thanksgiving cards for Mom: warm autumn designs to thank her for every family dinner. Add your own words and send a link or print it. No signup.",
+      "metaDescription": "Free Thanksgiving cards for Mom: warm autumn designs to thank her for every family dinner. Add your own words, then send it or print it. No signup.",
       "intro": "Mom may be the one who has cooked Thanksgiving dinner for years, or the one everyone gathers around. Thank her for the meals, the traditions and the love behind them, and tell her what you're grateful for about her. If you can't make it home, a card is a warm way to say you'll be thinking of her at the table.",
       "messages": [
         { "t": "Happy Thanksgiving, Mom! I'm thankful for you every single day.", "tone": "heartfelt" },
@@ -148,7 +148,7 @@
     },
     "dad": {
       "title": "Thanksgiving Cards for Dad",
-      "metaDescription": "Free Thanksgiving cards for Dad: classic autumn designs with a heartfelt thank-you or a funny turkey joke. Write your note and send a link. No signup.",
+      "metaDescription": "Free Thanksgiving cards for Dad: classic autumn designs with a heartfelt thank-you or a funny turkey joke. Write your note and send it by text. No signup.",
       "intro": "Dad might be the turkey carver, the football fan or the one who quietly does the dishes. A Thanksgiving card is a good chance to say thank you for something you don't usually mention. Keep it short and genuine, add a joke about the carving or the post-dinner nap, and tell him you're glad to share the table.",
       "messages": [
         { "t": "Happy Thanksgiving, Dad! I'm so thankful for your support and your advice.", "tone": "heartfelt" },
@@ -165,7 +165,7 @@
     },
     "coworker": {
       "title": "Thanksgiving Cards for a Coworker",
-      "metaDescription": "Free Thanksgiving cards for coworkers: warm, professional autumn designs to thank a colleague before the long weekend. Send a link. No signup needed.",
+      "metaDescription": "Free Thanksgiving cards for coworkers: warm, professional autumn designs to thank a colleague before the long weekend. Download and send. No signup needed.",
       "intro": "Thanksgiving is a natural moment to thank a coworker who made your job easier this year. Mention a project you tackled together or the help they gave without being asked, and wish them a restful long weekend. Keep the tone warm and professional, with a light food joke if you know them well.",
       "messages": [
         { "t": "Happy Thanksgiving! I'm grateful to work with someone as helpful as you.", "tone": "heartfelt" },
@@ -182,8 +182,8 @@
     },
     "team": {
       "title": "Thanksgiving Cards for Your Team",
-      "metaDescription": "Free Thanksgiving cards for your team: warm autumn designs to thank everyone before the holiday weekend. Write one message, share one link. No signup.",
-      "intro": "A Thanksgiving card is a simple, genuine way for a manager or team lead to say thank you. Name a win from the year, acknowledge how people supported each other, and encourage everyone to properly switch off for the holiday. Make one card and share the link in your team channel or email before the long weekend.",
+      "metaDescription": "Free Thanksgiving cards for your team: warm autumn designs to thank everyone before the holiday weekend. Write one message and share it with everyone. No signup.",
+      "intro": "A Thanksgiving card is a simple, genuine way for a manager or team lead to say thank you. Name a win from the year, acknowledge how people supported each other, and encourage everyone to properly switch off for the holiday. Make one card, download it and post it in your team channel or email before the long weekend.",
       "messages": [
         { "t": "Happy Thanksgiving, team! I'm truly grateful for every one of you.", "tone": "heartfelt" },
         { "t": "This year was a lot, and you handled it brilliantly. Thank you, team.", "tone": "heartfelt" },

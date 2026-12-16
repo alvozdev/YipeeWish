@@ -3,9 +3,9 @@
   "name": "Quinceañera",
   "cardsTitle": "Free Quinceañera Cards",
   "metaTitle": "Free Quinceañera Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free quinceañera card for her fifteenth birthday with sparkle, roses and your own words. Download it or send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free quinceañera card for her fifteenth birthday with sparkle, roses and your own words. Download it and send it. No signup, no watermark, no ads.",
   "videoTitle": "Free Quinceañera Video Greetings",
-  "videoMetaDescription": "Create a free quinceañera video greeting with music, sparkle and a heartfelt message for her big day. Download MP4 or GIF, or send a link. No signup, no ads.",
+  "videoMetaDescription": "Create a free quinceañera video greeting with music, sparkle and a heartfelt message for her big day. Download it as MP4 or GIF. No signup, no ads.",
   "writeTitle": "What to Write in a Quinceañera Card",
   "writeMetaDescription": "Quinceañera wishes for a daughter, goddaughter or friend: heartfelt, faith-filled, funny and short messages to copy into a free card. No signup needed.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A quinceañera marks a girl's fifteenth birthday, and in many Latin American families and Latino communities it is one of the biggest celebrations of her life. For many it begins with a thanksgiving Mass, then comes the court of honor, a waltz with her father or a loved one, and a party that runs late. A good card honors the whole day. Mention the girl she has been, the young woman she is becoming and one wish for the years ahead. Write in English, Spanish or both, whatever your family speaks.",
-    "Every quinceañera card here is free, with no signup, no watermark and no ads. Padrinos, grandparents and cousins who can't make it to the party can send a link that opens in any browser, choose how it arrives, such as in an envelope or a gift box, and set it to unlock on the morning of the celebration. Want the whole family on one card? Share a group card link so everyone adds a note. You can also turn the card into an MP4 or GIF with music, or print a PDF to slip into a gift."
+    "Every quinceañera card here is free, with no signup, no watermark and no ads. Padrinos, grandparents and cousins who can't make it to the party can download the card as an image or short video and send it to her phone, with a free calendar reminder so it goes out on the morning of the celebration. Want the whole family on one card? Collect a short note from each relative and add them, with names, to a single card. You can also turn the card into an MP4 or GIF with music, or print a PDF to slip into a gift."
   ],
   "howTo": [
     "Pick a quinceañera template: a crown, flowers, gold sparkle or an elegant design in her party colors.",
     "Tap the headline and message to edit them. Add her name, then choose a wish from below or write your own in English, Spanish or both.",
-    "Add stickers, switch on the sparkle animation and choose music, then pick how the card arrives: envelope, gift box, curtain, polaroid or scratch-off.",
-    "Share the group card link so relatives and friends can sign, or set the card to unlock on the morning of her quinceañera.",
-    "Send the link, or download the card as PNG or PDF to print and as MP4 or GIF to share."
+    "Add stickers and your own photo of her, switch on the sparkle animation and choose music.",
+    "If relatives and friends want to sign, gather a short note from each by chat or email and add them with their names.",
+    "Download the card as PNG or PDF to print, or as MP4 or GIF to send in any chat."
   ],
   "tips": [
     "Use her name. \"Feliz quinceañera, Daniela\" feels made for her in a way a generic wish never does.",
@@ -55,7 +55,7 @@
   "faq": [
     {
       "q": "Is it really free to make a quinceañera card?",
-      "a": "Yes. Every quinceañera card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every quinceañera card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF to send or print."
     },
     {
       "q": "What do you write in a quinceañera card?",
@@ -67,7 +67,7 @@
     },
     {
       "q": "Can relatives who can't attend send a card?",
-      "a": "Yes. Send the card as a link that opens on her phone, or set it to unlock on the morning of the party. Relatives can also sign one group card so all their wishes arrive together."
+      "a": "Yes. Download the card as an image or short video and send it to her phone on the morning of the party. Relatives can also put their wishes on one card: one person collects a note from each and adds them with names, so all their wishes reach her together."
     },
     {
       "q": "Can I make a quinceañera video greeting?",
@@ -75,7 +75,7 @@
     },
     {
       "q": "When should I give a quinceañera card?",
-      "a": "Most guests give their card at the party, often together with a gift. For a digital card, the morning of the celebration or the evening before works well, and you can schedule it to unlock at the right moment."
+      "a": "Most guests give their card at the party, often together with a gift. For a digital card, the morning of the celebration or the evening before works well, and a free calendar reminder helps you send it at the right moment."
     }
   ],
   "messages": [
@@ -235,8 +235,8 @@
   "recipients": {
     "daughter": {
       "title": "Quinceañera Cards for Your Daughter",
-      "metaDescription": "Free quinceañera cards for your daughter with proud, loving and faith-filled messages. Add music and sparkle, then send a link. No signup, no watermark.",
-      "intro": "Your daughter's quinceañera is a night you've probably pictured since she was small. Her card is the place for what speeches leave out: what you saw in her as a little girl, what makes you proud now and what you hope and pray for in her future. Set it to unlock on the morning of the party, or print it as a keepsake.",
+      "metaDescription": "Free quinceañera cards for your daughter with proud, loving and faith-filled messages. Add music and sparkle, then download it. No signup, no watermark.",
+      "intro": "Your daughter's quinceañera is a night you've probably pictured since she was small. Her card is the place for what speeches leave out: what you saw in her as a little girl, what makes you proud now and what you hope and pray for in her future. Send it to her on the morning of the party, or print it as a keepsake.",
       "messages": [
         {
           "t": "Mija, fifteen years ago you made me a parent, and every year since you've made me a prouder one. Feliz quinceañera.",
@@ -294,8 +294,8 @@
     },
     "friend": {
       "title": "Quinceañera Cards for a Friend",
-      "metaDescription": "Free quinceañera cards for a friend: fun, sweet and short wishes for her big night. Add music and sparkle, then send a link. No signup, no watermark, no ads.",
-      "intro": "Whether you're one of her damas or cheering from the dance floor, a card for a friend's quinceañera can be playful and sincere at once. Bring up the rehearsals, the dress hunt or the group chat chaos, then tell her how glad you are to have her in your life. Share a group card so the whole court can sign.",
+      "metaDescription": "Free quinceañera cards for a friend: fun, sweet and short wishes for her big night. Add music and sparkle, then download it. No signup, no watermark, no ads.",
+      "intro": "Whether you're one of her damas or cheering from the dance floor, a card for a friend's quinceañera can be playful and sincere at once. Bring up the rehearsals, the dress hunt or the group chat chaos, then tell her how glad you are to have her in your life. Collect a line from each of the damas and chambelanes to put the whole court on one card.",
       "messages": [
         {
           "t": "Happy quinceañera, bestie! I'm so happy I get to celebrate you tonight.",

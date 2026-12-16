@@ -3,9 +3,9 @@
   "name": "Mother's Day",
   "cardsTitle": "Free Mother's Day Cards",
   "metaTitle": "Free Mother's Day Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Mother's Day card for Mom, Grandma or your wife. Pick a floral design, add your words and music, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free Mother's Day card for Mom, Grandma or your wife. Pick a floral design, add your words and music, then download it to send. No signup, no watermark.",
   "videoTitle": "Free Mother's Day Video Greetings",
-  "videoMetaDescription": "Create a free Mother's Day video greeting with flowers, soft music and your own message. Send a link or download MP4 or GIF. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free Mother's Day video greeting with flowers, soft music and your own message. Download it as MP4 or GIF to share. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Mother's Day Card",
   "writeMetaDescription": "Heartfelt, funny and religious Mother's Day messages for Mom, Grandma and your wife. Copy one free, or use it as a starting point for your own card today.",
   "headlines": [
@@ -34,7 +34,7 @@
   ],
   "intro": [
     "A Mother's Day card is one of the few times a year we pause to say thank you out loud. The cards moms keep are the ones that mention something real: the lunches she packed, the advice that turned out to be right, the way she still asks if you've eaten. On this page you'll find free Mother's Day designs with flowers, hearts and soft colors, along with messages for your mom, your grandma and the mother of your children.",
-    "If you live far away or the day sneaks up on you, a digital card is a lovely way to show up on time. With YippeeWish you can make one for free in your browser: choose a template, write your note, add a gentle song and falling petals, then send a link by text or email. You can also download a PNG or PDF to print. There's no signup, no watermark and no ads."
+    "If you live far away or the day sneaks up on you, a digital card is a lovely way to show up on time. With YippeeWish you can make one for free in your browser: choose a template, write your note, add a gentle song and falling petals, then download it as a video or image and send it by text or email. You can also download a PNG or PDF to print. There's no signup, no watermark and no ads."
   ],
   "facts": "Mother's Day is a day to honor mothers and mother figures, but its date depends on where you live. In the United States, Canada, Australia and many other countries it falls on the second Sunday in May. In the United Kingdom and Ireland, Mothering Sunday is held on the fourth Sunday of Lent, usually in March. Many Arab countries celebrate on March 21, Mexico on May 10, and Thailand in August, so check the local date before sending a card abroad. Typical traditions include cards, flowers, breakfast in bed, family meals and handmade gifts from children.",
   "howTo": [
@@ -42,7 +42,7 @@
     "Write your own message or start from one of the ideas below, then add her name or your nickname for her.",
     "Adjust the colors, fonts and stickers, and add a family photo if you have one.",
     "Add falling petals and a calm tune to turn your card into a short video greeting.",
-    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free, with no signup."
+    "Download a PNG, PDF, MP4 or GIF for free, with no signup, and send it to her phone or print it."
   ],
   "tips": [
     "Thank her for something specific, such as a meal, a sacrifice or a piece of advice you still use.",
@@ -56,7 +56,7 @@
   "faq": [
     {
       "q": "Are these Mother's Day cards really free?",
-      "a": "Yes. All Mother's Day cards and video greetings on YippeeWish are 100% free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF, or send it as a link Mom can open on her phone."
+      "a": "Yes. All Mother's Day cards and video greetings on YippeeWish are 100% free. There's no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF and send it straight to Mom's phone."
     },
     {
       "q": "When is Mother's Day?",
@@ -68,11 +68,11 @@
     },
     {
       "q": "Can I print my Mother's Day card?",
-      "a": "Yes. Download it as a high-quality PDF or PNG and print it at home or at a print shop. You can also send the same card as a link so she gets it instantly."
+      "a": "Yes. Download it as a high-quality PDF or PNG and print it at home or at a print shop. You can also send the same card as an image or video in a text so she gets it instantly."
     },
     {
       "q": "Can I make a Mother's Day video message?",
-      "a": "Yes. Turn on animation and music in the editor and download your card as an MP4 or GIF, or share it as a link that plays right in the browser."
+      "a": "Yes. Turn on animation and music in the editor and download your card as an MP4 or GIF to send in a text, email or chat."
     }
   ],
   "messages": [
@@ -117,7 +117,7 @@
   "recipients": {
     "mom": {
       "title": "Mother's Day Cards for Mom",
-      "metaDescription": "Free Mother's Day cards for Mom: floral, sweet and funny designs. Add your own words, music and petals, then send a link or print it. No signup needed.",
+      "metaDescription": "Free Mother's Day cards for Mom: floral, sweet and funny designs. Add your own words, music and petals, then share it or print it. No signup needed.",
       "intro": "Your mom has heard \"thanks, Mom\" a thousand times, so make this card specific. Mention the dish she makes when you're sick, the advice you finally followed, or the way she still waits up when you visit. Funny is fine too: moms love a card that shows you were paying attention all along.",
       "messages": [
         { "t": "Mom, thank you for showing me that strength and softness can live in the same heart.", "tone": "heartfelt" },
@@ -136,8 +136,8 @@
     },
     "grandma": {
       "title": "Mother's Day Cards for Grandma",
-      "metaDescription": "Free Mother's Day cards for Grandma: warm, floral designs with music and large, easy-to-read text. Write your note and send a link or print it. No signup.",
-      "intro": "Grandmas are mothers twice over, and Mother's Day is a lovely time to tell yours how much she means. Thank her for her stories, her cooking or the way her house always felt like a holiday. Choose a design with large, clear text, and print it as a PDF if she'd rather hold a card than open a link.",
+      "metaDescription": "Free Mother's Day cards for Grandma: warm, floral designs with music and large, easy-to-read text. Write your note, then send it or print it. No signup.",
+      "intro": "Grandmas are mothers twice over, and Mother's Day is a lovely time to tell yours how much she means. Thank her for her stories, her cooking or the way her house always felt like a holiday. Choose a design with large, clear text, and print it as a PDF if she'd rather hold a card than look at a screen.",
       "messages": [
         { "t": "Happy Mother's Day, Grandma. You raised a family and then loved all of us too.", "tone": "heartfelt" },
         { "t": "Thank you for the stories, the cookies and the endless patience, Grandma.", "tone": "heartfelt" },
@@ -155,7 +155,7 @@
     },
     "wife": {
       "title": "Mother's Day Cards for Your Wife",
-      "metaDescription": "Free Mother's Day cards for your wife: loving designs to thank the mother of your kids. Add your message, a family photo and music, send a link. No signup.",
+      "metaDescription": "Free Mother's Day cards for your wife: loving designs to thank the mother of your kids. Add your message, a family photo and music, then send it. No signup.",
       "intro": "A Mother's Day card from a partner means something different from one written by the kids. It tells her you notice the late nights, the mental to-do lists and the patience she finds when there's none left. Thank her for the mother she is, remind her she's still herself too, and maybe add a family photo.",
       "messages": [
         { "t": "Watching you be a mother has made me fall in love with you all over again.", "tone": "heartfelt" },

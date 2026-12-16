@@ -2,12 +2,12 @@
   "slug": "retirement",
   "name": "Retirement",
   "cardsTitle": "Free Retirement Cards",
-  "metaTitle": "Free Retirement Cards – Group Cards & Online Wishes",
-  "metaDescription": "Make a free retirement card the whole office can sign with one link. Add your message, music and confetti, then print or send. No signup, no watermark.",
+  "metaTitle": "Free Retirement Cards – Office & Family Wishes",
+  "metaDescription": "Make a free retirement card with notes from the whole office. Add music and confetti, then print it or download it to send. No signup, no watermark.",
   "videoTitle": "Free Retirement Video Greetings",
-  "videoMetaDescription": "Send a free retirement video greeting with music, confetti and wishes from the whole team. Download MP4 or GIF or share a link. No signup, no watermark.",
+  "videoMetaDescription": "Send a free retirement video greeting with music, confetti and wishes from the whole team. Download MP4 or GIF and send it in any chat. No signup, no watermark.",
   "writeTitle": "What to Write in a Retirement Card",
-  "writeMetaDescription": "Retirement card messages for a coworker, boss, teacher, mom or dad: funny, heartfelt and professional wishes you can copy into a free group card.",
+  "writeMetaDescription": "Retirement card messages for a coworker, boss, teacher, mom or dad: funny, heartfelt and professional wishes you can copy into a free card from the team.",
   "headlines": [
     "Happy Retirement!",
     "Officially Retired!",
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A retirement card marks the end of a long chapter, so the best messages balance gratitude with excitement. Thank the retiree for specific things — the mentoring, the steady hand in a crisis, the jokes that got everyone through long weeks — and then wish them the trips, hobbies and lazy mornings they've been putting off. Below you'll find retirement wishes for coworkers, bosses and teachers, plus loving messages for a mom or dad stepping out of the workforce.",
-    "Retirement cards are often signed by dozens of people, which is exactly what YippeeWish's group cards are for. Create one card for free, with no signup, no watermark and no ads, then share a link so every colleague can add their own note, even those in other offices. Add confetti and an upbeat tune, show it on screen at the farewell party, print a PDF for the retiree to keep, or send it as a link or MP4 video."
+    "Retirement cards are often signed by dozens of people. Create one card for free, with no signup, no watermark and no ads, and have one person collect a short note from each colleague by chat or email, even those in other offices, then add them with names to the card. Add confetti and an upbeat tune, show it on screen at the farewell party, print a PDF for the retiree to keep, or download it as an MP4 video to send."
   ],
   "howTo": [
     "Choose a retirement template with a palm tree, beach umbrella, sun or trophy, in ocean, sunset, gold or sage tones.",
     "Add the retiree's name and years of service, and write a message or pick one from below.",
     "Turn on confetti and an upbeat music track to give it a party feel.",
-    "Share the group link so coworkers, students or family members can add their own notes and names.",
-    "Show it at the farewell, print a PDF as a keepsake, or send the link or MP4."
+    "Collect short notes from coworkers, students or family members by chat or email, and add them to the card with their names.",
+    "Show it at the farewell, print a PDF as a keepsake, or download the MP4 to send in any chat."
   ],
   "tips": [
     "Thank them for something specific: a project they led, how they trained new people, the calm they brought to chaos.",
@@ -54,11 +54,11 @@
   "faq": [
     {
       "q": "Is it really free to make a retirement card?",
-      "a": "Yes. Every retirement template, animation and music track is free on YippeeWish. There's no signup, no watermark and no ads, even for big group cards. Download PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every retirement template, animation and music track is free on YippeeWish. There's no signup, no watermark and no ads, even for a card with dozens of names. Download it as PNG, PDF, MP4 or GIF."
     },
     {
       "q": "Can the whole office sign one retirement card?",
-      "a": "Yes. Create the card and share its group link by email or chat. Each person adds their own message and name — no accounts needed — and you can show the finished card at the farewell party, print it, or send it to the retiree."
+      "a": "Yes. One person collects a short message from each coworker by email or chat and adds them, with names, to one card. Then you can show the finished card at the farewell party, print it, or download it and send it to the retiree. You can also print the PDF and pass it around the office to sign by hand."
     },
     {
       "q": "What do you write in a retirement card for a coworker?",
@@ -70,7 +70,7 @@
     },
     {
       "q": "Can I add music to a retirement card?",
-      "a": "Yes. Pick a music track and an animation like confetti, then send the card as a link or export an MP4 video to keep the sound. It's a nice way to play the card on a big screen at a retirement party."
+      "a": "Yes. Pick a music track and an animation like confetti, then download the card as an MP4 video to keep the sound. It's a nice way to play the card on a big screen at a retirement party."
     }
   ],
   "messages": [
@@ -115,8 +115,8 @@
   "recipients": {
     "coworker": {
       "title": "Retirement Cards for a Coworker",
-      "metaDescription": "Free retirement cards for a coworker with funny, heartfelt and professional messages. Collect the whole team's notes with one link. No signup needed.",
-      "intro": "After years of shared deadlines, coffee breaks and inside jokes, a coworker's retirement deserves a card full of voices. Thank them for something real, tell them what you'll miss, and wish them a happy next chapter. Create one card, share the group link so everyone in the office can sign, then show it at the farewell or send it on their last day.",
+      "metaDescription": "Free retirement cards for a coworker with funny, heartfelt and professional messages. Gather the whole team's notes on one card. No signup needed.",
+      "intro": "After years of shared deadlines, coffee breaks and inside jokes, a coworker's retirement deserves a card full of voices. Thank them for something real, tell them what you'll miss, and wish them a happy next chapter. Create one card, collect a short note from everyone in the office and add them with names, then show it at the farewell or send it on their last day.",
       "messages": [
         { "t": "It's been a privilege working with you. The office won't feel the same without your laugh down the hall.", "tone": "heartfelt" },
         { "t": "Congratulations on your retirement! Who's going to fix the printer now?", "tone": "funny" },
@@ -133,8 +133,8 @@
     },
     "boss": {
       "title": "Retirement Cards for Your Boss",
-      "metaDescription": "Free retirement cards for your boss with respectful, warm and lightly funny messages. Gather team signatures with one link. No signup, no watermark.",
-      "intro": "When a boss retires, a card from the team is a chance to thank them for the guidance, trust and opportunities they gave. Mention a lesson you learned or a moment they backed you up. Keep the tone respectful, with one gentle joke if it fits. Create the card, share the group link so the whole team can sign, and present it at the farewell.",
+      "metaDescription": "Free retirement cards for your boss with respectful, warm and lightly funny messages. Gather the team's wishes on one card. No signup, no watermark.",
+      "intro": "When a boss retires, a card from the team is a chance to thank them for the guidance, trust and opportunities they gave. Mention a lesson you learned or a moment they backed you up. Keep the tone respectful, with one gentle joke if it fits. Create the card, add a short note from each person on the team, and present it at the farewell.",
       "messages": [
         { "t": "Thank you for your leadership, your patience and the trust you placed in us. Happy retirement.", "tone": "formal" },
         { "t": "Working for you has been one of the best parts of my career. I'm grateful for everything you taught me.", "tone": "heartfelt" },
@@ -151,8 +151,8 @@
     },
     "dad": {
       "title": "Retirement Cards for Dad",
-      "metaDescription": "Free retirement cards for Dad with proud, funny and loving messages. Add music and confetti, and let the family sign one card. No signup, no watermark.",
-      "intro": "Your dad's retirement is a big moment for the whole family. After years of early alarms and long commutes, he finally gets time for the things he loves. Tell him you're proud of how hard he worked to provide, tease him about his new full-time hobbies, and invite him on that trip. Pick a design, add a message below, and share a family group card.",
+      "metaDescription": "Free retirement cards for Dad with proud, funny and loving messages. Add music and confetti, and fit the family's wishes on one card. No signup, no watermark.",
+      "intro": "Your dad's retirement is a big moment for the whole family. After years of early alarms and long commutes, he finally gets time for the things he loves. Tell him you're proud of how hard he worked to provide, tease him about his new full-time hobbies, and invite him on that trip. Pick a design, add a message below, and add a line from each family member.",
       "messages": [
         { "t": "Dad, you worked so hard for so long to give us everything. Now it's your turn to enjoy it. Happy retirement.", "tone": "heartfelt" },
         { "t": "Happy retirement, Dad! The lawn has never been so nervous.", "tone": "funny" },
@@ -169,8 +169,8 @@
     },
     "mom": {
       "title": "Retirement Cards for Mom",
-      "metaDescription": "Free retirement cards for Mom with loving, proud and funny messages. Add music and let the whole family sign one card. No signup, no watermark, no ads.",
-      "intro": "Your mom spent years balancing work and family, often making both look easier than they were. Her retirement card can finally thank her for all of it. Tell her how proud you are, wish her slow mornings and long-postponed adventures, and maybe tease her about how busy she'll still manage to be. Pick a design and share a group card with the family.",
+      "metaDescription": "Free retirement cards for Mom with loving, proud and funny messages. Add music and fit the whole family's wishes on one card. No signup, no watermark, no ads.",
+      "intro": "Your mom spent years balancing work and family, often making both look easier than they were. Her retirement card can finally thank her for all of it. Tell her how proud you are, wish her slow mornings and long-postponed adventures, and maybe tease her about how busy she'll still manage to be. Pick a design and add a short note from each person in the family.",
       "messages": [
         { "t": "Mom, you did it all: the career, the family and a hundred things nobody noticed. Happy retirement. You deserve every bit of rest.", "tone": "heartfelt" },
         { "t": "Happy retirement, Mom! We all know you'll somehow be busier than ever.", "tone": "funny" },
@@ -187,8 +187,8 @@
     },
     "teacher": {
       "title": "Retirement Cards for a Teacher",
-      "metaDescription": "Free retirement cards for a teacher from students, parents and colleagues. Collect messages with one group link. No signup, no watermark, no ads.",
-      "intro": "A retiring teacher has shaped years of students, and a card full of their voices is one of the best gifts they can receive. Former students can share a lesson they still remember, parents can say thank you, and colleagues can celebrate a career of care. Create one card, share the group link with the whole school, and present it at the farewell.",
+      "metaDescription": "Free retirement cards for a teacher from students, parents and colleagues. Collect their messages on one card. No signup, no watermark, no ads.",
+      "intro": "A retiring teacher has shaped years of students, and a card full of their voices is one of the best gifts they can receive. Former students can share a lesson they still remember, parents can say thank you, and colleagues can celebrate a career of care. Create one card, gather short notes from across the school, add them with names, and present it at the farewell.",
       "messages": [
         { "t": "Thank you for every lesson, every second chance and every student you believed in. Happy retirement.", "tone": "heartfelt" },
         { "t": "Happy retirement! No more grading. Ever. Go enjoy that red pen-free life.", "tone": "funny" },

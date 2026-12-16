@@ -3,9 +3,9 @@
   "name": "Promotion",
   "cardsTitle": "Free Promotion Congratulations Cards",
   "metaTitle": "Free Promotion Cards – Congratulate Online, No Signup",
-  "metaDescription": "Make a free promotion card to congratulate someone on a new title or role. Add your message, confetti and music, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free promotion card to congratulate someone on a new title or role. Add your message, confetti and music, then download it. No signup, no watermark.",
   "videoTitle": "Free Promotion Video Greetings",
-  "videoMetaDescription": "Celebrate a promotion with a free video greeting: your words, confetti and music. Download an MP4 or GIF or send it as a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Celebrate a promotion with a free video greeting: your words, confetti and music. Download an MP4 or GIF to send in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Promotion Card",
   "writeMetaDescription": "Promotion congratulations messages for a coworker, boss, friend, husband or wife: proud, funny and formal wording to copy into a free card. No signup needed.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A promotion is recognition of months, sometimes years, of quiet effort: late evenings, extra projects, patience while waiting for the right moment. A good promotion card names that effort. Instead of only writing 'congratulations', mention something specific you've seen them do, like the way they calm a difficult client or help new hires find their feet, and say what you expect them to do with the new role. Below are messages for coworkers, bosses, friends and partners, from proud and sincere to lightly funny.",
-    "YippeeWish is free from start to finish: no signup, no watermark and no ads. Choose a template, put their new title in the headline, add confetti or music, and send a link or download a PNG, PDF, MP4 or GIF. For workplace promotions, start a group card so the whole team can sign it, or use a scheduled unlock so the card opens on the morning the news is announced. You can even pick how it arrives, such as a curtain reveal or a gift box."
+    "YippeeWish is free from start to finish: no signup, no watermark and no ads. Choose a template, put their new title in the headline, add confetti or music, and download a PNG, PDF, MP4 or GIF to send in any chat or email. For workplace promotions, collect a short note from each teammate and add them, with names, to one card, then send it on the morning the news is announced. A free calendar reminder helps you get the timing right."
   ],
   "howTo": [
     "Choose a promotion template: confetti, a rising arrow, a trophy, a toast or a clean professional layout.",
     "Edit the headline and message. Add their new job title and one line about something they did to earn it.",
-    "Add stickers, turn on confetti or music, and pick how the card arrives, such as an envelope, a curtain reveal or a gift box.",
-    "For a team card, share the group link so colleagues can sign, or schedule it to unlock on the day of the announcement.",
-    "Send the link, or download the card as PNG, PDF, MP4 or GIF."
+    "Add stickers, a photo, confetti or music.",
+    "For a team card, gather a short message from each colleague by chat or email and add them with their names.",
+    "Download the card as PNG, PDF, MP4 or GIF and send it on the day of the announcement."
   ],
   "tips": [
     "Use the new title. 'Congratulations, Senior Designer' feels more specific and celebratory than a plain congrats.",
@@ -55,7 +55,7 @@
   "faq": [
     {
       "q": "Is it really free to make a promotion card?",
-      "a": "Yes. Every promotion template, sticker, animation and music track is free, with no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every promotion template, sticker, animation and music track is free, with no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF and share it anywhere."
     },
     {
       "q": "What do you write in a promotion card?",
@@ -66,12 +66,12 @@
       "a": "Keep it sincere and professional. Thank them for something concrete, like their guidance on a project or how they supported the team, and wish them success in the new role. Avoid flattery and jokes about pay."
     },
     {
-      "q": "Can the whole team sign one promotion card?",
-      "a": "Yes. Create the card, then share its group link. Each colleague can add a message and their name without creating an account, which works well for both offices and remote teams."
+      "q": "How can the whole team sign one promotion card?",
+      "a": "Ask each colleague to send you a short message by chat or email, then add every note, with names, to one card and download it to send. For an office team, you can also print the PDF and pass it around to sign by hand."
     },
     {
       "q": "Can I time the card to the announcement?",
-      "a": "Yes. Use the scheduled unlock so the card opens at the time you choose, for example on the morning the promotion is announced. Until then the link stays locked."
+      "a": "Yes. Make and download the card ahead of time, then save the free calendar reminder so you remember to send it on the morning the promotion is announced."
     },
     {
       "q": "Should I congratulate a coworker who got a role I applied for?",
@@ -235,8 +235,8 @@
   "recipients": {
     "coworker": {
       "title": "Promotion Cards for a Coworker",
-      "metaDescription": "Free promotion cards for a coworker: congratulations for a new title or role. Start a group card the whole team can sign. No signup, no watermark, no ads.",
-      "intro": "When a coworker gets promoted, the best card mixes sincere recognition with the easy humor you share at work. Mention a project they led or how they help others, and wish them well in the new role. If the whole team wants to sign, start a group card and set it to unlock on announcement day. A clean, upbeat template suits most offices.",
+      "metaDescription": "Free promotion cards for a coworker: congratulations for a new title or role. Add a note from everyone on the team. No signup, no watermark, no ads.",
+      "intro": "When a coworker gets promoted, the best card mixes sincere recognition with the easy humor you share at work. Mention a project they led or how they help others, and wish them well in the new role. If the whole team wants to sign, collect a note from each person, add them with names, and send it on announcement day. A clean, upbeat template suits most offices.",
       "messages": [
         {
           "t": "Congratulations on the promotion! The team is lucky to keep learning from you.",
@@ -290,8 +290,8 @@
     },
     "friend": {
       "title": "Promotion Cards for a Friend",
-      "metaDescription": "Free promotion cards for a friend: proud, funny and heartfelt congratulations on a new job title. Add confetti and music, send a link. No signup, no watermark.",
-      "intro": "You've heard about the long days, the tough projects and maybe the doubts, so a friend's promotion feels personal to you too. Say how proud you are, mention what you watched them push through, and suggest a celebration. A confetti or toast template with music fits the mood, and a gift box reveal makes the link feel like a little present.",
+      "metaDescription": "Free promotion cards for a friend: proud, funny and heartfelt congratulations on a new job title. Add confetti and music, then download. No signup, no watermark.",
+      "intro": "You've heard about the long days, the tough projects and maybe the doubts, so a friend's promotion feels personal to you too. Say how proud you are, mention what you watched them push through, and suggest a celebration. A confetti or toast template with music fits the mood, and a short video version feels like a little present.",
       "messages": [
         {
           "t": "I've heard every work story for years, so trust me: nobody deserves this promotion more than you.",
@@ -345,7 +345,7 @@
     },
     "husband": {
       "title": "Promotion Cards for Your Husband",
-      "metaDescription": "Free promotion cards for your husband: proud, loving and funny congratulations on his new role. Add music, then send a link or print. No signup, no watermark.",
+      "metaDescription": "Free promotion cards for your husband: proud, loving and funny congratulations on his new role. Add music, then send it or print it. No signup, no watermark.",
       "intro": "You saw the side of his promotion that colleagues didn't: the early alarms, the work talk at dinner, the nerves before the big meeting. Mention that in his card. Tell him you're proud, name something he did to earn it, and plan a proper celebration together. Pick a classic or bold template, add music, and send it so it's waiting when he checks his phone.",
       "messages": [
         {
@@ -400,8 +400,8 @@
     },
     "wife": {
       "title": "Promotion Cards for Your Wife",
-      "metaDescription": "Free promotion cards for your wife: proud, loving and funny congratulations on her new role. Add music, then send a link or print it. No signup, no watermark.",
-      "intro": "Nobody saw the work behind your wife's promotion like you did: the preparation, the late calls, the confidence she built one project at a time. Let her card say so. Tell her how proud you are, mention one thing she did to earn it, and suggest how you'll celebrate. An elegant or confetti template with music feels right, and a curtain reveal adds a little ceremony.",
+      "metaDescription": "Free promotion cards for your wife: proud, loving and funny congratulations on her new role. Add music, then send it or print it. No signup, no watermark.",
+      "intro": "Nobody saw the work behind your wife's promotion like you did: the preparation, the late calls, the confidence she built one project at a time. Let her card say so. Tell her how proud you are, mention one thing she did to earn it, and suggest how you'll celebrate. An elegant or confetti template with music feels right, and a photo of the two of you adds a personal touch.",
       "messages": [
         {
           "t": "I've always known how brilliant you are. Now your company knows it too. Congratulations, my love.",
@@ -455,8 +455,8 @@
     },
     "boss": {
       "title": "Promotion Cards for Your Boss",
-      "metaDescription": "Free promotion cards for your boss: warm, professional congratulations on a new role. Make a team group card or send a link. No signup, no watermark, no ads.",
-      "intro": "Congratulating a boss calls for warmth without flattery. Thank them for something concrete, such as their guidance on a project or how they backed the team, and wish them success in the new role. Keep humor light and workplace-safe. A group card signed by the whole team often means the most, and a clean, professional template keeps the tone right.",
+      "metaDescription": "Free promotion cards for your boss: warm, professional congratulations on a new role. Add the whole team's notes or keep it just from you. No signup, no watermark.",
+      "intro": "Congratulating a boss calls for warmth without flattery. Thank them for something concrete, such as their guidance on a project or how they backed the team, and wish them success in the new role. Keep humor light and workplace-safe. One card with a note from everyone on the team often means the most, and a clean, professional template keeps the tone right.",
       "messages": [
         {
           "t": "Congratulations on your promotion. Your leadership has made a real difference to our team.",

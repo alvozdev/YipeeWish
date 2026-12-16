@@ -3,7 +3,7 @@
   "name": "Australia Day",
   "cardsTitle": "Free Australia Day Cards",
   "metaTitle": "Free Australia Day Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make free Australia Day cards with sunny beach, bush and community designs and warm, inclusive messages. No signup, no watermark, no ads. Send a link.",
+  "metaDescription": "Make free Australia Day cards with sunny beach, bush and community designs and warm, inclusive messages. No signup, no watermark, no ads. Free download.",
   "writeTitle": "What to Write in an Australia Day Card",
   "writeMetaDescription": "Australia Day messages for friends, coworkers and teams: warm, inclusive and lighthearted words about community and gratitude for a free card. No signup.",
   "headlines": [
@@ -31,15 +31,15 @@
     "Here's to listening, learning and growing together"
   ],
   "intro": [
-    "Australia Day falls in the middle of summer, so for many people it means a public holiday at the beach, a backyard barbecue, a cricket game on the radio or a community breakfast in the local park. It is also a day that means different things to different people, and many Aboriginal and Torres Strait Islander people mark it with mourning and reflection. A thoughtful card can be warm without ignoring that. With YippeeWish you can make a free Australia Day card with beach, bush and wattle designs and send it as a link, with no signup and no watermark.",
+    "Australia Day falls in the middle of summer, so for many people it means a public holiday at the beach, a backyard barbecue, a cricket game on the radio or a community breakfast in the local park. It is also a day that means different things to different people, and many Aboriginal and Torres Strait Islander people mark it with mourning and reflection. A thoughtful card can be warm without ignoring that. With YippeeWish you can make a free Australia Day card with beach, bush and wattle designs and download it to share, with no signup and no watermark.",
     "The messages that land best on January 26 are about people rather than flags: the neighbours who check in, the mates who always bring an extra chair, the new citizen sitting through their first ceremony, the team that pulled together all year. This page has relaxed, friendly lines for mates, polite wishes for coworkers and inclusive messages for workplaces, including wording that acknowledges the Traditional Custodians of the land. Choose the tone that fits the person, add something specific about your summer, and keep the focus on gratitude, community and looking after each other."
   ],
   "facts": "Australia Day is a national public holiday held every year on January 26, the anniversary of the arrival of the First Fleet of British ships at Sydney Cove in 1788. Many people spend the day with family and friends at barbecues, beaches, picnics and community events, and it is one of the most common days for citizenship ceremonies, where people from many countries become Australian citizens. The Australian of the Year awards are announced on the evening before. The date is also contested: many Aboriginal and Torres Strait Islander people, and other Australians, see January 26 as a day of mourning for the loss of land, lives and culture that followed colonisation, and call it Invasion Day or Survival Day. On the day, marches, gatherings and events across the country reflect on this history and celebrate the survival and strength of Aboriginal and Torres Strait Islander cultures, and debate about the date continues.",
   "howTo": [
     "Pick an Australia Day template: a sunny beach, a bush landscape, golden wattle, a backyard barbecue or a simple summer design.",
     "Tap the headline and message to write your own words or paste a message from the lists below, then add names and a personal detail.",
-    "Add stickers like sunglasses, a beach umbrella or eucalyptus leaves, switch on a gentle animation and choose how the card arrives, such as a polaroid or an envelope.",
-    "Download it as PNG, PDF, MP4 or GIF, or copy a link to send. For a workplace card, share the group link so everyone can add a line."
+    "Add stickers like sunglasses, a beach umbrella or eucalyptus leaves, switch on a gentle animation and add a summery tune.",
+    "Download it as PNG, PDF, MP4 or GIF and send it in any chat. For a workplace card, collect a line from each person and add them, with names, to one card."
   ],
   "tips": [
     "Focus on people: neighbours, mates, colleagues and new citizens, rather than flags or slogans.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to make an Australia Day card?",
-      "a": "Yes. Every Australia Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every Australia Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF and share it in any chat."
     },
     {
       "q": "Why do some people not celebrate Australia Day?",
@@ -67,8 +67,8 @@
       "a": "Yes. Pick a bright template, congratulate them by name and welcome them warmly. Citizenship ceremonies often take place on or around January 26, so a card sent that day is a lovely surprise."
     },
     {
-      "q": "Can my whole team sign one Australia Day card?",
-      "a": "Yes. Create the card and share its group link so everyone can add their own message without an account. Then download it or send the finished card as a link."
+      "q": "How can my whole team sign one Australia Day card?",
+      "a": "Ask everyone to send you a short message by chat or email, then add each one, with their name, to the card and download it to share. Or print the PDF and pass it around the office to sign by hand."
     }
   ],
   "messages": [
@@ -113,7 +113,7 @@
   "recipients": {
     "friend": {
       "title": "Australia Day Cards for a Friend",
-      "metaDescription": "Free Australia Day cards for a friend: sunny designs and warm messages about good mates and summer days. No signup, no watermark. Send a link or download.",
+      "metaDescription": "Free Australia Day cards for a friend: sunny designs and warm messages about good mates and summer days. No signup, no watermark. Download it and share.",
       "intro": "For mates, January 26 is often about a summer catch-up: a swim, a barbecue, a game of backyard cricket or simply a quiet day off. A card for a friend can celebrate those moments and your friendship, with a joke about the sunscreen you always forget. Keep it warm and inclusive, especially if your friend marks the day differently.",
       "messages": [
         { "t": "Hope you're somewhere with a breeze, a cold drink and good company today, mate.", "tone": "heartfelt" },
@@ -131,7 +131,7 @@
     },
     "coworker": {
       "title": "Australia Day Cards for a Coworker",
-      "metaDescription": "Send a free Australia Day card to a coworker: friendly, inclusive holiday wishes with summer designs. No signup, no watermark, no ads. Send a link.",
+      "metaDescription": "Send a free Australia Day card to a coworker: friendly, inclusive holiday wishes with summer designs. No signup, no watermark, no ads. Free to download.",
       "intro": "A January 26 card for a coworker works best when it's friendly, relaxed and inclusive. Wish them a restful public holiday, thank them for their help since the new year began and keep humour to everyday summer things. Because colleagues may mark the day in different ways, a message about rest, community and good company suits everyone.",
       "messages": [
         { "t": "Wishing you a safe and relaxing public holiday. Enjoy the break!", "tone": "formal" },
@@ -149,8 +149,8 @@
     },
     "team": {
       "title": "Australia Day Cards for Your Team",
-      "metaDescription": "Free Australia Day cards for your team: inclusive public holiday messages with an optional Acknowledgement of Country. No signup, no watermark. Share one link.",
-      "intro": "A team card for January 26 can thank everyone for their work, wish them a restful break and set a respectful, inclusive tone. Many workplaces open with an acknowledgement of the Traditional Custodians and recognise that the day means different things to different people. Share one link with the whole team, or invite everyone to add a note with the group link.",
+      "metaDescription": "Free Australia Day cards for your team: inclusive public holiday messages with an optional Acknowledgement of Country. No signup, no watermark. One card for all.",
+      "intro": "A team card for January 26 can thank everyone for their work, wish them a restful break and set a respectful, inclusive tone. Many workplaces open with an acknowledgement of the Traditional Custodians and recognise that the day means different things to different people. Post it in the team chat, or collect a note from each person and add them, with names, to one card.",
       "messages": [
         { "t": "We acknowledge the Traditional Custodians of the lands on which we work and pay our respects to Elders past and present. Wishing the team a safe and restful January 26.", "tone": "formal" },
         { "t": "Thank you, team, for everything you bring to work each day. Enjoy the long weekend with the people you love.", "tone": "heartfelt" },

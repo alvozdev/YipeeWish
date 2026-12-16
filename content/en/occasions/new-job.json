@@ -3,9 +3,9 @@
   "name": "New Job",
   "cardsTitle": "Free New Job Congratulations Cards",
   "metaTitle": "Free New Job Cards – Congratulations Online, No Signup",
-  "metaDescription": "Make a free new job card to congratulate someone on a new role or promotion. Add your message and music, then send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free new job card to congratulate someone on a new role or promotion. Add your message and music, then download it. No signup, no watermark, no ads.",
   "videoTitle": "Free New Job Video Greetings",
-  "videoMetaDescription": "Celebrate a new job with a free video greeting: your message, confetti and music. Download an MP4 or GIF or send it as a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Celebrate a new job with a free video greeting: your message, confetti and music. Download an MP4 or GIF to send in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a New Job Card",
   "writeMetaDescription": "New job congratulations messages for a friend, coworker, son, daughter, husband or wife: proud, funny, short and formal wording for a fresh start at work.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "Landing a new job takes effort: polishing a resume, sitting through interviews, waiting for the call. A new job card celebrates that effort and the courage it takes to start somewhere new. The best messages congratulate the person on what they achieved, show genuine excitement about the role and send good wishes for the first day, which can be nerve-racking even for the most experienced professionals.",
-    "Make the card personal by mentioning the role or company, a strength that will make them great at it or the journey that got them there, like a career change or a long search. Humor about first-day nerves, new coworkers or the office coffee keeps it light. With YippeeWish you can create a congratulations card or video greeting and send it as a link before their first day."
+    "Make the card personal by mentioning the role or company, a strength that will make them great at it or the journey that got them there, like a career change or a long search. Humor about first-day nerves, new coworkers or the office coffee keeps it light. With YippeeWish you can create a congratulations card or video greeting, download it and send it before their first day."
   ],
   "howTo": [
     "Choose a new job template with a celebratory feel, such as confetti, a rocket, a trophy or a clean professional design.",
     "Write your congratulations. Pick an idea below and add the job title or company to make it specific.",
     "Add a confetti animation, stickers and upbeat music for a celebratory touch.",
     "Turn the card into a short video greeting if you like, and preview it.",
-    "Send it as a link the day they share the news or the night before they start, or download a PNG, PDF, MP4 or GIF."
+    "Download it as a PNG, PDF, MP4 or GIF and send it the day they share the news or the night before they start."
   ],
   "tips": [
     "Mention the role or the company by name so the card feels personal.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make a new job congratulations card?",
-      "a": "Yes. New job cards and video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link in a message or email."
+      "a": "Yes. New job cards and video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and attach it to a message or email."
     },
     {
       "q": "What do you write in a new job card?",
@@ -119,7 +119,7 @@
   "recipients": {
     "friend": {
       "title": "New Job Cards for a Friend",
-      "metaDescription": "Free new job cards for a friend. Celebrate the offer, cheer them on for day one and plan a toast, all in a card or video link. No signup, no watermark, no ads.",
+      "metaDescription": "Free new job cards for a friend. Celebrate the offer, cheer them on for day one and plan a toast, all in a card or short video. No signup, no watermark, no ads.",
       "intro": "Your friend just landed a new job, so be the first to celebrate. Tell them how proud you are, recall the job hunt you watched them go through, and give them a pep talk for the first day. Add a playful line about the new office and a plan to celebrate, and you've got a card they'll smile at all week.",
       "messages": [
         { "t": "I knew you'd get it! So proud of you, friend. Let's celebrate this weekend.", "tone": "heartfelt" },
@@ -139,7 +139,7 @@
     "coworker": {
       "title": "New Job Cards for a Coworker",
       "metaDescription": "Free new job cards for a coworker. Congratulate a colleague on a new role or promotion with a friendly card from you or the team. No signup, no watermark.",
-      "intro": "When a coworker gets a new job, whether it's a promotion inside the company or a role somewhere else, a card is a generous gesture. Congratulate them, thank them for being a great colleague and wish them luck in the new position. If the team is signing together, a link or video greeting makes it easy for everyone.",
+      "intro": "When a coworker gets a new job, whether it's a promotion inside the company or a role somewhere else, a card is a generous gesture. Congratulate them, thank them for being a great colleague and wish them luck in the new position. If the team is signing together, collect a short note from each person and add them, with names, to one card.",
       "messages": [
         { "t": "Congratulations on the new role! You've been a fantastic colleague and you'll be a huge asset there.", "tone": "heartfelt" },
         { "t": "We'll miss you here, but we couldn't be happier for you. Go do great things!", "tone": "heartfelt" },
@@ -157,7 +157,7 @@
     },
     "son": {
       "title": "New Job Cards for Your Son",
-      "metaDescription": "Free new job cards for your son. Tell him how proud you are of his first job or next career step with a card or video link. No signup, no watermark, no ads.",
+      "metaDescription": "Free new job cards for your son. Tell him how proud you are of his first job or next career step with a card or short video. No signup, no watermark, no ads.",
       "intro": "Whether it's his first job or a big career move, your son will love hearing how proud you are. Celebrate the effort it took, remind him of the qualities you've seen in him since he was small, and add a bit of parental advice with a smile. A short video greeting makes a great surprise before day one.",
       "messages": [
         { "t": "Son, we are so proud of you. You worked hard for this and you deserve every bit of it.", "tone": "heartfelt" },

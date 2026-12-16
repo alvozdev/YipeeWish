@@ -3,7 +3,7 @@
   "name": "Blessed Sunday",
   "cardsTitle": "Free Blessed Sunday Cards",
   "metaTitle": "Free Blessed Sunday Cards – Send Online, No Signup",
-  "metaDescription": "Share a free blessed Sunday card with a gentle prayer or a Bible-inspired blessing. Pick a peaceful design and send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Share a free blessed Sunday card with a gentle prayer or a Bible-inspired blessing. Pick a peaceful design and share it. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Blessed Sunday Card",
   "writeMetaDescription": "Blessed Sunday messages for Mom, Grandma and friends: gentle prayers, Sunday blessings and short peaceful wishes for a free card. No signup, no watermark.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "For many Christians, Sunday is the Lord's Day: a time for church, family meals, rest and giving thanks before the new week begins. Sharing a short Sunday blessing has become a gentle weekly habit in family chats and among friends from church. A blessed Sunday card carries that same warmth, whether you're greeting a parent after the morning service, encouraging a friend who is far from home, or including a relative who can't make it to church this week.",
-    "Good Sunday messages are calm and brief. A simple prayer, a familiar line of Scripture or a few words of thanks is enough. Add the person's name and something specific to pray for, such as their week ahead, a new job or their family. For older relatives, choose a large, clear font and soft colors so the card is easy to read. If you make it on Saturday, set it to unlock on Sunday morning."
+    "Good Sunday messages are calm and brief. A simple prayer, a familiar line of Scripture or a few words of thanks is enough. Add the person's name and something specific to pray for, such as their week ahead, a new job or their family. For older relatives, choose a large, clear font and soft colors so the card is easy to read. If you make it on Saturday, save it and send it first thing on Sunday morning."
   ],
   "howTo": [
     "Pick a blessed Sunday template with a calm look, like morning light through a window, a cross, a dove, fresh flowers or a quiet chapel.",
     "Edit the headline and blessing. Choose a message below or write your own short prayer, and add the person's name.",
-    "Add soft music or a gentle animation, and choose how the card arrives, such as an envelope or a curtain reveal.",
-    "Making it ahead? Set the card to unlock on Sunday morning so it's waiting when they wake up.",
-    "Send the link in a family chat or by text, or download it as a PNG or PDF to print, or as an MP4 or GIF."
+    "Add soft music or a gentle animation, or your own photo from church or a family Sunday.",
+    "Making it ahead? Download the card and a calendar reminder, then send it on Sunday morning so it's waiting when they wake up.",
+    "Download it as a PNG or PDF to print, or as an MP4 or GIF, and send it in a family chat or by text."
   ],
   "tips": [
     "Keep it short and peaceful. A Sunday blessing reads best as one or two calm sentences.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to send a blessed Sunday card?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Create your Sunday blessing card, then send it as a link or download it as a PNG, PDF, MP4 or GIF."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Create your Sunday blessing card, then download it as a PNG, PDF, MP4 or GIF and send it in any chat."
     },
     {
       "q": "What do you write in a blessed Sunday message?",
@@ -67,8 +67,8 @@
       "a": "Yes, and it can mean a lot. A Sunday blessing is a gentle way to include family or friends who are traveling, unwell or living far away, and to let them know they're in your prayers."
     },
     {
-      "q": "Can I schedule a Sunday blessing in advance?",
-      "a": "Yes. Make the card whenever it suits you and set it to unlock on Sunday morning, so your blessing is ready to open as the day begins."
+      "q": "Can I make a Sunday blessing in advance?",
+      "a": "Yes. Make and download the card whenever it suits you, and save the free calendar reminder so you remember to send it on Sunday morning as the day begins."
     }
   ],
   "messages": [
@@ -229,7 +229,7 @@
     "mom": {
       "title": "Blessed Sunday Cards for Mom",
       "metaDescription": "Free blessed Sunday cards for Mom. Send a gentle prayer and a thank-you for her faith and love, with a peaceful design. No signup, no watermark, no ads.",
-      "intro": "For many of us, Sunday faith started with Mom: the early church mornings, the prayers before meals, the hymns hummed in the kitchen. A blessed Sunday card is a gentle way to thank her for that. Add a short prayer for her week, mention a Sunday memory you share, and set the card to unlock in the morning.",
+      "intro": "For many of us, Sunday faith started with Mom: the early church mornings, the prayers before meals, the hymns hummed in the kitchen. A blessed Sunday card is a gentle way to thank her for that. Add a short prayer for her week, mention a Sunday memory you share, and send it to her first thing in the morning.",
       "messages": [
         {
           "t": "Blessed Sunday, Mom. Thank you for teaching me to pray. Today I'm praying for you.",
@@ -283,7 +283,7 @@
     },
     "friend": {
       "title": "Blessed Sunday Cards for a Friend",
-      "metaDescription": "Free blessed Sunday cards for a friend. Share a short prayer or Sunday blessing with a calm, pretty design and a link. No signup, no watermark and no ads.",
+      "metaDescription": "Free blessed Sunday cards for a friend. Share a short prayer or Sunday blessing with a calm, pretty design, sent in any chat. No signup, no watermark and no ads.",
       "intro": "A blessed Sunday card for a friend can be a simple, faith-filled hello between busy weeks. Share a short blessing, a verse you've been thinking about or a prayer for something they're facing, like a new job or a big move. Keep it warm and gentle, and let them know they're on your prayer list.",
       "messages": [
         {
@@ -338,7 +338,7 @@
     },
     "grandma": {
       "title": "Blessed Sunday Cards for Grandma",
-      "metaDescription": "Free blessed Sunday cards for Grandma. Send a gentle prayer in big, easy-to-read words with a peaceful design and a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free blessed Sunday cards for Grandma. Send a gentle prayer in big, easy-to-read words with a peaceful design to print or send. No signup, no watermark, no ads.",
       "intro": "Grandma has probably been keeping Sundays holy longer than anyone in the family, and a Sunday card tells her that her faith lives on in you. Choose a large, clear font, add a short blessing and mention a memory, like sitting beside her in the pew or her Sunday dinners. Download it as a PDF to print if she prefers paper.",
       "messages": [
         {

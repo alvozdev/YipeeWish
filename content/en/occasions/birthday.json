@@ -3,9 +3,9 @@
   "name": "Birthday",
   "cardsTitle": "Free Birthday Cards",
   "metaTitle": "Free Birthday Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make free birthday cards online in minutes. Pick a design, add your message, music and confetti, then download or send a link. No signup, no watermark.",
+  "metaDescription": "Make free birthday cards online in minutes. Pick a design, add your message, music and confetti, then download it and share. No signup, no watermark.",
   "videoTitle": "Free Birthday Video Greetings",
-  "videoMetaDescription": "Create a free birthday video greeting with animation, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free birthday video greeting with animation, music and your own words. Download MP4 or GIF to share anywhere. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Birthday Card",
   "writeMetaDescription": "Birthday card messages for mom, dad, friends, coworkers and more: funny, heartfelt and short wishes you can copy into a free card. No signup needed.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A birthday card doesn't need to be long to land well. The best ones sound like you: a specific memory, an inside joke, or one honest line about what the person means to you. YippeeWish gives you ready-made birthday templates with confetti, balloons and cake stickers, plus the library of messages below that you can copy, tweak or use as a starting point. Pick a design, type your words, and your card is ready in a couple of minutes.",
-    "Everything here is completely free. There's no account to create, no watermark on your finished card and no ads in the editor. Download your card as a PNG or PDF to print at home, turn it into an animated MP4 or GIF with music, or simply send a link that opens right in the browser. If several people want to sign, share one group card link and everyone adds their own note, which is perfect for office birthdays or families spread across different cities."
+    "Everything here is completely free. There's no account to create, no watermark on your finished card and no ads in the editor. Download your card as a PNG or PDF to print at home, or turn it into an animated MP4 or GIF with music to send in any chat. If several people want to sign, collect a short note from each of them and add them all, with names, to one card, which is perfect for office birthdays or families spread across different cities."
   ],
   "howTo": [
     "Choose a birthday template — confetti, balloons, cake or a minimalist design — and pick a color palette you like.",
     "Click the headline and message to edit them. Paste one of the messages below or write your own, then change the font and size.",
     "Add stickers like balloons, a crown or a party popper, and turn on the confetti animation and a birthday tune if you want it to move.",
-    "Preview the card. Want more names on it? Share the group link so friends or coworkers can add their own notes.",
-    "Download it as PNG or PDF to print, as MP4 or GIF to post, or copy the link and send it straight to the birthday person."
+    "Preview the card. Want more names on it? Collect a short note from friends or coworkers by chat or email and add each one with their name.",
+    "Download it as PNG or PDF to print, or as MP4 or GIF to post or send straight to the birthday person in a chat."
   ],
   "tips": [
     "Open with their name. A card that starts with 'Happy birthday, Sam' already feels more personal than any clever line.",
@@ -55,7 +55,7 @@
   "faq": [
     {
       "q": "Is YippeeWish really free for birthday cards?",
-      "a": "Yes. Every birthday template, sticker, animation and music track is free to use. There's no signup, no watermark on your card and no ads. You can download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every birthday template, sticker, animation and music track is free to use. There's no signup, no watermark on your card and no ads. You can download your card as PNG, PDF, MP4 or GIF and share it however you like."
     },
     {
       "q": "What should I write in a birthday card?",
@@ -66,12 +66,12 @@
       "a": "Keep it friendly and light. Thank them for something specific, like help on a project or the good mood they bring, and wish them a relaxing day. Light humor about meetings, coffee or snacks works well. Avoid jokes about age or anything personal you wouldn't say at their desk."
     },
     {
-      "q": "Can several people sign one birthday card?",
-      "a": "Yes. Create the card, then share its group link. Everyone who opens it can add their own message and name — no accounts needed. It's an easy way to collect wishes from a whole office, class or family scattered in different places."
+      "q": "How can several people sign one birthday card?",
+      "a": "Ask everyone to send you a short message by chat or email, then add each one, with their name, to the card and download it. It's an easy way to collect wishes from a whole office, class or family scattered in different places. For a party or an office, you can also print the PDF and pass it around to sign by hand."
     },
     {
       "q": "Can I add music and animation to a birthday card?",
-      "a": "Yes. You can turn on effects like confetti or balloons and add a birthday tune. To keep the motion and sound, export your card as an MP4 video or send it as a link; GIF keeps the animation without sound."
+      "a": "Yes. You can turn on effects like confetti or balloons and add a birthday tune. To keep the motion and sound, export your card as an MP4 video; GIF keeps the animation without sound."
     },
     {
       "q": "Is it okay to send a belated birthday card?",
@@ -121,8 +121,8 @@
   "recipients": {
     "mom": {
       "title": "Birthday Cards for Mom",
-      "metaDescription": "Free birthday cards for Mom with heartfelt, funny and short messages. Add music and animation, then print or send a link. No signup, no watermark.",
-      "intro": "Mom has heard 'thank you' a thousand times, but rarely the specific version: the lunches, the late-night talks, the advice you ignored and later wished you hadn't. Use her birthday card to name one of those things. Pick a soft floral or bright confetti design, add one of the messages below, and send it as a link or print it for her fridge.",
+      "metaDescription": "Free birthday cards for Mom with heartfelt, funny and short messages. Add music and animation, then print or share it. No signup, no watermark.",
+      "intro": "Mom has heard 'thank you' a thousand times, but rarely the specific version: the lunches, the late-night talks, the advice you ignored and later wished you hadn't. Use her birthday card to name one of those things. Pick a soft floral or bright confetti design, add one of the messages below, and send it to her phone or print it for her fridge.",
       "messages": [
         { "t": "Happy birthday, Mom. Every good habit I have, I learned by watching you. The bad ones I came up with on my own.", "tone": "funny" },
         { "t": "Mom, thank you for the packed lunches, the late-night talks and for still picking up when I call just to complain. Happy birthday.", "tone": "heartfelt" },
@@ -140,8 +140,8 @@
     },
     "dad": {
       "title": "Birthday Cards for Dad",
-      "metaDescription": "Free birthday cards for Dad: funny, heartfelt and short messages, music and animation. Print it or send a link in minutes. No signup, no watermark.",
-      "intro": "Dads are famously hard to shop for and secretly easy to please with a good card. A dad joke, a thank-you for the early drives and fixed bikes, or one line saying you're proud of him often means more than a gift. Choose a classic or playful design below, add a message that sounds like you, and send it as a link or print it.",
+      "metaDescription": "Free birthday cards for Dad: funny, heartfelt and short messages, music and animation. Print it or share it in minutes. No signup, no watermark.",
+      "intro": "Dads are famously hard to shop for and secretly easy to please with a good card. A dad joke, a thank-you for the early drives and fixed bikes, or one line saying you're proud of him often means more than a gift. Choose a classic or playful design below, add a message that sounds like you, and send it in a chat or print it.",
       "messages": [
         { "t": "Happy birthday, Dad! I got you the one thing you always ask for: absolutely nothing. Fine, also this card.", "tone": "funny" },
         { "t": "Dad, you taught me how to fix things, how to keep my word and how to laugh at myself. Happy birthday to my favorite teacher.", "tone": "heartfelt" },
@@ -158,8 +158,8 @@
     },
     "wife": {
       "title": "Birthday Cards for Your Wife",
-      "metaDescription": "Free birthday cards for your wife with romantic, funny and sweet messages. Add hearts, music and animation, then send a link. No signup, no watermark.",
-      "intro": "Your wife's birthday card is one of the few times a year you get to put the everyday stuff into words: how she makes the house feel, the way she laughs, the life you're building together. Pick a romantic or playful design, choose a message below or write your own, and add music before you send the link or print it for breakfast in bed.",
+      "metaDescription": "Free birthday cards for your wife with romantic, funny and sweet messages. Add hearts, music and animation, then download it free. No signup, no watermark.",
+      "intro": "Your wife's birthday card is one of the few times a year you get to put the everyday stuff into words: how she makes the house feel, the way she laughs, the life you're building together. Pick a romantic or playful design, choose a message below or write your own, and add music before you send it to her phone or print it for breakfast in bed.",
       "messages": [
         { "t": "Happy birthday to my wife, my best friend and the person who makes ordinary days feel like a holiday.", "tone": "heartfelt" },
         { "t": "Every year with you is my favorite year so far. Happy birthday, my love.", "tone": "poetic" },
@@ -176,8 +176,8 @@
     },
     "husband": {
       "title": "Birthday Cards for Your Husband",
-      "metaDescription": "Free birthday cards for your husband: romantic, funny and short messages with music and animation. Print or send a link. No signup, no watermark.",
-      "intro": "A birthday card for your husband can be tender, teasing or both at once. Mention the small things he does without being asked, a trip you're planning, or the joke only the two of you get. Pick a bold or classic design, add a message from below, and surprise him with a link in the morning or a printed card next to his coffee.",
+      "metaDescription": "Free birthday cards for your husband: romantic, funny and short messages with music and animation. Print it or share it. No signup, no watermark.",
+      "intro": "A birthday card for your husband can be tender, teasing or both at once. Mention the small things he does without being asked, a trip you're planning, or the joke only the two of you get. Pick a bold or classic design, add a message from below, and surprise him with a video message in the morning or a printed card next to his coffee.",
       "messages": [
         { "t": "Happy birthday to my husband, my teammate and the steadiest heart I know.", "tone": "heartfelt" },
         { "t": "Happy birthday, babe! My gift to you: one whole day of me not commenting on your driving.", "tone": "funny" },
@@ -194,8 +194,8 @@
     },
     "sister": {
       "title": "Birthday Cards for Your Sister",
-      "metaDescription": "Free birthday cards for your sister with funny, sweet and heartfelt messages. Add stickers, music and confetti, then send a link. No signup needed.",
-      "intro": "Nobody knows your history like your sister: the shared bedroom, the borrowed clothes, the secrets you both still keep. Her birthday card is the place to tease her a little and thank her a lot. Choose a bright, fun design, pick a message below that fits your relationship, and send it as a link or as a short animated video with music.",
+      "metaDescription": "Free birthday cards for your sister with funny, sweet and heartfelt messages. Add stickers, music and confetti, then download and share. No signup needed.",
+      "intro": "Nobody knows your history like your sister: the shared bedroom, the borrowed clothes, the secrets you both still keep. Her birthday card is the place to tease her a little and thank her a lot. Choose a bright, fun design, pick a message below that fits your relationship, and send it as an image or as a short animated video with music.",
       "messages": [
         { "t": "Happy birthday, sis! Thanks for never telling Mom and Dad about... well, you know.", "tone": "funny" },
         { "t": "Having you as my sister means I'll always have a best friend who knows exactly where I came from.", "tone": "heartfelt" },
@@ -212,8 +212,8 @@
     },
     "brother": {
       "title": "Birthday Cards for Your Brother",
-      "metaDescription": "Free birthday cards for your brother: funny, short and heartfelt wishes with music and animation. Download or send a link. No signup, no watermark.",
-      "intro": "Brothers tend to communicate in teasing, so a birthday card that mixes one good jab with one honest line hits the spot. Remind him of a childhood disaster, then tell him you're glad he's in your corner. Pick a bold design, add a message from the list below, and send it as a link or as a GIF he can post in the family chat.",
+      "metaDescription": "Free birthday cards for your brother: funny, short and heartfelt wishes with music and animation. Download it and share it. No signup, no watermark.",
+      "intro": "Brothers tend to communicate in teasing, so a birthday card that mixes one good jab with one honest line hits the spot. Remind him of a childhood disaster, then tell him you're glad he's in your corner. Pick a bold design, add a message from the list below, and send it as an image or as a GIF he can post in the family chat.",
       "messages": [
         { "t": "Happy birthday, bro! Proof that the kid who ruined every board game night can grow up to be pretty decent.", "tone": "funny" },
         { "t": "No matter how far apart we live, you're always one phone call from feeling like home. Happy birthday, brother.", "tone": "heartfelt" },
@@ -230,8 +230,8 @@
     },
     "grandma": {
       "title": "Birthday Cards for Grandma",
-      "metaDescription": "Free birthday cards for Grandma with loving, funny and faith-filled messages. Print a PDF or send a link with music. No signup, no watermark, no ads.",
-      "intro": "Grandma's birthday is a chance to thank her for the stories, the recipes and the hugs that never felt rushed. Many grandmothers love a printed card they can keep, so try downloading a PDF and printing it in large, easy-to-read type. If she's far away, send a link with gentle music instead. Pick a design and a message below to start.",
+      "metaDescription": "Free birthday cards for Grandma with loving, funny and faith-filled messages. Print a PDF or send a video with music. No signup, no watermark, no ads.",
+      "intro": "Grandma's birthday is a chance to thank her for the stories, the recipes and the hugs that never felt rushed. Many grandmothers love a printed card they can keep, so try downloading a PDF and printing it in large, easy-to-read type. If she's far away, send a short video with gentle music instead. Pick a design and a message below to start.",
       "messages": [
         { "t": "Happy birthday, Grandma! Your kitchen, your stories and your hugs are some of my favorite places in the world.", "tone": "heartfelt" },
         { "t": "May God keep blessing you with good health and peace, Grandma. Our family is stronger because of your faith and love.", "tone": "religious" },
@@ -248,8 +248,8 @@
     },
     "grandpa": {
       "title": "Birthday Cards for Grandpa",
-      "metaDescription": "Free birthday cards for Grandpa: warm, funny and faith-filled wishes. Print a large-type PDF or send a link with music. No signup, no watermark.",
-      "intro": "Grandpa probably has a story for every occasion, and his birthday card can give one back. Thank him for something he taught you, tease him about his favorite chair, or simply tell him how much the family loves him. Print a PDF with big, clear lettering for his shelf, or send a link with music so he can play it again and again.",
+      "metaDescription": "Free birthday cards for Grandpa: warm, funny and faith-filled wishes. Print a large-type PDF or send a video with music. No signup, no watermark.",
+      "intro": "Grandpa probably has a story for every occasion, and his birthday card can give one back. Thank him for something he taught you, tease him about his favorite chair, or simply tell him how much the family loves him. Print a PDF with big, clear lettering for his shelf, or send an MP4 with music so he can play it again and again.",
       "messages": [
         { "t": "Happy birthday, Grandpa! Thanks for the stories, the advice and the secret candy you thought nobody noticed.", "tone": "heartfelt" },
         { "t": "Happy birthday, Grandpa! You're not old, you're vintage, and vintage only gets more valuable.", "tone": "funny" },
@@ -266,8 +266,8 @@
     },
     "son": {
       "title": "Birthday Cards for Your Son",
-      "metaDescription": "Free birthday cards for your son with proud, funny and loving messages. Add animation and music, then send a link or print. No signup, no watermark.",
-      "intro": "Whether he's turning six or thirty-six, your son will remember a birthday card that tells him you're proud of who he is, not only what he does. Add a dad joke or a mom-style reminder to call home, then send it as a link to his phone or print it for the party table. Choose a design and message below.",
+      "metaDescription": "Free birthday cards for your son with proud, funny and loving messages. Add animation and music, then send it or print it. No signup, no watermark.",
+      "intro": "Whether he's turning six or thirty-six, your son will remember a birthday card that tells him you're proud of who he is, not only what he does. Add a dad joke or a mom-style reminder to call home, then send it to his phone or print it for the party table. Choose a design and message below.",
       "messages": [
         { "t": "Happy birthday, son. Watching you grow into who you are has been the greatest joy of my life.", "tone": "heartfelt" },
         { "t": "Happy birthday! You're officially too old for me to embarrass you in public. Just kidding, I'll never stop.", "tone": "funny" },
@@ -284,8 +284,8 @@
     },
     "daughter": {
       "title": "Birthday Cards for Your Daughter",
-      "metaDescription": "Free birthday cards for your daughter: sweet, proud and funny messages with music and confetti. Print or send a link. No signup, no watermark.",
-      "intro": "A birthday card for your daughter can be something she keeps for years, so say the thing you think but rarely say out loud: what you admire in her, how she makes the family brighter, what you hope this year brings. Pick a colorful or elegant design, add a message from below, and send a link or print it for her room.",
+      "metaDescription": "Free birthday cards for your daughter: sweet, proud and funny messages with music and confetti. Print it or share it. No signup, no watermark.",
+      "intro": "A birthday card for your daughter can be something she keeps for years, so say the thing you think but rarely say out loud: what you admire in her, how she makes the family brighter, what you hope this year brings. Pick a colorful or elegant design, add a message from below, and send it to her phone or print it for her room.",
       "messages": [
         { "t": "Happy birthday to my daughter, who fills every room with laughter and every day with purpose.", "tone": "heartfelt" },
         { "t": "You came into the world and made it softer, brighter and a lot louder. Happy birthday, sweetheart.", "tone": "poetic" },
@@ -302,8 +302,8 @@
     },
     "girlfriend": {
       "title": "Birthday Cards for Your Girlfriend",
-      "metaDescription": "Free birthday cards for your girlfriend with romantic, cute and funny messages. Add hearts, music and animation, then send a link. No signup needed.",
-      "intro": "Your girlfriend's birthday card should sound like the two of you: a nod to your first date, a running joke, or a plain and honest 'I'm so glad I met you'. Romantic doesn't have to mean long. Pick a design with hearts or sparkles, choose a message below, and send it as a link she can open the moment she wakes up.",
+      "metaDescription": "Free birthday cards for your girlfriend with romantic, cute and funny messages. Add hearts, music and animation, then download and send. No signup needed.",
+      "intro": "Your girlfriend's birthday card should sound like the two of you: a nod to your first date, a running joke, or a plain and honest 'I'm so glad I met you'. Romantic doesn't have to mean long. Pick a design with hearts or sparkles, choose a message below, and send it to her phone so it's there the moment she wakes up.",
       "messages": [
         { "t": "Happy birthday to the girl who makes every day feel lighter just by being in it.", "tone": "heartfelt" },
         { "t": "Happy birthday, babe! I'm your gift. Kidding, there's a real one too. Probably.", "tone": "funny" },
@@ -320,8 +320,8 @@
     },
     "boyfriend": {
       "title": "Birthday Cards for Your Boyfriend",
-      "metaDescription": "Free birthday cards for your boyfriend: romantic, funny and short wishes with music and animation. Send a link or download. No signup, no watermark.",
-      "intro": "A boyfriend's birthday card works best when it's a little sweet and a little cheeky. Tell him what you love about him, remind him of a favorite moment together, and add a joke only he'll get. Choose a bold or playful design, pick a message below, and send it as a link or an animated video with music.",
+      "metaDescription": "Free birthday cards for your boyfriend: romantic, funny and short wishes with music and animation. Download it and send it. No signup, no watermark.",
+      "intro": "A boyfriend's birthday card works best when it's a little sweet and a little cheeky. Tell him what you love about him, remind him of a favorite moment together, and add a joke only he'll get. Choose a bold or playful design, pick a message below, and send it as an image or an animated video with music.",
       "messages": [
         { "t": "Happy birthday to the guy who makes me laugh harder than anyone and somehow feels like home.", "tone": "heartfelt" },
         { "t": "Happy birthday! I love you more than you love pizza, and that's saying a lot.", "tone": "funny" },
@@ -338,8 +338,8 @@
     },
     "friend": {
       "title": "Birthday Cards for a Friend",
-      "metaDescription": "Free birthday cards for a friend with funny, warm and short messages. Add confetti, music and stickers, then send a link. No signup, no watermark.",
-      "intro": "A birthday card for a friend can be as silly or as sincere as your friendship. Mention a trip you took, a joke that never gets old, or simply thank them for always showing up. Pick a fun template, add a message from below, and send it as a link. Planning a surprise? Share a group card so the whole crew can sign.",
+      "metaDescription": "Free birthday cards for a friend with funny, warm and short messages. Add confetti, music and stickers, then download and share. No signup, no watermark.",
+      "intro": "A birthday card for a friend can be as silly or as sincere as your friendship. Mention a trip you took, a joke that never gets old, or simply thank them for always showing up. Pick a fun template, add a message from below, and send it in your group chat. Planning a surprise? Collect a line from each of your friends and add them all to one card.",
       "messages": [
         { "t": "Happy birthday to a friend who makes everything more fun, even waiting in line.", "tone": "heartfelt" },
         { "t": "Happy birthday! Thanks for being the kind of friend who'd help me move. You would, right?", "tone": "funny" },
@@ -356,8 +356,8 @@
     },
     "best-friend": {
       "title": "Birthday Cards for Your Best Friend",
-      "metaDescription": "Free birthday cards for your best friend: funny, emotional and short messages with music and confetti. Send a link in seconds. No signup needed.",
-      "intro": "Your best friend has seen you at your best and your absolute worst, which means their birthday card can be honest, ridiculous and deeply sentimental all at once. Bring up an inside joke, thank them for the late-night calls, and promise more adventures. Pick a bright design, add a message below, and send it as a link or a short video.",
+      "metaDescription": "Free birthday cards for your best friend: funny, emotional and short messages with music and confetti. Download and send in seconds. No signup needed.",
+      "intro": "Your best friend has seen you at your best and your absolute worst, which means their birthday card can be honest, ridiculous and deeply sentimental all at once. Bring up an inside joke, thank them for the late-night calls, and promise more adventures. Pick a bright design, add a message below, and send it as an image or a short video.",
       "messages": [
         { "t": "Happy birthday to my best friend, my partner in crime and the only person who's seen me at my worst and stuck around.", "tone": "heartfelt" },
         { "t": "Happy birthday, bestie! I know too much about you, so you're stuck with me forever.", "tone": "funny" },
@@ -375,8 +375,8 @@
     },
     "coworker": {
       "title": "Birthday Cards for a Coworker",
-      "metaDescription": "Free birthday cards for a coworker with friendly, funny and professional messages. Make a group card everyone can sign. No signup, no watermark.",
-      "intro": "A coworker's birthday card should feel warm without getting too personal. Thank them for something real, like help on a project or the good mood they bring to meetings, and keep jokes about coffee, snacks and inboxes rather than age. Create one card, share the group link so the whole office can sign, and send it on the day.",
+      "metaDescription": "Free birthday cards for a coworker with friendly, funny and professional messages. Add notes from everyone to one card. No signup, no watermark.",
+      "intro": "A coworker's birthday card should feel warm without getting too personal. Thank them for something real, like help on a project or the good mood they bring to meetings, and keep jokes about coffee, snacks and inboxes rather than age. Create one card, collect a short line from everyone in the office, add them with names and send it on the day.",
       "messages": [
         { "t": "Happy birthday! Wishing you a wonderful day and a great year, inside the office and out.", "tone": "formal" },
         { "t": "Happy birthday! Today's agenda: cake, compliments and pretending we're working.", "tone": "funny" },
@@ -393,8 +393,8 @@
     },
     "boss": {
       "title": "Birthday Cards for Your Boss",
-      "metaDescription": "Free birthday cards for your boss with respectful, warm and lightly funny messages. Collect team signatures with one link. No signup, no watermark.",
-      "intro": "Writing a birthday card for your boss is about striking the right balance: appreciative, sincere and professional, with maybe one gentle joke. Thank them for their support or something they taught you, and keep it short. For a group card, create the design once and share the link so the whole team can add their names and wishes.",
+      "metaDescription": "Free birthday cards for your boss with respectful, warm and lightly funny messages. Add a note from each teammate to one card. No signup, no watermark.",
+      "intro": "Writing a birthday card for your boss is about striking the right balance: appreciative, sincere and professional, with maybe one gentle joke. Thank them for their support or something they taught you, and keep it short. For a card from the whole team, create the design once, collect everyone's wishes and add them with names.",
       "messages": [
         { "t": "Happy birthday! Thank you for your leadership, your support and the example you set every day.", "tone": "formal" },
         { "t": "Wishing you a very happy birthday and a successful, fulfilling year ahead.", "tone": "formal" },
@@ -410,8 +410,8 @@
     },
     "team": {
       "title": "Birthday Cards for Your Team",
-      "metaDescription": "Free birthday cards for your team: group messages, monthly birthday shout-outs and wishes everyone can sign via one link. No signup, no watermark.",
-      "intro": "Celebrating birthdays across a team is easier with one shared card. Use these messages to wish a teammate happy birthday on behalf of everyone, or to celebrate everyone with a birthday this month in one cheerful post. Create the card, share the group link so each person can add a note, then send it or show it on screen at the next meeting.",
+      "metaDescription": "Free birthday cards for your team: group messages, monthly birthday shout-outs and wishes from everyone on one card. No signup, no watermark.",
+      "intro": "Celebrating birthdays across a team is easier with one shared card. Use these messages to wish a teammate happy birthday on behalf of everyone, or to celebrate everyone with a birthday this month in one cheerful post. Create the card, collect a short note from each person and add them with names, then send it or show it on screen at the next meeting.",
       "messages": [
         { "t": "Happy birthday from the whole team! We're lucky to work with you and grateful for everything you bring.", "tone": "formal" },
         { "t": "Happy birthday! We all signed this card, so technically it counts as a team meeting.", "tone": "funny" },
@@ -428,8 +428,8 @@
     },
     "teacher": {
       "title": "Birthday Cards for a Teacher",
-      "metaDescription": "Free birthday cards for a teacher from students, parents or a whole class. Add a group link so everyone can sign. No signup, no watermark, no ads.",
-      "intro": "Teachers rarely hear how much they matter, so a birthday card from a student or a whole class can make their week. Mention a lesson you loved or how they helped you through a tough subject. Parents can write on behalf of their child. Make one card, share the group link so classmates can sign, and print or send it on the day.",
+      "metaDescription": "Free birthday cards for a teacher from students, parents or a whole class. Add notes from every classmate to one card. No signup, no watermark, no ads.",
+      "intro": "Teachers rarely hear how much they matter, so a birthday card from a student or a whole class can make their week. Mention a lesson you loved or how they helped you through a tough subject. Parents can write on behalf of their child. Make one card, collect a short line from each classmate or print it and pass it around to sign, then give it on the day.",
       "messages": [
         { "t": "Happy birthday to a wonderful teacher! Thank you for your patience, encouragement and hard work.", "tone": "formal" },
         { "t": "You make learning feel like an adventure. I hope your birthday is just as fun as your classes.", "tone": "heartfelt" },
@@ -446,8 +446,8 @@
     },
     "kid": {
       "title": "Birthday Cards for Kids",
-      "metaDescription": "Free birthday cards for kids with fun animations, music and silly messages. Print for the party or send a link to parents. No signup, no watermark.",
-      "intro": "Kids love cards that move and make noise, so turn on balloons or confetti and add a cheerful tune. Keep the words simple and big: their name, their new age and something you love about them. Print a card for the party table or send a link to their parents so they can play it on a phone or tablet. Pick a design below.",
+      "metaDescription": "Free birthday cards for kids with fun animations, music and silly messages. Print for the party or send a video to parents. No signup, no watermark.",
+      "intro": "Kids love cards that move and make noise, so turn on balloons or confetti and add a cheerful tune. Keep the words simple and big: their name, their new age and something you love about them. Print a card for the party table or send an MP4 to their parents so they can play it on a phone or tablet. Pick a design below.",
       "messages": [
         { "t": "Happy birthday! You're growing so fast, we might need a taller door.", "tone": "funny" },
         { "t": "Happy birthday, superstar!", "tone": "short" },

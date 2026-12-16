@@ -118,6 +118,7 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .msgs-home div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tone{font-size:12px;font-weight:500;background:var(--tint);color:var(--accent-2);padding:3px 9px;border-radius:999px;margin-inline-end:auto}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
+footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}footer a:hover{color:var(--ink)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 body[data-page=editor] footer{display:none}
 
@@ -562,7 +563,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 </div>
 </main>
 
-<footer><div class="wrap"><span>YippeeWish · free for everyone, forever · funded only by donations</span><span>Terms · Privacy · Content policy · DMCA · Accessibility · Credits · <button type="button" id="privacy-settings" class="linkish">Privacy settings</button></span></div></footer>
+<footer><div class="wrap"><span>YippeeWish · free, no signup, no watermark · <a href="/cards/">All cards</a> · <a href="/what-to-write/">What to write</a> · <a href="/calendar/2027/">2027 calendar</a> · <a href="/why-free/">Why it's free</a> · <a href="/about/">About</a></span><span>Terms · Privacy · Content policy · DMCA · Accessibility · Credits · <button type="button" id="privacy-settings" class="linkish">Privacy settings</button></span></div></footer>
 
 <div id="radial" hidden role="menu"></div>
 <canvas id="burst" hidden aria-hidden="true"></canvas>

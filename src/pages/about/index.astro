@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { OCCASIONS } from '../../lib/pages';
+import { TEMPLATES } from '../../data/templates';
+import { SITE_URL } from '../../config/site';
+const jsonLd = [{ '@type': 'AboutPage', '@id': `${SITE_URL}/about/#page`, url: `${SITE_URL}/about/`, name: 'About YippeeWish', about: { '@id': `${SITE_URL}/#org` }, inLanguage: 'en' }];
+---
+<Base title="About YippeeWish: Free Card and Video Greeting Maker" description="YippeeWish is a free online maker for greeting cards and video greetings: thousands of designs, animation, music and stickers. No signup, no watermark, no ads." path="/about/" crumbs={[{ name: 'About', path: '/about/' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1 style="margin-top:28px">About YippeeWish</h1>
+    <p class="lead" style="font-size:19px;color:var(--mut);margin-top:18px">YippeeWish is a free online maker for greeting cards and short video greetings. You pick a design, change the words right on the card, and send it or download it in a minute.</p>
+
+    <h2>What you can make</h2>
+    <ul>
+      <li>{TEMPLATES.length.toLocaleString('en')} card designs for {OCCASIONS.length} occasions, from good morning wishes and birthdays to Diwali, Eid and Lunar New Year.</li>
+      <li>Animated cards with effects such as confetti, snow, hearts and fireworks, plus 3D stickers, your own photos and music.</li>
+      <li>Downloads as a PNG image, a print-ready PDF, an MP4 video or a GIF, in card, square, story, landscape and postcard sizes.</li>
+      <li>Thousands of ready-to-use messages, sorted by occasion, tone and recipient.</li>
+    </ul>
+
+    <h2>What we believe</h2>
+    <p>A card should be easy to make and should feel personal. It shouldn't cost money, ask for your email or carry someone else's logo. <a href="/why-free/">Read how YippeeWish stays free.</a></p>
+
+    <h2>Fonts, stickers and music</h2>
+    <p>Every font on YippeeWish uses the SIL Open Font License. The stickers come from Microsoft's Fluent Emoji and the Phosphor icon set, both under the MIT license. The music is made for YippeeWish or is based on melodies in the public domain. Everything you put on a card can be used freely.</p>
+
+    <h2>Accessibility</h2>
+    <p>The site respects your device's reduced motion setting, is built to work with a keyboard and screen readers, and keeps text readable in light and dark mode. If something doesn't work for you, we want to fix it.</p>
+
+    <p style="margin-top:32px"><a class="btn" style="margin:0" href="/#editor" rel="nofollow">Make a free card</a></p>
+  </div>
+</Base>

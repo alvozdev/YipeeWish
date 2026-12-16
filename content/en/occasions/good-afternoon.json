@@ -3,7 +3,7 @@
   "name": "Good Afternoon",
   "cardsTitle": "Free Good Afternoon Cards",
   "metaTitle": "Free Good Afternoon Cards & Images – No Signup",
-  "metaDescription": "Make a free good afternoon card to brighten someone's day halfway through. Pick a sunny design, add a cheerful line and send a link. No signup, no watermark.",
+  "metaDescription": "Make a free good afternoon card to brighten someone's day halfway through. Pick a sunny design, add a cheerful line and download it. No signup, no watermark.",
   "writeTitle": "What to Write in a Good Afternoon Card",
   "writeMetaDescription": "Good afternoon messages for a friend, your girlfriend or boyfriend: cheerful, funny and encouraging midday wishes for a free card. No signup, no watermark.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A good afternoon message arrives when many people need it most: after lunch or mid-shift, when energy dips and the day still has hours left. It's less expected than a good morning text, which is part of its charm. Use it to check in on how someone's day is going, cheer them through a long stretch of work or study, or simply say you were thinking of them between tasks. A short, upbeat line does the job.",
-    "Because an afternoon greeting is a quick break, it should be quick to read too. Pick a sunny, light design with large text so it stands out in a busy chat, and keep the message to a sentence or two. YippeeWish lets you make one in a minute and share it as a PNG image or a link, free with no signup, no watermark and no ads. For a playful touch, have it arrive as a scratch-off or a polaroid."
+    "Because an afternoon greeting is a quick break, it should be quick to read too. Pick a sunny, light design with large text so it stands out in a busy chat, and keep the message to a sentence or two. YippeeWish lets you make one in a minute and share it as a PNG image, free with no signup, no watermark and no ads. For a playful touch, add a sticker, a photo or a short animation and save it as a GIF."
   ],
   "howTo": [
     "Choose a good afternoon template with a bright look, like sunshine, a cup of tea, fresh fruit or a sunny park.",
     "Edit the headline and message. Use one of the wishes below and mention something from their day if you can.",
-    "Add a sticker or a light animation, and choose how the card arrives: an envelope, a gift box, a curtain, a polaroid or a scratch-off.",
-    "Download it as a PNG to share as an image in your chat, or copy the link and send it straight away."
+    "Add a sticker, a photo or a light animation, and pick colors and fonts that feel fresh and sunny.",
+    "Download it as a PNG to share as an image in your chat, or as a GIF or MP4 if you added movement or music."
   ],
   "tips": [
     "Ask how their day is going. An afternoon message invites a quick reply in a way a morning one often doesn't.",
@@ -51,11 +51,11 @@
   "faq": [
     {
       "q": "Is it really free to send a good afternoon card?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your good afternoon card in a minute, then download it as a PNG, PDF, MP4 or GIF or send it as a link."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your good afternoon card in a minute, then download it as a PNG, PDF, MP4 or GIF and send it in any chat."
     },
     {
       "q": "When should you say good afternoon?",
-      "a": "Generally from noon until early evening, when good evening takes over. If you're not sure what time it is where they are, set a scheduled unlock so the card opens at the time you choose."
+      "a": "Generally from noon until early evening, when good evening takes over. If you're not sure what time it is where they are, check their time zone first, or save a calendar reminder so you remember to send it at the right moment."
     },
     {
       "q": "What is a nice good afternoon message for a friend?",
@@ -108,7 +108,7 @@
   "recipients": {
     "friend": {
       "title": "Good Afternoon Cards for a Friend",
-      "metaDescription": "Free good afternoon cards for a friend. Send a quick check-in, a joke about the afternoon slump or plans for the weekend in a link. No signup, no watermark.",
+      "metaDescription": "Free good afternoon cards for a friend. Send a quick check-in, a joke about the afternoon slump or plans for the weekend in a chat. No signup, no watermark.",
       "intro": "A good afternoon message to a friend is a casual check-in that says you're thinking of them, even on a busy weekday. Ask how their day is going, joke about the afternoon slump, or remind them of plans you've got coming up. It's low-pressure and easy to reply to, which makes it perfect for keeping a friendship warm.",
       "messages": [
         { "t": "Good afternoon, friend! How's your day going so far?", "tone": "heartfelt" },

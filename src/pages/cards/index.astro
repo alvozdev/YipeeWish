@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { OCCASIONS, GROUPS, pickTemplates, comingUp, shortDate } from '../../lib/pages';
+import { templatesFor } from '../../data/templates';
+import { COPY } from '../../lib/content';
+import { SITE_URL } from '../../config/site';
+
+const list = OCCASIONS.filter((o) => COPY.has(o.slug));
+const soon = comingUp(6);
+const total = list.reduce((n, o) => n + templatesFor(o.slug).length, 0);
+const jsonLd = [{
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}/cards/#page`,
+  url: `${SITE_URL}/cards/`,
+  name: 'Free greeting cards for every occasion',
+  inLanguage: 'en',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/cards/${o.slug}/`, name: COPY.get(o.slug)!.cardsTitle })) },
+}];
+---
+<Base title="Free Greeting Cards for Every Occasion" description={`Browse ${total.toLocaleString('en')} free greeting card designs for ${list.length} occasions: birthdays, holidays, good morning wishes and more. Edit online, no signup, no watermark.`} path="/cards/" crumbs={[{ name: 'Cards', path: '/cards/' }]} jsonLd={jsonLd}>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div>
+      <h1>Free greeting cards for every occasion</h1>
+      <p class="lead">{total.toLocaleString('en')} designs for {list.length} occasions, from a quick good morning to a wedding. Every one is free to edit, download and send, with no signup and no watermark.</p>
+    </div>
+  </section>
+
+  {soon.length > 0 && (
+    <section class="hub-group">
+      <h2>Coming up</h2>
+      <ul class="cards-list">
+        {soon.map((s) => {
+          const t = pickTemplates(s.slug, 1)[0];
+          return <li><a href={`/cards/${s.slug}/`}><img src={`/thumbs/${t.id}.webp`} width="52" height="73" alt="" loading="lazy" /><span><b>{COPY.get(s.slug)?.name}</b><small>{shortDate(s.date)}{s.expected ? ' (expected)' : ''}</small></span></a></li>;
+        })}
+      </ul>
+    </section>
+  )}
+
+  {GROUPS.map((g) => (
+    <section class="hub-group" id={g.id}>
+      <h2>{g.label}</h2>
+      <ul class="cards-list">
+        {list.filter(g.test).map((o) => {
+          const t = pickTemplates(o.slug, 1)[0];
+          return <li><a href={`/cards/${o.slug}/`}><img src={`/thumbs/${t.id}.webp`} width="52" height="73" alt="" loading="lazy" /><span><b>{COPY.get(o.slug)!.name}</b><small>{templatesFor(o.slug).length} designs</small></span></a></li>;
+        })}
+      </ul>
+    </section>
+  ))}
+</Base>

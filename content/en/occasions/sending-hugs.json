@@ -2,8 +2,8 @@
   "slug": "sending-hugs",
   "name": "Sending Hugs",
   "cardsTitle": "Free Sending Hugs Cards",
-  "metaTitle": "Free Sending Hugs Cards – Send Online, No Signup",
-  "metaDescription": "Send a free virtual hug card to someone who needs comfort or just a little love. Pick a cozy design and send a link in minutes. No signup, no watermark, no ads.",
+  "metaTitle": "Free Sending Hugs Cards – Make Online, No Signup",
+  "metaDescription": "Send a free virtual hug card to someone who needs comfort or just a little love. Pick a cozy design, download it and send it by chat. No signup, no watermark.",
   "writeTitle": "What to Write in a Sending Hugs Card",
   "writeMetaDescription": "Sending hugs messages for a friend, your best friend or Mom: cozy, comforting, funny and short wording for a free virtual hug card. No signup, no watermark.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "Some moments call for a hug more than words: a rough day at work, disappointing news, a lonely evening in a new city, or simply missing someone you can't reach in person. A sending hugs card is the closest thing to showing up with open arms. It's comforting without being heavy, which makes it a good fit when you don't know exactly what to say, and just as nice for happy reasons, like a thank-you or a just-because surprise.",
-    "Keep the wording short and let the hug be the main message. Say who it's for, add a reason if there is one, and promise a real hug when you next meet. If they're having a hard time, skip advice and simply say you're with them. The way the card opens matters too: choosing a gift box or envelope reveal makes opening it feel a little like being wrapped up, even from far away."
+    "Keep the wording short and let the hug be the main message. Say who it's for, add a reason if there is one, and promise a real hug when you next meet. If they're having a hard time, skip advice and simply say you're with them. The look matters too: soft colors, a gentle animation and a quiet song can make the card feel a little like being wrapped up, even from far away."
   ],
   "howTo": [
     "Choose a sending hugs template with a cozy feel, like a teddy bear, a knitted blanket, two hearts or a warm sunset.",
     "Edit the headline and message. Paste a line from below and add their name, plus a reason for the hug if there is one.",
-    "Add a gentle animation or soft music, then choose how the card arrives, such as a gift box or an envelope, so opening it feels like a hug.",
-    "Want to hug them as a group? Share the group link so friends or family can each add a short note.",
-    "Send the link by text or chat, or download the card as a PNG, PDF, MP4 or GIF."
+    "Add a gentle animation or soft music, plus a sticker or your own photo, so the card feels like a hug.",
+    "Want to hug them as a group? Collect a short note from each friend or family member by chat and add them, with names, to the card.",
+    "Download the card as a PNG, PDF, MP4 or GIF and send it by text or chat."
   ],
   "tips": [
     "Let the hug do the work. A short message often comforts more than a long explanation.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to send a sending hugs card?",
-      "a": "Yes. YippeeWish is 100% free, with no signup, no watermark and no ads. Make your hug card in the browser, then send it as a link or download it as a PNG, PDF, MP4 or GIF."
+      "a": "Yes. YippeeWish is 100% free, with no signup, no watermark and no ads. Make your hug card in the browser, then download it as a PNG, PDF, MP4 or GIF and send it in any chat or email."
     },
     {
       "q": "What do you write in a sending hugs card?",
@@ -68,7 +68,7 @@
     },
     {
       "q": "Can several people send one hug card together?",
-      "a": "Yes. Share the card's group link and friends or family can each add a short note and their name, with no accounts needed. It's a lovely way for a whole group to wrap someone in support at once."
+      "a": "Yes. One person collects a short note from each friend or family member by chat or email and adds them, with names, to one card, then downloads it and sends it. It's a lovely way for a whole group to wrap someone in support at once."
     }
   ],
   "messages": [
@@ -228,7 +228,7 @@
   "recipients": {
     "friend": {
       "title": "Sending Hugs Cards for a Friend",
-      "metaDescription": "Free sending hugs cards for a friend. Wrap them in a virtual hug on a hard day or just because, then send a link. No signup, no watermark and no ads.",
+      "metaDescription": "Free sending hugs cards for a friend. Wrap them in a virtual hug on a hard day or just because, then send it in any chat. No signup, no watermark and no ads.",
       "intro": "A hug card for a friend says what's hard to fit into a quick text: I'm here and I care. If they're going through a breakup, a stressful move or a tough week, keep it gentle and offer real company soon. If it's just because, make it playful and let them know they make your days better.",
       "messages": [
         {

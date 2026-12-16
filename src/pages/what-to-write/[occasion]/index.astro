@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { OCCASIONS, pickTemplates, makeLink, aOrAn } from '../../../lib/pages';
+import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../lib/content';
+import { SITE_URL } from '../../../config/site';
+
+export function getStaticPaths() {
+  return OCCASIONS.filter((o) => (COPY.get(o.slug)?.messages.length ?? 0) >= 24).map((o) => ({ params: { occasion: o.slug } }));
+}
+
+const slug = Astro.params.occasion!;
+const occ = OCCASIONS.find((o) => o.slug === slug)!;
+const c = COPY.get(slug)!;
+const path = `/what-to-write/${slug}/`;
+const tpl = pickTemplates(slug, 1)[0];
+const tones = [...new Set(c.messages.map((m) => m.tone))];
+const recips = Object.entries(c.recipients);
+const total = c.messages.length + recips.reduce((n, [, r]) => n + r.messages.length, 0);
+
+const SIGNOFFS: Record<string, string[]> = {
+  warm: ['With love,', 'Love always,', 'Big hugs,', 'Thinking of you,', 'Yours,', 'Cheers,'],
+  formal: ['With best wishes,', 'Warm regards,', 'Kind regards,', 'With gratitude,', 'All the best,', 'Sincerely,'],
+  gentle: ['With deepest sympathy,', 'Holding you close,', 'Thinking of you,', 'With love and care,', 'Here for you,', 'In loving memory,'],
+};
+const signoffs = slug === 'sympathy' ? SIGNOFFS.gentle : occ.kind === 'holiday' || occ.kind === 'everyday' ? SIGNOFFS.warm : [...SIGNOFFS.warm.slice(0, 3), ...SIGNOFFS.formal.slice(0, 3)];
+const today = new Date().toISOString().slice(0, 10);
+
+const jsonLd = [{
+  '@type': 'Article',
+  '@id': `${SITE_URL}${path}#article`,
+  headline: c.writeTitle,
+  description: c.writeMetaDescription,
+  inLanguage: 'en',
+  url: SITE_URL + path,
+  datePublished: '2026-12-16',
+  dateModified: today,
+  author: { '@id': `${SITE_URL}/#org` },
+  publisher: { '@id': `${SITE_URL}/#org` },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  image: `${SITE_URL}/thumbs/${tpl.id}.webp`,
+}];
+---
+<Base title={c.writeTitle} description={c.writeMetaDescription} path={path} ogImage={`/thumbs/${tpl.id}.webp`} updated={today} crumbs={[{ name: 'What to write', path: '/what-to-write/' }, { name: c.name, path }]} jsonLd={jsonLd}>
+  <section class="hero">
+    <div>
+      <h1>{c.writeTitle}</h1>
+      <p class="lead">{total} {c.name} messages and wishes, sorted by tone and by who they're for. Copy one as it is, or use it as a start and add something only you would say.</p>
+      <div class="cta">
+        <a class="btn" href={makeLink(tpl.id)} rel="nofollow">Write it on a free card</a>
+        <a class="btn ghost" href={`/cards/${slug}/`}>{c.name} card designs</a>
+      </div>
+    </div>
+    <div class="hero-cards" aria-hidden="true"><img src={`/thumbs/${tpl.id}.webp`} width="300" height="420" alt="" style="left:24%;top:0" fetchpriority="high" /></div>
+  </section>
+
+  <h2>Tips for writing {aOrAn(c.name)} {c.name} message</h2>
+  <ol class="steps">{c.tips.map((t) => <li>{t}</li>)}</ol>
+
+  {tones.map((tone) => (
+    <section>
+      <h2 id={tone}>{TONE_LABEL[tone] ?? tone} {c.name} messages</h2>
+      <ul class="msgs">{c.messages.filter((m) => m.tone === tone).map((m) => <li>{m.t}</li>)}</ul>
+    </section>
+  ))}
+
+  {recips.map(([k, r]) => (
+    <section>
+      <h2 id={`for-${k}`}>{c.name} messages {RECIPIENT_NAMES[k]?.for ?? k}</h2>
+      <ul class="msgs">{r.messages.map((m) => <li>{m.t}</li>)}</ul>
+      <p style="margin-top:12px"><a href={`/cards/${slug}/${k}/`}>{r.title}</a></p>
+    </section>
+  ))}
+
+  <h2>How to sign off</h2>
+  <ul class="chips">{signoffs.map((s) => <li><span class="chip-plain">{s}</span></li>)}</ul>
+  <p style="margin-top:14px">Then add your name, or a nickname only they use.</p>
+</Base>
+<style>
+  .chip-plain { display: inline-flex; min-height: 40px; align-items: center; padding: 6px 15px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
+</style>

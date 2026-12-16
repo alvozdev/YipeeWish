@@ -3,9 +3,9 @@
   "name": "Engagement",
   "cardsTitle": "Free Engagement Cards",
   "metaTitle": "Free Engagement Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free engagement card to congratulate the happy couple. Sparkly designs, music and your own message, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free engagement card to congratulate the happy couple. Sparkly designs, music and your own message, then download and send it. No signup, no watermark.",
   "videoTitle": "Free Engagement Video Greetings",
-  "videoMetaDescription": "Congratulate a newly engaged couple with a free video greeting: sparkles, music and your message. Download MP4 or GIF or send a link. No signup.",
+  "videoMetaDescription": "Congratulate a newly engaged couple with a free video greeting: sparkles, music and your message. Download MP4 or GIF and send it in any chat. No signup.",
   "writeTitle": "What to Write in an Engagement Card",
   "writeMetaDescription": "Engagement card messages for friends, siblings and coworkers: heartfelt, funny and short congratulations you can copy into a free card. No signup needed.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "An engagement is one of the happiest kinds of news to receive, and a card is a lovely way to tell the couple you're celebrating with them. Unlike a wedding card, it can be more playful: tease them about the planning ahead, ask to see the ring in every lighting, or say you always knew this day was coming. The messages below cover close friends, siblings and coworkers, with heartfelt, funny and faith-filled options.",
-    "Making an engagement card on YippeeWish is free from start to finish. There's no account to create, no watermark and no ads. Choose a design with sparkles, rings or roses, add the couple's names and your words, and turn on a sparkle animation with a romantic tune. Send it as a link the moment you hear the news, or download it as PNG, PDF, MP4 or GIF. A group link lets friends or coworkers all sign the same card."
+    "Making an engagement card on YippeeWish is free from start to finish. There's no account to create, no watermark and no ads. Choose a design with sparkles, rings or roses, add the couple's names and your words, and turn on a sparkle animation with a romantic tune. Download it as PNG, PDF, MP4 or GIF and send it the moment you hear the news. To sign as a group, collect a short note from each friend or coworker and add them, with names, to the same card."
   ],
   "howTo": [
     "Choose an engagement template with sparkles, a ring or roses, and pick a blush, gold or midnight palette.",
     "Add the couple's names and your message. Use a line from below or write a personal note about how they met.",
     "Drop in stickers like a gem, clinking glasses or a sparkling heart, and turn on the sparkle animation and music.",
-    "Want everyone to sign? Share the group link with friends, family or coworkers.",
-    "Send the link right away, or download it as PNG, PDF, MP4 or GIF."
+    "Want everyone to sign? Ask friends, family or coworkers for a line each and add it with their name.",
+    "Download it as PNG, PDF, MP4 or GIF and send it right away."
   ],
   "tips": [
     "Speed matters. A quick card sent the day you hear the news feels especially warm.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make an engagement card here?",
-      "a": "Yes. All engagement designs, stickers, animations and music on YippeeWish are free. There's no signup, no watermark and no ads, and you can download PNG, PDF, MP4 or GIF or send the card as a link."
+      "a": "Yes. All engagement designs, stickers, animations and music on YippeeWish are free. There's no signup, no watermark and no ads, and you can download PNG, PDF, MP4 or GIF to send or print."
     },
     {
       "q": "What do you write in an engagement card?",
@@ -62,15 +62,15 @@
     },
     {
       "q": "What should I write in an engagement card for a coworker?",
-      "a": "Keep it warm and simple: congratulate them on the happy news, wish them and their partner every happiness, and maybe add a friendly line about enjoying the planning. A group card from the team is a thoughtful touch."
+      "a": "Keep it warm and simple: congratulate them on the happy news, wish them and their partner every happiness, and maybe add a friendly line about enjoying the planning. A card with a note from each person on the team is a thoughtful touch."
     },
     {
-      "q": "Can several people sign one engagement card?",
-      "a": "Yes. Create the card and share its group link. Friends, family or coworkers can each add a message and name without an account, and you send the couple one card with every wish inside."
+      "q": "How can several people sign one engagement card?",
+      "a": "One person gathers a short message from each friend, relative or coworker by chat or email and adds them, with names, to one card. Then you send the couple one card with every wish inside, or print the PDF and pass it around to sign by hand."
     },
     {
       "q": "Can I add music and animation to an engagement card?",
-      "a": "Yes. Turn on sparkles or hearts and pick a music track. Send the card as a link or export it as an MP4 to keep the sound; a GIF keeps the animation only."
+      "a": "Yes. Turn on sparkles or hearts and pick a music track. Export it as an MP4 to keep the sound; a GIF keeps the animation only."
     }
   ],
   "messages": [
@@ -115,8 +115,8 @@
   "recipients": {
     "friend": {
       "title": "Engagement Cards for a Friend",
-      "metaDescription": "Free engagement cards for a friend with funny, sweet and heartfelt messages. Add sparkles and music, then send a link. No signup, no watermark, no ads.",
-      "intro": "When a friend gets engaged, the best card sounds like a cheer from across the room. Tell them how happy you are, say something kind about their partner, and maybe ask to see the ring up close. Choose a sparkly design, pick a message below, and send it as a link the same day you hear the news. Planning a party? Make it a group card.",
+      "metaDescription": "Free engagement cards for a friend with funny, sweet and heartfelt messages. Add sparkles and music, then share it in any chat. No signup, no watermark, no ads.",
+      "intro": "When a friend gets engaged, the best card sounds like a cheer from across the room. Tell them how happy you are, say something kind about their partner, and maybe ask to see the ring up close. Choose a sparkly design, pick a message below, and send it the same day you hear the news. Planning a party? Add notes from the whole crew.",
       "messages": [
         { "t": "I screamed a little when I heard. Congratulations on your engagement, my friend!", "tone": "funny" },
         { "t": "You deserve a love this good, and I'm so happy you found it. Congratulations to you both.", "tone": "heartfelt" },
@@ -133,7 +133,7 @@
     },
     "best-friend": {
       "title": "Engagement Cards for Your Best Friend",
-      "metaDescription": "Free engagement cards for your best friend: emotional, funny and personal messages with sparkles and music. Send a link today. No signup, no watermark.",
+      "metaDescription": "Free engagement cards for your best friend: emotional, funny and personal messages with sparkles and music. Download and send it today. No signup, no watermark.",
       "intro": "Your best friend is engaged, and you've probably already heard the proposal story twice. Their card can be completely personal: remind them of the years you spent talking about the future, say what you love about their partner, and promise to be there for every step. Pick a sparkly design, add a message below, and send it with music.",
       "messages": [
         { "t": "We spent years wondering who you'd end up with. I'm so happy it's someone who loves you this much.", "tone": "heartfelt" },
@@ -151,8 +151,8 @@
     },
     "sister": {
       "title": "Engagement Cards for Your Sister",
-      "metaDescription": "Free engagement cards for your sister with loving, funny and heartfelt messages. Add sparkles and music, then send a link. No signup, no watermark.",
-      "intro": "Your sister's engagement is family news worth celebrating loudly. Her card can welcome her fiancé into the family, tease her a little about all the wedding opinions ahead, and tell her how proud and happy you are. Choose a romantic or sparkly design, pick a message below, and send it right away, or share a group link so the whole family can sign.",
+      "metaDescription": "Free engagement cards for your sister with loving, funny and heartfelt messages. Add sparkles and music, then download and send it. No signup, no watermark.",
+      "intro": "Your sister's engagement is family news worth celebrating loudly. Her card can welcome her fiancé into the family, tease her a little about all the wedding opinions ahead, and tell her how proud and happy you are. Choose a romantic or sparkly design, pick a message below, and send it right away, or collect a line from each relative so the whole family can sign.",
       "messages": [
         { "t": "My little sister is engaged! I'm so proud of you and so happy you found your person.", "tone": "heartfelt" },
         { "t": "Congratulations, sis! I'm already preparing my speech. Yes, I'm telling the story about the haircut.", "tone": "funny" },
@@ -169,8 +169,8 @@
     },
     "brother": {
       "title": "Engagement Cards for Your Brother",
-      "metaDescription": "Free engagement cards for your brother: proud, funny and short messages with sparkles and music. Send a link or print. No signup, no watermark, no ads.",
-      "intro": "Your brother is engaged, which means it's time to say you're proud of him and to welcome a new member to the family. Keep one joke about how his partner puts up with him, then add something sincere. Pick a bold or classic design, add a message from below, and send it as a link or as a short animated video with music.",
+      "metaDescription": "Free engagement cards for your brother: proud, funny and short messages with sparkles and music. Send it as an image or print it. No signup, no watermark, no ads.",
+      "intro": "Your brother is engaged, which means it's time to say you're proud of him and to welcome a new member to the family. Keep one joke about how his partner puts up with him, then add something sincere. Pick a bold or classic design, add a message from below, and send it as an image or as a short animated video with music.",
       "messages": [
         { "t": "Congratulations, brother! You found a good one, and they found a great one.", "tone": "heartfelt" },
         { "t": "Congratulations! Your future spouse clearly has great patience and questionable taste. We love them already.", "tone": "funny" },
@@ -187,8 +187,8 @@
     },
     "coworker": {
       "title": "Engagement Cards for a Coworker",
-      "metaDescription": "Free engagement cards for a coworker with warm, professional and lightly funny messages. Make a group card the team can sign. No signup, no watermark.",
-      "intro": "When a coworker shares engagement news, a quick card from the team shows you're happy for them. Keep it warm and simple: congratulate them and their partner, wish them joy as they plan, and maybe add a friendly line about the planning ahead. Create the card, share the group link so colleagues can sign, and send it while the news is fresh.",
+      "metaDescription": "Free engagement cards for a coworker with warm, professional and lightly funny messages. Add a note from everyone on the team. No signup, no watermark.",
+      "intro": "When a coworker shares engagement news, a quick card from the team shows you're happy for them. Keep it warm and simple: congratulate them and their partner, wish them joy as they plan, and maybe add a friendly line about the planning ahead. Create the card, add a short note and name from each colleague, and send it while the news is fresh.",
       "messages": [
         { "t": "Congratulations on your engagement! Wishing you and your partner every happiness.", "tone": "formal" },
         { "t": "What wonderful news! The whole team is so happy for you both.", "tone": "heartfelt" },

@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE_URL } from '../../config/site';
+const faq = [
+  { q: 'Is YippeeWish really free?', a: 'Yes. Every design, every export and every feature is free. There is no premium tier, no trial that turns into a subscription and no paid version of a card.' },
+  { q: 'Do I need an account?', a: 'No. You open the card maker and start. There is no signup, no email form and no login.' },
+  { q: 'Is there a watermark on downloads?', a: 'No. PNG, PDF, MP4 and GIF downloads come out clean, with no logo stamped on your card.' },
+  { q: 'Are there ads?', a: 'No. There are no ads on YippeeWish today.' },
+  { q: 'What happens to what I write?', a: 'Your card is made in your browser, on your device. We never record the text of your cards. Usage statistics are collected only if you allow them, and they never include what you wrote.' },
+];
+const jsonLd = [{ '@type': 'FAQPage', '@id': `${SITE_URL}/why-free/#faq`, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Why YippeeWish Is Free: No Signup, No Watermark, No Ads" description="How YippeeWish keeps every greeting card and video greeting free: it runs in your browser, on low-cost static hosting, with no accounts, no watermark and no ads." path="/why-free/" crumbs={[{ name: "Why it's free", path: '/why-free/' }]} jsonLd={jsonLd}>
+  <div class="prose">
+    <h1 style="margin-top:28px">Why it's free</h1>
+    <p class="lead" style="font-size:19px;color:var(--mut);margin-top:18px">Most card sites give you a free design and then ask you to pay to remove a watermark, download a video or send the card. YippeeWish doesn't. Here is how that works and what "free" means here.</p>
+
+    <h2>What free means on YippeeWish</h2>
+    <ul>
+      <li>Every design and every feature is free. There is no premium tier.</li>
+      <li>No account, no email form and no login.</li>
+      <li>No watermark on PNG, PDF, MP4 or GIF downloads.</li>
+      <li>No ads.</li>
+    </ul>
+
+    <h2>How it stays free</h2>
+    <p>The card maker runs in your browser. Editing, animation and video export all happen on your own phone or computer, so we don't pay for servers to render your card. The site itself is a set of static files on low-cost hosting, which costs very little to serve however many people use it.</p>
+    <p>Because we don't need your data to pay the bills, we don't collect it. That keeps the site fast and simple, and it keeps the costs low enough to run without charging anyone.</p>
+
+    <h2>What we don't do</h2>
+    <ul>
+      <li>We don't record the text of your cards.</li>
+      <li>We don't sell or share personal data. We don't ask for any.</li>
+      <li>We don't add our logo to your downloads.</li>
+      <li>We don't put the useful features behind a paywall.</li>
+    </ul>
+
+    <section class="faq">
+      <h2>Questions</h2>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+
+    <p style="margin-top:32px"><a class="btn" style="margin:0" href="/#editor" rel="nofollow">Make a free card</a></p>
+  </div>
+</Base>

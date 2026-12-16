@@ -3,7 +3,7 @@
   "name": "Nurses Day",
   "cardsTitle": "Free Nurses Day Cards",
   "metaTitle": "Free Nurses Day Cards – Thank a Nurse Online, No Signup",
-  "metaDescription": "Make a free Nurses Day card to thank a nurse or the whole ward. Add your message, collect signatures with one link, then send or print. No signup, no watermark.",
+  "metaDescription": "Make a free Nurses Day card to thank a nurse or the whole ward. Add a note from each person, then download, send or print. No signup, no watermark.",
   "writeTitle": "What to Write in a Nurses Day Card",
   "writeMetaDescription": "Nurses Day messages for coworkers, your team, a friend or Mom: grateful, funny, formal and short thank-yous to copy into a free card. No signup needed.",
   "headlines": [
@@ -32,20 +32,20 @@
   ],
   "intro": [
     "Nurses are often the people we remember most from a hospital stay, a clinic visit or a parent's long illness: the one who explained things clearly, noticed we were scared or made us laugh at 3 a.m. Nurses Day is a chance to say what there wasn't time to say back then. The strongest cards are specific. Mention one moment, one kindness or one skill you saw, and thank them for it plainly. A few sincere lines will mean far more than any slogan.",
-    "Many units celebrate with a single card signed by everyone, and that's easy to do here. Create one card, share the group link with colleagues or grateful families, and each person adds their own note without making an account. It's all free, with no signup, no watermark and no ads. Send the finished card as a link, set it to unlock at the start of the shift, or download a PDF to print and pin up in the staff room."
+    "Many units celebrate with a single card signed by everyone, and that's easy to do here. Collect a short note from each colleague or grateful family by chat or email, then add them all, with names, to one card. Or print the PDF and pass it around the unit to sign by hand. It's all free, with no signup, no watermark and no ads. Download the finished card as an image or video to send, or as a PDF to print and pin up in the staff room."
   ],
   "facts": "International Nurses Day is usually celebrated on May 12, the birthday of Florence Nightingale, whose work helped shape modern nursing. The International Council of Nurses promotes the day each year, often with a theme. Some countries stretch it into a whole week: in the United States, National Nurses Week usually runs from May 6 to May 12, while other countries honor nurses on dates of their own. Hospitals, clinics and nursing schools often mark the occasion with thank-you cards, shared meals, small gifts, awards and messages from patients and their families.",
   "howTo": [
     "Pick a Nurses Day template: caring hands, hearts, flowers or a simple thank-you design.",
     "Edit the headline and message. Add the nurse's name or your unit, and use a message from below or write your own.",
-    "Add stickers or a gentle animation, and choose how the card arrives, such as an envelope, a gift box or a curtain reveal.",
-    "Share the group link so colleagues or families can sign, or set the card to unlock at the start of a shift.",
-    "Send the link, or download the card as PNG or PDF to print for the staff room, or as MP4 or GIF to share."
+    "Add stickers, a photo of the team, a gentle animation or a little music.",
+    "Card from the whole unit? Gather a short note from each person and add them with their names, or plan to print it and pass it around.",
+    "Download the card as PNG or PDF to print for the staff room, or as MP4 or GIF to send in any chat."
   ],
   "tips": [
     "Name a specific moment: the night they sat with your dad, the way they explained a scary result, the joke that broke the tension.",
     "Thank them for their skill as well as their kindness. Nurses are professionals, and it means a lot when people notice both.",
-    "Keep patient details out of a group card. You can thank someone warmly without sharing anything private.",
+    "Keep patient details out of a card from the team. You can thank someone warmly without sharing anything private.",
     "From a colleague, humor about long shifts, cold coffee and missing pens usually lands well.",
     "For a whole team, celebrate the teamwork itself: covered shifts, shared snacks, having each other's backs.",
     "Thank nurses for their own work and judgment, not just for helping someone else do theirs.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make a Nurses Day card?",
-      "a": "Yes. Every Nurses Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF or send it as a link."
+      "a": "Yes. Every Nurses Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF to send or print."
     },
     {
       "q": "When is Nurses Day?",
@@ -66,7 +66,7 @@
     },
     {
       "q": "How can a whole ward or team sign one card?",
-      "a": "Create one card and share its group link. Everyone can add their own message and name without creating an account. Then send the link or print a PDF for the staff room."
+      "a": "Ask everyone to send you a short message by chat or email, then add each one, with their name, to a single card. Download it to send, or print a PDF for the staff room. You can also print the card and pass it around the ward to sign by hand."
     },
     {
       "q": "Can patients and families send a Nurses Day card?",
@@ -230,8 +230,8 @@
   "recipients": {
     "coworker": {
       "title": "Nurses Day Cards for a Coworker",
-      "metaDescription": "Free Nurses Day cards for a coworker: grateful, funny and short thank-yous for the nurse beside you on every shift. Send a link. No signup, no watermark.",
-      "intro": "Nobody understands a nurse's shift like the colleague working it alongside them. A Nurses Day card for a coworker can laugh about the cold coffee and the call lights, then say the real thing: thank you for having my back. Mention a tough night you got through together and send it as a link before the shift starts.",
+      "metaDescription": "Free Nurses Day cards for a coworker: grateful, funny and short thank-yous for the nurse beside you on every shift. Free to download. No signup, no watermark.",
+      "intro": "Nobody understands a nurse's shift like the colleague working it alongside them. A Nurses Day card for a coworker can laugh about the cold coffee and the call lights, then say the real thing: thank you for having my back. Mention a tough night you got through together and send it to their phone before the shift starts.",
       "messages": [
         {
           "t": "Happy Nurses Day to the best shift partner I could ask for. Thanks for always having my back.",
@@ -285,8 +285,8 @@
     },
     "team": {
       "title": "Nurses Day Cards for Your Team",
-      "metaDescription": "Free Nurses Day cards for your nursing team, ward or clinic. Write one thank-you and collect signatures with a group link. No signup, no watermark, no ads.",
-      "intro": "A Nurses Day card for the whole team lets managers, doctors, families and the nurses themselves celebrate the unit together. Thank them for the teamwork: the covered shifts, the shared know-how and the way they look after each other. Share the group link so everyone can sign, then send it or print it for the staff room.",
+      "metaDescription": "Free Nurses Day cards for your nursing team, ward or clinic. Write one thank-you and add a note from everyone on the team. No signup, no watermark.",
+      "intro": "A Nurses Day card for the whole team lets managers, doctors, families and the nurses themselves celebrate the unit together. Thank them for the teamwork: the covered shifts, the shared know-how and the way they look after each other. Collect a short note from each person and add them with names, then send it or print it for the staff room.",
       "messages": [
         {
           "t": "Happy Nurses Day to the most dedicated team we know. Thank you for everything you do, every shift.",
@@ -340,8 +340,8 @@
     },
     "friend": {
       "title": "Nurses Day Cards for a Friend",
-      "metaDescription": "Free Nurses Day cards for a friend who's a nurse: proud, funny and caring messages. Pick a design and send a link in minutes. No signup, no watermark, no ads.",
-      "intro": "If your friend is a nurse, you've probably heard the stories, moved plans around their shifts and quietly admired them from the sidelines. Nurses Day is your chance to tell them so. Be proud, be a little funny and promise them a real night off with you. Send the card as a link that unlocks on the day.",
+      "metaDescription": "Free Nurses Day cards for a friend who's a nurse: proud, funny and caring messages. Pick a design and send it in minutes. No signup, no watermark, no ads.",
+      "intro": "If your friend is a nurse, you've probably heard the stories, moved plans around their shifts and quietly admired them from the sidelines. Nurses Day is your chance to tell them so. Be proud, be a little funny and promise them a real night off with you. Save a calendar reminder and send the card on the day.",
       "messages": [
         {
           "t": "Happy Nurses Day! I'm so proud of you and everything you do for people you've only just met.",
@@ -395,8 +395,8 @@
     },
     "mom": {
       "title": "Nurses Day Cards for Mom",
-      "metaDescription": "Free Nurses Day cards for Mom: proud, loving and funny thank-yous for a mother who's a nurse. Print a PDF or send a link. No signup, no watermark, no ads.",
-      "intro": "Growing up with a nurse for a mom means early alarms, late dinners and a parent who could handle any scraped knee without blinking. On Nurses Day, thank her for the care she gives at work and the care she gave you at home. Tell her you're proud of her, and send the card as a link or print it for the fridge.",
+      "metaDescription": "Free Nurses Day cards for Mom: proud, loving and funny thank-yous for a mother who's a nurse. Print a PDF or send an image. No signup, no watermark, no ads.",
+      "intro": "Growing up with a nurse for a mom means early alarms, late dinners and a parent who could handle any scraped knee without blinking. On Nurses Day, thank her for the care she gives at work and the care she gave you at home. Tell her you're proud of her, and send the card to her phone or print it for the fridge.",
       "messages": [
         {
           "t": "Happy Nurses Day, Mom! You've cared for so many people, and you still made time to care for us.",

@@ -3,9 +3,9 @@
   "name": "Christmas",
   "cardsTitle": "Free Christmas Cards",
   "metaTitle": "Free Christmas Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Christmas card with snow, music and your own message. Send a link to family, friends or coworkers, or print a PDF. No signup and no watermark.",
+  "metaDescription": "Make a free Christmas card with snow, music and your own message. Download it for family, friends or coworkers, or print a PDF. No signup, no watermark.",
   "videoTitle": "Free Christmas Video Greetings",
-  "videoMetaDescription": "Create a free Christmas video greeting with falling snow, festive music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Make a free Christmas video greeting with falling snow, music and your own words. Download MP4 or GIF to share in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Christmas Card",
   "writeMetaDescription": "Christmas card messages for family, friends, coworkers and your boss: religious, funny, short and formal. Copy free wishes and make them your own.",
   "headlines": [
@@ -36,7 +36,7 @@
   ],
   "intro": [
     "Christmas cards are one of the oldest card-sending traditions, and they still matter: a few lines once a year can keep a friendship alive or tell a relative you're thinking of them. The best Christmas messages feel personal, whether that's a memory of last year's celebrations, a wish for the year ahead or a simple blessing. On this page you'll find free Christmas card designs, from snowy scenes and twinkling lights to elegant gold and nativity themes, with messages for every person on your list.",
-    "Digital Christmas cards are perfect when you have a long list, family overseas or a team to thank before the holidays. With YippeeWish you can make a card for free in your browser, add falling snow and a festive tune, and send it as a link by text, email or chat, or download a PDF to print at home. Make one design and personalize it for each person in minutes. No signup, no watermark, no ads."
+    "Digital Christmas cards are perfect when you have a long list, family overseas or a team to thank before the holidays. With YippeeWish you can make a card for free in your browser, add falling snow and a festive tune, then download it as an image or video to send by text, email or chat, or as a PDF to print at home. Make one design and personalize it for each person in minutes. No signup, no watermark, no ads."
   ],
   "facts": "Christmas celebrates the birth of Jesus and is also enjoyed as a cultural holiday by many people who aren't religious. Most Western churches and countries celebrate on December 25, while many Orthodox churches that follow the Julian calendar celebrate on January 7. In many European countries the main celebration happens on Christmas Eve, December 24, and in the UK, Canada and Australia, December 26 is Boxing Day. Familiar traditions include the four weeks of Advent, decorating a tree, singing carols, attending church services, exchanging gifts and sharing a big family meal.",
   "howTo": [
@@ -44,7 +44,7 @@
     "Write your message or copy one from below, then add each person's name to personalize it.",
     "Change colors, fonts and festive stickers, and add a family photo if you like.",
     "Turn on falling snow and a seasonal tune to make it a Christmas video greeting.",
-    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free. No signup needed."
+    "Download a PNG, PDF, MP4 or GIF for free and send it in any chat or email. No signup needed."
   ],
   "tips": [
     "Write a personal line for each person, even if the rest of the card is the same for everyone.",
@@ -58,11 +58,11 @@
   "faq": [
     {
       "q": "Are these Christmas cards really free?",
-      "a": "Yes. Every Christmas card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. You can download as many cards as you like as PNG, PDF, MP4 or GIF, or send them as links."
+      "a": "Yes. Every Christmas card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. You can download as many cards as you like as PNG, PDF, MP4 or GIF, and share them in any chat, email or social post."
     },
     {
       "q": "When should I send Christmas cards?",
-      "a": "Most people send Christmas cards in December, often in the first half of the month for printed cards. Digital cards arrive instantly, so you can send them right up to Christmas Eve or Christmas Day, and to Orthodox friends around January 7."
+      "a": "Most people send Christmas cards in December, often in the first half of the month for printed cards. A digital card can be sent the moment it's ready, so you can send one right up to Christmas Eve or Christmas Day, and to Orthodox friends around January 7."
     },
     {
       "q": "What should I write in a Christmas card?",
@@ -74,11 +74,11 @@
     },
     {
       "q": "Can I print my Christmas card?",
-      "a": "Yes. Download it as a high-resolution PDF or PNG and print at home or at a print shop. You can print one design many times and still send the same card as a link."
+      "a": "Yes. Download it as a high-resolution PDF or PNG and print at home or at a print shop. You can print one design many times and still send the same card as an image in a chat."
     },
     {
       "q": "Can I make a Christmas video card?",
-      "a": "Yes. Add falling snow, animations and a festive tune in the editor, then download an MP4 or GIF or share a link that plays in any browser."
+      "a": "Yes. Add falling snow, animations and a festive tune in the editor, then download an MP4 or GIF that plays on any phone or computer."
     }
   ],
   "messages": [
@@ -124,7 +124,7 @@
   "recipients": {
     "mom": {
       "title": "Christmas Cards for Mom",
-      "metaDescription": "Free Christmas cards for Mom: cozy, festive designs with snow and music. Add a family photo and your own message, then send a link or print. No signup.",
+      "metaDescription": "Free Christmas cards for Mom: cozy, festive designs with snow and music. Add a family photo and your own message, then download it to send or print. No signup.",
       "intro": "Mom is often the one who makes Christmas happen: the decorations, the meal, the gifts that somehow appear. Your card can thank her for the traditions she built, mention a favorite Christmas memory from childhood, or tell her how much you're looking forward to being home. If you can't be there, a video card with snow and a carol helps.",
       "messages": [
         { "t": "Merry Christmas, Mom. You made every Christmas of my childhood feel magical.", "tone": "heartfelt" },
@@ -141,7 +141,7 @@
     },
     "dad": {
       "title": "Christmas Cards for Dad",
-      "metaDescription": "Free Christmas cards for Dad: classic and funny festive designs with snow and music. Write your message and send a link or print it. No signup needed.",
+      "metaDescription": "Free Christmas cards for Dad: classic and funny festive designs with snow and music. Write your message, then download it to share or print. No signup needed.",
       "intro": "Dad might be the one untangling the lights, carving the roast or falling asleep in front of a Christmas movie. Thank him for his part in your favorite holiday memories, tease him gently about his decorating, and tell him you're glad to share another Christmas. Short and warm suits most dads perfectly.",
       "messages": [
         { "t": "Merry Christmas, Dad. Thank you for every Christmas you made special for us.", "tone": "heartfelt" },
@@ -158,7 +158,7 @@
     },
     "wife": {
       "title": "Christmas Cards for Your Wife",
-      "metaDescription": "Free Christmas cards for your wife: romantic, cozy designs with snow, hearts and music. Add your own words and a photo, then send a link. No signup.",
+      "metaDescription": "Free Christmas cards for your wife: romantic, cozy designs with snow, hearts and music. Add your own words and a photo, then download and send it. No signup.",
       "intro": "A Christmas card for your wife can be the most romantic one you write all year. Recall your first Christmas together, thank her for the warmth she brings to your home, or share a wish for the year ahead. Add a photo of the two of you under the lights and a soft carol to make it unforgettable.",
       "messages": [
         { "t": "Merry Christmas to my wife, the best gift I've ever been given.", "tone": "heartfelt" },
@@ -175,7 +175,7 @@
     },
     "husband": {
       "title": "Christmas Cards for Your Husband",
-      "metaDescription": "Free Christmas cards for your husband: romantic and funny festive designs with snow and music. Write your message and send a link or print. No signup.",
+      "metaDescription": "Free Christmas cards for your husband: romantic and funny festive designs with snow and music. Write your message, then send it as an image or video. No signup.",
       "intro": "Your husband may be busy hauling the tree, fixing the lights or assembling toys late on Christmas Eve. Your card is a chance to thank him for the effort and remind him what he means to you. Mix a playful line with one heartfelt sentence, add snow and a carol, and let it be his favorite gift.",
       "messages": [
         { "t": "Merry Christmas to my husband, my best friend and my favorite person to cuddle up with.", "tone": "heartfelt" },
@@ -192,7 +192,7 @@
     },
     "sister": {
       "title": "Christmas Cards for Your Sister",
-      "metaDescription": "Free Christmas cards for your sister: fun, festive designs with snow and music. Add sibling jokes or a heartfelt note, then send a link. No signup.",
+      "metaDescription": "Free Christmas cards for your sister: fun, festive designs with snow and music. Add sibling jokes or a heartfelt note, then share it in any chat. No signup.",
       "intro": "Christmas with siblings means shared memories: waking each other at dawn, peeking at presents, fighting over the last cookie. A card for your sister can bring all that back. Mention a favorite childhood Christmas, add an inside joke, and tell her how glad you are to share the season, near or far.",
       "messages": [
         { "t": "Merry Christmas, sis! Remember when we woke everyone up at 5 a.m.? I'd do it again.", "tone": "funny" },
@@ -209,7 +209,7 @@
     },
     "brother": {
       "title": "Christmas Cards for Your Brother",
-      "metaDescription": "Free Christmas cards for your brother: funny and festive designs with snow and music. Write a sibling message and send a link or print it. No signup.",
+      "metaDescription": "Free Christmas cards for your brother: funny and festive designs with snow and music. Write a sibling message, then download it to send or print. No signup.",
       "intro": "A Christmas card for your brother can lean on the jokes: who got the bigger presents, who broke the ornament, who always grabbed the best seat. But one sincere line goes a long way, especially if you don't see each other often. Add festive music and a photo from Christmases past for a laugh.",
       "messages": [
         { "t": "Merry Christmas, bro! Still mad you got the better bike that year.", "tone": "funny" },
@@ -226,7 +226,7 @@
     },
     "grandma": {
       "title": "Christmas Cards for Grandma",
-      "metaDescription": "Free Christmas cards for Grandma: warm, traditional designs with large text, snow and carols. Send a link or print a PDF for her mantelpiece. No signup.",
+      "metaDescription": "Free Christmas cards for Grandma: warm, traditional designs with large text, snow and carols. Send it as an image or print a PDF for her mantelpiece. No signup.",
       "intro": "Grandma's Christmas is often built on decades of traditions: special recipes, ornaments with stories, the family gathered around her table. Thank her for keeping those traditions alive, mention a favorite memory, and send love if you can't be there. A traditional design with large text, printed as a PDF, is easy for her to display.",
       "messages": [
         { "t": "Merry Christmas, Grandma. Your house will always be where Christmas lives for me.", "tone": "heartfelt" },
@@ -243,7 +243,7 @@
     },
     "grandpa": {
       "title": "Christmas Cards for Grandpa",
-      "metaDescription": "Free Christmas cards for Grandpa: classic, festive designs with large, clear text and carols. Write your note and send a link or print it. No signup.",
+      "metaDescription": "Free Christmas cards for Grandpa: classic, festive designs with large, clear text and carols. Write your note, then download it to send or print. No signup.",
       "intro": "Grandpa may be the one telling the same Christmas story every year, carving the roast or sneaking candy to the grandkids. Thank him for the traditions and memories, mention something you love doing together, and wish him a peaceful season. Choose a classic design with clear text, and print a copy if he likes paper cards.",
       "messages": [
         { "t": "Merry Christmas, Grandpa. Thank you for all the stories by the fire.", "tone": "heartfelt" },
@@ -260,7 +260,7 @@
     },
     "son": {
       "title": "Christmas Cards for Your Son",
-      "metaDescription": "Free Christmas cards for your son: fun, festive designs with snow and music for kids or grown sons. Add your message and send a link. No signup needed.",
+      "metaDescription": "Free Christmas cards for your son: fun, festive designs with snow and music for kids or grown sons. Add your message and download an image or video. No signup.",
       "intro": "Whether your son is six or thirty-six, a Christmas card from a parent tells him he's still the heart of your holidays. For a young boy, keep it playful and bright. For a grown son, mention how proud you are, a Christmas memory you both remember, or how much you're looking forward to having him home.",
       "messages": [
         { "t": "Merry Christmas, son. Watching you grow has been the best gift of my life.", "tone": "heartfelt" },
@@ -277,7 +277,7 @@
     },
     "daughter": {
       "title": "Christmas Cards for Your Daughter",
-      "metaDescription": "Free Christmas cards for your daughter: sweet, festive designs with snow and music for girls or grown daughters. Add your words and send a link. No signup.",
+      "metaDescription": "Free Christmas cards for your daughter: sweet, festive designs with snow and music for girls or grown daughters. Add your words, then download and send it. No signup.",
       "intro": "A Christmas card for your daughter can be sparkly and playful for a little girl, or tender and proud for a grown woman. Mention a tradition you share, like baking or decorating together, tell her what you admire about her, and let her know that home is always waiting for her at Christmas.",
       "messages": [
         { "t": "Merry Christmas, sweetheart. You make every Christmas brighter just by being you.", "tone": "heartfelt" },
@@ -294,7 +294,7 @@
     },
     "friend": {
       "title": "Christmas Cards for a Friend",
-      "metaDescription": "Free Christmas cards for friends: fun, cozy and heartfelt festive designs with snow and music. Write your note and send a link in seconds. No signup.",
+      "metaDescription": "Free Christmas cards for friends: fun, cozy and heartfelt festive designs with snow and music. Write your note and share it in any chat in seconds. No signup.",
       "intro": "A Christmas card is the easiest way to tell a friend they made your year better. Mention a moment you shared, like a trip, a long talk or a rescue mission, and wish them a cozy holiday. For friends far away, a video card with snow and music feels like a hug through the screen.",
       "messages": [
         { "t": "Merry Christmas to the friend who makes every year better.", "tone": "heartfelt" },
@@ -312,7 +312,7 @@
     },
     "coworker": {
       "title": "Christmas Cards for a Coworker",
-      "metaDescription": "Free Christmas cards for coworkers: friendly, professional holiday designs with snow and music. Write a quick note and send a link. No signup needed.",
+      "metaDescription": "Free Christmas cards for coworkers: friendly, professional holiday designs with snow and music. Write a quick note and send it as an image. No signup needed.",
       "intro": "A holiday card for a coworker should be friendly, brief and inclusive. Thank them for their help this year, mention a project you tackled together, and wish them a restful break. If you're not sure how they celebrate, \"Happy holidays\" is a warm, safe choice that works for everyone.",
       "messages": [
         { "t": "Merry Christmas! Thank you for being such a great colleague this year.", "tone": "heartfelt" },
@@ -330,7 +330,7 @@
     },
     "boss": {
       "title": "Christmas Cards for Your Boss",
-      "metaDescription": "Free Christmas cards for your boss: professional, elegant holiday designs. Write a respectful thank-you message and send a link or print it. No signup.",
+      "metaDescription": "Free Christmas cards for your boss: professional, elegant holiday designs. Write a respectful thank-you message, then download it to send or print. No signup.",
       "intro": "A holiday card for your boss should be respectful, warm and short. Thank them for their support or guidance this year, mention something you're proud of achieving as a team, and wish them a restful break. Elegant designs and a \"Season's greetings\" tone work well, and a card from the whole team is a nice gesture.",
       "messages": [
         { "t": "Wishing you a merry Christmas and a restful holiday season. Thank you for your guidance this year.", "tone": "formal" },
@@ -347,8 +347,8 @@
     },
     "team": {
       "title": "Christmas Cards for Your Team",
-      "metaDescription": "Free Christmas cards for your team: festive group designs to thank everyone at year end. Write one message and share the link with all. No signup needed.",
-      "intro": "A year-end card for your team is a simple way to recognize everyone's hard work. Mention a milestone you hit together, thank people for how they supported each other, and wish them a proper break. Make one card, share the link in your team chat or email, and add music and snow for a festive touch.",
+      "metaDescription": "Free Christmas cards for your team: festive designs to thank everyone at the end of the year. Write one message and share it in your team chat. No signup needed.",
+      "intro": "A year-end card for your team is a simple way to recognize everyone's hard work. Mention a milestone you hit together, thank people for how they supported each other, and wish them a proper break. Make one card, add music and snow for a festive touch, then download it as a video and post it in your team chat or email.",
       "messages": [
         { "t": "Happy holidays, team! Thank you for your hard work, creativity and kindness this year.", "tone": "heartfelt" },
         { "t": "We achieved so much together this year. Enjoy a well-earned break, everyone!", "tone": "heartfelt" },
@@ -365,8 +365,8 @@
     },
     "teacher": {
       "title": "Christmas Cards for a Teacher",
-      "metaDescription": "Free Christmas cards for teachers: festive designs from a student, parent or the whole class. Add a thank-you note and send a link or print. No signup.",
-      "intro": "The last week before the winter break is a lovely time to thank a teacher. Mention something your child enjoyed this term, or a lesson that stuck, and wish them a restful holiday. A class card is easy: share one link with all the parents, or print a PDF and let everyone sign it.",
+      "metaDescription": "Free Christmas cards for teachers: festive designs from a student, parent or the whole class. Add a thank-you note, then download it to send or print. No signup.",
+      "intro": "The last week before the winter break is a lovely time to thank a teacher. Mention something your child enjoyed this term, or a lesson that stuck, and wish them a restful holiday. A class card is easy: collect a short line from each family and add them with names, or print a PDF and let everyone sign it by hand.",
       "messages": [
         { "t": "Merry Christmas! Thank you for a wonderful term full of learning and fun.", "tone": "heartfelt" },
         { "t": "Thank you for all your patience and care this year. Enjoy a restful holiday!", "tone": "heartfelt" },

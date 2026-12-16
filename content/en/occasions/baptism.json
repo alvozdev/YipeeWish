@@ -3,7 +3,7 @@
   "name": "Baptism",
   "cardsTitle": "Free Baptism & Christening Cards",
   "metaTitle": "Free Baptism & Christening Cards – Make Online, No Signup",
-  "metaDescription": "Make a free baptism or christening card with a dove, cross or soft flowers. Add a blessing, then print it or send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free baptism or christening card with a dove, cross or soft flowers. Add a blessing, then print it or share the image. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Baptism Card",
   "writeMetaDescription": "Baptism and christening card messages for a baby, child or adult: blessings, prayers and warm wishes for the family. Copy into a free card. No signup needed.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A baptism or christening card usually goes to the child, the parents, or both, and the tone is warm and reverent. For a baby, most people write to the family: congratulations, a blessing for the child and thanks for being invited. For an older child or an adult being baptized, you can speak to them directly about faith, courage and belonging. Godparents often add a promise to support the child as they grow. The messages below cover all of these, from simple blessings to fuller prayers and a few gentle, lighthearted notes.",
-    "Many families use 'baptism' and 'christening' for the same ceremony, so follow the wording on the invitation. With YippeeWish you can make the card free, with no signup, no watermark and no ads. Choose a soft template with a dove, a cross, a shell or delicate flowers, write your blessing and the child's name, then print it as a PDF to tuck in with your gift or send a link that opens in any browser. Several relatives can also sign one group card together."
+    "Many families use 'baptism' and 'christening' for the same ceremony, so follow the wording on the invitation. With YippeeWish you can make the card free, with no signup, no watermark and no ads. Choose a soft template with a dove, a cross, a shell or delicate flowers, write your blessing and the child's name, then print it as a PDF to tuck in with your gift or download the image to send the family in a chat. Several relatives can also share one card: collect each blessing and add it with their name, or print it and pass it around to sign."
   ],
   "howTo": [
     "Choose a baptism template with a dove, a cross, a scallop shell, an olive branch or soft flowers in white, blue or blush.",
     "Edit the headline with the child's name, then write your blessing or paste one of the messages below.",
-    "Add a gentle animation or soft music, and choose how the card arrives, such as an envelope or a polaroid.",
-    "Download a PDF or PNG to print and place with your gift, or send the link to the family."
+    "Add a gentle animation or soft music if you plan to send it as a short video.",
+    "Download a PDF or PNG to print and place with your gift, or send the image or video to the family."
   ],
   "tips": [
     "Use the child's full name if you know it. Many families choose a baptismal name with great care.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to make a baptism card?",
-      "a": "Yes. Every baptism and christening template, sticker and font is free to use, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or send it as a link."
+      "a": "Yes. Every baptism and christening template, sticker and font is free to use, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or as MP4 or GIF to share."
     },
     {
       "q": "Who do you address a baptism card to?",
@@ -71,8 +71,8 @@
       "a": "Yes. Download it as a PDF or PNG, print it at home and tuck it in with your gift. A printed card also fits neatly into a baby book or memory box."
     },
     {
-      "q": "Can several family members sign one baptism card?",
-      "a": "Yes. Share the group link and each person can add their own blessing and name without creating an account."
+      "q": "How can several family members sign one baptism card?",
+      "a": "Ask each person to send you a short blessing by chat or email, then add them all, with names, to one card. Or print the PDF and pass it around so everyone can sign by hand."
     }
   ],
   "messages": [
@@ -232,7 +232,7 @@
   "recipients": {
     "friend": {
       "title": "Baptism Cards for a Friend's Baby",
-      "metaDescription": "Free baptism cards for a friend's baby: blessings and congratulations for the parents and the little one. Print or send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free baptism cards for a friend's baby: blessings and congratulations for the parents and the little one. Print or share it. No signup, no watermark, no ads.",
       "intro": "When a friend's baby is baptized, your card speaks to both the parents and the child: congratulations to them, a blessing for the little one. Thank them for including you, add a prayer or wish for the baby, and if you're the godparent, a promise to be there. A soft template with a dove or flowers prints beautifully to tuck in with your gift.",
       "messages": [
         {
@@ -287,7 +287,7 @@
     },
     "sister": {
       "title": "Baptism Cards for Your Sister's Baby",
-      "metaDescription": "Free baptism cards for your sister's baby: blessings for your niece or nephew and congratulations to your sister. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free baptism cards for your sister's baby: blessings for your niece or nephew and congratulations to your sister. Print or share it. No signup, no watermark.",
       "intro": "A baptism in your sister's family is a milestone for you too, as an aunt or uncle and sometimes as a godparent. Tell your sister how proud you are of the parent she has become, bless your niece or nephew, and mention a family tradition you hope to share with them. A gentle floral or dove template prints nicely for the memory box.",
       "messages": [
         {
@@ -342,7 +342,7 @@
     },
     "brother": {
       "title": "Baptism Cards for Your Brother's Baby",
-      "metaDescription": "Free baptism cards for your brother's baby: blessings for your niece or nephew and congratulations to your brother. Print or send a link. No watermark.",
+      "metaDescription": "Free baptism cards for your brother's baby: blessings for your niece or nephew and congratulations to your brother. Print or share it. No watermark.",
       "intro": "When your brother's child is baptized, the card celebrates him as a parent and welcomes the newest member of the family. Say how proud you are of him, add a blessing for the baby, and if you're a godparent, make a promise you'll keep. A few warm words from a sibling mean a lot, and a printed card makes a lovely keepsake for the family.",
       "messages": [
         {
@@ -397,7 +397,7 @@
     },
     "son": {
       "title": "Baptism Cards for Your Son",
-      "metaDescription": "Free baptism cards for your son: blessings from parents or grandparents for his baptism or christening day. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free baptism cards for your son: blessings from parents or grandparents for his baptism or christening day. Print or share it. No signup, no watermark.",
       "intro": "A baptism card from a parent is one the child may read many times as they grow, so write it for the future too. For a baby boy, share your hopes and prayers for him. For an older son choosing baptism himself, tell him how proud you are of his faith. Print it as a PDF to keep in a memory box with his baptism photos.",
       "messages": [
         {
@@ -452,7 +452,7 @@
     },
     "daughter": {
       "title": "Baptism Cards for Your Daughter",
-      "metaDescription": "Free baptism cards for your daughter: blessings from parents or grandparents for her baptism or christening. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free baptism cards for your daughter: blessings from parents or grandparents for her baptism or christening. Print or share it. No signup, no watermark.",
       "intro": "Your daughter may keep her baptism card for years, so write words she'll be glad to read later. For a baby girl, share your hopes and prayers for her life. For an older daughter choosing baptism herself, tell her how proud you are of her faith and courage. A soft floral or dove template, printed as a PDF, makes a lovely keepsake.",
       "messages": [
         {

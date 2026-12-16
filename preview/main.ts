@@ -1890,6 +1890,14 @@ bindStudio();
 bindTilt();
 renderHome();
 startHero();
+// Deep link from the card pages: /?t=<templateId>#editor opens that design.
+{
+  const t = new URLSearchParams(location.search).get('t');
+  if (t && TEMPLATE_BY_ID.has(t)) {
+    setTemplate(t, false);
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+}
 show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
 requestAnimationFrame(editorLoop);
 $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');

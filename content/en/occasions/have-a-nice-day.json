@@ -3,9 +3,9 @@
   "name": "Have a Nice Day",
   "cardsTitle": "Free Have a Nice Day Cards",
   "metaTitle": "Free Have a Nice Day Cards & Images – No Signup",
-  "metaDescription": "Make a free have a nice day card or image to brighten someone's morning. Pick a sunny design, add a message and send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free have a nice day card or image to brighten someone's morning. Pick a sunny design, add a message and download it to share. No signup, no watermark.",
   "videoTitle": "Free Have a Nice Day Video Greetings",
-  "videoMetaDescription": "Create a free have a nice day video greeting with gentle animation, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark.",
+  "videoMetaDescription": "Create a free have a nice day video greeting with gentle animation, music and your own words. Download it as MP4 or GIF to share. No signup, no watermark.",
   "writeTitle": "What to Write in a Have a Nice Day Message",
   "writeMetaDescription": "Have a nice day messages for a friend, coworker, partner or Mom: cheerful, funny and short wishes to copy into a free card or image. No signup, no watermark.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "Have a nice day is one of the most common things people say, which is exactly why a thoughtful version stands out. Turned into a little card or image, it becomes a real moment of kindness: a send-off before a job interview, a boost on a dull Monday or a cheerful hello to someone you haven't spoken to in a while. Make it specific when you can. 'Have a nice day, and good luck at the dentist' feels far warmer than the phrase on its own.",
-    "These messages work best in the morning or just before something the person is facing, like an exam, a long drive or a first day at a new job. YippeeWish lets you put your wish on a sunny design and send it as a PNG image in chat, as a short animated video with music, or as a link that opens with a scratch-off or curtain reveal. You can even set a scheduled unlock, so the card is waiting for them when they wake up."
+    "These messages work best in the morning or just before something the person is facing, like an exam, a long drive or a first day at a new job. YippeeWish lets you put your wish on a sunny design and download it as a PNG image for chat or as a short animated video with music. Make it the night before and send it first thing, so it's waiting for them when they wake up."
   ],
   "howTo": [
     "Choose a have a nice day template with a sunrise, flowers, a smiling sun or a fresh cup of coffee.",
     "Tap the text to write your wish or paste a message from below, then add the person's name and adjust the font.",
-    "Add a cheerful animation and music, and pick how the card arrives, such as in an envelope, in a gift box or as a scratch-off.",
-    "Want it waiting for them in the morning? Set a scheduled unlock time before you share the link.",
-    "Download it as a PNG, PDF, MP4 or GIF to send in any chat, or copy the link and send it."
+    "Add a cheerful animation and music, plus a few stickers or your own photo.",
+    "Want it waiting for them in the morning? Make it the night before and send it as soon as you're up.",
+    "Download it as a PNG, PDF, MP4 or GIF and send it in any chat, email or text."
   ],
   "tips": [
     "Send it early. A have a nice day message does the most good before the day gets busy.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make have a nice day cards and images?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make as many have a nice day cards as you like and download them as PNG, PDF, MP4 or GIF, or send a link."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make as many have a nice day cards as you like and download them as PNG, PDF, MP4 or GIF to share anywhere."
     },
     {
       "q": "What can I say instead of 'have a nice day'?",
@@ -66,11 +66,11 @@
     },
     {
       "q": "Can I send a have a nice day video?",
-      "a": "Yes. Turn on an animation and add music, then export your card as an MP4 video or a GIF, or send it as a link so it plays right in the browser."
+      "a": "Yes. Turn on an animation and add music, then export your card as an MP4 video or a GIF that you can send in any chat."
     },
     {
-      "q": "Can I schedule a have a nice day card for the morning?",
-      "a": "Yes. Turn on scheduled unlock, pick a time and send the link whenever suits you, even the night before. The card unlocks at the time you chose, so it's ready when they wake up."
+      "q": "Can I make a have a nice day card the night before?",
+      "a": "Yes. Make it whenever suits you and download the image or video, then send it first thing in the morning so it's waiting when they wake up."
     }
   ],
   "messages": [
@@ -115,7 +115,7 @@
   "recipients": {
     "friend": {
       "title": "Have a Nice Day Cards for a Friend",
-      "metaDescription": "Free have a nice day cards for a friend. Send a funny or sweet morning boost as an image, a video or a link with a fun reveal. No signup, no watermark, no ads.",
+      "metaDescription": "Free have a nice day cards for a friend. Send a funny or sweet morning boost as an image or a short video with music. No signup, no watermark, no ads.",
       "intro": "A have a nice day card for a friend works best when it's tied to their actual plans. Wish them luck at the job interview, tease them about the early alarm or send a sunny boost before a long week. Friends appreciate a laugh, so a playful line on a bright design, sent as an image in your chat, is usually perfect.",
       "messages": [
         { "t": "Have a great day, friend! Text me the second that interview is over.", "tone": "heartfelt" },
@@ -134,7 +134,7 @@
     },
     "coworker": {
       "title": "Have a Nice Day Cards for a Coworker",
-      "metaDescription": "Free have a nice day cards for a coworker with friendly, professional and lightly funny messages. Send an image or a link in seconds. No signup, no watermark.",
+      "metaDescription": "Free have a nice day cards for a coworker with friendly, professional and lightly funny messages. Download an image to send in seconds. No signup, no watermark.",
       "intro": "A have a nice day message to a coworker keeps things friendly without crossing any lines. Use it to wish someone luck before a presentation, cheer up a colleague facing a long day of meetings or welcome a new team member. Stick to work-safe humor about coffee, emails and Mondays, and keep the design bright and simple.",
       "messages": [
         { "t": "Have a great day! Good luck with the presentation, you'll do great.", "tone": "heartfelt" },
@@ -153,8 +153,8 @@
     },
     "girlfriend": {
       "title": "Have a Nice Day Cards for Your Girlfriend",
-      "metaDescription": "Free have a nice day cards for your girlfriend with sweet, flirty and funny wishes. Send a cute image or a link that unlocks at breakfast. No signup.",
-      "intro": "A have a nice day card is a sweet way to be the first good thing in your girlfriend's morning. Set it to unlock at breakfast time, mention what she has planned and remind her you're thinking of her. Keep it short and warm, add a soft floral or sunrise design and let one honest line do the work.",
+      "metaDescription": "Free have a nice day cards for your girlfriend with sweet, flirty and funny wishes. Send a cute image or video to brighten her breakfast. No signup.",
+      "intro": "A have a nice day card is a sweet way to be the first good thing in your girlfriend's morning. Send it at breakfast time, mention what she has planned and remind her you're thinking of her. Keep it short and warm, add a soft floral or sunrise design and let one honest line do the work.",
       "messages": [
         { "t": "Good morning, beautiful. Have a wonderful day, and know I'm thinking of you.", "tone": "heartfelt" },
         { "t": "Have a nice day, love. I'll be counting the hours until I see you.", "tone": "heartfelt" },
@@ -172,7 +172,7 @@
     },
     "boyfriend": {
       "title": "Have a Nice Day Cards for Your Boyfriend",
-      "metaDescription": "Free have a nice day cards for your boyfriend with sweet, funny and flirty wishes. Send an image, a video or a link before his big day. No signup, no watermark.",
+      "metaDescription": "Free have a nice day cards for your boyfriend with sweet, funny and flirty wishes. Send an image or a video before his big day. No signup, no watermark.",
       "intro": "Before a big game, a tough shift or just a dull Tuesday, a have a nice day card from you can lift your boyfriend's whole mood. Mention what he's facing, add a little teasing if that's your style and end with something to look forward to later. A simple sunny design sent as an image works perfectly.",
       "messages": [
         { "t": "Have a great day, handsome. Go show them what you've got.", "tone": "heartfelt" },
@@ -191,7 +191,7 @@
     },
     "mom": {
       "title": "Have a Nice Day Cards for Mom",
-      "metaDescription": "Free have a nice day cards for Mom. Send a sweet morning wish or a funny check-in as an image or a link that's easy to open. No signup, no watermark, no ads.",
+      "metaDescription": "Free have a nice day cards for Mom. Send a sweet morning wish or a funny check-in as an image that's easy to open. No signup, no watermark, no ads.",
       "intro": "Moms usually wish everyone else a nice day, so turn it around. A have a nice day card for Mom can be a gentle morning hello, a good-luck note before a big appointment or a cheerful check-in when you live far apart. Large text and a bright design make it easy to read on her phone.",
       "messages": [
         { "t": "Have a lovely day, Mom. Thank you for always being there for me.", "tone": "heartfelt" },

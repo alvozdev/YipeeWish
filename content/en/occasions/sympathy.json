@@ -3,7 +3,7 @@
   "name": "Sympathy",
   "cardsTitle": "Free Sympathy Cards",
   "metaTitle": "Free Sympathy Cards – Condolence Messages, No Signup",
-  "metaDescription": "Create a free sympathy card with gentle designs and thoughtful condolence messages. Send a link or download to print. No signup, no watermark, no ads.",
+  "metaDescription": "Create a free sympathy card with gentle designs and thoughtful condolence messages. Download it to send or print. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Sympathy Card",
   "writeMetaDescription": "Gentle sympathy card messages and condolence wording for a friend, a coworker or anyone grieving: short, formal, heartfelt and faith-based ideas to use.",
   "headlines": [
@@ -31,13 +31,13 @@
   ],
   "intro": [
     "Few cards are harder to write than a sympathy card, and few matter more. The person receiving it does not need perfect words. They need to know they are not alone and that the person they lost is remembered. A simple \"I'm so sorry\" followed by a memory, a kind word about the one who died or an honest offer of support will carry more comfort than anything elaborate. Keep the design calm and the message gentle.",
-    "If you knew the person who died, share a specific memory: a laugh, a kindness, a habit that made them who they were. If you didn't, focus on the grieving person and what they are carrying. Avoid explaining the loss or suggesting how they should feel. YippeeWish lets you choose a quiet design, write in your own words and send a private link or print the card to post or hand over in person."
+    "If you knew the person who died, share a specific memory: a laugh, a kindness, a habit that made them who they were. If you didn't, focus on the grieving person and what they are carrying. Avoid explaining the loss or suggesting how they should feel. YippeeWish lets you choose a quiet design, write in your own words, then send the image in a private message or print the card to post or hand over in person."
   ],
   "howTo": [
     "Choose a calm sympathy template with soft colors, flowers, a dove or a simple candle.",
     "Write your condolence message. Start with one of the gentle ideas below and add a personal memory if you have one.",
     "Keep decorations minimal. A slow, subtle animation or quiet music is fine, but simplicity is often best.",
-    "Preview carefully, then download it as a PDF to print or a PNG to share, or send it as a private link.",
+    "Preview carefully, then download it as a PDF to print or a PNG to send in a private message.",
     "If you're signing for a group, list everyone's names at the bottom so the family knows who is thinking of them."
   ],
   "tips": [
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to send a sympathy card on YippeeWish?",
-      "a": "Yes. Sympathy cards on YippeeWish are completely free, with no signup, no watermark and no ads, so nothing distracts from your message. Download your card as a PNG, PDF, MP4 or GIF, or send it privately as a link."
+      "a": "Yes. Sympathy cards on YippeeWish are completely free, with no signup, no watermark and no ads, so nothing distracts from your message. Download your card as a PNG, PDF, MP4 or GIF and send it privately or print it."
     },
     {
       "q": "What do you write in a sympathy card?",
@@ -63,8 +63,8 @@
       "a": "Avoid phrases that try to explain or minimize the loss, such as \"everything happens for a reason\" or \"at least they lived a long life\". Don't compare the loss with your own experiences or suggest how long grief should last. Gentle, simple words are kinder than clever ones."
     },
     {
-      "q": "Is it okay to send a sympathy card by link instead of by mail?",
-      "a": "A sympathy message sent by link is a thoughtful way to reach someone quickly, especially if you live far away or don't have their address. If you prefer a traditional card, download the PDF, print it and mail it or deliver it by hand."
+      "q": "Is it okay to send a sympathy card by message instead of by mail?",
+      "a": "Yes. Downloading the card as an image and sending it by text, chat or email is a thoughtful way to reach someone quickly, especially if you live far away or don't have their address. If you prefer a traditional card, download the PDF, print it and mail it or deliver it by hand."
     },
     {
       "q": "How late is too late to send a sympathy card?",
@@ -117,7 +117,7 @@
   "recipients": {
     "friend": {
       "title": "Sympathy Cards for a Friend",
-      "metaDescription": "Free sympathy cards for a friend who is grieving. Choose a gentle design and a caring condolence message, then send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free sympathy cards for a friend who is grieving. Choose a gentle design and a caring condolence message, then download it to send. No signup, no watermark, no ads.",
       "intro": "When a friend is grieving, your card can be more personal than a standard condolence. Say the name of the person they lost, share a memory if you have one, and make a clear offer to show up, whether that's dinner, a walk or simply sitting together. Above all, let them know you aren't going anywhere.",
       "messages": [
         { "t": "I'm so sorry, my friend. I'm here for whatever you need, whether that's talking, crying or not saying anything at all.", "tone": "heartfelt" },

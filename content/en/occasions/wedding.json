@@ -3,9 +3,9 @@
   "name": "Wedding",
   "cardsTitle": "Free Wedding Cards",
   "metaTitle": "Free Wedding Cards – Congratulate the Couple Online",
-  "metaDescription": "Make a free wedding card to congratulate the happy couple. Elegant designs, music and your message, then print or send a link. No signup, no watermark.",
+  "metaDescription": "Make a free wedding card to congratulate the happy couple. Elegant designs, music and your message, then print it or download it to send. No signup.",
   "videoTitle": "Free Wedding Video Greetings",
-  "videoMetaDescription": "Send the newlyweds a free wedding video greeting with petals, music and your wishes. Download MP4 or GIF or share a link. No signup, no watermark.",
+  "videoMetaDescription": "Send the newlyweds a free wedding video greeting with petals, music and your wishes. Download MP4 or GIF and send it by chat. No signup, no watermark.",
   "writeTitle": "What to Write in a Wedding Card",
   "writeMetaDescription": "Wedding card messages for friends, family, coworkers and your own kids: heartfelt, funny, religious and short wishes to copy into a free card online.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A wedding card usually sits next to a gift on a crowded table, so the words are what make it memorable. The best messages wish the couple well, say something about them as a pair, and stay short enough to read in the middle of a celebration. Below you'll find wishes for every relationship, from a coworker's polite congratulations to a parent's tearful note for their son or daughter, plus funny lines for friends who will appreciate a joke.",
-    "YippeeWish is completely free, with no signup, no watermark and no ads. Pick an elegant template with petals, rings or doves, write your message, and print it as a PDF to tuck into a gift. Can't attend the wedding? Turn your card into a short MP4 or GIF with music and send the couple a link on the day. Coworkers or a group of friends can sign one shared card through a group link, so the couple gets every message in one place."
+    "YippeeWish is completely free, with no signup, no watermark and no ads. Pick an elegant template with petals, rings or doves, write your message, and print it as a PDF to tuck into a gift. Can't attend the wedding? Turn your card into a short MP4 or GIF with music and send it to the couple in a chat on the day. Coworkers or a group of friends can share one card too: one person collects everyone's messages and adds them with names, so the couple gets every message in one place."
   ],
   "howTo": [
     "Pick a wedding template — elegant ivory, gold, sage or blush — with rings, doves or flowers.",
     "Add the couple's names and edit the message. Use one of the wedding wishes below or write your own.",
     "Turn on the falling petals animation and a gentle music track if you're sending it digitally.",
-    "Collecting wishes from a group? Share the group card link so everyone can sign.",
-    "Download a PDF to print and tuck into your gift, or send the link or MP4 on the wedding day."
+    "Collecting wishes from a group? Gather a short note from each person by chat or email and add them, with names, to the card.",
+    "Download a PDF to print and tuck into your gift, or send the image or MP4 on the wedding day."
   ],
   "tips": [
     "Address both partners by name. A wedding card is for the couple, even if you know one of them much better.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Can I really make a wedding card for free?",
-      "a": "Yes. Every wedding template, animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it to the couple as a link."
+      "a": "Yes. Every wedding template, animation and music track on YippeeWish is free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF and send it to the couple or print it."
     },
     {
       "q": "What do you write in a wedding card?",
@@ -62,11 +62,11 @@
     },
     {
       "q": "What should I write if I can't attend the wedding?",
-      "a": "Say you're sorry to miss it, that you're thinking of them on the day, and that you can't wait to celebrate together soon. A video greeting with music is a nice way to be part of the day from far away — send the link so they can watch it later."
+      "a": "Say you're sorry to miss it, that you're thinking of them on the day, and that you can't wait to celebrate together soon. A video greeting with music is a nice way to be part of the day from far away — send the MP4 so they can watch it later."
     },
     {
       "q": "Can coworkers or friends sign one wedding card together?",
-      "a": "Yes. Create the card and share its group link. Everyone adds their own message and name — no accounts needed — and you send the finished card to the couple as one link or print it."
+      "a": "Yes. One person collects a short message from everyone by chat or email and adds them, with names, to one card, then downloads it and sends it to the couple or prints it. You can also print the PDF and pass it around to sign by hand."
     },
     {
       "q": "Is a digital wedding card appropriate?",
@@ -116,8 +116,8 @@
   "recipients": {
     "friend": {
       "title": "Wedding Cards for a Friend",
-      "metaDescription": "Free wedding cards for a friend with heartfelt, funny and elegant messages. Add petals and music, then print or send a link. No signup, no watermark.",
-      "intro": "When a friend gets married, your card can be both sentimental and a little playful. Mention how happy you are to see them with their partner, recall the night they first talked about them, or wish them a lifetime of fun. Choose an elegant or cheerful design, add a message below, and print it for the gift table or send it as a link.",
+      "metaDescription": "Free wedding cards for a friend with heartfelt, funny and elegant messages. Add petals and music, then print it or send it. No signup, no watermark.",
+      "intro": "When a friend gets married, your card can be both sentimental and a little playful. Mention how happy you are to see them with their partner, recall the night they first talked about them, or wish them a lifetime of fun. Choose an elegant or cheerful design, add a message below, and print it for the gift table or send it by chat.",
       "messages": [
         { "t": "I've watched you find your person, and I couldn't be happier for you both. Congratulations, my friend.", "tone": "heartfelt" },
         { "t": "Congratulations! I knew this was serious the day you started saying 'we' instead of 'I'.", "tone": "funny" },
@@ -134,7 +134,7 @@
     },
     "best-friend": {
       "title": "Wedding Cards for Your Best Friend",
-      "metaDescription": "Free wedding cards for your best friend: emotional, funny and personal messages with music and petals. Send a link or print. No signup, no watermark.",
+      "metaDescription": "Free wedding cards for your best friend: emotional, funny and personal messages with music and petals. Download to send or print. No signup, no watermark.",
       "intro": "Your best friend's wedding card is a place for the things you may not manage to say in a toast: how far you've come together, what you love about their partner, and the promise that you'll still be there. Mix one inside joke with one teary line. Pick an elegant design, add a message from below, and send it with music or print it.",
       "messages": [
         { "t": "I've loved you for years, and today I get to watch someone else promise to love you forever. Congratulations, bestie.", "tone": "heartfelt" },
@@ -152,7 +152,7 @@
     },
     "sister": {
       "title": "Wedding Cards for Your Sister",
-      "metaDescription": "Free wedding cards for your sister with emotional, funny and loving messages. Add petals and music, then print or send a link. No signup, no watermark.",
+      "metaDescription": "Free wedding cards for your sister with emotional, funny and loving messages. Add petals and music, then print it or send it. No signup, no watermark.",
       "intro": "Your sister's wedding can bring up a lifetime of memories, from childhood games to late-night secrets. Her card is the place to tell her how proud you are and to welcome her new partner into the family. Choose a romantic design, add a message from below, and print it to hand her on the morning of the wedding or send it with music.",
       "messages": [
         { "t": "Watching you get married today is one of the proudest moments of my life. Congratulations, sis.", "tone": "heartfelt" },
@@ -170,8 +170,8 @@
     },
     "brother": {
       "title": "Wedding Cards for Your Brother",
-      "metaDescription": "Free wedding cards for your brother: proud, funny and heartfelt messages with music and animation. Send a link or print it. No signup, no watermark.",
-      "intro": "A wedding card for your brother is a chance to drop the usual teasing for a moment and say you're proud of him. Of course, one good joke is allowed. Welcome his partner into the family by name, recall a childhood memory, and wish them a happy life. Pick a classic design, add a message below, and print it or send it as a link.",
+      "metaDescription": "Free wedding cards for your brother: proud, funny and heartfelt messages with music and animation. Send it or print it. No signup, no watermark.",
+      "intro": "A wedding card for your brother is a chance to drop the usual teasing for a moment and say you're proud of him. Of course, one good joke is allowed. Welcome his partner into the family by name, recall a childhood memory, and wish them a happy life. Pick a classic design, add a message below, and print it or send it as an image.",
       "messages": [
         { "t": "Congratulations, brother. Seeing you this happy makes me prouder than I can put into words.", "tone": "heartfelt" },
         { "t": "Congratulations! Your new spouse is officially the most patient person in the family. We're grateful.", "tone": "funny" },
@@ -188,8 +188,8 @@
     },
     "coworker": {
       "title": "Wedding Cards for a Coworker",
-      "metaDescription": "Free wedding cards for a coworker with warm, professional and light messages. Share one group card the whole office can sign. No signup, no watermark.",
-      "intro": "A coworker's wedding card should be warm, sincere and appropriate for the office. Congratulate them and their partner, wish them a wonderful day and a relaxing honeymoon, and keep jokes gentle. The easiest option is a group card: create it once, share the link so the whole team can sign, then send it or print it with the office gift.",
+      "metaDescription": "Free wedding cards for a coworker with warm, professional and light messages. Gather the whole office's wishes on one card. No signup, no watermark.",
+      "intro": "A coworker's wedding card should be warm, sincere and appropriate for the office. Congratulate them and their partner, wish them a wonderful day and a relaxing honeymoon, and keep jokes gentle. The easiest option is one card from the team: create it once, collect a short note from each person and add them with names, then send it or print it with the office gift.",
       "messages": [
         { "t": "Congratulations on your wedding! Wishing you and your partner a lifetime of happiness together.", "tone": "formal" },
         { "t": "Warmest congratulations from all of us. We hope your big day is everything you dreamed of.", "tone": "formal" },
@@ -223,7 +223,7 @@
     },
     "daughter": {
       "title": "Wedding Cards for Your Daughter",
-      "metaDescription": "Free wedding cards for your daughter with emotional, proud and loving messages from Mom or Dad. Print or send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free wedding cards for your daughter with emotional, proud and loving messages from Mom or Dad. Print it or send it. No signup, no watermark, no ads.",
       "intro": "Your daughter's wedding card is a message she may read again on anniversaries for years to come. Tell her how proud you are, share a small memory from her childhood, and welcome her partner into the family with open arms. Choose a soft, elegant design, add a message from below, and print it so she can tuck it away with her wedding keepsakes.",
       "messages": [
         { "t": "My darling daughter, seeing you so happy today is a gift I'll carry for the rest of my life.", "tone": "heartfelt" },

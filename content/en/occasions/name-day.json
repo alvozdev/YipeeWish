@@ -3,7 +3,7 @@
   "name": "Name Day",
   "cardsTitle": "Free Name Day Cards",
   "metaTitle": "Free Name Day Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free name day card with flowers, sparkle and a kind wish for their day. Write your message, then send a link or print it. No signup, no watermark.",
+  "metaDescription": "Make a free name day card with flowers, sparkle and a kind wish for their day. Write your message, then download it or print it. No signup, no watermark.",
   "writeTitle": "What to Write in a Name Day Card",
   "writeMetaDescription": "Name day wishes for a friend, Mom, Dad or a coworker: warm, funny, formal and faith-filled messages to copy into a free card. No signup, no watermark.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "In many European countries, a name day is a second birthday of sorts: a day each year tied to your first name, often the feast day of the saint you were named after. Poles celebrate imieniny, Hungarians névnap, Czechs svátek, Slovaks meniny, Swedes namnsdag and Greeks their giorti, and in some families it matters as much as a birthday. Dates differ by country and by church calendar, so one name can be celebrated on different days in different places. Check which date your recipient keeps before you send.",
-    "A name day card is usually short and warm: a wish for health, happiness and many more years, plus a nod to the name itself. Flowers and something sweet are traditional, so a floral design always feels right. Everything here is free, with no signup, no watermark and no ads. Download a PNG or PDF to hand over with a bouquet, send a link that opens in any browser, or set the card to unlock on the morning of their name day so it arrives right on time."
+    "A name day card is usually short and warm: a wish for health, happiness and many more years, plus a nod to the name itself. Flowers and something sweet are traditional, so a floral design always feels right. Everything here is free, with no signup, no watermark and no ads. Download a PNG or PDF to print and hand over with a bouquet, or save an image or short video to send in any chat. A free calendar reminder helps you send it right on time."
   ],
   "howTo": [
     "Pick a name day template: flowers, a bouquet, soft sparkle or an elegant card with room for the name.",
     "Edit the headline so it carries their name, then add a wish from below or write your own.",
-    "Add stickers or a gentle animation, and choose how the card arrives: envelope, gift box, curtain, polaroid or scratch-off.",
-    "Set the card to unlock on the morning of their name day, or share the group card link so friends and colleagues can sign.",
-    "Send the link, or download the card as PNG, PDF, MP4 or GIF to print or share."
+    "Add stickers, your own photo, a gentle animation or a little music.",
+    "Card from several friends or colleagues? Collect a short wish from each by chat or email and add them, with names, to the card.",
+    "Download the card as PNG, PDF, MP4 or GIF to print or send in any chat."
   ],
   "tips": [
     "Check the date in their calendar. The same name can fall on different days in different countries and churches.",
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Is it really free to make a name day card?",
-      "a": "Yes. Every name day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Create it in your browser, then download PNG, PDF, MP4 or GIF or send it as a link."
+      "a": "Yes. Every name day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Create it in your browser, then download PNG, PDF, MP4 or GIF and send it in any chat or print it."
     },
     {
       "q": "What is a name day?",
@@ -229,7 +229,7 @@
   "recipients": {
     "friend": {
       "title": "Name Day Cards for a Friend",
-      "metaDescription": "Free name day cards for a friend with warm, funny and short wishes. Add flowers and sparkle, then send a link or download it. No signup, no watermark, no ads.",
+      "metaDescription": "Free name day cards for a friend with warm, funny and short wishes. Add flowers and sparkle, then download it and send it. No signup, no watermark, no ads.",
       "intro": "A name day is the perfect low-pressure reason to tell a friend you're thinking of them. Skip the big speech: mention their name, a shared joke or a plan to celebrate together, and wish them a great year. If your friend follows a different calendar from yours, ask which day they keep and send the card then.",
       "messages": [
         {
@@ -284,8 +284,8 @@
     },
     "mom": {
       "title": "Name Day Cards for Mom",
-      "metaDescription": "Free name day cards for Mom with loving, grateful and faith-filled wishes. Add flowers, then print a PDF or send a link. No signup, no watermark, no ads.",
-      "intro": "Many of us grew up watching Mom's name day unfold: flowers at the door, the phone ringing, the table set for guests. Now it's your turn to make her feel celebrated. Thank her for something specific, wish her health and calm, and choose a floral design. Print it to give with a bouquet, or send a link if you live far away.",
+      "metaDescription": "Free name day cards for Mom with loving, grateful and faith-filled wishes. Add flowers, then print a PDF or send an image. No signup, no watermark, no ads.",
+      "intro": "Many of us grew up watching Mom's name day unfold: flowers at the door, the phone ringing, the table set for guests. Now it's your turn to make her feel celebrated. Thank her for something specific, wish her health and calm, and choose a floral design. Print it to give with a bouquet, or send it to her phone if you live far away.",
       "messages": [
         {
           "t": "Happy name day, Mom! Thank you for the home, the love and the endless cups of tea.",
@@ -339,8 +339,8 @@
     },
     "dad": {
       "title": "Name Day Cards for Dad",
-      "metaDescription": "Free name day cards for Dad with warm, funny and respectful wishes. Pick a design, add your message and send a link or print it. No signup, no watermark.",
-      "intro": "Dads don't always make a fuss about their name day, which is exactly why a card lands so well. Raise a toast in words: thank him for the advice, the things he fixed and the jokes nobody else laughs at, and wish him health and good company. Print it for the table, or send a link that unlocks in the morning.",
+      "metaDescription": "Free name day cards for Dad with warm, funny and respectful wishes. Pick a design, add your message and download or print it. No signup, no watermark.",
+      "intro": "Dads don't always make a fuss about their name day, which is exactly why a card lands so well. Raise a toast in words: thank him for the advice, the things he fixed and the jokes nobody else laughs at, and wish him health and good company. Print it for the table, or send it to his phone first thing in the morning.",
       "messages": [
         {
           "t": "Happy name day, Dad! Thanks for passing on your stubbornness and your sense of humor. Mostly the humor.",
@@ -394,8 +394,8 @@
     },
     "coworker": {
       "title": "Name Day Cards for a Coworker",
-      "metaDescription": "Free name day cards for a coworker with friendly, polite and lightly funny wishes. Make a group card the team can sign. No signup, no watermark, no ads.",
-      "intro": "In offices across many European countries, a name day is a classic excuse for flowers on a desk, cake in the kitchen and a quick round of wishes. A card for a coworker should be friendly, respectful and short. Make one card, share the group link so the team can add their names, and set it to arrive first thing in the morning.",
+      "metaDescription": "Free name day cards for a coworker with friendly, polite and lightly funny wishes. Add the whole team's names to one card. No signup, no watermark.",
+      "intro": "In offices across many European countries, a name day is a classic excuse for flowers on a desk, cake in the kitchen and a quick round of wishes. A card for a coworker should be friendly, respectful and short. Make one card, collect a short wish from each teammate, add them with names, and send it first thing in the morning.",
       "messages": [
         {
           "t": "Happy name day! Wishing you a great day and a calm inbox.",

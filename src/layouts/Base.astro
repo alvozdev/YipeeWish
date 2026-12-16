@@ -1,0 +1,116 @@
+---
+// Shell for every static page: head tags, JSON-LD, header, breadcrumb, footer.
+// English only for now; other languages get pages when native content passes
+// the quality gate (docs/SEO_GEO.md §2), so hreflang lists en + x-default.
+import { SITE_URL } from '../config/site';
+import '../styles/pages.css';
+
+interface Crumb { name: string; path: string }
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  ogImage?: string;
+  updated?: string;
+}
+const { title, description, path, crumbs = [], jsonLd = [], ogImage, updated } = Astro.props;
+const url = SITE_URL + path;
+const fullTitle = title.includes('YippeeWish') ? title : `${title} | YippeeWish`;
+const image = ogImage ? SITE_URL + ogImage : undefined;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#org`,
+      name: 'YippeeWish',
+      url: `${SITE_URL}/`,
+      description: 'Free online greeting card and video greeting maker. No signup, no watermark, no ads.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'YippeeWish',
+      publisher: { '@id': `${SITE_URL}/#org` },
+      inLanguage: 'en',
+    },
+    ...(crumbs.length
+      ? [{
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({
+            '@type': 'ListItem', position: i + 1, name: c.name, item: SITE_URL + c.path,
+          })),
+        }]
+      : []),
+    ...jsonLd,
+  ],
+};
+const ld = JSON.stringify(graph).replace(/</g, '\\u003c');
+const year = new Date().getUTCFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<link rel="alternate" hreflang="en" href={url}>
+<link rel="alternate" hreflang="x-default" href={url}>
+<meta property="og:site_name" content="YippeeWish">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+{image && <meta property="og:image" content={image}>}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>
+<meta name="theme-color" content="#e8615a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='19' rx='5' fill='%23e8615a'/%3E%3Cpath d='M3.5 11.5l12.5 8.5 12.5-8.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/outfit.css" as="style">
+<link rel="stylesheet" href="/fonts/outfit.css">
+<script type="application/ld+json" set:html={ld}></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="YippeeWish home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="5" fill="#e8615a"/><path d="M3.5 11.5l12.5 8.5 12.5-8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="25" cy="8" r="4.5" fill="#f4e3c1"/></svg>Yippee<b>Wish</b></a>
+  <nav class="main" aria-label="Main">
+    <a href="/cards/">Cards</a>
+    <a href="/what-to-write/">Message ideas</a>
+    <a href="/calendar/2027/">2027 calendar</a>
+  </nav>
+  <a class="btn" href="/#editor" rel="nofollow">Make a free card</a>
+</div></header>
+<main id="main" class="wrap">
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      {crumbs.map((c, i) => i === crumbs.length - 1 ? <li aria-current="page">{c.name}</li> : <li><a href={c.path}>{c.name}</a></li>)}
+    </ol></nav>
+  )}
+  <slot />
+  {updated && <p class="updated">Last updated <time datetime={updated}>{updated}</time></p>}
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+    <a class="logo sm" href="/">Yippee<b>Wish</b></a>
+    <p>Free greeting cards and video greetings. No signup, no watermark, no ads.</p>
+  </div>
+  <nav aria-label="Site">
+    <a href="/cards/">All cards</a>
+    <a href="/what-to-write/">What to write</a>
+    <a href="/calendar/2027/">Holiday calendar 2027</a>
+    <a href="/why-free/">Why it's free</a>
+    <a href="/about/">About</a>
+  </nav>
+  <p class="fine">© {year} YippeeWish</p>
+</div></footer>
+</body>
+</html>

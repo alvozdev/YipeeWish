@@ -3,7 +3,7 @@
   "name": "Good Evening",
   "cardsTitle": "Free Good Evening Cards",
   "metaTitle": "Free Good Evening Cards & Images – Send Online, No Signup",
-  "metaDescription": "Make a free good evening card or image in seconds. Pick a cozy design, add a warm message, then send a link or download it. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free good evening card or image in seconds. Pick a cozy design, add a warm message, then download it to share in a chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Good Evening Message",
   "writeMetaDescription": "Good evening messages for a friend, girlfriend or boyfriend: sweet, funny and short wishes to copy into a free card or image. No signup, no watermark, no ads.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A good evening message is a small, easy way to stay close to someone. It arrives as their day winds down, when they finally have a moment to read it, so it often gets more attention than a rushed morning text. People send them to partners after a long shift, to friends in another time zone and to anyone who had a hard day. The best ones are short, warm and a little specific: ask how the meeting went, mention dinner or wish them an early night.",
-    "Many people send good evening wishes as an image rather than plain text, and that's exactly what YippeeWish is for. Pick a design with a sunset, a city at dusk, a cup of tea or a starry sky, write one or two lines and download it as a PNG to drop into any chat. Want something more personal? Send a link instead and choose how the card arrives, such as in an envelope or behind a curtain. It's free, with no signup and no watermark."
+    "Many people send good evening wishes as an image rather than plain text, and that's exactly what YippeeWish is for. Pick a design with a sunset, a city at dusk, a cup of tea or a starry sky, write one or two lines and download it as a PNG to drop into any chat. Want something more personal? Add a photo and soft music and save it as a short MP4 or GIF instead. It's free, with no signup and no watermark."
   ],
   "howTo": [
     "Choose a good evening template: a soft sunset, a twilight sky, glowing city lights or a cozy cup of tea.",
     "Tap the text to write your message, or paste one of the short wishes below and add the person's name.",
-    "Add a gentle animation like twinkling stars, pick calm background music and decide how the card arrives, for example in an envelope or as a polaroid.",
-    "Download it as a PNG to send as an image in any chat, or as a PDF, MP4 or GIF, or copy a link and send it straight away."
+    "Add a gentle animation like twinkling stars, pick calm background music and add a photo if you like.",
+    "Download it as a PNG to send as an image in any chat, or as a PDF, MP4 or GIF, and send it straight away."
   ],
   "tips": [
     "Keep it short. An evening message is usually read on a phone at the end of a long day, so one or two lines is ideal.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to send good evening cards and images?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make a good evening card, then download it as a PNG, PDF, MP4 or GIF or send it as a link, as often as you like."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make a good evening card, then download it as a PNG, PDF, MP4 or GIF and send it, as often as you like."
     },
     {
       "q": "What is a nice good evening message?",
@@ -64,7 +64,7 @@
     },
     {
       "q": "Can I send a good evening card as an image in a messaging app?",
-      "a": "Yes. Download your card as a PNG and share it in any chat like a regular photo, or download a GIF if you'd like it to move. You can also copy a link that opens the card right in the browser."
+      "a": "Yes. Download your card as a PNG and share it in any chat like a regular photo, or download a GIF if you'd like it to move. Add music and save it as an MP4 if you want it to play with sound."
     },
     {
       "q": "Is a good evening message romantic?",
@@ -114,7 +114,7 @@
   "recipients": {
     "friend": {
       "title": "Good Evening Cards for a Friend",
-      "metaDescription": "Free good evening cards for a friend. Send a cozy check-in or a funny end-of-day hello as an image or a link. Pick a design in seconds. No signup, no watermark.",
+      "metaDescription": "Free good evening cards for a friend. Send a cozy check-in or a funny end-of-day hello as an image or a short video. Pick a design in seconds. No signup, no watermark.",
       "intro": "A good evening message to a friend is a low-pressure way to stay in touch, especially when life is busy and calls keep getting postponed. Ask about something they mentioned earlier, share a quick laugh about your own day or simply wish them a quiet night in. A cozy sunset image with one line on it is often all it takes.",
       "messages": [
         { "t": "Good evening, friend! How did the big day go? I want the full story when you're ready.", "tone": "heartfelt" },
@@ -133,8 +133,8 @@
     },
     "girlfriend": {
       "title": "Good Evening Cards for Your Girlfriend",
-      "metaDescription": "Free good evening cards for your girlfriend with sweet, flirty and funny messages. Send a cute image or a link in a gift box. No signup, no watermark.",
-      "intro": "Your girlfriend probably gets your texts all day, so a good evening card stands out by feeling a little more thoughtful. Ask how her day went, tell her what you're looking forward to tonight or this weekend, and keep it sweet. Send it as an image in your chat, or as a link that opens in a gift box for a small surprise.",
+      "metaDescription": "Free good evening cards for your girlfriend with sweet, flirty and funny messages. Send a cute image or a short video with music. No signup, no watermark.",
+      "intro": "Your girlfriend probably gets your texts all day, so a good evening card stands out by feeling a little more thoughtful. Ask how her day went, tell her what you're looking forward to tonight or this weekend, and keep it sweet. Send it as an image in your chat, or as a short video with music for a small surprise.",
       "messages": [
         { "t": "Good evening, beautiful. I hope your day was as lovely as you are.", "tone": "heartfelt" },
         { "t": "Good evening, love. I've been looking forward to talking to you all day.", "tone": "heartfelt" },
@@ -152,8 +152,8 @@
     },
     "boyfriend": {
       "title": "Good Evening Cards for Your Boyfriend",
-      "metaDescription": "Free good evening cards for your boyfriend with sweet, funny and flirty messages. Send an image in chat or a link with a fun reveal. No signup, no watermark.",
-      "intro": "A good evening message for your boyfriend can be sweet, teasing or both. If he had a long shift or a big game, ask how it went. If you're apart, tell him what you'd be doing together right now. Keep it short enough to read at a glance, add a cozy sunset design and send it as an image or as a link with a scratch-off reveal.",
+      "metaDescription": "Free good evening cards for your boyfriend with sweet, funny and flirty messages. Send an image or a short video in your chat. No signup, no watermark.",
+      "intro": "A good evening message for your boyfriend can be sweet, teasing or both. If he had a long shift or a big game, ask how it went. If you're apart, tell him what you'd be doing together right now. Keep it short enough to read at a glance, add a cozy sunset design and send it as an image or as a short video with music.",
       "messages": [
         { "t": "Good evening! You worked so hard today. Put your feet up, I'm proud of you.", "tone": "heartfelt" },
         { "t": "Good evening to the person who makes my day better just by being in it.", "tone": "heartfelt" },

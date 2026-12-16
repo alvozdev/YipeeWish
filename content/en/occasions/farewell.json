@@ -3,9 +3,9 @@
   "name": "Farewell",
   "cardsTitle": "Free Farewell Cards",
   "metaTitle": "Free Farewell Cards – Goodbye Cards Online, No Signup",
-  "metaDescription": "Make a free farewell card for a coworker, boss or friend who's moving on. Add messages from everyone and send one link. No signup, no watermark and no ads.",
+  "metaDescription": "Make a free farewell card for a coworker, boss or friend who is leaving. Add notes from everyone to one card, then download and send it. No signup or watermark.",
   "videoTitle": "Free Farewell Video Greetings",
-  "videoMetaDescription": "Create a free farewell video greeting with heartfelt goodbyes, animation and music. Download MP4 or GIF or send one link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free farewell video greeting with heartfelt goodbyes, animation and music. Download MP4 or GIF to share in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Farewell Card",
   "writeMetaDescription": "Farewell and goodbye card messages for a coworker, boss, team, friend or teacher: warm, funny, short and formal wording ideas for anyone moving on.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A farewell card marks the end of one chapter and the start of another, so it can hold both gratitude and excitement. Whether a colleague is leaving for a new job, a boss is moving on, a friend is relocating or a teacher is leaving school, the best goodbye messages thank the person for what they brought, share a memory and send them off with genuine good wishes. A little humor about the empty desk or the quieter break room is usually welcome.",
-    "Group farewell cards are especially popular at work. Rather than passing a paper card around the office, you can create one design on YippeeWish, collect short notes from everyone and send a single link or video greeting. Keep each message specific: one moment, one quality, one wish. If you'd like to stay in touch, say so and add a way to reach you. That simple line often means the most."
+    "Group farewell cards are especially popular at work. Rather than passing a paper card around the office, you can create one design on YippeeWish, collect short notes from everyone, add them with names, and send a single image or video greeting. Keep each message specific: one moment, one quality, one wish. If you'd like to stay in touch, say so and add a way to reach you. That simple line often means the most."
   ],
   "howTo": [
     "Choose a farewell template, such as a paper plane, a suitcase, balloons or a simple elegant design for work.",
     "Write your goodbye message, or gather short notes from the whole group and add each one with the sender's name.",
     "Add stickers, a confetti animation and an upbeat or nostalgic song to set the tone.",
     "Turn it into a video greeting for a farewell party or a remote team, and preview it.",
-    "Send the card as a link on their last day, or download a PNG, PDF, MP4 or GIF to print or share."
+    "Download a PNG, PDF, MP4 or GIF on their last day to send in a chat, or print it to hand over in person."
   ],
   "tips": [
     "Thank them for something specific: a project, a piece of advice, a kindness on a hard day.",
@@ -49,13 +49,13 @@
     "Wish them well in their next step, and mention it by name if you know it, such as the new job or city.",
     "Keep jokes affectionate. A farewell card is read by many people and often kept.",
     "If you'd like to stay in touch, say so and include your personal email or number.",
-    "For a group card, ask everyone to keep their note to one or two sentences so the card stays easy to read.",
+    "For a card from the whole group, ask everyone to keep their note to one or two sentences so the card stays easy to read.",
     "Avoid complaints about the workplace or the reasons they're leaving. Keep the focus on them."
   ],
   "faq": [
     {
       "q": "Is it really free to make a farewell card?",
-      "a": "Yes. Farewell cards and video greetings on YippeeWish are 100% free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or share it with the person (and the rest of the team) as a link."
+      "a": "Yes. Farewell cards and video greetings on YippeeWish are 100% free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and share it with the person (and the rest of the team) in a chat or email."
     },
     {
       "q": "What do you write in a farewell card for a coworker?",
@@ -63,7 +63,7 @@
     },
     {
       "q": "How do I make a group farewell card for someone leaving work?",
-      "a": "Create one card on YippeeWish, then collect a short message from each person and add them with their names. You can send the finished card as a single link or turn it into a video greeting to play at the farewell party or on a video call."
+      "a": "Create one card on YippeeWish, then collect a short message from each person and add them with their names. You can download the finished card as an image to send, print it for everyone to sign by hand, or turn it into a video greeting to play at the farewell party or on a video call."
     },
     {
       "q": "What is a good short farewell message?",
@@ -121,7 +121,7 @@
   "recipients": {
     "coworker": {
       "title": "Farewell Cards for a Coworker",
-      "metaDescription": "Free farewell cards for a coworker who's moving on. Thank them, share a memory and send good wishes from the team by link. No signup, no watermark, no ads.",
+      "metaDescription": "Free farewell cards for a coworker who's moving on. Thank them, share a memory and send good wishes from the whole team. No signup, no watermark, no ads.",
       "intro": "When a coworker leaves, a farewell card lets you thank them for the everyday things: covering for you, sharing snacks, making long meetings bearable. Mention a project or moment you'll remember, wish them well in the new role, and say you'd like to stay in touch. Funny is fine, as long as it's kind.",
       "messages": [
         { "t": "Thanks for being the best desk neighbor anyone could ask for. I'm going to miss our daily chats.", "tone": "heartfelt" },
@@ -159,8 +159,8 @@
     },
     "team": {
       "title": "Farewell Cards for Your Team",
-      "metaDescription": "Free farewell cards for your team when you're the one leaving. Say thank you and goodbye to everyone with one card or video link. No signup, no watermark.",
-      "intro": "If you're the one moving on, a farewell card to your team is a gracious way to say thank you. Highlight what you achieved together, thank them for their support and humor, and leave them with encouragement. Sending it as a link or a short video greeting means everyone gets it, whether they're in the office or remote.",
+      "metaDescription": "Free farewell cards for your team when you're the one leaving. Say thank you and goodbye to everyone with one card or video. No signup, no watermark.",
+      "intro": "If you're the one moving on, a farewell card to your team is a gracious way to say thank you. Highlight what you achieved together, thank them for their support and humor, and leave them with encouragement. Posting it as an image or a short video greeting in the team chat means everyone gets it, whether they're in the office or remote.",
       "messages": [
         { "t": "To my amazing team: thank you for everything. Working with you has been the highlight of my career so far.", "tone": "heartfelt" },
         { "t": "I'm leaving, but I'm taking so many great memories with me. Thank you for the laughs and the hard work.", "tone": "heartfelt" },
@@ -197,7 +197,7 @@
     },
     "teacher": {
       "title": "Farewell Cards for a Teacher",
-      "metaDescription": "Free farewell cards for a teacher who is leaving. Thank them for every lesson with words from students and parents, then send a link. No signup, no watermark.",
+      "metaDescription": "Free farewell cards for a teacher who is leaving. Thank them for every lesson with words from students and parents, then send or print it. No signup, no watermark.",
       "intro": "When a teacher leaves a school, students and parents often want to say thank you for more than lessons. A farewell card can remember the encouragement, the patience and the moments that made class special. Kids can add a line or a cheerful sticker, and parents can share how much that teacher shaped the year.",
       "messages": [
         { "t": "Thank you for believing in me before I believed in myself. I'll never forget your class.", "tone": "heartfelt" },

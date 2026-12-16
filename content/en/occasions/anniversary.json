@@ -3,9 +3,9 @@
   "name": "Anniversary",
   "cardsTitle": "Free Anniversary Cards",
   "metaTitle": "Free Anniversary Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free anniversary card for your partner, parents or a coworker. Add hearts, music and your own words, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free anniversary card for your partner, parents or a coworker. Add hearts, music and your own words, then download it free. No signup, no watermark.",
   "videoTitle": "Free Anniversary Video Greetings",
-  "videoMetaDescription": "Make a free anniversary video greeting with hearts, music and a heartfelt message. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Make a free anniversary video greeting with hearts, music and a heartfelt message. Download MP4 or GIF to share in any chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in an Anniversary Card",
   "writeMetaDescription": "Anniversary card messages for your wife, husband, parents, friends and work anniversaries: romantic, funny and short wishes to copy into a free card.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "An anniversary card is a small pause to look back at the year you've shared and say what usually goes unsaid. For a partner, that might be a memory from your first date or a thank-you for the quiet ways they show up. For parents or friends, it's a chance to celebrate a love story you've watched grow. And for a coworker, a work anniversary card recognizes years of effort that often go unnoticed. You'll find messages for all of these below.",
-    "YippeeWish is completely free: no signup, no watermark and no ads. Choose a template with hearts, roses or a clean modern look, write your message, add a gentle music track and a floating-hearts animation, and send it as a link. You can also download it as a PNG or PDF to print, or as an MP4 or GIF to share. For a parents' anniversary, share one group card so every sibling, grandchild and family friend can add a note."
+    "YippeeWish is completely free: no signup, no watermark and no ads. Choose a template with hearts, roses or a clean modern look, write your message, add a gentle music track and a floating-hearts animation, then download it as a PNG or PDF to print, or as an MP4 or GIF to send in any chat. For a parents' anniversary, collect a short note from every sibling, grandchild and family friend and add them all, with names, to one card."
   ],
   "howTo": [
     "Choose an anniversary template — hearts, roses, gold or a clean modern style — and pick a palette.",
     "Edit the headline and message. Use one of the anniversary messages below or write your own, and add the year you met or married.",
     "Add stickers like rings, roses or clinking glasses, then turn on the hearts animation and a romantic tune.",
-    "For a family or office card, share the group link so others can sign before you send it.",
-    "Send the link or download your card as PNG, PDF, MP4 or GIF."
+    "For a family or office card, collect a short message from each person by chat or email and add them, with names, to the card.",
+    "Download your card as PNG, PDF, MP4 or GIF and send it in any chat, or print it."
   ],
   "tips": [
     "Name a real memory: the first apartment, the road trip that went wrong, the night you knew.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Are YippeeWish anniversary cards really free?",
-      "a": "Yes. All anniversary templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. All anniversary templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF and share it however you like."
     },
     {
       "q": "What should I write in an anniversary card for my wife or husband?",
@@ -62,15 +62,15 @@
     },
     {
       "q": "What do you write in a work anniversary card for a coworker?",
-      "a": "Congratulate them on the milestone, thank them for something specific — a project, their help, their attitude — and wish them continued success. Keep the tone warm but professional. A group card signed by the whole team is a nice touch."
+      "a": "Congratulate them on the milestone, thank them for something specific — a project, their help, their attitude — and wish them continued success. Keep the tone warm but professional. One card with a short note from everyone on the team is a nice touch."
     },
     {
-      "q": "Can the whole family sign one anniversary card for our parents?",
-      "a": "Yes. Create the card, then share its group link with siblings, grandchildren and friends. Each person can add their own note and name without creating an account, and you send the finished card as one link."
+      "q": "How can the whole family sign one anniversary card for our parents?",
+      "a": "Ask siblings, grandchildren and friends to send you a short note by chat or email, then add each one, with their name, to the card and download it. Or print the PDF and pass it around so everyone can sign by hand."
     },
     {
       "q": "Can I add music to an anniversary card?",
-      "a": "Yes. Pick one of the built-in tracks and add a hearts or sparkles animation. Send it as a link or export it as an MP4 video to keep the music; a GIF keeps the animation without sound."
+      "a": "Yes. Pick one of the built-in tracks and add a hearts or sparkles animation. Download it as an MP4 video to keep the music; a GIF keeps the animation without sound."
     }
   ],
   "messages": [
@@ -116,8 +116,8 @@
   "recipients": {
     "wife": {
       "title": "Anniversary Cards for Your Wife",
-      "metaDescription": "Free anniversary cards for your wife with romantic, funny and sweet messages. Add hearts, music and animation, then send a link. No signup needed.",
-      "intro": "Your wife knows you love her, but an anniversary card lets you say exactly why. Mention a moment from your wedding day, a hard season you got through together, or the small morning routine you'd never trade. Choose a romantic design, add one of these messages or your own words, and send it as a link or print it for the breakfast table.",
+      "metaDescription": "Free anniversary cards for your wife with romantic, funny and sweet messages. Add hearts, music and animation, then download and share it. No signup needed.",
+      "intro": "Your wife knows you love her, but an anniversary card lets you say exactly why. Mention a moment from your wedding day, a hard season you got through together, or the small morning routine you'd never trade. Choose a romantic design, add one of these messages or your own words, and send it to her phone or print it for the breakfast table.",
       "messages": [
         { "t": "Happy anniversary to my wife, who turned an ordinary life into one I'm proud of every single day.", "tone": "heartfelt" },
         { "t": "Years ago I said I do. Today I'm saying I still do, and I'd say it a thousand more times.", "tone": "heartfelt" },
@@ -134,7 +134,7 @@
     },
     "husband": {
       "title": "Anniversary Cards for Your Husband",
-      "metaDescription": "Free anniversary cards for your husband: romantic, funny and short messages with music and animation. Send a link or print it. No signup needed.",
+      "metaDescription": "Free anniversary cards for your husband: romantic, funny and short messages with music and animation. Download it or print it. No signup needed.",
       "intro": "An anniversary card for your husband can say what's easy to forget out loud: how much you rely on him, how he makes you laugh, how proud you are of the life you've made. Add a memory from your wedding day or a joke from your first year together. Pick a design, choose a message below and send it with a romantic tune.",
       "messages": [
         { "t": "Happy anniversary to my husband, my safe place and the best decision I ever made.", "tone": "heartfelt" },
@@ -153,7 +153,7 @@
     "girlfriend": {
       "title": "Anniversary Cards for Your Girlfriend",
       "metaDescription": "Free anniversary cards for your girlfriend: cute, romantic and funny messages for one year or many. Add hearts and music. No signup, no watermark.",
-      "intro": "Whether it's your first month, first year or fifth, a dating anniversary card shows your girlfriend you're paying attention. Mention where you met, your first date, or a trip that became a favorite memory. Keep it light and sweet or go full romantic. Pick a design with hearts or sparkles, add a message below and send her a link.",
+      "intro": "Whether it's your first month, first year or fifth, a dating anniversary card shows your girlfriend you're paying attention. Mention where you met, your first date, or a trip that became a favorite memory. Keep it light and sweet or go full romantic. Pick a design with hearts or sparkles, add a message below and send it to her in a chat.",
       "messages": [
         { "t": "Happy anniversary to the girl who made every single day of this year better than the one before.", "tone": "heartfelt" },
         { "t": "Happy anniversary! Thank you for agreeing to that first date. My nervous rambling clearly worked.", "tone": "funny" },
@@ -170,8 +170,8 @@
     },
     "boyfriend": {
       "title": "Anniversary Cards for Your Boyfriend",
-      "metaDescription": "Free anniversary cards for your boyfriend with sweet, romantic and funny messages. Add music and animation, then send a link. No signup, no watermark.",
-      "intro": "A dating anniversary card for your boyfriend doesn't need grand speeches. Remind him of your first date, the moment you knew, or the silly tradition you've started together, then tell him what this year has meant to you. Pick a playful or romantic design, add a message from below, and send it as a link or an animated video.",
+      "metaDescription": "Free anniversary cards for your boyfriend with sweet, romantic and funny messages. Add music and animation, then download and send. No signup, no watermark.",
+      "intro": "A dating anniversary card for your boyfriend doesn't need grand speeches. Remind him of your first date, the moment you knew, or the silly tradition you've started together, then tell him what this year has meant to you. Pick a playful or romantic design, add a message from below, and send it as an image or an animated video.",
       "messages": [
         { "t": "Happy anniversary to the guy who makes even grocery shopping feel like a date.", "tone": "heartfelt" },
         { "t": "Happy anniversary! A whole year and you still haven't figured out which side of the bed is mine.", "tone": "funny" },
@@ -188,8 +188,8 @@
     },
     "mom": {
       "title": "Anniversary Cards for Mom",
-      "metaDescription": "Free anniversary cards for Mom: loving messages to celebrate your parents' anniversary. The whole family can sign one card. No signup, no watermark.",
-      "intro": "Your mom's wedding anniversary is a chance to thank her for the love story your family grew from. A card from you, or from all the kids together, can mention what her marriage has taught you or a favorite family memory. Choose a warm design, add a message below, and share a group link so siblings and grandkids can sign too.",
+      "metaDescription": "Free anniversary cards for Mom: loving messages to celebrate your parents' anniversary. Add notes from the whole family to one card. No signup, no watermark.",
+      "intro": "Your mom's wedding anniversary is a chance to thank her for the love story your family grew from. A card from you, or from all the kids together, can mention what her marriage has taught you or a favorite family memory. Choose a warm design, add a message below, and collect a line from each sibling and grandkid to add to the card.",
       "messages": [
         { "t": "Happy anniversary, Mom! Watching you and Dad all these years taught me what love really looks like.", "tone": "heartfelt" },
         { "t": "Happy anniversary to the two people who somehow raised us and still like each other. Impressive work.", "tone": "funny" },
@@ -205,8 +205,8 @@
     },
     "dad": {
       "title": "Anniversary Cards for Dad",
-      "metaDescription": "Free anniversary cards for Dad to celebrate your parents' marriage. Add warm or funny messages and let siblings sign too. No signup, no watermark.",
-      "intro": "Dads don't always make a fuss about anniversaries, which is exactly why a card from the kids means a lot. Thank him for the example he set as a partner, tease him about forgetting dates, or share a favorite family memory. Pick a classic design, add a message below, and use the group link so the whole family can sign.",
+      "metaDescription": "Free anniversary cards for Dad to celebrate your parents' marriage. Add warm or funny messages and notes from siblings too. No signup, no watermark.",
+      "intro": "Dads don't always make a fuss about anniversaries, which is exactly why a card from the kids means a lot. Thank him for the example he set as a partner, tease him about forgetting dates, or share a favorite family memory. Pick a classic design, add a message below, then gather a short note from each family member, with names.",
       "messages": [
         { "t": "Happy anniversary, Dad! Thank you for showing us what it means to love someone and keep showing up.", "tone": "heartfelt" },
         { "t": "Happy anniversary, Dad! This is your official reminder. You're welcome.", "tone": "funny" },
@@ -223,8 +223,8 @@
     },
     "coworker": {
       "title": "Work Anniversary Cards for a Coworker",
-      "metaDescription": "Free work anniversary cards for a coworker with professional, warm and funny messages. Create a group card the whole team can sign. No signup needed.",
-      "intro": "A work anniversary is easy to overlook, but recognizing it tells a coworker their effort is noticed. Congratulate them on the milestone, mention a project or quality you value, and keep the tone friendly and professional. Make one card, share the group link so the whole team can add their congratulations, and send it on the day.",
+      "metaDescription": "Free work anniversary cards for a coworker with professional, warm and funny messages. Add notes from the whole team to one card. No signup needed.",
+      "intro": "A work anniversary is easy to overlook, but recognizing it tells a coworker their effort is noticed. Congratulate them on the milestone, mention a project or quality you value, and keep the tone friendly and professional. Make one card, collect a short line from everyone on the team, add them with names and send it on the day.",
       "messages": [
         { "t": "Happy work anniversary! Thank you for your hard work, your ideas and the good energy you bring every day.", "tone": "formal" },
         { "t": "Congratulations on another year with the team. We're lucky to have you here.", "tone": "formal" },
@@ -241,8 +241,8 @@
     },
     "friend": {
       "title": "Anniversary Cards for a Friend",
-      "metaDescription": "Free anniversary cards for a friend and their partner: warm, funny and romantic wishes. Add music and send a link. No signup, no watermark, no ads.",
-      "intro": "When friends celebrate their wedding anniversary, a card from you shows you've been cheering them on since the start. Mention their wedding, a fun night with the four of you, or simply how good they are together. Choose a cheerful or elegant design, add a message from below, and send it to both of them as a link.",
+      "metaDescription": "Free anniversary cards for a friend and their partner: warm, funny and romantic wishes. Add music and download it free. No signup, no watermark, no ads.",
+      "intro": "When friends celebrate their wedding anniversary, a card from you shows you've been cheering them on since the start. Mention their wedding, a fun night with the four of you, or simply how good they are together. Choose a cheerful or elegant design, add a message from below, and send the image or video to both of them.",
       "messages": [
         { "t": "Happy anniversary to two of my favorite people! You make love look like a team sport.", "tone": "heartfelt" },
         { "t": "Happy anniversary! I still remember your wedding dance. Mostly because I filmed it.", "tone": "funny" },

@@ -3,7 +3,7 @@
   "name": "Bon Voyage",
   "cardsTitle": "Free Bon Voyage Cards",
   "metaTitle": "Free Bon Voyage Cards – Safe Travels Cards, No Signup",
-  "metaDescription": "Make a free bon voyage card to wish someone safe travels on a trip or big move. Add your message and send a link. No signup, no watermark, no ads at all.",
+  "metaDescription": "Make a free bon voyage card to wish someone safe travels on a trip or big move. Add your message and download it free. No signup, no watermark, no ads at all.",
   "writeTitle": "What to Write in a Bon Voyage Card",
   "writeMetaDescription": "Bon voyage and safe travels messages for a friend or coworker heading off on a trip, a gap year, a sabbatical or a move abroad, from funny to heartfelt.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "\"Bon voyage\" is French for \"have a good journey\", and a bon voyage card sends someone off on their travels with good wishes and a little excitement. It suits a dream vacation, a honeymoon, a backpacking gap year, a work sabbatical or a move overseas. The best messages wish them safe travels, mention where they're going, and ask for stories, photos or a postcard when they get there. A touch of envy, played for laughs, is always welcome.",
-    "Think about the kind of trip. A two-week holiday calls for playful wishes about sunshine and good food, while a long stay abroad or a permanent move is more bittersweet and deserves a note about staying in touch. If you're sending a card from a group, such as coworkers before someone's sabbatical, keep each line short. With YippeeWish you can design a travel-themed card and send it as a link they can open from the airport."
+    "Think about the kind of trip. A two-week holiday calls for playful wishes about sunshine and good food, while a long stay abroad or a permanent move is more bittersweet and deserves a note about staying in touch. If you're sending a card from a group, such as coworkers before someone's sabbatical, collect a short line from each person and add them with names. With YippeeWish you can design a travel-themed card and send it to their phone to read at the airport."
   ],
   "howTo": [
     "Choose a bon voyage template with a plane, suitcase, map, palm tree or a sunny beach scene.",
     "Write your message and mention their destination to make it personal.",
     "Add travel stickers, a fun animation and upbeat music to set the holiday mood.",
-    "Send the card as a link before they leave, so they can open it at the airport or station.",
-    "Or download it as a PNG, PDF, MP4 or GIF to print or share in a group chat."
+    "Download it as a PNG, PDF, MP4 or GIF to print or share in a group chat.",
+    "Send it to their phone before they leave, so they can look at it at the airport or station."
   ],
   "tips": [
     "Mention the destination or the purpose of the trip, like a honeymoon, a work assignment or a year of backpacking.",
@@ -47,12 +47,12 @@
     "Ask for something specific: a postcard, a photo of the best meal or a souvenir fridge magnet.",
     "Joke about being jealous or wanting to fit in their suitcase. It shows excitement for them.",
     "For a long trip or move abroad, say how you'll stay in touch, like weekly video calls.",
-    "Keep group card messages short so the card is easy to read on a phone."
+    "On a card from several people, keep each message short so the card is easy to read on a phone."
   ],
   "faq": [
     {
       "q": "Is it really free to make a bon voyage card?",
-      "a": "Yes. Bon voyage cards on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link they can open on their phone before they board."
+      "a": "Yes. Bon voyage cards on YippeeWish are completely free: no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and send it to their phone before they board."
     },
     {
       "q": "What does \"bon voyage\" mean?",
@@ -114,7 +114,7 @@
   "recipients": {
     "friend": {
       "title": "Bon Voyage Cards for a Friend",
-      "metaDescription": "Free bon voyage cards for a friend heading off on a trip, gap year or move abroad. Send safe travels and big hugs by link. No signup, no watermark, no ads.",
+      "metaDescription": "Free bon voyage cards for a friend heading off on a trip, gap year or move abroad. Send safe travels and big hugs in any chat. No signup, no watermark, no ads.",
       "intro": "Seeing a friend off on a big trip is exciting and a little bittersweet. A bon voyage card lets you cheer them on, beg for photos and remind them you'll be waiting with a welcome-home hug. Mention the destination, add an inside joke about their packing skills, and tell them to enjoy every second.",
       "messages": [
         { "t": "Bon voyage, friend! I'm so excited for you. Go make the most incredible memories.", "tone": "heartfelt" },
@@ -133,8 +133,8 @@
     },
     "coworker": {
       "title": "Bon Voyage Cards for a Coworker",
-      "metaDescription": "Free bon voyage cards for a coworker going on vacation, a sabbatical or an overseas assignment. Send team wishes by link. No signup, no watermark, no ads.",
-      "intro": "Whether a coworker is heading off on a long-awaited vacation, a sabbatical, a business posting or a move abroad, a bon voyage card from the team is a kind send-off. Keep it light and friendly, promise you'll hold the fort, and ask them to truly switch off. A single link lets everyone add a quick wish.",
+      "metaDescription": "Free bon voyage cards for a coworker going on vacation, a sabbatical or an overseas assignment. Add wishes from the whole team. No signup, no watermark, no ads.",
+      "intro": "Whether a coworker is heading off on a long-awaited vacation, a sabbatical, a business posting or a move abroad, a bon voyage card from the team is a kind send-off. Keep it light and friendly, promise you'll hold the fort, and ask them to truly switch off. Collect a quick wish from everyone and add them all, with names, to one card.",
       "messages": [
         { "t": "Have an amazing trip! Don't worry about a thing here. We've got it covered.", "tone": "heartfelt" },
         { "t": "Enjoy your well-deserved time off. You've earned every minute of it.", "tone": "heartfelt" },

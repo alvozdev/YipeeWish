@@ -3,7 +3,7 @@
   "name": "Doctors' Day",
   "cardsTitle": "Free Doctors' Day Cards",
   "metaTitle": "Free Doctors' Day Cards – Thank a Doctor, No Signup",
-  "metaDescription": "Make a free Doctors' Day card to thank a doctor, a whole practice or a colleague. Add your words, then send a link or print it. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free Doctors' Day card to thank a doctor, a whole practice or a colleague. Add your words, then download to send or print. No signup, no watermark.",
   "writeTitle": "What to Write in a Doctors' Day Card",
   "writeMetaDescription": "Doctors' Day messages for colleagues, your team, Mom or Dad: grateful, formal, funny and short thank-yous to copy into a free card. No signup or watermark.",
   "headlines": [
@@ -32,15 +32,15 @@
   ],
   "intro": [
     "Most of us have a doctor we're quietly grateful for: the one who listened properly, explained a diagnosis without rushing or stayed calm while we panicked. Doctors' Day is a chance to finally say thank you. The best cards are short and specific. Mention what they did and how it helped, then wish them rest and recognition. Patients can write to a family doctor, colleagues to a mentor or a trusted partner on the ward, and families to a parent who spends long days at the hospital.",
-    "Group cards work especially well for Doctors' Day. Create one card, share the group link with nurses, staff or patients, and everyone can add a note without creating an account. Everything is free, with no signup, no watermark and no ads. Send the finished card as a link, choose how it arrives, such as in an envelope or behind a curtain, or download a PDF to print and leave at the front desk or in the staff room."
+    "Cards from a whole team work especially well for Doctors' Day. Collect a short note from each nurse, staff member or patient by chat or email, and add them with their names to one card. Everything is free, with no signup, no watermark and no ads. Download the finished card as an image or video to send, or as a PDF to print and leave at the front desk or in the staff room, where people can sign it by hand."
   ],
   "facts": "Doctors' Day is a day to thank physicians for their work, and its date depends on the country. In the United States, National Doctors' Day is marked on March 30, while India celebrates National Doctors' Day on July 1 in honor of Dr. Bidhan Chandra Roy. Many other countries choose dates of their own, so check your local calendar before you send a card. Common ways to mark the day include thank-you cards from patients and staff, flowers, shared meals at hospitals and clinics, and awards or messages of appreciation from colleagues.",
   "howTo": [
     "Choose a Doctors' Day template: hearts, flowers, praying hands or a clean, professional thank-you design.",
     "Edit the headline and message. Add the doctor's name or the practice, and pick a message from below or write your own.",
-    "Add stickers or a subtle animation, then choose how the card arrives: envelope, gift box, curtain, polaroid or scratch-off.",
-    "Share the group link so colleagues, staff or patients can sign, or set the card to unlock on the morning of Doctors' Day.",
-    "Send the link, or download the card as PNG or PDF to print, or as MP4 or GIF to share."
+    "Add stickers, your own photo, a subtle animation or gentle music.",
+    "If colleagues, staff or patients want to sign, collect a line from each person and add it with their name, or print the PDF and pass it around.",
+    "Download the card as PNG or PDF to print, or as MP4 or GIF to share in any chat."
   ],
   "tips": [
     "Be specific. \"Thank you for taking the time to explain my options\" is warmer than a general thank-you.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make a Doctors' Day card?",
-      "a": "Yes. Every Doctors' Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF or send it as a link."
+      "a": "Yes. Every Doctors' Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF and share it in a chat or email."
     },
     {
       "q": "When is Doctors' Day?",
@@ -65,8 +65,8 @@
       "a": "Thank the doctor for something specific, such as how they treated you, explained a decision or supported a colleague. Add a wish for a good day and some rest. Keep it short, sincere and respectful."
     },
     {
-      "q": "Can a whole clinic or hospital department sign one card?",
-      "a": "Yes. Create one card and share its group link. Everyone can add their name and message without an account, and you can send the link or print a PDF for the staff room."
+      "q": "How can a whole clinic or hospital department sign one card?",
+      "a": "One person collects a short message from each colleague by chat or email and adds them, with names, to one card. Then download it to send, or print a PDF for the staff room and let everyone sign it by hand."
     },
     {
       "q": "Is it appropriate for a patient to send a Doctors' Day card?",
@@ -230,8 +230,8 @@
   "recipients": {
     "coworker": {
       "title": "Doctors' Day Cards for a Coworker",
-      "metaDescription": "Free Doctors' Day cards for a coworker: respectful, warm and lightly funny thank-yous for a colleague or mentor. Send a link fast. No signup, no watermark.",
-      "intro": "Whether you're a nurse, a resident, a fellow physician or part of the front desk team, a Doctors' Day card for a colleague should feel collegial and sincere. Thank them for a decision you admired, the way they teach or how they treat patients. Keep the jokes to pagers and coffee, and send it as a link before rounds.",
+      "metaDescription": "Free Doctors' Day cards for a coworker: respectful, warm and lightly funny thank-yous for a colleague or mentor. Download and send it fast. No signup, no watermark.",
+      "intro": "Whether you're a nurse, a resident, a fellow physician or part of the front desk team, a Doctors' Day card for a colleague should feel collegial and sincere. Thank them for a decision you admired, the way they teach or how they treat patients. Keep the jokes to pagers and coffee, and send it in a chat before rounds.",
       "messages": [
         {
           "t": "Happy Doctors' Day! Working with you makes every shift a little smoother and a lot more fun.",
@@ -285,8 +285,8 @@
     },
     "team": {
       "title": "Doctors' Day Cards for Your Team",
-      "metaDescription": "Free Doctors' Day cards for your medical team, clinic or department. Write one thank-you and gather signatures with a group link. No signup, no watermark.",
-      "intro": "A Doctors' Day card for the whole team lets everyone, from nurses and administrators to grateful patients, thank the physicians together. Celebrate the teamwork behind every good day at the clinic or hospital. Write one main message, share the group link so each person can add a line, then send the link or print the card for the staff room.",
+      "metaDescription": "Free Doctors' Day cards for your medical team, clinic or department. Write one thank-you and add a line from everyone. No signup, no watermark.",
+      "intro": "A Doctors' Day card for the whole team lets everyone, from nurses and administrators to grateful patients, thank the physicians together. Celebrate the teamwork behind every good day at the clinic or hospital. Write one main message, collect a line from each person and add it with their name, then send the card or print it for the staff room.",
       "messages": [
         {
           "t": "Happy Doctors' Day to our wonderful doctors. Thank you for your care, your leadership and your teamwork.",
@@ -340,8 +340,8 @@
     },
     "dad": {
       "title": "Doctors' Day Cards for Dad",
-      "metaDescription": "Free Doctors' Day cards for Dad: proud, grateful and funny messages for a father who's a doctor. Print a PDF or send a link. No signup, no watermark, no ads.",
-      "intro": "If your dad is a doctor, you've probably watched him leave early, come home late and still show up for the things that mattered. Doctors' Day is a chance to thank him for both jobs: the one at the hospital and the one at home. Tell him you're proud, add a joke about the pager, and send it as a link.",
+      "metaDescription": "Free Doctors' Day cards for Dad: proud, grateful and funny messages for a father who's a doctor. Print a PDF or send an image. No signup, no watermark, no ads.",
+      "intro": "If your dad is a doctor, you've probably watched him leave early, come home late and still show up for the things that mattered. Doctors' Day is a chance to thank him for both jobs: the one at the hospital and the one at home. Tell him you're proud, add a joke about the pager, and send it as an image or video.",
       "messages": [
         {
           "t": "Happy Doctors' Day, Dad! I'm so proud of the work you do and the man you are.",
@@ -395,8 +395,8 @@
     },
     "mom": {
       "title": "Doctors' Day Cards for Mom",
-      "metaDescription": "Free Doctors' Day cards for Mom: proud, loving and lightly funny thank-yous for a mother who's a doctor. Print it or send a link. No signup, no watermark.",
-      "intro": "Having a doctor for a mom means a parent who juggled hospital shifts with homework help and still answered every \"Is this normal?\" text. On Doctors' Day, thank her for the patients she cares for and the family she never stopped caring for. Tell her you're proud, and send the card as a link or print it for her office.",
+      "metaDescription": "Free Doctors' Day cards for Mom: proud, loving and lightly funny thank-yous for a mother who's a doctor. Print it or send it in a chat. No signup, no watermark.",
+      "intro": "Having a doctor for a mom means a parent who juggled hospital shifts with homework help and still answered every \"Is this normal?\" text. On Doctors' Day, thank her for the patients she cares for and the family she never stopped caring for. Tell her you're proud, and send the card in a chat or print it for her office.",
       "messages": [
         {
           "t": "Happy Doctors' Day, Mom! I'm so proud to be your kid.",

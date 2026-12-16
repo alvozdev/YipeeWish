@@ -3,9 +3,9 @@
   "name": "New Year",
   "cardsTitle": "Free New Year Cards",
   "metaTitle": "Free New Year Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Happy New Year card with fireworks, music and your own wishes. Send a link at midnight or download to share. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free Happy New Year card with fireworks, music and your own wishes. Download it and send it at midnight. No signup, no watermark, no ads.",
   "videoTitle": "Free New Year Video Greetings",
-  "videoMetaDescription": "Create a free Happy New Year video greeting with fireworks, music and your message. Download MP4 or GIF or send a link at midnight. No signup, no watermark.",
+  "videoMetaDescription": "Create a free Happy New Year video greeting with fireworks, music and your message. Download MP4 or GIF and send it at midnight. No signup, no watermark.",
   "writeTitle": "What to Write in a New Year Card",
   "writeMetaDescription": "Happy New Year wishes for friends, family, coworkers, your boss and your team: funny, formal and heartfelt. Copy a free message and send it at midnight.",
   "headlines": [
@@ -34,7 +34,7 @@
   ],
   "intro": [
     "A New Year card is a small, hopeful gesture: you're closing one chapter with someone and wishing them well in the next. The best New Year messages mix a little reflection with a lot of optimism, such as thanking someone for their part in the past year, mentioning a goal you'll chase together, or simply wishing them health and happiness. On this page you'll find free New Year card designs with fireworks, confetti, gold and midnight-blue palettes, plus messages for friends, family and colleagues.",
-    "New Year greetings are often sent in a rush at midnight or in the first few days of January, so a digital card is ideal. With YippeeWish you can make one for free in your browser, add fireworks and an upbeat track, then send the link the moment the clock strikes twelve, or share it in your team chat when everyone's back at work. Download a PNG, PDF, MP4 or GIF if you prefer. No signup, no watermark, no ads."
+    "New Year greetings are often sent in a rush at midnight or in the first few days of January, so a digital card is ideal. With YippeeWish you can make one for free in your browser, add fireworks and an upbeat track, then download it as a PNG, PDF, MP4 or GIF and send it the moment the clock strikes twelve, or share it in your team chat when everyone's back at work. No signup, no watermark, no ads."
   ],
   "facts": "In most of the world, the New Year begins on January 1, following the Gregorian calendar, and celebrations start on New Year's Eve, December 31. People count down to midnight, watch fireworks, raise a toast, make resolutions and send wishes to friends and family. Some Orthodox communities also mark an \"Old New Year\" in mid-January. Many cultures celebrate other new years according to their own calendars, such as Lunar New Year in late January or February, Nowruz at the spring equinox and Rosh Hashanah in the autumn, so dates differ depending on the tradition.",
   "howTo": [
@@ -42,7 +42,7 @@
     "Write your wishes or copy one below, and add the person's name or your company's name.",
     "Change colors, fonts and stickers to match your style or your brand.",
     "Turn on fireworks or confetti and an upbeat tune to make a New Year video greeting.",
-    "Send the link at midnight, or download a PNG, PDF, MP4 or GIF for free. No signup."
+    "Download a PNG, PDF, MP4 or GIF for free and send it at midnight. No signup."
   ],
   "tips": [
     "Combine a short thank-you for the past year with a hopeful wish for the next.",
@@ -55,7 +55,7 @@
   "faq": [
     {
       "q": "Are these New Year cards really free?",
-      "a": "Yes. Every New Year card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Download as PNG, PDF, MP4 or GIF, or send a link that opens instantly on any device."
+      "a": "Yes. Every New Year card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Download it as PNG, PDF, MP4 or GIF and send it to any phone or computer."
     },
     {
       "q": "When should I send New Year greetings?",
@@ -71,7 +71,7 @@
     },
     {
       "q": "Can I send a New Year video with fireworks?",
-      "a": "Yes. Turn on the fireworks or confetti effect and add music, then download an MP4 or GIF or share a link that plays in the browser."
+      "a": "Yes. Turn on the fireworks or confetti effect and add music, then download an MP4 or GIF and share it in any chat or social post."
     }
   ],
   "messages": [
@@ -116,7 +116,7 @@
   "recipients": {
     "friend": {
       "title": "New Year Cards for a Friend",
-      "metaDescription": "Free New Year cards for friends: fun, sparkly designs with fireworks and music. Write your wishes and send a link right at midnight. No signup needed.",
+      "metaDescription": "Free New Year cards for friends: fun, sparkly designs with fireworks and music. Write your wishes and send it right at midnight. No signup needed.",
       "intro": "A New Year card for a friend is a chance to look back at the year you had together, like the trips, the late-night talks and the times you showed up for each other, and to promise more of the same. Funny or heartfelt both work. Add fireworks and a party tune, and send it right as the clock strikes twelve.",
       "messages": [
         { "t": "Happy New Year, friend! Thanks for making last year so much better.", "tone": "heartfelt" },
@@ -134,7 +134,7 @@
     },
     "coworker": {
       "title": "New Year Cards for a Coworker",
-      "metaDescription": "Free New Year cards for coworkers: friendly, professional designs with fireworks and music. Write a quick wish and send a link to a colleague. No signup.",
+      "metaDescription": "Free New Year cards for coworkers: friendly, professional designs with fireworks and music. Write a quick wish and send it to a colleague. No signup.",
       "intro": "A New Year card for a coworker keeps things warm and professional. Thank them for a project you worked on together or the help they gave, wish them success in the year ahead, and keep the jokes light and office-friendly. It's a simple way to start January on a positive note with your colleagues.",
       "messages": [
         { "t": "Happy New Year! It was great working with you, and I'm looking forward to the year ahead.", "tone": "heartfelt" },
@@ -152,8 +152,8 @@
     },
     "boss": {
       "title": "New Year Cards for Your Boss",
-      "metaDescription": "Free New Year cards for your boss: elegant, professional designs to send respectful wishes for the year ahead. Write your note and send a link. No signup.",
-      "intro": "A New Year card for your boss should be respectful and sincere. Thank them for their guidance or support over the past year, mention something you're looking forward to achieving, and wish them health and success. Elegant gold or navy designs suit the tone, and a team card signed by everyone is always appreciated.",
+      "metaDescription": "Free New Year cards for your boss: elegant, professional designs to send respectful wishes for the year ahead. Write your note and download it. No signup.",
+      "intro": "A New Year card for your boss should be respectful and sincere. Thank them for their guidance or support over the past year, mention something you're looking forward to achieving, and wish them health and success. Elegant gold or navy designs suit the tone, and a card with a short note from everyone on the team is always appreciated.",
       "messages": [
         { "t": "Happy New Year! Thank you for your guidance and support over the past year.", "tone": "formal" },
         { "t": "Wishing you a healthy, happy and successful new year.", "tone": "formal" },
@@ -169,8 +169,8 @@
     },
     "team": {
       "title": "New Year Cards for Your Team",
-      "metaDescription": "Free New Year cards for your team: festive group designs with fireworks to thank everyone and kick off the year. Share one link with all. No signup.",
-      "intro": "A New Year card for your team is a chance to celebrate what you achieved together and set an optimistic tone for January. Name a milestone or two, thank everyone for their effort, and share your hopes for the year ahead. Make one card with fireworks and an upbeat track, then share the link in your team channel or email.",
+      "metaDescription": "Free New Year cards for your team: festive designs with fireworks to thank everyone and kick off the year. Download and share it. No signup.",
+      "intro": "A New Year card for your team is a chance to celebrate what you achieved together and set an optimistic tone for January. Name a milestone or two, thank everyone for their effort, and share your hopes for the year ahead. Make one card with fireworks and an upbeat track, then download it and share it in your team channel or email.",
       "messages": [
         { "t": "Happy New Year, team! Thank you for an incredible year. I can't wait to see what we do next.", "tone": "heartfelt" },
         { "t": "We hit big goals last year because of every one of you. Here's to an even better year!", "tone": "heartfelt" },
@@ -187,7 +187,7 @@
     },
     "mom": {
       "title": "New Year Cards for Mom",
-      "metaDescription": "Free New Year cards for Mom: warm, sparkly designs with fireworks and music. Send her your wishes for health and happiness with a link. No signup needed.",
+      "metaDescription": "Free New Year cards for Mom: warm, sparkly designs with fireworks and music. Send her your wishes for health and happiness today. No signup needed.",
       "intro": "Moms tend to wish everyone else a good year, so make sure yours hears it back. Thank her for her support over the past year, wish her health and time for herself, and mention something you'd love to do together in the months ahead. A sparkly video card makes a lovely midnight message if you're apart.",
       "messages": [
         { "t": "Happy New Year, Mom! Thank you for being there for me every day of last year.", "tone": "heartfelt" },

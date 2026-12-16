@@ -3,7 +3,7 @@
   "name": "Thinking of You",
   "cardsTitle": "Free Thinking of You Cards",
   "metaTitle": "Free Thinking of You Cards – Send Online, No Signup",
-  "metaDescription": "Make a free thinking of you card to brighten someone's day. Pick a design, write a few kind words and send a link. No signup, no watermark and no ads.",
+  "metaDescription": "Make a free thinking of you card to brighten someone's day. Pick a design, write a few kind words and send it in any chat. No signup, no watermark and no ads.",
   "writeTitle": "What to Write in a Thinking of You Card",
   "writeMetaDescription": "Thinking of you messages for a friend, Mom or your best friend: caring, cheerful, short and comforting wording to send just because or in a hard week.",
   "headlines": [
@@ -31,13 +31,13 @@
   ],
   "intro": [
     "A thinking of you card is one of the most flexible cards there is. It can be a cheerful \"saw this and thought of you\", a gentle check-in during a tough week or a quiet note of support when someone is waiting on news. Because there's no fixed occasion, it often lands as a lovely surprise. The main job of the message is simple: let the person know they crossed your mind and that you care.",
-    "Think about why you're reaching out. If a friend is going through something hard, keep the tone warm and steady and don't push them to share. If you simply miss someone, be playful and specific about what you miss. Either way, a small invitation, like a call this weekend, keeps the connection going. YippeeWish lets you pick a design, write a note and send a link in a couple of minutes."
+    "Think about why you're reaching out. If a friend is going through something hard, keep the tone warm and steady and don't push them to share. If you simply miss someone, be playful and specific about what you miss. Either way, a small invitation, like a call this weekend, keeps the connection going. YippeeWish lets you pick a design, write a note and download it to send in a couple of minutes."
   ],
   "howTo": [
     "Pick a thinking of you template with a soft, friendly look such as flowers, a cozy mug or a sunny sky.",
     "Write your note. Use one of the messages below as a starting point and add something only you would say.",
     "Add a sticker, a gentle animation or calming music to give the card a personal feel.",
-    "Download your card as a PNG, PDF, MP4 or GIF, or copy a link to send by text, email or chat."
+    "Download your card as a PNG, PDF, MP4 or GIF and send it by text, email or chat."
   ],
   "tips": [
     "You don't need a reason. \"You were on my mind today\" is a complete message on its own.",
@@ -50,7 +50,7 @@
   "faq": [
     {
       "q": "Is it really free to send a thinking of you card?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your thinking of you card, then download it as a PNG, PDF, MP4 or GIF or send it as a link in seconds."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your thinking of you card, then download it as a PNG, PDF, MP4 or GIF and send it in seconds."
     },
     {
       "q": "What do you write in a thinking of you card?",
@@ -111,7 +111,7 @@
   "recipients": {
     "friend": {
       "title": "Thinking of You Cards for a Friend",
-      "metaDescription": "Free thinking of you cards for a friend. Send a warm check-in or a cheerful hello with a design you choose and a quick link. No signup, no watermark, no ads.",
+      "metaDescription": "Free thinking of you cards for a friend. Send a warm check-in or a cheerful hello with a design you choose, sent in any chat. No signup, no watermark, no ads.",
       "intro": "A thinking of you card for a friend can be as light or as deep as the moment calls for. If they're having a rough patch, offer steady support and a clear invitation to talk. If you simply miss them, a playful note about your shared memories and a plan to catch up will make their day.",
       "messages": [
         { "t": "Hey friend, just checking in. You've been on my mind and I wanted to say I'm here.", "tone": "heartfelt" },
@@ -130,7 +130,7 @@
     },
     "mom": {
       "title": "Thinking of You Cards for Mom",
-      "metaDescription": "Free thinking of you cards for Mom. Send a just-because message to remind her she's loved, with a sweet design and a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free thinking of you cards for Mom. Send a just-because message to remind her she's loved, with a sweet design she can save. No signup, no watermark, no ads.",
       "intro": "Moms rarely get cards outside of birthdays and Mother's Day, which is exactly why a thinking of you card hits home. Tell her what reminded you of her today, thank her for something small she did years ago, or simply say you miss her voice. It's a quick way to make her whole week.",
       "messages": [
         { "t": "Hi Mom, no special reason for this card. I just love you and wanted you to know.", "tone": "heartfelt" },

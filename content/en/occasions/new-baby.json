@@ -3,9 +3,9 @@
   "name": "New Baby",
   "cardsTitle": "Free New Baby Cards",
   "metaTitle": "Free New Baby Cards – Congratulate the New Parents",
-  "metaDescription": "Make a free new baby card to congratulate the new parents. Sweet designs, stickers and music, then send a link or print it. No signup, no watermark.",
+  "metaDescription": "Make a free new baby card to congratulate the new parents. Sweet designs, stickers and music, then download or print it. No signup, no watermark.",
   "videoTitle": "Free New Baby Video Greetings",
-  "videoMetaDescription": "Welcome a newborn with a free video greeting: soft animation, a lullaby tune and your message. Download MP4 or GIF or send a link. No signup needed.",
+  "videoMetaDescription": "Welcome a newborn with a free video greeting: soft animation, a lullaby tune and your message. Download it as MP4 or GIF and send it. No signup needed.",
   "writeTitle": "What to Write in a New Baby Card",
   "writeMetaDescription": "New baby card messages for friends, siblings, coworkers and your own grown-up kids: sweet, funny and faith-filled wishes to copy into a free card.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "When a baby arrives, new parents are often running on very little sleep, so a short and warm card goes a long way. Congratulate them, welcome the baby by name if you know it, and remind them they're doing great. Below you'll find new baby messages for friends, siblings, coworkers and your own son or daughter, from gentle and faith-filled wishes to light jokes about diapers and late-night feeds.",
-    "On YippeeWish, every new baby card is free: no signup, no watermark and no ads. Choose a soft template with a baby, teddy bear or rainbow, add the baby's name, birth date and your message, and turn on the bubbles animation with a gentle lullaby-style tune. Send it as a link the parents can open on their phone during a quiet moment, or download a PDF to print. Coworkers and family groups can all sign one card through a shared group link."
+    "On YippeeWish, every new baby card is free: no signup, no watermark and no ads. Choose a soft template with a baby, teddy bear or rainbow, add the baby's name, birth date and your message, and turn on the bubbles animation with a gentle lullaby-style tune. Download it as an image or short video the parents can open on their phone during a quiet moment, or as a PDF to print. For a card from a whole group, collect a short note from each person and add them, with names, to one card."
   ],
   "howTo": [
     "Pick a new baby template — baby blue, blush, mint, pastel or a bright rainbow — with a baby, teddy bear or star.",
     "Add the baby's name and birth date if you know them, then write or paste your message.",
     "Turn on the bubbles animation and a soft music track to make it extra sweet.",
-    "Share the group link if family members or coworkers want to add their own wishes.",
-    "Send the link to the new parents, or download it as PNG, PDF, MP4 or GIF."
+    "If family members or coworkers want to join in, collect a line from each by chat or email and add them with their names.",
+    "Download it as PNG, PDF, MP4 or GIF and send it to the new parents in any chat."
   ],
   "tips": [
     "Keep it short. New parents will appreciate warmth more than long paragraphs.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Are new baby cards on YippeeWish really free?",
-      "a": "Yes. All new baby designs, stickers, animations and music are free. There's no signup, no watermark and no ads. You can download PNG, PDF, MP4 or GIF, or send the card as a link."
+      "a": "Yes. All new baby designs, stickers, animations and music are free. There's no signup, no watermark and no ads. You can download PNG, PDF, MP4 or GIF and send it in any chat or email."
     },
     {
       "q": "What do you write in a new baby card?",
@@ -62,15 +62,15 @@
     },
     {
       "q": "What should I write in a new baby card for a coworker?",
-      "a": "Keep it simple and kind: congratulations on the new arrival, best wishes for health and happiness, and a note that the team is thinking of them. Avoid work talk. A group card the whole team signs is a nice way to welcome the baby."
+      "a": "Keep it simple and kind: congratulations on the new arrival, best wishes for health and happiness, and a note that the team is thinking of them. Avoid work talk. One card with a short note from each person on the team is a nice way to welcome the baby."
     },
     {
       "q": "Can I make a baby announcement card too?",
-      "a": "Yes. The same templates work for announcing your own baby: add the name, date and a sweet sticker, then send the link to family and friends or download a PNG to share."
+      "a": "Yes. The same templates work for announcing your own baby: add the name, date and a sweet sticker, then download a PNG or short video to send to family and friends."
     },
     {
       "q": "Can several people sign one new baby card?",
-      "a": "Yes. Create the card, then share its group link. Grandparents, aunts, uncles or coworkers can each add a message without making an account, and the parents receive one card with everyone's love."
+      "a": "Yes. Ask grandparents, aunts, uncles or coworkers to send you a short message by chat or email, then add each one, with names, to the card. Download it and send it, so the parents receive one card with everyone's love. You can also print the PDF and pass it around to sign by hand."
     }
   ],
   "messages": [
@@ -115,8 +115,8 @@
   "recipients": {
     "friend": {
       "title": "New Baby Cards for a Friend",
-      "metaDescription": "Free new baby cards for a friend: sweet, funny and supportive messages for new parents. Add a lullaby tune and send a link. No signup, no watermark.",
-      "intro": "Your friend just became a parent, and between feeds and naps they'll love a quick message that says you're thrilled and you've got their back. Welcome the baby by name, tell them they're already doing great, and offer something real like a meal drop-off. Pick a soft design, add a message below, and send it as a link they can open anytime.",
+      "metaDescription": "Free new baby cards for a friend: sweet, funny and supportive messages for new parents. Add a lullaby tune and download it. No signup, no watermark.",
+      "intro": "Your friend just became a parent, and between feeds and naps they'll love a quick message that says you're thrilled and you've got their back. Welcome the baby by name, tell them they're already doing great, and offer something real like a meal drop-off. Pick a soft design, add a message below, and send it as a short video they can watch anytime.",
       "messages": [
         { "t": "Congratulations, friend! I can't wait to meet your little one and give them the first of many hugs.", "tone": "heartfelt" },
         { "t": "Welcome to the world, baby! I'm your parent's friend, which means I know all the good stories.", "tone": "funny" },
@@ -133,7 +133,7 @@
     },
     "sister": {
       "title": "New Baby Cards for Your Sister",
-      "metaDescription": "Free new baby cards for your sister from a proud new aunt or uncle. Sweet, funny and loving messages with music. Send a link. No signup, no watermark.",
+      "metaDescription": "Free new baby cards for your sister from a proud new aunt or uncle. Sweet, funny and loving messages with music. Free download. No signup, no watermark.",
       "intro": "Your sister just had a baby, and you just got a new title in the family. Her card can celebrate both: tell her she's amazing, welcome your niece or nephew, and promise to be the aunt or uncle who shows up with snacks and babysitting. Choose a soft design, add a message from below, and send it with a gentle tune.",
       "messages": [
         { "t": "Congratulations, sis! Watching you hold your baby for the first time is something I'll never forget.", "tone": "heartfelt" },
@@ -151,8 +151,8 @@
     },
     "brother": {
       "title": "New Baby Cards for Your Brother",
-      "metaDescription": "Free new baby cards for your brother: proud, funny and warm messages for a new dad. Add music and animation, then send a link. No signup, no watermark.",
-      "intro": "Your brother just became a dad, and that's a big moment to mark. His card can mix a little teasing about diapers and lost sleep with real pride in the man he's become. Welcome your new niece or nephew, send love to his partner, and offer to help. Pick a design, add a message from below, and send it as a link.",
+      "metaDescription": "Free new baby cards for your brother: proud, funny and warm messages for a new dad. Add music and animation, then download it. No signup, no watermark.",
+      "intro": "Your brother just became a dad, and that's a big moment to mark. His card can mix a little teasing about diapers and lost sleep with real pride in the man he's become. Welcome your new niece or nephew, send love to his partner, and offer to help. Pick a design, add a message from below, and send it in your family chat.",
       "messages": [
         { "t": "Congratulations, brother! Seeing you as a dad is one of the proudest moments of my life.", "tone": "heartfelt" },
         { "t": "Congratulations! Your new job title is Dad, and the hours are terrible. You're going to love it.", "tone": "funny" },
@@ -169,8 +169,8 @@
     },
     "coworker": {
       "title": "New Baby Cards for a Coworker",
-      "metaDescription": "Free new baby cards for a coworker with warm, light and professional messages. Create a group card the whole team can sign. No signup, no watermark.",
-      "intro": "When a coworker welcomes a baby, a card from the team is a kind way to share in their joy while they're on leave. Keep it warm and simple: congratulate them, welcome the baby, and let them know they're missed but shouldn't think about work. Create one card, share the group link so colleagues can sign, and send it to them at home.",
+      "metaDescription": "Free new baby cards for a coworker with warm, light and professional messages. Add the whole team's wishes to one card. No signup, no watermark.",
+      "intro": "When a coworker welcomes a baby, a card from the team is a kind way to share in their joy while they're on leave. Keep it warm and simple: congratulate them, welcome the baby, and let them know they're missed but shouldn't think about work. Create one card, collect a short note from each colleague, add them with names, and send it to them at home.",
       "messages": [
         { "t": "Congratulations on the arrival of your baby! The whole team is so happy for you and your family.", "tone": "formal" },
         { "t": "Welcome to the world, little one! Your parent is a wonderful colleague, and we're sure they'll be a wonderful parent too.", "tone": "heartfelt" },
@@ -205,7 +205,7 @@
     "daughter": {
       "title": "New Baby Cards for Your Daughter",
       "metaDescription": "Free new baby cards for your daughter from a proud new grandparent. Tender, funny and faith-filled messages with music. No signup, no watermark.",
-      "intro": "Your daughter has just had a baby, and you've stepped into the role of grandparent. Her card is a chance to tell her how proud you are, how strong she's been, and how much you already adore your grandchild. Offer help with meals or rest. Choose a soft design, add a message below, and send it as a link or print it for her keepsake box.",
+      "intro": "Your daughter has just had a baby, and you've stepped into the role of grandparent. Her card is a chance to tell her how proud you are, how strong she's been, and how much you already adore your grandchild. Offer help with meals or rest. Choose a soft design, add a message below, and send it to her phone or print it for her keepsake box.",
       "messages": [
         { "t": "My darling daughter, seeing you with your baby fills my heart in a way I can't describe.", "tone": "heartfelt" },
         { "t": "You were my baby, and now you have one of your own. I'm so proud of you.", "tone": "heartfelt" },

@@ -3,7 +3,7 @@
   "name": "Housewarming",
   "cardsTitle": "Free Housewarming Cards",
   "metaTitle": "Free Housewarming Cards – New Home Cards, No Signup",
-  "metaDescription": "Make a free housewarming card to celebrate a new home. Pick a cozy design, add your wishes and send a link or print it. No signup, no watermark and no ads.",
+  "metaDescription": "Make a free housewarming card to celebrate a new home. Pick a cozy design, add your wishes, then download it to share or print. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Housewarming Card",
   "writeMetaDescription": "Housewarming and new home card messages for a friend, coworker, sister or brother: warm, funny, short and blessing-style wishes for their first place.",
   "headlines": [
@@ -31,13 +31,13 @@
   ],
   "intro": [
     "Moving into a new home is a big moment, whether it's a first apartment, a house bought after years of saving or a fresh start in a new city. A housewarming card celebrates the milestone and sends good wishes for the life that will happen inside those walls. It also gives you a chance to acknowledge the less glamorous part: boxes, paperwork and sore backs. A warm, slightly playful message usually hits the right note.",
-    "Think about what this home means to them. A first-time buyer might love a card that celebrates the achievement, a couple might enjoy wishes for their life together, and a friend who just moved across the country may need a reminder that home is also the people who love them. With YippeeWish you can design a cozy card, add your wishes and send it as a link or print it to bring to the party."
+    "Think about what this home means to them. A first-time buyer might love a card that celebrates the achievement, a couple might enjoy wishes for their life together, and a friend who just moved across the country may need a reminder that home is also the people who love them. With YippeeWish you can design a cozy card, add your wishes and download it to send in a chat or print it to bring to the party."
   ],
   "howTo": [
     "Choose a housewarming template with a home, keys, plants or a cozy color palette.",
     "Write your message. Use one of the ideas below and add something about their new place or neighborhood.",
     "Add stickers like a house, a plant or a key, plus a gentle animation and friendly music.",
-    "Download a PDF to print and bring with a gift to the housewarming party, or send the card as a link.",
+    "Download a PDF to print and bring with a gift to the housewarming party.",
     "Save it as a PNG, MP4 or GIF if you'd like to share it in a group chat with other friends."
   ],
   "tips": [
@@ -51,7 +51,7 @@
   "faq": [
     {
       "q": "Is it really free to make a housewarming card?",
-      "a": "Yes. Housewarming cards on YippeeWish are 100% free: no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF to print or share, or send it as a link."
+      "a": "Yes. Housewarming cards on YippeeWish are 100% free: no signup, no watermark and no ads. You can download your card as a PNG, PDF, MP4 or GIF to print or share."
     },
     {
       "q": "What do you write in a housewarming card?",
@@ -59,7 +59,7 @@
     },
     {
       "q": "Do you bring a card to a housewarming party?",
-      "a": "It's a thoughtful gesture, especially if you're bringing a gift. A card gives the hosts something to keep after the party. Print a PDF from YippeeWish to bring along, or send a link if you can't attend."
+      "a": "It's a thoughtful gesture, especially if you're bringing a gift. A card gives the hosts something to keep after the party. Print a PDF from YippeeWish to bring along, or send the image or video in a chat if you can't attend."
     },
     {
       "q": "What is a traditional housewarming blessing?",
@@ -112,7 +112,7 @@
   "recipients": {
     "friend": {
       "title": "Housewarming Cards for a Friend",
-      "metaDescription": "Free housewarming cards for a friend. Celebrate their new place with a cozy design, funny or warm wishes and a link or print. No signup, no watermark, no ads.",
+      "metaDescription": "Free housewarming cards for a friend. Celebrate their new place with a cozy design, funny or warm wishes, then download or print. No signup, no watermark, no ads.",
       "intro": "Your friend just got the keys, so it's time to celebrate. A housewarming card for a friend can tease them about the boxes, praise the new place and invite yourself over for the first dinner party. Add an offer to help paint or unpack and they'll know exactly who to call when the flat-pack furniture arrives.",
       "messages": [
         { "t": "Congrats on the new place! I'm so happy for you and already planning my first visit.", "tone": "heartfelt" },
@@ -131,8 +131,8 @@
     },
     "coworker": {
       "title": "Housewarming Cards for a Coworker",
-      "metaDescription": "Free housewarming cards for a coworker. Congratulate a colleague on their new home with a friendly card from you or the team, sent by link. No signup needed.",
-      "intro": "A housewarming card for a coworker is a friendly, low-key way to celebrate a colleague's big move. Keep the message warm and lighthearted, congratulate them on the new home and maybe tease them about the commute. If the whole team is signing, a single link or printed card makes it simple.",
+      "metaDescription": "Free housewarming cards for a coworker. Congratulate a colleague on their new home with a friendly card from you or the team, ready to download. No signup.",
+      "intro": "A housewarming card for a coworker is a friendly, low-key way to celebrate a colleague's big move. Keep the message warm and lighthearted, congratulate them on the new home and maybe tease them about the commute. If the whole team wants to sign, collect a short note from each person and add them to one card, or print the PDF and pass it around.",
       "messages": [
         { "t": "Congratulations on your new home! Wishing you many happy years there.", "tone": "heartfelt" },
         { "t": "We're all so happy for you. Enjoy settling in, and take it easy on that moving-day back!", "tone": "heartfelt" },
@@ -169,7 +169,7 @@
     },
     "brother": {
       "title": "Housewarming Cards for Your Brother",
-      "metaDescription": "Free housewarming cards for your brother. Congratulate him on his new home with funny or heartfelt wishes and a link he can open anywhere. No signup needed.",
+      "metaDescription": "Free housewarming cards for your brother. Congratulate him on his new home with funny or heartfelt wishes as an image or video he can open anywhere. No signup.",
       "intro": "A housewarming card for your brother is the perfect place for a bit of sibling teasing wrapped around real pride. Joke about the furniture he'll assemble or the cooking he'll finally learn, then tell him you're happy for him and can't wait to visit. Offer to help with the move and you're officially the favorite.",
       "messages": [
         { "t": "Congrats on the new place, bro! I'm really proud of you.", "tone": "heartfelt" },

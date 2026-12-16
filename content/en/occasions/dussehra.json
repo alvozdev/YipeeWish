@@ -3,9 +3,9 @@
   "name": "Dussehra",
   "cardsTitle": "Free Dussehra Cards",
   "metaTitle": "Free Dussehra Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make free Dussehra cards with Lord Rama, bow and arrow and festive designs for Vijayadashami. No signup, no watermark, no ads. Download it or send a link.",
+  "metaDescription": "Make free Dussehra cards with Lord Rama, bow and arrow and festive designs for Vijayadashami. No signup, no watermark, no ads. Download it to send anywhere.",
   "videoTitle": "Free Dussehra Video Greetings",
-  "videoMetaDescription": "Create a free Dussehra video greeting with fireworks, glowing lamps and festive music for Vijayadashami. No signup, no watermark. Download MP4 or send a link.",
+  "videoMetaDescription": "Create a free Dussehra video greeting with fireworks, glowing lamps and festive music for Vijayadashami. No signup, no watermark. Download MP4 for any chat.",
   "writeTitle": "What to Write in a Dussehra Card",
   "writeMetaDescription": "Free Dussehra and Vijayadashami wishes for friends, coworkers and Mom: devotional, inspiring, funny and formal messages. No signup and no watermark.",
   "headlines": [
@@ -41,8 +41,8 @@
     "Pick a Dussehra template: Lord Rama with his bow, a Ravana effigy with fireworks, Goddess Durga, marigold garlands or a simple gold-and-saffron design.",
     "Tap the text to write your greeting or copy a message from this page, then add the recipient's name and choose fonts and colors.",
     "Turn on the fireworks or glow animation and pick festive music to turn your card into a short video greeting.",
-    "Choose how it arrives, such as a curtain reveal or gift box, and schedule it to unlock on Vijayadashami morning if you like.",
-    "Send it as a link or download it as PNG, PDF, MP4 or GIF. It's free, with no signup and no watermark."
+    "Add your own photo or stickers, and download a calendar reminder so you don't miss Vijayadashami morning.",
+    "Download it as PNG, PDF, MP4 or GIF and send it in any chat. It's free, with no signup and no watermark."
   ],
   "tips": [
     "Use the greeting they use: \"Happy Dussehra\" in much of North India, \"Happy Vijayadashami\" or \"Dasara\" in the South and West, and \"Shubho Bijoya\" for Bengali friends.",
@@ -56,7 +56,7 @@
   "faq": [
     {
       "q": "Is it really free to make a Dussehra card or video greeting?",
-      "a": "Yes. Every Dussehra card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Make it in your browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every Dussehra card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Make it in your browser, then download it as PNG, PDF, MP4 or GIF and share it with family and friends."
     },
     {
       "q": "Are Dussehra and Vijayadashami the same festival?",
@@ -72,7 +72,7 @@
     },
     {
       "q": "Can I make a Dussehra video with fireworks and music?",
-      "a": "Yes. Switch on the fireworks or glow animation, add music and export your card as an MP4 or GIF, or send it as a link. Video greetings are free too, with no watermark."
+      "a": "Yes. Switch on the fireworks or glow animation, add music and export your card as an MP4 or GIF to send in any chat. Video greetings are free too, with no watermark."
     }
   ],
   "messages": [
@@ -117,7 +117,7 @@
   "recipients": {
     "friend": {
       "title": "Dussehra Cards for a Friend",
-      "metaDescription": "Free Dussehra cards for a friend with fireworks, Lord Rama and festive designs plus fun or inspiring wishes. No signup, no watermark. Send it as a link.",
+      "metaDescription": "Free Dussehra cards for a friend with fireworks, Lord Rama and festive designs plus fun or inspiring wishes. No signup, no watermark. Download and send it.",
       "intro": "A friend is the person you jostle through the Ramlila crowd with, go pandal hopping with or share a plate of jalebis with while the effigy burns. A Dussehra card for a friend can cheer them on through a tough stretch, celebrate a win they've had this year or simply joke about who gets the best view of the fireworks.",
       "messages": [
         { "t": "Happy Dussehra, friend! This year you beat every challenge that came your way. Here's to many more victories.", "tone": "heartfelt" },
@@ -135,8 +135,8 @@
     },
     "coworker": {
       "title": "Dussehra Cards for a Coworker",
-      "metaDescription": "Send a free Dussehra card to a coworker with professional, positive wishes and festive designs for Vijayadashami. No signup, no watermark. Share a link.",
-      "intro": "Dussehra's message of victory and new beginnings fits the workplace well. A card for a coworker can wish them success on a new project, thank them for their support through a busy season or simply send festive greetings. Keep the tone friendly and professional, and send it as a link the morning of Vijayadashami.",
+      "metaDescription": "Send a free Dussehra card to a coworker with professional, positive wishes and festive designs for Vijayadashami. No signup, no watermark. Download to share.",
+      "intro": "Dussehra's message of victory and new beginnings fits the workplace well. A card for a coworker can wish them success on a new project, thank them for their support through a busy season or simply send festive greetings. Keep the tone friendly and professional, and send it in a chat the morning of Vijayadashami.",
       "messages": [
         { "t": "Wishing you and your family a happy and prosperous Dussehra.", "tone": "formal" },
         { "t": "Happy Dussehra! May every project you start this season end in a clear victory.", "tone": "heartfelt" },
@@ -153,7 +153,7 @@
     },
     "mom": {
       "title": "Dussehra Cards for Mom",
-      "metaDescription": "Make a free Dussehra card for Mom with Goddess Durga, Lord Rama and a heartfelt blessing. No signup, no watermark, no ads. Download it or send a link today.",
+      "metaDescription": "Make a free Dussehra card for Mom with Goddess Durga, Lord Rama and a heartfelt blessing. No signup, no watermark, no ads. Download it and send it today.",
       "intro": "For many families, Dussehra means Mom's puja thali, the sweets she makes for visitors and the stories of Rama and Durga she told us as children. A card for her can thank her for her strength and faith, wish her health and peace and share a memory of watching the Ramlila or the immersion together.",
       "messages": [
         { "t": "Happy Dussehra, Mom. You taught me the stories of Rama and Durga, and then you showed me what courage really looks like.", "tone": "heartfelt" },

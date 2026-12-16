@@ -3,7 +3,7 @@
   "name": "Bat Mitzvah",
   "cardsTitle": "Free Bat Mitzvah Cards",
   "metaTitle": "Free Bat Mitzvah Cards – Mazel Tov Wishes, No Signup",
-  "metaDescription": "Make a free bat mitzvah card with a Star of David, Torah scroll or floral design. Add your mazel tov, then print it or send a link. No signup, no watermark.",
+  "metaDescription": "Make a free bat mitzvah card with a Star of David, Torah scroll or floral design. Add your mazel tov, then print it or share it. No signup, no watermark.",
   "writeTitle": "What to Write in a Bat Mitzvah Card",
   "writeMetaDescription": "Bat mitzvah messages for a daughter, granddaughter, friend or family: mazel tov wishes, blessings and proud words to copy into a free card. No signup needed.",
   "headlines": [
@@ -32,13 +32,13 @@
   ],
   "intro": [
     "A bat mitzvah marks a Jewish girl becoming responsible for the commandments; the words mean 'daughter of the commandment'. In some communities this happens at 12 and in others at 13. How it is celebrated varies: she may be called to the Torah and chant her Torah portion and haftarah, give a d'var Torah, or mark the day with study or a mitzvah project, often followed by a festive meal or party. A good card says mazel tov and honors the effort behind the day.",
-    "Write to her as the thoughtful young woman she's becoming. Mention her speech, her preparation or a cause she cares about, and wish her a future of learning and joy; close family may add a blessing. YippeeWish lets you make the card free, with no signup, no watermark and no ads. Choose a Star of David, Torah scroll or floral design in blue, gold or soft pastels, then print a PDF to go with your gift or send a link the whole family can sign as a group card."
+    "Write to her as the thoughtful young woman she's becoming. Mention her speech, her preparation or a cause she cares about, and wish her a future of learning and joy; close family may add a blessing. YippeeWish lets you make the card free, with no signup, no watermark and no ads. Choose a Star of David, Torah scroll or floral design in blue, gold or soft pastels, then print a PDF to go with your gift or download the image to send. For a card from the whole family, collect each person's wishes and add them with names."
   ],
   "howTo": [
     "Choose a bat mitzvah template with a Star of David, a Torah scroll, flowers or blue, gold and pastel confetti.",
     "Add her name to the headline, then write your message or paste one of the messages below.",
-    "Add stickers or music, and choose how the card arrives, such as an envelope, a gift box or a curtain reveal.",
-    "Print it as a PDF or PNG to place with your gift, or send the link to her or her family."
+    "Add stickers, music or a festive animation if you'd like to send it as a short video.",
+    "Print it as a PDF or PNG to place with your gift, or send the image or video to her or her family."
   ],
   "tips": [
     "Begin with 'Mazel tov' and her name. It's the classic congratulation and fits every community.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Is it really free to make a bat mitzvah card?",
-      "a": "Yes. Every bat mitzvah template, sticker and font is free, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or send it as a link."
+      "a": "Yes. Every bat mitzvah template, sticker and font is free, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or as MP4 or GIF to send in a chat."
     },
     {
       "q": "What do you write in a bat mitzvah card?",
@@ -71,8 +71,8 @@
       "a": "Of course. Guests of every background send cards. A warm congratulations, her name and a wish for her future are all you need, and 'Mazel tov' is welcome from anyone."
     },
     {
-      "q": "Can friends and family sign one bat mitzvah card together?",
-      "a": "Yes. Share the group link and everyone can add their own message and name, with no accounts needed. It works well for grandparents, cousins and family friends in different places."
+      "q": "How can friends and family sign one bat mitzvah card together?",
+      "a": "Collect a short message from each person by chat or email and add them all, with names, to one card. It works well for grandparents, cousins and family friends in different places. Or print the PDF and pass it around to sign by hand."
     }
   ],
   "messages": [
@@ -232,8 +232,8 @@
   "recipients": {
     "daughter": {
       "title": "Bat Mitzvah Cards for Your Daughter",
-      "metaDescription": "Free bat mitzvah cards for your daughter: proud, loving mazel tov messages from parents and grandparents. Print or send a link. No signup, no watermark, no ads.",
-      "intro": "Your daughter's bat mitzvah closes months of study and opens her life as a Jewish adult. Your card can say what's hard to fit into a toast: how proud you are of her effort, what you admire in her and what you hope for her future. Write something she'll treasure years from now, then print it for her keepsake box or send a link.",
+      "metaDescription": "Free bat mitzvah cards for your daughter: proud, loving mazel tov messages from parents and grandparents. Print it or share it. No signup, no watermark, no ads.",
+      "intro": "Your daughter's bat mitzvah closes months of study and opens her life as a Jewish adult. Your card can say what's hard to fit into a toast: how proud you are of her effort, what you admire in her and what you hope for her future. Write something she'll treasure years from now, then print it for her keepsake box or send it to her phone.",
       "messages": [
         {
           "t": "Mazel tov, our daughter. Hearing your voice today was one of the proudest moments of our lives.",
@@ -287,7 +287,7 @@
     },
     "friend": {
       "title": "Bat Mitzvah Cards for a Friend",
-      "metaDescription": "Free bat mitzvah cards for a friend or their family: warm mazel tov wishes for the young woman and her parents. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free bat mitzvah cards for a friend or their family: warm mazel tov wishes for the young woman and her parents. Print it or share it. No signup, no watermark.",
       "intro": "Your card might go to a young friend celebrating her bat mitzvah or to friends whose daughter is becoming bat mitzvah. Start with 'Mazel tov', mention something specific from the day, such as her speech or mitzvah project, and wish her a meaningful future. Writing to the parents? Share their pride and thank them for including you in the simcha.",
       "messages": [
         {

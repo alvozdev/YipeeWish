@@ -3,9 +3,9 @@
   "name": "Love",
   "cardsTitle": "Free Love Cards",
   "metaTitle": "Free Love Cards – Romantic Cards Online, No Signup",
-  "metaDescription": "Make a free love card for your partner in minutes. Add romantic words, hearts and music, then send a link or download it. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free love card for your partner in minutes. Add romantic words, hearts and music, then download it to share. No signup, no watermark, no ads.",
   "videoTitle": "Free Love Video Greetings",
-  "videoMetaDescription": "Make a free romantic video greeting with your words, floating hearts and soft music. Download an MP4 or GIF, or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Make a free romantic video greeting with your words, floating hearts and soft music. Download an MP4 or GIF to send in a chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Love Card",
   "writeMetaDescription": "Romantic love card messages for your wife, husband, girlfriend or boyfriend: sweet, funny, short and poetic ideas to tell them how you feel, any day.",
   "headlines": [
@@ -34,7 +34,7 @@
     "Loving you is the easiest thing I do"
   ],
   "intro": [
-    "A love card doesn't need a holiday. Some of the most memorable ones arrive on a random Tuesday, slipped into a lunch box or sent as a link during a long day at work. The secret is specificity. Instead of only saying \"I love you\", tell your partner what you love: the way they hum while cooking, how they make you feel safe, the moment you knew. Details turn a sweet card into one they'll keep.",
+    "A love card doesn't need a holiday. Some of the most memorable ones arrive on a random Tuesday, slipped into a lunch box or sent as a picture during a long day at work. The secret is specificity. Instead of only saying \"I love you\", tell your partner what you love: the way they hum while cooking, how they make you feel safe, the moment you knew. Details turn a sweet card into one they'll keep.",
     "Match the message to your relationship. New couples may enjoy something playful and flirty, while long-term partners often value a note of gratitude for the life you've built. Humor is welcome, too, especially if laughing together is part of your story. With YippeeWish you can add hearts, a romantic animation and music, then turn your card into a short video greeting to share."
   ],
   "howTo": [
@@ -42,7 +42,7 @@
     "Write your message. Start with an idea below, then add a memory or a detail only the two of you share.",
     "Add a floating hearts animation, a sticker and romantic music to set the mood.",
     "Switch to video if you'd like a short animated greeting, then preview it.",
-    "Download your card as a PNG, PDF, MP4 or GIF, or send it as a private link."
+    "Download your card as a PNG, PDF, MP4 or GIF and send it in a private chat, or print it to hide somewhere they'll find it."
   ],
   "tips": [
     "Be specific. Name a habit, a moment or a quality you love instead of relying on general compliments.",
@@ -55,7 +55,7 @@
   "faq": [
     {
       "q": "Is it really free to make a love card or video?",
-      "a": "Yes. Love cards and love video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your creation as a PNG, PDF, MP4 or GIF, or send it to your partner as a link."
+      "a": "Yes. Love cards and love video greetings on YippeeWish are completely free: no signup, no watermark and no ads. Download your creation as a PNG, PDF, MP4 or GIF and send it to your partner in any chat."
     },
     {
       "q": "What do you write in a love card?",
@@ -71,7 +71,7 @@
     },
     {
       "q": "Can I make a love video greeting instead of a card?",
-      "a": "Yes. Create your card, add animation and music, and export it as an MP4 video or GIF. You can also send it as a link that plays right in the browser on any phone or computer."
+      "a": "Yes. Create your card, add animation and music, and export it as an MP4 video or GIF. On a phone you can send the saved video straight into a chat or text."
     }
   ],
   "messages": [
@@ -117,7 +117,7 @@
   "recipients": {
     "wife": {
       "title": "Love Cards for Your Wife",
-      "metaDescription": "Free love cards for your wife. Tell her how much she means to you with romantic words, hearts and music, then send a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free love cards for your wife. Tell her how much she means to you with romantic words, hearts and music, then download it. No signup, no watermark, no ads.",
       "intro": "A love card for your wife is a chance to say what busy days crowd out. Thank her for the life you've built, notice the things she does that nobody else sees, and tell her what you still admire about her. A memory from early on or a plan for your next getaway makes it unforgettable.",
       "messages": [
         { "t": "To my wife: marrying you was the best decision I've ever made, and I'd make it again tomorrow.", "tone": "heartfelt" },
@@ -136,7 +136,7 @@
     },
     "husband": {
       "title": "Love Cards for Your Husband",
-      "metaDescription": "Free love cards for your husband. Send sweet or funny words with hearts and music to make him smile, then share a link. No signup, no watermark, no ads.",
+      "metaDescription": "Free love cards for your husband. Send sweet or funny words with hearts and music to make him smile, then download it. No signup, no watermark, no ads.",
       "intro": "Husbands don't always get love notes, which is why a surprise card can mean so much. Tell him what you appreciate about him as a partner, remind him of a moment that made you fall for him, and add a playful line if humor is your love language. A short video greeting makes a lovely surprise.",
       "messages": [
         { "t": "To my husband: thank you for being my partner in everything. I love the life we're building together.", "tone": "heartfelt" },
@@ -155,7 +155,7 @@
     },
     "girlfriend": {
       "title": "Love Cards for Your Girlfriend",
-      "metaDescription": "Free love cards for your girlfriend. Send romantic, cute or funny messages with hearts and music in a card or video link. No signup, no watermark, no ads.",
+      "metaDescription": "Free love cards for your girlfriend. Send romantic, cute or funny messages with hearts and music in a card or short video. No signup, no watermark, no ads.",
       "intro": "A love card for your girlfriend can be sweet, flirty or a little silly, as long as it sounds like you. Mention the moment you realized you liked her, a date you still think about or the small things that make you smile. A video greeting with floating hearts makes a great just-because surprise.",
       "messages": [
         { "t": "Every day with you feels like the best part of my story. I'm so glad you're my girlfriend.", "tone": "heartfelt" },
@@ -174,7 +174,7 @@
     },
     "boyfriend": {
       "title": "Love Cards for Your Boyfriend",
-      "metaDescription": "Free love cards for your boyfriend. Pick sweet, funny or romantic words, add hearts and music, and send a card or video link. No signup, no watermark at all.",
+      "metaDescription": "Free love cards for your boyfriend. Pick sweet, funny or romantic words, add hearts and music, and send it as an image or video. No signup, no watermark at all.",
       "intro": "Surprise your boyfriend with a love card that feels personal. Tell him what makes him special, bring up an inside joke or a favorite date, and don't be shy about saying how he makes you feel. Playful and sincere work equally well, and a short video greeting is easy to send to his phone.",
       "messages": [
         { "t": "You make every day brighter just by being in it. I'm so lucky you're mine.", "tone": "heartfelt" },

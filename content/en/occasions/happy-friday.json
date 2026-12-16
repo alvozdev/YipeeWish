@@ -3,9 +3,9 @@
   "name": "Happy Friday",
   "cardsTitle": "Free Happy Friday Cards",
   "metaTitle": "Free Happy Friday Cards & Images – No Signup",
-  "metaDescription": "Make a free happy Friday card or image for friends, coworkers or your team. Pick a fun design, add a message and send a link. No signup, no watermark, no ads.",
+  "metaDescription": "Make a free happy Friday card or image for friends, coworkers or your team. Pick a fun design, add a message and download it. No signup, no watermark, no ads.",
   "videoTitle": "Free Happy Friday Video Greetings",
-  "videoMetaDescription": "Create a free happy Friday video greeting with upbeat music, animation and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Create a free happy Friday video greeting with upbeat music, animation and your own words. Download it as MP4 or GIF to share. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Happy Friday Message",
   "writeMetaDescription": "Happy Friday messages for friends, coworkers and your team: funny, upbeat and short wishes to copy into a free card or image. No signup, no watermark, no ads.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "Happy Friday messages are all about shared relief and a little celebration. The week is nearly done, the weekend is in sight, and a quick upbeat note can carry someone through the last few hours. They're especially popular in work chats, where a cheerful Friday image breaks up the to-do lists, and between friends making plans for the evening. A good one is light, a bit playful and often mentions what's coming: drinks after work, a movie night or a long-awaited sleep-in.",
-    "Because Friday wishes are usually shared as images or short clips, keep the words on the card brief and punchy. YippeeWish lets you put a TGIF line on a bright design and download it as a PNG for any chat, or turn it into an MP4 or GIF with music for a bit of extra Friday energy. Managers can share a group card so the whole team adds their own thank you notes before everyone logs off for the weekend."
+    "Because Friday wishes are usually shared as images or short clips, keep the words on the card brief and punchy. YippeeWish lets you put a TGIF line on a bright design and download it as a PNG for any chat, or turn it into an MP4 or GIF with music for a bit of extra Friday energy. Managers can collect a short thank you from each person in the team chat and add them all, with names, to one card before everyone logs off for the weekend."
   ],
   "howTo": [
     "Pick a happy Friday template with confetti, a sunny desk, a coffee cup or bold party colors.",
     "Write a short Friday wish or paste one from the lists below, then add a name or a team shout-out.",
-    "Add a fun animation and upbeat music, and choose how the card arrives, for example as a scratch-off or in a gift box.",
-    "Share a group card link if you want the whole team to add their own notes.",
-    "Download it as a PNG, PDF, MP4 or GIF to post in a chat, or copy the link and send it."
+    "Add a fun animation and upbeat music, plus a team photo if you like.",
+    "Want the whole team on it? Collect a short note from each person and add them, with names, to one card.",
+    "Download it as a PNG, PDF, MP4 or GIF and post it in a chat or send it to a friend."
   ],
   "tips": [
     "Send it in the morning or around lunchtime, so the Friday boost lasts the whole afternoon.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Is it really free to make happy Friday cards and images?",
-      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make happy Friday cards for friends or the office and download them as PNG, PDF, MP4 or GIF, or send a link."
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make happy Friday cards for friends or the office and download them as PNG, PDF, MP4 or GIF to share in any chat."
     },
     {
       "q": "What does TGIF mean?",
@@ -66,7 +66,7 @@
     },
     {
       "q": "Can I make a happy Friday video for my team chat?",
-      "a": "Yes. Add an animation and music, then download your card as an MP4 or GIF, or send it as a link so it plays in the browser with sound."
+      "a": "Yes. Add an animation and music, then download your card as an MP4 to play with sound, or as a GIF for movement without sound."
     },
     {
       "q": "Is it okay to send happy Friday messages every week?",
@@ -115,7 +115,7 @@
   "recipients": {
     "friend": {
       "title": "Happy Friday Cards for a Friend",
-      "metaDescription": "Free happy Friday cards for a friend. Send a TGIF image, a funny clip or a link to kick off weekend plans. Pick a design in seconds. No signup, no watermark.",
+      "metaDescription": "Free happy Friday cards for a friend. Send a TGIF image or a funny clip to kick off weekend plans. Pick a design in seconds. No signup, no watermark.",
       "intro": "A happy Friday card to a friend is the perfect opener for weekend plans. Celebrate surviving the week together, joke about your shared Friday rituals or invite them for pizza, a movie or a walk. Keep it light, add a bright confetti design and drop it in your chat as an image or a short video.",
       "messages": [
         { "t": "Happy Friday! Hope your week wasn't too rough. Call me if you want to vent.", "tone": "heartfelt" },
@@ -134,7 +134,7 @@
     },
     "coworker": {
       "title": "Happy Friday Cards for a Coworker",
-      "metaDescription": "Free happy Friday cards for a coworker with upbeat, friendly and work-safe messages. Send an image or a link before the weekend. No signup, no watermark.",
+      "metaDescription": "Free happy Friday cards for a coworker with upbeat, friendly and work-safe messages. Send an image or a short clip before the weekend. No signup, no watermark.",
       "intro": "A happy Friday message to a coworker adds a little lift to the end of the week. Thank them for covering a shift, wish them a calm last few hours or cheer them through one final meeting. Keep the humor gentle and inclusive, skip anything about next week's workload and send a bright image they can smile at between tasks.",
       "messages": [
         { "t": "Happy Friday! Thanks for all your help this week.", "tone": "heartfelt" },
@@ -153,8 +153,8 @@
     },
     "team": {
       "title": "Happy Friday Cards for Your Team",
-      "metaDescription": "Free happy Friday cards for your team. Celebrate the week with a fun image, a video or a group card everyone can sign. No signup, no watermark and no ads.",
-      "intro": "A happy Friday card for your team is a quick way to celebrate the week together. Call out a win, thank people for handling a busy stretch and encourage everyone to log off on time. Post a bright image or short video in the team chat, or share a group card so colleagues can thank each other too.",
+      "metaDescription": "Free happy Friday cards for your team. Celebrate the week with a fun image, a video or one card with a note from everyone. No signup, no watermark and no ads.",
+      "intro": "A happy Friday card for your team is a quick way to celebrate the week together. Call out a win, thank people for handling a busy stretch and encourage everyone to log off on time. Post a bright image or short video in the team chat, or collect a quick thank you from each colleague and add them all to one card.",
       "messages": [
         { "t": "Happy Friday, team! Thanks for an amazing week. Now go enjoy your weekend.", "tone": "heartfelt" },
         { "t": "Happy Friday! Shout-out to everyone who made this launch happen.", "tone": "heartfelt" },

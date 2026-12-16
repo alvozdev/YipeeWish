@@ -1,0 +1,82 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { OCCASIONS, pickTemplates, makeLink } from '../../../../lib/pages';
+import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../../lib/content';
+import { SITE_URL } from '../../../../config/site';
+
+// Quality gate (docs/SEO_GEO.md §2): a recipient page exists only with its own
+// title, intro and at least 8 messages written for that recipient.
+export function getStaticPaths() {
+  return OCCASIONS.flatMap((o) => {
+    const c = COPY.get(o.slug);
+    if (!c) return [];
+    return Object.entries(c.recipients)
+      .filter(([, r]) => r.title && r.intro && r.messages.length >= 8)
+      .map(([recipient]) => ({ params: { occasion: o.slug, recipient } }));
+  });
+}
+
+const { occasion: slug, recipient } = Astro.params as { occasion: string; recipient: string };
+const c = COPY.get(slug)!;
+const r = c.recipients[recipient];
+const who = RECIPIENT_NAMES[recipient] ?? { name: recipient, for: `for ${recipient}` };
+const path = `/cards/${slug}/${recipient}/`;
+const keys = Object.keys(c.recipients);
+const idx = keys.indexOf(recipient);
+const all = pickTemplates(slug);
+const tpls = [0, 1, 2].map((k) => all[(idx * 3 + k) % all.length]).filter((t, i, a) => a.indexOf(t) === i);
+const metaTitle = r.title.length <= 52 ? `Free ${r.title}` : r.title;
+const others = keys.filter((k) => k !== recipient);
+
+const jsonLd = [{
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}${path}#page`,
+  url: SITE_URL + path,
+  name: r.title,
+  description: r.metaDescription,
+  inLanguage: 'en',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  breadcrumb: { '@id': `${SITE_URL}${path}#breadcrumb` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: tpls.length,
+    itemListElement: tpls.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CreativeWork', name: `${c.name} card ${who.for}`, image: `${SITE_URL}/thumbs/${t.id}.webp`, isAccessibleForFree: true } })),
+  },
+}];
+---
+<Base title={metaTitle} description={r.metaDescription} path={path} ogImage={`/thumbs/${tpls[0].id}.webp`} crumbs={[{ name: 'Cards', path: '/cards/' }, { name: c.name, path: `/cards/${slug}/` }, { name: who.name, path }]} jsonLd={jsonLd}>
+  <section class="hero">
+    <div>
+      <h1>{r.title}</h1>
+      <p class="lead">{r.intro}</p>
+      <div class="cta">
+        <a class="btn" href={makeLink(tpls[0].id)} rel="nofollow">Make a card {who.for}</a>
+        <a class="btn ghost" href={`/cards/${slug}/`}>All {c.name} cards</a>
+      </div>
+      <ul class="pills"><li>Free</li><li>No signup</li><li>No watermark</li></ul>
+    </div>
+    <div class="hero-cards" aria-hidden="true">
+      {tpls.map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
+    </div>
+  </section>
+
+  <h2>Designs to start from</h2>
+  <ul class="grid">
+    {tpls.map((t) => (
+      <li class="tpl"><a href={makeLink(t.id)} rel="nofollow"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" loading="lazy" decoding="async" alt={`${c.name} card ${who.for}`} /><span>Use this design</span></a></li>
+    ))}
+  </ul>
+
+  <h2>What to write {who.for}</h2>
+  <ul class="msgs">
+    {r.messages.map((m) => <li>{m.t}<span class="tone">{TONE_LABEL[m.tone] ?? m.tone}</span></li>)}
+  </ul>
+  <p style="margin-top:16px"><a href={`/what-to-write/${slug}/`}>More {c.name} messages and writing tips</a></p>
+
+  {others.length > 0 && (
+    <>
+      <h2>{c.name} cards for someone else</h2>
+      <ul class="chips">{others.map((k) => <li><a href={`/cards/${slug}/${k}/`}>{RECIPIENT_NAMES[k]?.name ?? k}</a></li>)}</ul>
+    </>
+  )}
+</Base>

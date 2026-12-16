@@ -3,9 +3,9 @@
   "name": "Orthodox Christmas",
   "cardsTitle": "Free Orthodox Christmas Cards",
   "metaTitle": "Free Orthodox Christmas Cards – Make & Send, No Signup",
-  "metaDescription": "Make free Orthodox Christmas cards for January 7 with icons of the Nativity, stars and candles. No signup, no watermark, no ads. Download it or send a link.",
+  "metaDescription": "Make free Orthodox Christmas cards for January 7 with icons of the Nativity, stars and candles. No signup, no watermark, no ads. Download it and send it.",
   "videoTitle": "Free Orthodox Christmas Video Greetings",
-  "videoMetaDescription": "Create a free Orthodox Christmas video greeting with candlelight, falling snow and gentle music. No signup, no watermark. Download MP4 or GIF, or send a link.",
+  "videoMetaDescription": "Create a free Orthodox Christmas video greeting with candlelight, falling snow and gentle music. No signup, no watermark. Download it as MP4 or GIF.",
   "writeTitle": "What to Write in an Orthodox Christmas Card",
   "writeMetaDescription": "Orthodox Christmas wishes for family and friends: blessings, warm and formal messages, and how to use \"Christ is born!\" in a free card. No signup, no watermark.",
   "headlines": [
@@ -40,9 +40,9 @@
   "howTo": [
     "Pick an Orthodox Christmas template: a Nativity icon style, golden stars over a snowy church, candlelight or a simple wheat-and-star design.",
     "Tap the headline to write \"Christ is born!\" or another greeting, then paste a blessing from the lists below or write your own and add the family name.",
-    "Add stickers like a star, a candle or a branch of fir, switch on the falling-snow animation and choose calm Christmas music. An envelope arrival feels like a traditional card.",
-    "Schedule the card to unlock on the morning of January 7, or send it on Christmas Eve after the fast.",
-    "Download it as PNG, PDF, MP4 or GIF, or copy a link to share. Making cards for several relatives? Just change the name and download again."
+    "Add stickers like a star, a candle or a branch of fir, switch on the falling-snow animation and choose calm Christmas music. You can add a family photo too.",
+    "Save a free calendar reminder so you send the card on the morning of January 7, or on Christmas Eve after the fast.",
+    "Download it as PNG, PDF, MP4 or GIF and send it in any chat or print it. Making cards for several relatives? Just change the name and download again."
   ],
   "tips": [
     "Start with the traditional greeting \"Christ is born!\". People who celebrate will love answering \"Glorify Him!\"",
@@ -56,7 +56,7 @@
   "faq": [
     {
       "q": "Is it really free to make an Orthodox Christmas card?",
-      "a": "Yes. Every Orthodox Christmas card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every Orthodox Christmas card and video greeting on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF and send it however you like."
     },
     {
       "q": "Why is Orthodox Christmas on January 7?",
@@ -71,8 +71,8 @@
       "a": "No. Churches such as the Russian, Serbian, Georgian, Ethiopian and Coptic celebrate on January 7, while others, including the Greek and Romanian churches, celebrate on December 25. If you're unsure, ask the person or send your card in the days between the two dates."
     },
     {
-      "q": "Can I schedule my card to arrive on January 7?",
-      "a": "Yes. Set a scheduled unlock so your card opens on the morning of the feast, even if you make it days earlier. It's a nice option if you'll be busy or traveling."
+      "q": "How do I make sure my card goes out on January 7?",
+      "a": "Make and download the card days earlier, then save the free calendar reminder so you remember to send it on the morning of the feast. It's a nice option if you'll be busy or traveling."
     }
   ],
   "messages": [
@@ -118,7 +118,7 @@
   "recipients": {
     "mom": {
       "title": "Orthodox Christmas Cards for Mom",
-      "metaDescription": "Make a free Orthodox Christmas card for Mom with stars, candles and a warm blessing for January 7. No signup, no watermark, no ads. Download or send a link.",
+      "metaDescription": "Make a free Orthodox Christmas card for Mom with stars, candles and a warm blessing for January 7. No signup, no watermark, no ads. Download and send it.",
       "intro": "Mom is often the one who keeps Christmas going: cooking the Christmas Eve supper, setting out the candles and making sure everyone gets to the night service. A card for her can thank her for the traditions she has kept alive, bless her with health and peace, and share a memory from the Christmases she made special.",
       "messages": [
         { "t": "Christ is born, Mom! Thank you for every Christmas Eve supper and every candle you lit for us.", "tone": "religious" },
@@ -136,7 +136,7 @@
     },
     "dad": {
       "title": "Orthodox Christmas Cards for Dad",
-      "metaDescription": "Free Orthodox Christmas cards for Dad: warm blessings and family wishes for January 7 with snowy stars and candlelight. No signup, no watermark. Send a link.",
+      "metaDescription": "Free Orthodox Christmas cards for Dad: warm blessings and family wishes for January 7 with snowy stars and candlelight. No signup, no watermark. Free download.",
       "intro": "Dad might be the one who brings in the branch on Christmas Eve, drives everyone to the night service or makes the first toast at the feast. A Christmas card for him can be short and warm: thank him for keeping the family together, wish him health for the new year and add a blessing he'll appreciate.",
       "messages": [
         { "t": "Christ is born, Dad! Wishing you a blessed Christmas and many years of good health.", "tone": "religious" },
@@ -154,7 +154,7 @@
     },
     "friend": {
       "title": "Orthodox Christmas Cards for a Friend",
-      "metaDescription": "Free Orthodox Christmas cards for a friend: blessings, warm wishes and gentle humor for January 7. No signup, no watermark, no ads. Download or send a link.",
+      "metaDescription": "Free Orthodox Christmas cards for a friend: blessings, warm wishes and gentle humor for January 7. No signup, no watermark, no ads. Download and send it.",
       "intro": "A friend who celebrates Orthodox Christmas will notice when you remember January 7, especially if you live where everyone else has already packed away their decorations. Send a warm blessing, mention the feast or the long night service, and add a smile about celebrating Christmas \"again\". If you share the faith, \"Christ is born!\" is the perfect opening.",
       "messages": [
         { "t": "Christ is born! Wishing you and your family a blessed and joyful Christmas, my friend.", "tone": "religious" },
@@ -172,8 +172,8 @@
     },
     "grandma": {
       "title": "Orthodox Christmas Cards for Grandma",
-      "metaDescription": "Make a free Orthodox Christmas card for Grandma with candles, icons and loving blessings in large, clear text. No signup, no watermark. Print it or send a link.",
-      "intro": "Grandma may be the one who taught the whole family the Christmas prayers, the fasting recipes and the old customs. A card for her should be warm, respectful and easy to read, so pick a large font and a clear design. Thank her for the traditions, wish her health and many years, and if you can't visit, send a video greeting with your voice.",
+      "metaDescription": "Make a free Orthodox Christmas card for Grandma with candles, icons and loving blessings in large, clear text. No signup, no watermark. Print it or send it.",
+      "intro": "Grandma may be the one who taught the whole family the Christmas prayers, the fasting recipes and the old customs. A card for her should be warm, respectful and easy to read, so pick a large font and a clear design. Thank her for the traditions, wish her health and many years, and if you can't visit, send a video greeting with candlelight and gentle music.",
       "messages": [
         { "t": "Christ is born, Grandma! Thank you for teaching us the prayers and traditions we carry every Christmas.", "tone": "religious" },
         { "t": "Merry Christmas, Grandma. Your Christmas Eve table is still the most beautiful one I know.", "tone": "heartfelt" },

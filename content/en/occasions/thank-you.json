@@ -3,9 +3,9 @@
   "name": "Thank You",
   "cardsTitle": "Free Thank You Cards",
   "metaTitle": "Free Thank You Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free thank you card for a teacher, coworker, friend or family. Add your message, flowers and music, then send a link. No signup, no watermark.",
+  "metaDescription": "Make a free thank you card for a teacher, coworker, friend or family. Add your message, flowers and music, then download it to send. No signup, no watermark.",
   "videoTitle": "Free Thank You Video Greetings",
-  "videoMetaDescription": "Say thanks with a free video greeting: gentle animation, music and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "videoMetaDescription": "Say thanks with a free video greeting: gentle animation, music and your own words. Download MP4 or GIF and send it by chat. No signup, no watermark, no ads.",
   "writeTitle": "What to Write in a Thank You Card",
   "writeMetaDescription": "Thank you card messages for teachers, coworkers, bosses, friends and parents: warm, funny and formal wording ideas you can copy into a free card online.",
   "headlines": [
@@ -34,14 +34,14 @@
   ],
   "intro": [
     "A thank you card is one of the simplest kind things you can send, and one of the most remembered. The best ones are specific: instead of 'thanks for everything', say what they did and how it helped. Thank a teacher for the patience that turned a hard subject around, a coworker for covering your shift, a friend for showing up with soup. Below you'll find thank you messages for teachers, coworkers, bosses, teams, friends and parents, in warm, funny and formal tones.",
-    "On YippeeWish, thank you cards are completely free, with no signup, no watermark and no ads. Pick a template with flowers, a sunflower or folded hands, add your words, and turn on a gentle sparkle animation and music. Send it as a link the same day, or download a PNG or PDF to print and hand over in person. Saying thanks on behalf of a group, like a class thanking a teacher? Share a group card link so everyone can sign."
+    "On YippeeWish, thank you cards are completely free, with no signup, no watermark and no ads. Pick a template with flowers, a sunflower or folded hands, add your words, and turn on a gentle sparkle animation and music. Download it as an image or video to send the same day, or as a PNG or PDF to print and hand over in person. Saying thanks on behalf of a group, like a class thanking a teacher? Collect a short note from each person and add them, with names, to one card."
   ],
   "howTo": [
     "Choose a thank you template with a bouquet, sunflower, heart or folded hands, in sage, blush, citrus or ocean tones.",
     "Write your message, or copy one from below and add the specific thing you're thankful for.",
     "Add stickers and a gentle sparkle animation, plus a soft music track if you're sending it digitally.",
-    "Share the group link if a class, team or family wants to sign the same thank you card.",
-    "Send the link, or download PNG or PDF to print, or MP4 or GIF to share."
+    "If a class, team or family wants to sign the same card, collect a short note from each person by chat or email and add them with names.",
+    "Download PNG or PDF to print, or MP4 or GIF to share in any chat."
   ],
   "tips": [
     "Be specific. Name the gift, favor or moment, and say how it helped you.",
@@ -54,7 +54,7 @@
   "faq": [
     {
       "q": "Are thank you cards on YippeeWish really free?",
-      "a": "Yes. All thank you templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download PNG, PDF, MP4 or GIF, or send your card as a link."
+      "a": "Yes. All thank you templates, stickers, animations and music are free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF and send it however you like."
     },
     {
       "q": "What do you write in a thank you card?",
@@ -62,11 +62,11 @@
     },
     {
       "q": "What do you write in a thank you card for a teacher?",
-      "a": "Mention something specific they did, like making a subject click, encouraging you through a tough time or making the classroom feel welcoming. Parents can write on behalf of a young child, and a whole class can sign one card using a group link."
+      "a": "Mention something specific they did, like making a subject click, encouraging you through a tough time or making the classroom feel welcoming. Parents can write on behalf of a young child, and a whole class can sign one printed card or send short notes to add to one card."
     },
     {
       "q": "Can several people sign one thank you card?",
-      "a": "Yes. Create the card, then share its group link. Each person adds a message and name without creating an account. It's ideal for a class thanking a teacher or a team thanking a manager."
+      "a": "Yes. One person collects a short message from each person by chat or email and adds them, with names, to the card, then downloads and sends it. Or print the PDF and pass it around to sign by hand. It's ideal for a class thanking a teacher or a team thanking a manager."
     },
     {
       "q": "Is a digital thank you card okay instead of a paper one?",
@@ -115,8 +115,8 @@
   "recipients": {
     "teacher": {
       "title": "Thank You Cards for a Teacher",
-      "metaDescription": "Free thank you cards for a teacher from students, parents or a whole class. Heartfelt and fun messages, group signing by link. No signup, no watermark.",
-      "intro": "Teachers do so much that goes unseen: the extra explanations, the encouraging notes, the patience on hard days. A thank you card at the end of the year or after a big moment lets them know it mattered. Students can name a favorite lesson, and parents can thank them for their child's growth. Create one card and share the group link so the whole class can sign.",
+      "metaDescription": "Free thank you cards for a teacher from students, parents or a whole class. Heartfelt and fun messages, with room for the whole class. No signup, no watermark.",
+      "intro": "Teachers do so much that goes unseen: the extra explanations, the encouraging notes, the patience on hard days. A thank you card at the end of the year or after a big moment lets them know it mattered. Students can name a favorite lesson, and parents can thank them for their child's growth. Create one card and add a short note from each student, or print it and pass it around the class to sign.",
       "messages": [
         { "t": "Thank you for making me feel like I could learn anything. You changed how I see myself.", "tone": "heartfelt" },
         { "t": "Thank you for your patience. I know I asked a lot of questions. Some of them were even about the lesson.", "tone": "funny" },
@@ -134,7 +134,7 @@
     "coworker": {
       "title": "Thank You Cards for a Coworker",
       "metaDescription": "Free thank you cards for a coworker with friendly, professional and funny messages. Thank them for help, a cover or a great project. No signup needed.",
-      "intro": "A thank you card for a coworker builds the kind of goodwill that makes work better for everyone. Thank them for the specific thing they did, whether it was covering a shift, untangling a spreadsheet or helping you meet a deadline, and say what it meant. Keep it friendly and professional. Pick a design, add a message below, and send it as a link.",
+      "intro": "A thank you card for a coworker builds the kind of goodwill that makes work better for everyone. Thank them for the specific thing they did, whether it was covering a shift, untangling a spreadsheet or helping you meet a deadline, and say what it meant. Keep it friendly and professional. Pick a design, add a message below, and send it in a chat.",
       "messages": [
         { "t": "Thank you for jumping in to help on the project. I couldn't have hit that deadline without you.", "tone": "heartfelt" },
         { "t": "Thank you for covering for me. I owe you coffee for at least a month.", "tone": "funny" },
@@ -152,7 +152,7 @@
     "boss": {
       "title": "Thank You Cards for Your Boss",
       "metaDescription": "Free thank you cards for your boss with respectful, sincere and lightly funny messages. Thank them for support or mentoring. No signup, no watermark.",
-      "intro": "Thanking a boss can feel tricky, but a sincere, specific card never comes across as flattery. Thank them for something concrete, like their mentoring, flexibility during a family emergency, or the opportunity to lead a project, and say what you learned. Keep it professional and brief. Pick a clean design, add a message below, and send it as a link.",
+      "intro": "Thanking a boss can feel tricky, but a sincere, specific card never comes across as flattery. Thank them for something concrete, like their mentoring, flexibility during a family emergency, or the opportunity to lead a project, and say what you learned. Keep it professional and brief. Pick a clean design, add a message below, and download it to send.",
       "messages": [
         { "t": "Thank you for your guidance and support. I've learned so much working with you.", "tone": "formal" },
         { "t": "Thank you for trusting me with this opportunity. It's meant more to my growth than I can say.", "tone": "heartfelt" },
@@ -169,8 +169,8 @@
     },
     "team": {
       "title": "Thank You Cards for Your Team",
-      "metaDescription": "Free thank you cards for your team: appreciation messages for a launch, busy season or great year. Share by link or on screen. No signup, no watermark.",
-      "intro": "A thank you card for your team recognizes the shared effort behind a launch, a busy season or a strong year. Name what the team achieved, credit the people who made it happen, and show genuine appreciation. Managers can send it from themselves, or colleagues can thank another team that helped them. Add confetti and music, then share the link or show it at a meeting.",
+      "metaDescription": "Free thank you cards for your team: appreciation messages for a launch, busy season or great year. Share it in chat or on screen. No signup, no watermark.",
+      "intro": "A thank you card for your team recognizes the shared effort behind a launch, a busy season or a strong year. Name what the team achieved, credit the people who made it happen, and show genuine appreciation. Managers can send it from themselves, or colleagues can thank another team that helped them. Add confetti and music, then post the video in your team chat or show it at a meeting.",
       "messages": [
         { "t": "Thank you, team, for your hard work, your ideas and the way you support each other. This year was a success because of you.", "tone": "formal" },
         { "t": "Thank you for every late night and every early start. I see all of it, and I'm grateful.", "tone": "heartfelt" },
@@ -188,7 +188,7 @@
     "friend": {
       "title": "Thank You Cards for a Friend",
       "metaDescription": "Free thank you cards for a friend with warm, funny and heartfelt messages. Thank them for a gift, a favor or being there. No signup, no watermark, no ads.",
-      "intro": "Friends often help without being asked, which is exactly why a thank you card means so much. Whether they hosted dinner, sent a gift, helped you move or sat with you through a hard week, name what they did and how it felt. Add a joke if that's your friendship's language. Pick a bright design, add a message below, and send it as a link.",
+      "intro": "Friends often help without being asked, which is exactly why a thank you card means so much. Whether they hosted dinner, sent a gift, helped you move or sat with you through a hard week, name what they did and how it felt. Add a joke if that's your friendship's language. Pick a bright design, add a message below, and send the image by text.",
       "messages": [
         { "t": "Thank you for being there when I needed it most. I'm so lucky to call you my friend.", "tone": "heartfelt" },
         { "t": "Thank you! I'm officially in your debt. Please don't collect anytime soon.", "tone": "funny" },
@@ -206,7 +206,7 @@
     "mom": {
       "title": "Thank You Cards for Mom",
       "metaDescription": "Free thank you cards for Mom with loving, funny and heartfelt messages. Thank her for big help or everyday love. No signup, no watermark, no ads.",
-      "intro": "Moms rarely expect thanks, which makes a thank you card from you even more special. Thank her for something recent, like babysitting, a care package or advice that turned out right, or for the bigger, lifelong things you're only now fully appreciating. Choose a soft floral design, add a message below, and send it as a link or print it for her to keep.",
+      "intro": "Moms rarely expect thanks, which makes a thank you card from you even more special. Thank her for something recent, like babysitting, a care package or advice that turned out right, or for the bigger, lifelong things you're only now fully appreciating. Choose a soft floral design, add a message below, and send it as an image or print it for her to keep.",
       "messages": [
         { "t": "Thank you, Mom, for everything you've done, and for everything you still do without being asked.", "tone": "heartfelt" },
         { "t": "Thank you for the care package, Mom! I'm a grown adult who still gets excited about homemade cookies.", "tone": "funny" },
@@ -224,7 +224,7 @@
     "dad": {
       "title": "Thank You Cards for Dad",
       "metaDescription": "Free thank you cards for Dad with warm, funny and heartfelt messages. Thank him for help, advice or a lifetime of support. No signup, no watermark.",
-      "intro": "Dads tend to help quietly: a fixed car, a loan without questions, a ride at midnight, advice that only made sense years later. A thank you card lets you say the words he might never ask to hear. Mention the specific thing he did, add one of his favorite jokes back at him, and send it as a link or print it for his desk.",
+      "intro": "Dads tend to help quietly: a fixed car, a loan without questions, a ride at midnight, advice that only made sense years later. A thank you card lets you say the words he might never ask to hear. Mention the specific thing he did, add one of his favorite jokes back at him, and send it by text or print it for his desk.",
       "messages": [
         { "t": "Thank you, Dad, for always being the person I can call when something goes wrong.", "tone": "heartfelt" },
         { "t": "Thank you for fixing my car, Dad. And for only giving me a medium-sized lecture about it.", "tone": "funny" },

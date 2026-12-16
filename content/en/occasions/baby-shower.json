@@ -3,7 +3,7 @@
   "name": "Baby Shower",
   "cardsTitle": "Free Baby Shower Cards",
   "metaTitle": "Free Baby Shower Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free baby shower card for the parents-to-be. Cute designs, stickers and your own message, then print or send a link. No signup, no watermark.",
+  "metaDescription": "Make a free baby shower card for the parents-to-be. Cute designs, stickers and your own message, then print or share it. No signup, no watermark.",
   "writeTitle": "What to Write in a Baby Shower Card",
   "writeMetaDescription": "Baby shower card messages for a friend, sister, coworker or your daughter: sweet, funny and faith-filled wishes to copy into a free card. No signup.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "A baby shower card usually rides along with a gift, but it's the note inside that parents-to-be tend to keep in the baby book. Good shower messages celebrate the parents as much as the baby: how ready they are, how loved this child already is, and how many people are on their side. Below you'll find sweet, funny and faith-filled messages for friends, sisters, coworkers and daughters who are expecting, plus tips for what to avoid.",
-    "Making your card is free on YippeeWish. There's no signup, no watermark and no ads. Pick a soft template with a teddy bear, baby bottle or stars, add your message, and download it as a PNG or PDF to print and slip into the gift bag. Can't make it to the shower? Send it as a link instead. Hosting for an office or friend group? Share one group card link so every guest can add their wishes, even those who can't attend."
+    "Making your card is free on YippeeWish. There's no signup, no watermark and no ads. Pick a soft template with a teddy bear, baby bottle or stars, add your message, and download it as a PNG or PDF to print and slip into the gift bag. Can't make it to the shower? Download it as an image or short video and send it in a chat instead. Hosting for an office or friend group? Collect a short wish from every guest, even those who can't attend, and add them all, with names, to one card."
   ],
   "howTo": [
     "Choose a baby shower template with a teddy bear, bottle, chick or stars, in baby blue, mint, blush or pastel.",
     "Type the parents' names and your message. Copy one of the wishes below or write your own.",
     "Add stickers like balloons or a star and turn on the bubbles animation for a playful touch.",
-    "Share the group link if several guests want to sign the same card.",
-    "Download it as PNG or PDF to print for the gift, or send it as a link."
+    "If several guests want to sign the same card, collect their messages by chat or email and add each one with a name.",
+    "Download it as PNG or PDF to print for the gift, or as MP4 or GIF to send in a chat."
   ],
   "tips": [
     "Celebrate the parents, not only the baby. Tell them they'll be wonderful at this.",
@@ -52,7 +52,7 @@
   "faq": [
     {
       "q": "Are the baby shower cards really free?",
-      "a": "Yes. Every baby shower template, sticker and animation is free on YippeeWish. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every baby shower template, sticker and animation is free on YippeeWish. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF and print it or share it."
     },
     {
       "q": "What do you write in a baby shower card?",
@@ -60,11 +60,11 @@
     },
     {
       "q": "What should I write in a baby shower card for a coworker?",
-      "a": "Something friendly and simple works best: congratulations on the baby, best wishes for the last weeks and the arrival, and a light line like 'we'll miss you while you're on leave'. A group card from the whole team is common and easy to make with a shared link."
+      "a": "Something friendly and simple works best: congratulations on the baby, best wishes for the last weeks and the arrival, and a light line like 'we'll miss you while you're on leave'. One card with a short note from everyone on the team is common and easy to put together."
     },
     {
-      "q": "Can all the shower guests sign one card?",
-      "a": "Yes. Create the card and share its group link. Each guest adds a message and name without making an account, including people who couldn't attend. You can then print the card or send the link to the parents-to-be."
+      "q": "How can all the shower guests sign one card?",
+      "a": "Collect a short message from each guest by chat or email, including people who couldn't attend, and add them, with names, to the card. Then print it or send the image to the parents-to-be. At the shower itself, you can also print the PDF and pass it around to sign by hand."
     },
     {
       "q": "Should I write the baby's name in the card?",
@@ -113,8 +113,8 @@
   "recipients": {
     "friend": {
       "title": "Baby Shower Cards for a Friend",
-      "metaDescription": "Free baby shower cards for a friend with sweet, funny and heartfelt messages. Print it for the gift bag or send a link. No signup, no watermark, no ads.",
-      "intro": "When a friend is expecting, your shower card can be the one that makes them laugh and tear up at the same time. Remind them how ready they are, promise to show up with meals and babysitting, and add a gentle joke about the chaos ahead. Pick a cute design, add a message below, and print it for the gift bag or send it as a link.",
+      "metaDescription": "Free baby shower cards for a friend with sweet, funny and heartfelt messages. Print it for the gift bag or send it in a chat. No signup, no watermark, no ads.",
+      "intro": "When a friend is expecting, your shower card can be the one that makes them laugh and tear up at the same time. Remind them how ready they are, promise to show up with meals and babysitting, and add a gentle joke about the chaos ahead. Pick a cute design, add a message below, and print it for the gift bag or send it in a chat.",
       "messages": [
         { "t": "I've watched you take care of everyone around you for years. This baby is getting the best parent I know.", "tone": "heartfelt" },
         { "t": "Congratulations! I call dibs on favorite auntie or uncle status. I've already started practicing.", "tone": "funny" },
@@ -131,7 +131,7 @@
     },
     "sister": {
       "title": "Baby Shower Cards for Your Sister",
-      "metaDescription": "Free baby shower cards for your sister: loving, funny and heartfelt messages from a future aunt or uncle. Print or send a link. No signup, no watermark.",
+      "metaDescription": "Free baby shower cards for your sister: loving, funny and heartfelt messages from a future aunt or uncle. Print or share it. No signup, no watermark.",
       "intro": "Your sister is about to become a parent and you're about to become an aunt or uncle, which makes this card a little bit about both of you. Tell her she'll be wonderful, remember how she cared for you growing up, and promise to be the fun relative. Choose a soft design, add a message from below, and print it for her baby book.",
       "messages": [
         { "t": "You took care of me when we were little. Now this baby gets the same big heart. Lucky kid.", "tone": "heartfelt" },
@@ -149,8 +149,8 @@
     },
     "coworker": {
       "title": "Baby Shower Cards for a Coworker",
-      "metaDescription": "Free baby shower cards for a coworker with warm, light and professional messages. Make a group card the whole team can sign. No signup, no watermark.",
-      "intro": "An office baby shower card should be warm, friendly and easy for everyone to sign. Congratulate your coworker, wish them a calm last few weeks and a happy arrival, and add a light line about missing them during their leave. Create the card, share the group link so the whole team can add their names, then print it or send it on the day.",
+      "metaDescription": "Free baby shower cards for a coworker with warm, light and professional messages. Add notes from the whole team to one card. No signup, no watermark.",
+      "intro": "An office baby shower card should be warm, friendly and easy for everyone to sign. Congratulate your coworker, wish them a calm last few weeks and a happy arrival, and add a light line about missing them during their leave. Collect a line from each teammate, add them with names, then print the card or send it on the day.",
       "messages": [
         { "t": "Congratulations on your growing family! Wishing you a smooth last few weeks and a happy arrival.", "tone": "formal" },
         { "t": "We'll miss you around here, but we're so excited for this new chapter. Congratulations!", "tone": "heartfelt" },

@@ -3,7 +3,7 @@
   "name": "Easter",
   "cardsTitle": "Free Easter Cards",
   "metaTitle": "Free Easter Cards – Make & Send Online, No Signup",
-  "metaDescription": "Make a free Easter card with spring flowers, eggs and bunnies, or a religious design. Add your message and send a link or print. No signup, no watermark.",
+  "metaDescription": "Make a free Easter card with spring flowers, eggs and bunnies, or a religious design. Add your message, then download to send or print. No signup, no watermark.",
   "writeTitle": "What to Write in an Easter Card",
   "writeMetaDescription": "Easter messages for family, friends, kids and coworkers: religious blessings, spring wishes and funny bunny puns. Copy a free message for your Easter card.",
   "headlines": [
@@ -32,7 +32,7 @@
   ],
   "intro": [
     "Easter brings together two kinds of joy: for Christians, the celebration of the Resurrection, and for many families, the arrival of spring with egg hunts, flowers and a big shared meal. A good Easter card fits the person you're sending it to. That might be a blessing for a grandparent who will be at church that morning, a cheerful bunny pun for a child, or a simple spring wish for a colleague. On this page you'll find free Easter card designs with lilies, crosses, pastel eggs, chicks and bunnies, plus messages for each of those situations.",
-    "Easter cards are often sent to people you don't see every week, such as grandparents, godparents, old friends and family abroad, so a short personal line makes a big difference. Mention last Easter, a family tradition or a plan to visit soon. With YippeeWish you can make an Easter card for free in your browser, add falling petals and a cheerful tune, then send it as a link or download a PNG or PDF to print. No signup, no watermark, no ads."
+    "Easter cards are often sent to people you don't see every week, such as grandparents, godparents, old friends and family abroad, so a short personal line makes a big difference. Mention last Easter, a family tradition or a plan to visit soon. With YippeeWish you can make an Easter card for free in your browser, add falling petals and a cheerful tune, then download it as an image or video to send in any chat, or as a PNG or PDF to print. No signup, no watermark, no ads."
   ],
   "facts": "Easter is the most important festival in the Christian calendar, celebrating the Resurrection of Jesus. Its date moves each year: in Western churches it falls on the first Sunday after the first full moon on or after the spring equinox, so between late March and late April, while Orthodox churches use a different calculation and often celebrate a week or more later. Easter Sunday ends Holy Week, which includes Good Friday, and many countries also have a public holiday on Good Friday or Easter Monday. Traditions include church and sunrise services, painted or chocolate eggs, egg hunts, spring flowers and a festive family meal.",
   "howTo": [
@@ -40,7 +40,7 @@
     "Write a blessing, a spring wish or a funny pun, or pick one from the messages below.",
     "Change colors, fonts and stickers like chicks, eggs and tulips, and add a family photo if you like.",
     "Add falling petals and a gentle tune for an animated touch.",
-    "Send it as a link, or download a PNG, PDF, MP4 or GIF for free, with no signup."
+    "Download a PNG, PDF, MP4 or GIF for free, with no signup, and send it by chat or email."
   ],
   "tips": [
     "Choose the tone for the person: a blessing for family who attend church, a spring wish for a mixed audience.",
@@ -53,7 +53,7 @@
   "faq": [
     {
       "q": "Are these Easter cards really free?",
-      "a": "Yes. Every Easter card on YippeeWish is completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every Easter card on YippeeWish is completely free, with no signup, no watermark and no ads. Download your card as a PNG, PDF, MP4 or GIF and share it any way you like."
     },
     {
       "q": "When is Easter?",
@@ -114,7 +114,7 @@
   "recipients": {
     "friend": {
       "title": "Easter Cards for a Friend",
-      "metaDescription": "Free Easter cards for friends: cheerful spring designs with eggs, bunnies and flowers, or a gentle blessing. Write your note and send a link. No signup.",
+      "metaDescription": "Free Easter cards for friends: cheerful spring designs with eggs, bunnies and flowers, or a gentle blessing. Write your note and share it in any chat. No signup.",
       "intro": "An Easter card for a friend can be a blessing, a cheerful spring hello or a string of bunny puns, depending on your friendship. Mention a past Easter brunch, an egg hunt with your kids, or simply that you're thinking of them. It's also a lovely excuse to reconnect with a friend you haven't spoken to in a while.",
       "messages": [
         { "t": "Happy Easter, friend! Wishing you a sunny weekend and a basket full of joy.", "tone": "heartfelt" },
@@ -132,7 +132,7 @@
     },
     "mom": {
       "title": "Easter Cards for Mom",
-      "metaDescription": "Free Easter cards for Mom: floral spring designs, gentle blessings and cheerful bunnies. Add your own words and send a link or print it. No signup needed.",
+      "metaDescription": "Free Easter cards for Mom: floral spring designs, gentle blessings and cheerful bunnies. Add your own words, then download it to send or print. No signup needed.",
       "intro": "Mom probably made Easter special when you were small: the dyed eggs, the baskets, the Sunday lunch. Thank her for those traditions, wish her a peaceful Easter, and add a blessing if faith is part of her day. If you're apart this year, send a card with spring flowers and a promise to visit soon.",
       "messages": [
         { "t": "Happy Easter, Mom! Thank you for all the egg hunts and Easter mornings you made magical.", "tone": "heartfelt" },
@@ -149,7 +149,7 @@
     },
     "dad": {
       "title": "Easter Cards for Dad",
-      "metaDescription": "Free Easter cards for Dad: classic spring designs, blessings and funny egg puns. Write a short message and send a link or print it. No signup needed.",
+      "metaDescription": "Free Easter cards for Dad: classic spring designs, blessings and funny egg puns. Write a short message, then send it as an image or print it. No signup needed.",
       "intro": "A short Easter card for Dad is all it takes: a spring hello, a blessing if he goes to church, or a joke about the year he hid the eggs a little too well. Thank him for the family traditions and let him know you're looking forward to the next time you're all around the table.",
       "messages": [
         { "t": "Happy Easter, Dad! Thank you for all the Easter mornings full of fun.", "tone": "heartfelt" },
@@ -166,7 +166,7 @@
     },
     "grandma": {
       "title": "Easter Cards for Grandma",
-      "metaDescription": "Free Easter cards for Grandma: gentle floral and religious designs with large, clear text. Send her an Easter blessing by link or print a copy. No signup.",
+      "metaDescription": "Free Easter cards for Grandma: gentle floral and religious designs with large, clear text. Send her an Easter blessing as an image or print a copy. No signup.",
       "intro": "For many families, Easter means lunch at Grandma's, her special bread and her church clothes. A card is a lovely way to thank her for keeping those traditions alive. Choose a gentle floral or religious design with large text, add an Easter blessing if she'd appreciate one, and print a PDF if she prefers paper cards.",
       "messages": [
         { "t": "Happy Easter, Grandma! Easter at your house is one of my favorite memories.", "tone": "heartfelt" },
@@ -183,7 +183,7 @@
     },
     "kid": {
       "title": "Easter Cards for Kids",
-      "metaDescription": "Free Easter cards for kids: colorful designs with bunnies, chicks and eggs, plus fun puns. Write a sweet note and send a link or print it. No signup.",
+      "metaDescription": "Free Easter cards for kids: colorful designs with bunnies, chicks and eggs, plus fun puns. Write a sweet note, then download it to send or print. No signup.",
       "intro": "Kids love an Easter card that feels like part of the fun: bright colors, bunnies, chicks and silly puns they can read out loud. Write a short, upbeat note, mention the egg hunt or the chocolate waiting for them, and tell them how proud you are. Print it as a PDF to tuck into their Easter basket.",
       "messages": [
         { "t": "Happy Easter, sweetie! Hope the Easter bunny brings you lots of treats.", "tone": "heartfelt" },
@@ -200,8 +200,8 @@
     },
     "coworker": {
       "title": "Easter Cards for a Coworker",
-      "metaDescription": "Free Easter cards for coworkers: friendly spring designs with flowers and eggs. Wish a colleague a happy Easter weekend and send a link. No signup needed.",
-      "intro": "An Easter card for a coworker should be friendly and light. Wish them a happy Easter and a restful long weekend, and keep religious wording for colleagues you know will welcome it. A spring design with flowers or eggs is a safe, cheerful choice, and you can share one link with the whole team.",
+      "metaDescription": "Free Easter cards for coworkers: friendly spring designs with flowers and eggs. Wish a colleague a happy Easter weekend in a quick image. No signup needed.",
+      "intro": "An Easter card for a coworker should be friendly and light. Wish them a happy Easter and a restful long weekend, and keep religious wording for colleagues you know will welcome it. A spring design with flowers or eggs is a safe, cheerful choice, and you can post the same card in your team chat.",
       "messages": [
         { "t": "Happy Easter! Enjoy a well-deserved long weekend.", "tone": "formal" },
         { "t": "Wishing you and your family a happy Easter and a sunny spring.", "tone": "formal" },

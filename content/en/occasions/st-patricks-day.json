@@ -3,7 +3,7 @@
   "name": "St. Patrick's Day",
   "cardsTitle": "Free St. Patrick's Day Cards",
   "metaTitle": "Free St. Patrick's Day Cards – Make & Send, No Signup",
-  "metaDescription": "Make free St. Patrick's Day cards with shamrocks, Celtic knots and lucky green designs. No signup, no watermark, no ads. Download it or send a link today.",
+  "metaDescription": "Make free St. Patrick's Day cards with shamrocks, Celtic knots and lucky green designs. No signup, no watermark, no ads. Download it and send it today.",
   "writeTitle": "What to Write in a St. Patrick's Day Card",
   "writeMetaDescription": "Free St. Patrick's Day wishes for friends, coworkers and kids: Irish blessings, funny lines and short notes for a card. No signup, no watermark needed.",
   "headlines": [
@@ -32,14 +32,14 @@
   ],
   "intro": [
     "St. Patrick's Day is the one day a year when almost everyone wants to be a little bit Irish, which makes it a fun excuse to send a card. You can go traditional with an Irish blessing about the road rising to meet you, make it playful with a line about wearing green to dodge pinches, or keep it heartfelt for family with Irish roots who mark the day with Mass, a parade and a big family meal. YippeeWish has free St. Patrick's Day templates with shamrocks, Celtic knots, harps and rolling green hills ready for your own words.",
-    "Below you'll find messages for friends, coworkers and kids, from classic blessings and toasts to short notes for a lunchbox card and gentle jokes about luck. Change a word or add a name so it sounds like you. Everything is free, with no signup, no watermark and no ads. Print your card as a PNG or PDF for a classroom or office party, add a scratch-off reveal for a hidden lucky message, or simply send it as a link on the morning of March 17."
+    "Below you'll find messages for friends, coworkers and kids, from classic blessings and toasts to short notes for a lunchbox card and gentle jokes about luck. Change a word or add a name so it sounds like you. Everything is free, with no signup, no watermark and no ads. Print your card as a PNG or PDF for a classroom or office party, add an animation and a cheerful tune, or download it as a GIF to send in a chat on the morning of March 17."
   ],
   "facts": "St. Patrick's Day is celebrated every year on March 17, the feast day of Saint Patrick, the patron saint of Ireland, and traditionally the date of his death. In Irish it is called Lá Fhéile Pádraig. Patrick was a missionary who helped bring Christianity to Ireland, and legend says he used the three-leaved shamrock to explain the Holy Trinity, which is why the shamrock became the day's best-known symbol. It is a public holiday in Ireland and Northern Ireland and a religious feast day for many Catholics and other Christians, who mark it with church services. Over time it has also become a worldwide celebration of Irish culture, with parades, traditional music and dance, family meals and people wearing green or a sprig of shamrock. Cities with large Irish communities hold some of the biggest parades, and some even dye rivers or light up landmarks in green. In the United States, children often play the game of pinching anyone who forgets to wear green, and some classrooms set playful traps for the mischievous leprechaun of Irish folklore.",
   "howTo": [
     "Pick a St. Patrick's Day template: shamrocks, a Celtic knot border, a harp, green hills or a playful pot-of-gold design.",
     "Tap the text to write your own wish or paste a blessing from this page, then add the recipient's name and choose fonts and shades of green.",
-    "Add stickers like clovers and rainbows, and choose how it arrives: a scratch-off reveal for a lucky surprise, an envelope or a polaroid.",
-    "Send the link on March 17, or download your card as PNG, PDF, MP4 or GIF to print for a classroom or office party. It's free, with no signup and no watermark."
+    "Add stickers like clovers and rainbows, plus an animation or a cheerful tune for a lucky surprise.",
+    "Download your card as PNG, PDF, MP4 or GIF to send on March 17 or print for a classroom or office party. It's free, with no signup and no watermark."
   ],
   "tips": [
     "A traditional Irish blessing, such as wishing the road to rise to meet them and the wind to be always at their back, is a classic opener.",
@@ -47,13 +47,13 @@
     "Steer clear of stereotypes and drinking jokes, especially for coworkers, kids and anyone with Irish heritage.",
     "For family with Irish roots, mention a real tradition you share: the parade, a favorite family recipe or a grandparent's stories from home.",
     "For religious recipients, a wish for the blessings of St. Patrick on the feast day is warm and appropriate.",
-    "Kids love a short, silly message with their name and a scratch-off reveal hiding a lucky surprise.",
+    "Kids love a short, silly message with their name in big letters and a few clover and rainbow stickers.",
     "If you're not sure what to write for a coworker, a simple \"Wishing you a lucky and happy St. Patrick's Day\" always works."
   ],
   "faq": [
     {
       "q": "Is it really free to make a St. Patrick's Day card?",
-      "a": "Yes. Every St. Patrick's Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF, or send it as a link."
+      "a": "Yes. Every St. Patrick's Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download it as PNG, PDF, MP4 or GIF to print or share."
     },
     {
       "q": "When is St. Patrick's Day?",
@@ -115,8 +115,8 @@
   "recipients": {
     "friend": {
       "title": "St. Patrick's Day Cards for a Friend",
-      "metaDescription": "Free St. Patrick's Day cards for a friend with shamrocks, Irish blessings and funny lucky wishes. No signup, no watermark, no ads. Send it as a link today.",
-      "intro": "A St. Patrick's Day card for a friend is a good excuse to say you're lucky to have them. Mix an old Irish-style blessing with an inside joke, mention the parade you go to every year or the green outfit they always pull out, and send it as a link the morning of March 17.",
+      "metaDescription": "Free St. Patrick's Day cards for a friend with shamrocks, Irish blessings and funny lucky wishes. No signup, no watermark, no ads. Download it and send it today.",
+      "intro": "A St. Patrick's Day card for a friend is a good excuse to say you're lucky to have them. Mix an old Irish-style blessing with an inside joke, mention the parade you go to every year or the green outfit they always pull out, and send it in a chat the morning of March 17.",
       "messages": [
         { "t": "Happy St. Patrick's Day to the friend who makes me feel lucky every single day.", "tone": "heartfelt" },
         { "t": "I found a four-leaf clover and wished for a friend like you. Then I remembered I already have one.", "tone": "heartfelt" },
@@ -133,8 +133,8 @@
     },
     "coworker": {
       "title": "St. Patrick's Day Cards for a Coworker",
-      "metaDescription": "Send a free St. Patrick's Day card to a coworker with friendly, lucky wishes and green designs. No signup, no watermark, no ads. Download or share a link.",
-      "intro": "St. Patrick's Day is an easy, light-hearted day to brighten the office. A card for a coworker can wish them luck on a project, thank them for being a great teammate or just add a little green to their inbox. Keep the humor friendly and work-safe, skip the drinking jokes and send it as a link on March 17.",
+      "metaDescription": "Send a free St. Patrick's Day card to a coworker with friendly, lucky wishes and green designs. No signup, no watermark, no ads. Download it and share it.",
+      "intro": "St. Patrick's Day is an easy, light-hearted day to brighten the office. A card for a coworker can wish them luck on a project, thank them for being a great teammate or just add a little green to their inbox. Keep the humor friendly and work-safe, skip the drinking jokes and send the image or GIF on March 17.",
       "messages": [
         { "t": "Wishing you a lucky and happy St. Patrick's Day.", "tone": "formal" },
         { "t": "Happy St. Patrick's Day! May all your meetings be short and your deadlines be lucky.", "tone": "funny" },
@@ -151,8 +151,8 @@
     },
     "kid": {
       "title": "St. Patrick's Day Cards for Kids",
-      "metaDescription": "Free St. Patrick's Day cards for kids with shamrocks, rainbows and silly lucky messages. Print for class or send a link. No signup, no watermark, no ads.",
-      "intro": "Kids love St. Patrick's Day for the green outfits, the rainbows and the hunt for a leprechaun who never quite gets caught. Keep their card short, silly and bright: their name in big letters, a pun about luck or gold and a scratch-off reveal that hides a fun surprise. Print a stack for the class or send a link to parents.",
+      "metaDescription": "Free St. Patrick's Day cards for kids with shamrocks, rainbows and silly lucky messages. Print for class or send by chat. No signup, no watermark, no ads.",
+      "intro": "Kids love St. Patrick's Day for the green outfits, the rainbows and the hunt for a leprechaun who never quite gets caught. Keep their card short, silly and bright: their name in big letters, a pun about luck or gold and a few bright stickers for a fun surprise. Print a stack for the class or send the image to parents.",
       "messages": [
         { "t": "Happy St. Patrick's Day! You're worth more than a pot of gold.", "tone": "heartfelt" },
         { "t": "I'm so lucky to have you, and I didn't even need a four-leaf clover!", "tone": "heartfelt" },
