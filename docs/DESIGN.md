@@ -137,3 +137,15 @@ accessible links, signing and ink rules. Notes are chronological with
 line breaks preserved, not pasted banner text. The mat settles with a short
 perspective spring and can replay the existing card animation on request;
 loaded notes stagger into place once. All animation respects reduced motion.
+
+## Catalogue: a gallery of folios
+
+The card is the main image, displayed whole on a zinc presentation mat.
+An unembellished caption pairs the design name with its real format or
+collection, using a single open-arrow mark to signal the action. Keep the
+main shelf responsive and offer style filters without adding crawlable
+filtered URLs. Public occasion and recipient galleries remain static
+linked WebP previews; use the same image paths, route slugs, canonicals
+and structured data. The fine-stationery subset uses original engraved
+Atelier ornaments where the motif fits. Preserve richer illustrations
+for playful and culturally specific designs.

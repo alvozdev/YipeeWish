@@ -9,6 +9,11 @@ Packs are listed in `src/data/stickers.json`; each pack folder keeps a copy of i
 | 3D (`fluent-3d`) | `public/packs/fluent-3d/*.webp` (226) | https://github.com/microsoft/fluentui-emoji (`assets/<Name>/3D/*_3d.png`, default skin tone `assets/<Name>/Default/3D/*_3d_default.png`) | MIT, https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE | Fluent Emoji © Microsoft, MIT License | 2026-12-15 | Downloaded from raw.githubusercontent.com (main branch). Converted to 256 px WebP, quality 85, alpha kept. MIT allows commercial use, modification and redistribution; keep the copyright and licence notice (`public/packs/fluent-3d/LICENSE.txt`). No flags, national symbols, weapons or skin-tone variants. |
 | Line icons (`icons`) | `public/packs/icons/*.svg` (75) | https://github.com/phosphor-icons/core (npm `@phosphor-icons/core` 2.1.1, `assets/regular`) | MIT, https://github.com/phosphor-icons/core/blob/main/LICENSE | Phosphor Icons © Phosphor Icons, MIT License | 2026-12-15 | npm tarball integrity (sha512) verified. `currentColor` replaced with `#2a2233`, `width`/`height` 256 added, then run through `scripts/sanitize-svg.py` (nothing dropped). Licence copy: `public/packs/icons/LICENSE.txt`. |
 
+## Original project artwork
+
+`public/stickers/atelier/*.svg` contains original vector ornaments drawn for YippeeWish.
+They are project artwork, not part of the MIT-licensed Fluent Emoji or Phosphor packs, and follow the repository's default rights notice.
+
 ## Checked but not shipped
 
 | Pack | Source | Licence found | Checked | Why not shipped |

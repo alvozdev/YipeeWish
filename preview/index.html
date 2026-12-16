@@ -101,6 +101,31 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .tile.ready canvas{animation:none;background:none}
 .tile:hover canvas,.tile:focus-visible canvas{transform:translateY(-6px) rotateX(4deg) rotateY(-5deg);box-shadow:0 26px 40px -22px rgba(24,24,27,.55)}
 .tile span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+#templates{--shelf:light-dark(#eae9ec,#202025)}
+.shelf-heading{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.2rem 1.4rem}
+.shelf-heading h2{max-width:21ch}
+.shelf-heading .sub{margin:.55rem 0 0}
+.shelf-heading>a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-2);font-weight:600;text-underline-offset:.25em}
+.shelf-controls{margin:1.15rem 0 1.35rem;border-block:1px solid var(--line)}
+.shelf-controls .chips{padding:10px 0}
+.folio-filters{display:flex;flex-wrap:wrap;gap:2px .9rem;border-top:1px solid var(--line);align-items:center}
+.folio-filter{appearance:none;min-height:44px;border:0;border-bottom:2px solid transparent;color:var(--mut);background:none;padding:3px 2px 1px;font:inherit;font-weight:500}
+.folio-filter[aria-pressed=true]{border-color:var(--accent);color:var(--ink);font-weight:650}
+#home-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.58rem,1.5vw,1.4rem)}
+#home-tiles .folio{display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0;border-radius:19px;background:var(--surface);border:1px solid var(--line)}
+#home-tiles .folio:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#home-tiles .folio span{margin:0}
+#home-tiles .folio-mat{display:grid;place-items:center;aspect-ratio:4/4.8;padding:clamp(.45rem,1.4vw,1.15rem);background:var(--shelf)}
+#home-tiles .folio canvas{width:82%;max-width:82%;height:auto!important;border-radius:8px;box-shadow:0 21px 36px -27px #21192799}
+#home-tiles .folio:hover canvas,#home-tiles .folio:focus-visible canvas{transform:translateY(-3px) rotate(-.6deg)}
+#home-tiles .folio-meta{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.35rem;padding:.72rem clamp(.45rem,1.3vw,1.05rem);border-top:1px solid var(--line)}
+.folio-meta strong,.folio-meta small{display:block;line-height:1.22}
+.folio-meta strong{font-size:clamp(.85rem,1.55vw,1.04rem);color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.folio-meta small{font-size:clamp(.68rem,1.25vw,.8rem);margin-top:.22rem;color:var(--mut)}
+.folio-meta i{display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;color:var(--accent-2);border-radius:50%;border:1px solid var(--line);transition:transform .4s var(--spring)}
+.folio:hover .folio-meta i{transform:translate(2px,-2px)}
+@media(max-width:940px){#home-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-meta i{width:24px;height:24px}#home-tiles .folio{border-radius:13px}}
 @keyframes shim{to{background-position:-150% 0}}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:start}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -484,9 +509,14 @@ body[data-shared-card] #privacy-settings{display:none}
  </div></div>
 
  <section class="blk" id="templates"><div class="wrap">
-  <h2 id="occ-title">Free card templates</h2>
-  <p class="sub" id="occ-count"></p>
-  <div class="chips" id="occ-chips" role="toolbar" aria-label="Occasions"></div>
+  <div class="shelf-heading">
+   <div><h2 id="occ-title">Free card templates</h2><p class="sub" id="occ-count" aria-live="polite"></p></div>
+   <a href="/cards/birthday/" id="occasion-collection">Birthday collection</a>
+  </div>
+  <div class="shelf-controls">
+   <div class="chips" id="occ-chips" role="group" aria-label="Occasions"></div>
+   <div class="folio-filters" id="style-chips" role="group" aria-label="Filter designs by style"></div>
+  </div>
   <div class="tiles" id="home-tiles"></div>
  </div></section>
 

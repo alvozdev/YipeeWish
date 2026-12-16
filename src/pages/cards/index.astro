@@ -27,12 +27,12 @@ const jsonLd = [{
   </section>
 
   {soon.length > 0 && (
-    <section class="hub-group">
+    <section class="hub-group editions-upcoming">
       <h2>Coming up</h2>
-      <ul class="cards-list">
+      <ul class="cards-list cards-editions">
         {soon.map((s) => {
           const t = pickTemplates(s.slug, 1)[0];
-          return <li><a href={`/cards/${s.slug}/`}><img src={`/thumbs/${t.id}.webp`} width="52" height="73" alt="" loading="lazy" /><span><b>{COPY.get(s.slug)?.name}</b><small>{shortDate(s.date)}{s.expected ? ' (expected)' : ''}</small></span></a></li>;
+          return <li><a href={`/cards/${s.slug}/`}><span class="edition-mat"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" loading="lazy" decoding="async" /></span><span class="edition-label"><span><b>{COPY.get(s.slug)?.name}</b><small>{shortDate(s.date)}{s.expected ? ' (expected)' : ''}</small></span><span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></span></a></li>;
         })}
       </ul>
     </section>
@@ -41,10 +41,10 @@ const jsonLd = [{
   {GROUPS.map((g) => (
     <section class="hub-group" id={g.id}>
       <h2>{g.label}</h2>
-      <ul class="cards-list">
+      <ul class="cards-list cards-editions">
         {list.filter(g.test).map((o) => {
           const t = pickTemplates(o.slug, 1)[0];
-          return <li><a href={`/cards/${o.slug}/`}><img src={`/thumbs/${t.id}.webp`} width="52" height="73" alt="" loading="lazy" /><span><b>{COPY.get(o.slug)!.name}</b><small>{templatesFor(o.slug).length} designs</small></span></a></li>;
+          return <li><a href={`/cards/${o.slug}/`}><span class="edition-mat"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" loading="lazy" decoding="async" /></span><span class="edition-label"><span><b>{COPY.get(o.slug)!.name}</b><small>{templatesFor(o.slug).length} designs</small></span><span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></span></a></li>;
         })}
       </ul>
     </section>

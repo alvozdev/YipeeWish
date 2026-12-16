@@ -4,6 +4,7 @@
  * The production site is the Astro SSG build; this file only powers the preview.
  */
 import { OCCASIONS, OCCASION_BY_SLUG } from '../src/data/occasions';
+import { LAYOUT_NAME, COLLECTIONS, layoutDetail } from '../src/data/layout-labels';
 import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
 import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, buildScene, type Template } from '../src/data/templates';
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
@@ -41,10 +42,6 @@ const managementToken = sharedPage ? new URLSearchParams(location.hash.slice(1))
 let incomingCard: SharedCard | null = null;
 let incomingSignatures: Signature[] = [];
 let incomingTimer = 0;
-const LAYOUT_NAME: Record<string, string> = {
-  hero: 'Big Smile', framed: 'Classic Frame', bold: 'Bold Type', arch: 'Arch Window', polaroid: 'Polaroid', blob: 'Bubble Pop', minimal: 'Clean Lines', glow: 'Night Glow', burst: 'Sunburst', ribbon: 'Ribbon Banner',
-  pop3d: 'Pop Out', stack: 'Big Stack', trio: 'Trio', window: 'Glass Window', ticket: 'Invitation', neon: 'Neon Night', garland: 'Garland', postcard: 'Postcard', spotlight: 'Spotlight', orbit: 'Orbit',
-};
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const occName = (slug: string) => OCC[slug]?.name ?? cap(slug.replace(/-/g, ' '));
 
@@ -88,6 +85,7 @@ const ICON: Record<string, string> = {
   mute: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5',
   share: 'M12 15V4M8 7.5l4-3.5 4 3.5M6 11.5H5v8.5h14v-8.5h-1',
   heart: 'M12 19.5s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.5 2.2c0 5-7.5 9.6-7.5 9.6z',
+  'folio-open': 'M6 18 18 6m-7 0h7v7',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
 };
 const ico = (n: string, s = 20) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
@@ -259,23 +257,31 @@ const thumbIO = new IntersectionObserver(async (entries) => {
     const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
     const s = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
     await prepare(s);
+    if (!cv.isConnected) continue;
     const scale = fitCanvas(cv, s, cv.clientWidth || 180, 9999);
     renderScene(cv.getContext('2d')!, s, { t: Infinity, scale, assets, noEffect: true });
     cv.closest('.tile')?.classList.add('ready');
   }
 }, { rootMargin: '300px' });
 
-function tileHTML(t: Template) {
-  return `<button class="tile" data-use="${t.id}" aria-label="${esc(LAYOUT_NAME[t.layout])} ${esc(occName(t.occasion))} card template"><canvas data-tpl="${t.id}" width="10" height="14"></canvas><span>${esc(LAYOUT_NAME[t.layout])}</span></button>`;
+function tileHTML(t: Template, catalog = false) {
+  const name = esc(LAYOUT_NAME[t.layout]);
+  const card = `<canvas data-tpl="${t.id}" width="10" height="14" aria-hidden="true"></canvas>`;
+  const body = catalog
+    ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
+    : card + '<span>' + name + '</span>';
+  return `<button class="tile${catalog ? ' folio' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
 }
-function mountTiles(root: HTMLElement, list: Template[]) {
-  root.innerHTML = list.map(tileHTML).join('');
+function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
+  $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.unobserve(c));
+  root.innerHTML = list.map((t) => tileHTML(t, catalog)).join('');
   $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.observe(c));
 }
 
 /* -------------------------------------------------------------- home view */
 
 let homeOcc = 'birthday';
+let homeStyle: (typeof COLLECTIONS)[number]['id'] = 'all';
 let heroScene: Scene | null = null;
 const FEATURED = ['birthday', 'good-morning', 'good-night', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
 
@@ -284,12 +290,29 @@ function renderHome() {
   const list = FEATURED.filter((s) => OCCASION_BY_SLUG.has(s)).concat(OCCASIONS.map((o) => o.slug).filter((s) => !FEATURED.includes(s)));
   chips.innerHTML = list.map((s) => `<button class="chip${s === homeOcc ? ' on' : ''}" data-occ="${s}" aria-pressed="${s === homeOcc}">${esc(occName(s))}</button>`).join('');
   $('#occ-title').textContent = `Free ${occName(homeOcc).toLowerCase()} card templates`;
-  $('#occ-count').textContent = `${templatesFor(homeOcc).length} designs · ${TEMPLATES.length} in total across ${OCCASIONS.length} occasions`;
-  mountTiles($('#home-tiles'), templatesFor(homeOcc));
+  renderCatalogStyles();
   const c = OCC[homeOcc];
   $('#write-title').textContent = `What to write in a ${occName(homeOcc).toLowerCase()} card`;
   $('#write-intro').textContent = c?.intro ?? '';
   $('#write-list').innerHTML = (c?.messages ?? []).slice(0, 6).map((m, i) => `<li><p>${esc(m.t)}</p><div><span class="tone">${esc(cap(m.tone))}</span><button class="link" data-copy="${i}">Copy</button><button class="link" data-usemsg="${i}">Use in a card</button></div></li>`).join('');
+}
+
+function renderCatalogStyles(restoreFocus = false) {
+  const designs = templatesFor(homeOcc);
+  const usable = COLLECTIONS.filter((style) => designs.some(style.match));
+  const active = usable.find((style) => style.id === homeStyle) ?? COLLECTIONS[0];
+  homeStyle = active.id;
+  const filtered = designs.filter(active.match);
+  const filter = $('#style-chips');
+  filter.innerHTML = usable.map(({ id, label }) => `<button class="folio-filter" data-shelf-style="${id}" aria-pressed="${id === homeStyle}">${label}</button>`).join('');
+  $('#occ-count').textContent = homeStyle === 'all'
+    ? `${designs.length} designs · ${TEMPLATES.length.toLocaleString('en')} in total across ${OCCASIONS.length} occasions`
+    : `${filtered.length} of ${designs.length} designs`;
+  mountTiles($('#home-tiles'), filtered, true);
+  const route = $<HTMLAnchorElement>('#occasion-collection');
+  route.href = '/cards/' + encodeURIComponent(homeOcc) + '/';
+  route.textContent = occName(homeOcc) + ' collection';
+  if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
 }
 
 async function startHero() {
@@ -2167,13 +2190,18 @@ function toast(msg: string) {
 
 function bind() {
   document.addEventListener('click', async (ev) => {
-    const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
+    const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-shelf-style],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
     if (!b || b.closest('#pop,#hud,#strip,#radial')) return;
     const d = b.dataset;
     if (d.go) { ev.preventDefault(); show(d.go, d.to); return; }
     if (d.close != null) { closeDialogs(); return; }
     if (d.use) { setTemplate(d.use, false); go('editor'); return; }
-    if (d.occ) { homeOcc = d.occ; renderHome(); return; }
+    if (d.occ) { homeOcc = d.occ; renderHome(); $<HTMLButtonElement>('[aria-pressed=true]', $('#occ-chips'))?.focus({ preventScroll: true }); return; }
+    if (d.shelfStyle) {
+      const style = COLLECTIONS.find((x) => x.id === d.shelfStyle);
+      if (style) { homeStyle = style.id; renderCatalogStyles(true); }
+      return;
+    }
     if (d.copy) {
       const m = OCC[homeOcc].messages[+d.copy];
       try { await navigator.clipboard.writeText(m.t); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); }

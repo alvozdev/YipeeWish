@@ -108,6 +108,17 @@ const HAS_3D = new Set((STICKER_PACKS.packs.find((p) => p.id === 'fluent-3d')?.i
 /** 3D version of a sticker where one exists, else the flat one. */
 const st3 = (name: string) => (HAS_3D.has(name) ? `/packs/fluent-3d/${name}.webp` : st(name));
 
+// Atelier artwork is drawn for these light stationery layouts only. Festival
+// and faith-specific occasions, darker palettes and playful layouts stay intact.
+const ATELIER_LAYOUTS = new Set<LayoutId>(['framed', 'minimal', 'window', 'postcard', 'spotlight']);
+const ATELIER_MOTIF = new Map([
+  ['birthday', 'candle-cake'], ['belated-birthday', 'candle-cake'],
+  ['anniversary', 'interlocking-rings'], ['wedding', 'interlocking-rings'], ['engagement', 'interlocking-rings'],
+  ['thank-you', 'botanical-bouquet'], ['get-well', 'botanical-bouquet'],
+  ['sympathy', 'olive-branch'], ['love', 'stitched-heart'], ['thinking-of-you', 'stitched-heart'],
+  ['graduation', 'academic-laurel'], ['new-baby', 'tiny-booties'], ['baby-shower', 'tiny-booties'],
+]);
+
 /** Build the full scene for a template in a language and format. */
 export function buildScene(t: Template, input: BuildInput): Scene {
   const occ = OCCASIONS.find((o) => o.slug === t.occasion)!;
@@ -332,6 +343,11 @@ export function buildScene(t: Template, input: BuildInput): Scene {
       els.push(text({ id: 'subline', role: 'subline', text: subline, font: font('nunito'), weight: 700, size: 42 * s, x: cx, y: H * (tall ? 0.82 : 0.88), w: W * 0.76, h: 120 * s, color: pal.ink2, anim: { in: 'rise', delay: 1.7 } }));
       break;
     }
+  }
+  const motif = !dark && ATELIER_LAYOUTS.has(t.layout) ? ATELIER_MOTIF.get(occ.slug) : undefined;
+  if (motif) {
+    const main = els.find((el) => el.type === 'sticker' && el.id === 'main');
+    if (main?.type === 'sticker') main.src = `/stickers/atelier/${motif}.svg`;
   }
   void s3;
   return {
