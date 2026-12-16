@@ -47,7 +47,7 @@ export const FOILS: [string, string][] = [['#c8ccd6', 'silver'], ['#d8b25a', 'go
 export const LINERS: [LinerId, string][] = [['dots', 'Dots'], ['stripes', 'Stripes'], ['confetti', 'Confetti'], ['hearts', 'Hearts'], ['stars', 'Stars'], ['plain', 'Plain']];
 
 /** Occasions that should open quietly: no confetti cannon, a soft glow instead. */
-export const QUIET = new Set(['sympathy', 'get-well', 'thinking-of-you', 'apology']);
+export const QUIET = new Set(['sympathy', 'get-well', 'thinking-of-you', 'apology', 'cheer-up', 'good-night', 'jumma-mubarak', 'blessed-sunday', 'baptism', 'first-communion', 'vesak']);
 
 export function defaultDelivery(occasion: string): Delivery {
   const d = (kind: RevealKind, color: string, accent: string, liner: LinerId = 'dots'): Delivery => ({ kind, color, accent, liner, seal: 'Y' });
@@ -67,6 +67,20 @@ export function defaultDelivery(occasion: string): Delivery {
     case 'sympathy': case 'get-well': case 'thinking-of-you': case 'apology': return d('envelope', '#f3e9d8', '#22305c', 'plain');
     case 'eid-al-fitr': case 'eid-al-adha': case 'ramadan': case 'diwali': case 'mid-autumn-festival': case 'chuseok':
       return d('envelope', '#1f2440', '#c59a3e', 'stars');
+    case 'belated-birthday': case 'pet-birthday': case 'quinceanera': case 'promotion': case 'childrens-day': case 'galentines-day':
+      return d('giftbox', occasion === 'galentines-day' || occasion === 'quinceanera' ? '#f2c4bd' : '#e8615a', occasion === 'promotion' ? '#c59a3e' : '#f4efe6');
+    case 'bar-mitzvah': case 'bat-mitzvah': case 'name-day': case 'nurses-day': case 'doctors-day': case 'kwanzaa':
+      return d('giftbox', '#22305c', '#c59a3e');
+    case 'happy-weekend': case 'happy-friday': case 'mardi-gras': case 'april-fools': case 'st-patricks-day': case 'australia-day':
+      return d('curtain', occasion === 'st-patricks-day' ? '#1f5c4a' : '#a8322b', '#c59a3e');
+    case 'navratri': case 'dussehra': case 'ganesh-chaturthi': case 'makar-sankranti': case 'republic-day-india':
+      return d('curtain', '#c2571b', '#c59a3e');
+    case 'lantern-festival': return d('curtain', '#a8322b', '#c59a3e');
+    case 'good-morning': case 'good-afternoon': case 'have-a-nice-day': case 'happy-monday': case 'earth-day':
+      return d('polaroid', '#f4efe6', '#f2b632');
+    case 'good-night': case 'good-evening': case 'jumma-mubarak': case 'vesak': return d('envelope', '#1f2440', '#c59a3e', 'stars');
+    case 'miss-you': case 'sending-hugs': case 'cheer-up': return d('envelope', '#f2c4bd', '#8e2c48', 'hearts');
+    case 'blessed-sunday': case 'baptism': case 'first-communion': case 'orthodox-christmas': return d('envelope', '#f3e9d8', '#c59a3e', 'stars');
     default: return d('envelope', '#e8615a', '#a8322b', 'dots');
   }
 }

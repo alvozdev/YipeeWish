@@ -1,0 +1,167 @@
+{
+  "slug": "good-afternoon",
+  "name": "Good Afternoon",
+  "cardsTitle": "Free Good Afternoon Cards",
+  "metaTitle": "Free Good Afternoon Cards & Images – No Signup",
+  "metaDescription": "Make a free good afternoon card to brighten someone's day halfway through. Pick a sunny design, add a cheerful line and send a link. No signup, no watermark.",
+  "writeTitle": "What to Write in a Good Afternoon Card",
+  "writeMetaDescription": "Good afternoon messages for a friend, your girlfriend or boyfriend: cheerful, funny and encouraging midday wishes for a free card. No signup, no watermark.",
+  "headlines": [
+    "Good Afternoon!",
+    "Happy Afternoon",
+    "Hello, Sunshine",
+    "Halfway There!",
+    "Afternoon Hugs",
+    "Enjoy Your Afternoon",
+    "Midday Smiles",
+    "Keep Shining",
+    "A Little Afternoon Hello",
+    "Coffee Break Wishes"
+  ],
+  "sublines": [
+    "Hope your day is going as well as you deserve",
+    "Halfway through the day and still cheering for you",
+    "Take a break, stretch and grab a snack",
+    "Sending a little sunshine to your afternoon",
+    "May the rest of your day be easy and bright",
+    "Just checking in to say you're doing great",
+    "A quick hello to beat the afternoon slump",
+    "Wishing you a peaceful and productive afternoon",
+    "You've made it this far. Keep going!",
+    "Thinking of you between meetings and coffee"
+  ],
+  "intro": [
+    "A good afternoon message arrives when many people need it most: after lunch or mid-shift, when energy dips and the day still has hours left. It's less expected than a good morning text, which is part of its charm. Use it to check in on how someone's day is going, cheer them through a long stretch of work or study, or simply say you were thinking of them between tasks. A short, upbeat line does the job.",
+    "Because an afternoon greeting is a quick break, it should be quick to read too. Pick a sunny, light design with large text so it stands out in a busy chat, and keep the message to a sentence or two. YippeeWish lets you make one in a minute and share it as a PNG image or a link, free with no signup, no watermark and no ads. For a playful touch, have it arrive as a scratch-off or a polaroid."
+  ],
+  "howTo": [
+    "Choose a good afternoon template with a bright look, like sunshine, a cup of tea, fresh fruit or a sunny park.",
+    "Edit the headline and message. Use one of the wishes below and mention something from their day if you can.",
+    "Add a sticker or a light animation, and choose how the card arrives: an envelope, a gift box, a curtain, a polaroid or a scratch-off.",
+    "Download it as a PNG to share as an image in your chat, or copy the link and send it straight away."
+  ],
+  "tips": [
+    "Ask how their day is going. An afternoon message invites a quick reply in a way a morning one often doesn't.",
+    "Acknowledge the slump. A line about the post-lunch energy dip feels relatable and earns a smile.",
+    "Keep it to one or two lines. People read it between tasks, so short wins.",
+    "Remind them they're past halfway. Encouragement lands well when the end of the day is in sight.",
+    "For a partner, hint at the evening, like dinner plans or a call later, so they have something to look forward to.",
+    "Match the time of day with a bright, cheerful design, and save moons and stars for good night cards."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a good afternoon card?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your good afternoon card in a minute, then download it as a PNG, PDF, MP4 or GIF or send it as a link."
+    },
+    {
+      "q": "When should you say good afternoon?",
+      "a": "Generally from noon until early evening, when good evening takes over. If you're not sure what time it is where they are, set a scheduled unlock so the card opens at the time you choose."
+    },
+    {
+      "q": "What is a nice good afternoon message for a friend?",
+      "a": "Ask how their day is going, add a light joke about the afternoon slump and close with something to look forward to, like a coffee this week. For example: 'Good afternoon! Hope you're winning the battle against the post-lunch nap. Coffee Friday?'"
+    },
+    {
+      "q": "Can I send a good afternoon card as an image?",
+      "a": "Yes. Download it as a PNG and share it in any chat like a photo. If you want a little movement, export a GIF, or an MP4 if you've added music."
+    }
+  ],
+  "messages": [
+    { "t": "Good afternoon! I hope your day is going well and the rest of it is even better.", "tone": "heartfelt" },
+    { "t": "Just checking in this afternoon. How's your day treating you?", "tone": "heartfelt" },
+    { "t": "Good afternoon! You've made it halfway. Keep going, you're doing great.", "tone": "heartfelt" },
+    { "t": "Hope your afternoon brings you a little rest, a little progress and some good news.", "tone": "heartfelt" },
+    { "t": "Good afternoon. Take a minute to breathe. You've earned it.", "tone": "heartfelt" },
+    { "t": "Sending you a midday smile and a reminder that you matter.", "tone": "heartfelt" },
+    { "t": "Whatever this morning threw at you, the afternoon is a fresh start. Good afternoon!", "tone": "heartfelt" },
+    { "t": "Good afternoon! I hope lunch was good and the rest of your to-do list is short.", "tone": "heartfelt" },
+    { "t": "Just a midday hello to say I'm proud of you.", "tone": "heartfelt" },
+    { "t": "Good afternoon! Don't forget to step outside for a moment and enjoy the daylight.", "tone": "heartfelt" },
+    { "t": "Good afternoon! It's officially too late to call it morning.", "tone": "funny" },
+    { "t": "Good afternoon! Hope you're winning the battle against the post-lunch nap.", "tone": "funny" },
+    { "t": "It's afternoon, which means my second coffee and your first message from me.", "tone": "funny" },
+    { "t": "Good afternoon! Halfway to pajamas.", "tone": "funny" },
+    { "t": "Low on energy? Picture me cheering with pom-poms. You're welcome. Good afternoon!", "tone": "funny" },
+    { "t": "Afternoon check: have you had water, a snack and at least one good laugh today?", "tone": "funny" },
+    { "t": "Good afternoon! The day is half over, and so is my patience with spreadsheets.", "tone": "funny" },
+    { "t": "Good afternoon!", "tone": "short" },
+    { "t": "Happy afternoon to you.", "tone": "short" },
+    { "t": "Enjoy the rest of your day!", "tone": "short" },
+    { "t": "Afternoon hugs coming your way.", "tone": "short" },
+    { "t": "Hope your day's going great!", "tone": "short" },
+    { "t": "Keep shining this afternoon.", "tone": "short" },
+    { "t": "Good afternoon. Thinking of you.", "tone": "short" },
+    { "t": "Good afternoon. I hope your day is going smoothly.", "tone": "formal" },
+    { "t": "Good afternoon, and best wishes for a productive rest of the day.", "tone": "formal" },
+    { "t": "Wishing you a pleasant afternoon and a successful finish to your day.", "tone": "formal" },
+    { "t": "Good afternoon. I hope this message finds you well and in good spirits.", "tone": "formal" },
+    { "t": "Good afternoon! May God bless the rest of your day with peace and success.", "tone": "religious" },
+    { "t": "Wishing you a blessed afternoon. May His grace carry you through every task.", "tone": "religious" },
+    { "t": "May the rest of your day be filled with peace, patience and quiet blessings.", "tone": "religious" },
+    { "t": "The sun is high, and so are my hopes for your day. Good afternoon.", "tone": "poetic" },
+    { "t": "May your afternoon be as warm as sunlight on a windowsill.", "tone": "poetic" },
+    { "t": "The golden hours are coming. Enjoy every one of them.", "tone": "poetic" },
+    { "t": "Let the afternoon slow down for you, like a long, easy breath.", "tone": "poetic" },
+    { "t": "Halfway between sunrise and sunset, I'm sending you a little light.", "tone": "poetic" },
+    { "t": "Good afternoon to someone who deserves an easy, happy rest of the day.", "tone": "heartfelt" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Good Afternoon Cards for a Friend",
+      "metaDescription": "Free good afternoon cards for a friend. Send a quick check-in, a joke about the afternoon slump or plans for the weekend in a link. No signup, no watermark.",
+      "intro": "A good afternoon message to a friend is a casual check-in that says you're thinking of them, even on a busy weekday. Ask how their day is going, joke about the afternoon slump, or remind them of plans you've got coming up. It's low-pressure and easy to reply to, which makes it perfect for keeping a friendship warm.",
+      "messages": [
+        { "t": "Good afternoon, friend! How's your day going so far?", "tone": "heartfelt" },
+        { "t": "Afternoon! Just wanted to say hi and remind you that you're awesome.", "tone": "heartfelt" },
+        { "t": "Good afternoon! Surviving the day? I'm cheering you on from over here.", "tone": "heartfelt" },
+        { "t": "Good afternoon. Hope the hard part of your day is behind you.", "tone": "heartfelt" },
+        { "t": "Good afternoon! The weekend is close. Let's make plans.", "tone": "heartfelt" },
+        { "t": "Good afternoon! Quick question: coffee this week? The answer is yes.", "tone": "funny" },
+        { "t": "Good afternoon from your friend who is definitely not napping at their desk.", "tone": "funny" },
+        { "t": "Afternoon, friend! Sending snacks in spirit.", "tone": "funny" },
+        { "t": "Good afternoon! Hope your day is a good one.", "tone": "short" },
+        { "t": "Hey, good afternoon! Miss you.", "tone": "short" },
+        { "t": "Good afternoon, my friend. May the rest of your day be blessed and easy.", "tone": "religious" },
+        { "t": "Like a warm patch of sun, may your afternoon be a little pocket of calm.", "tone": "poetic" }
+      ]
+    },
+    "girlfriend": {
+      "title": "Good Afternoon Cards for Your Girlfriend",
+      "metaDescription": "Free good afternoon cards for your girlfriend. Surprise her midday with a sweet, flirty or funny note on a sunny design. No signup, no watermark and no ads.",
+      "intro": "A good afternoon message is a sweet surprise for your girlfriend in the middle of a busy day. Tell her you've been thinking about her since this morning, ask how her day is going, or tease her about tonight's plans. One or two lines on a bright card is enough to make her smile between tasks.",
+      "messages": [
+        { "t": "Good afternoon, beautiful. You've been on my mind all day.", "tone": "heartfelt" },
+        { "t": "Good afternoon, love. How's your day going? I want to hear everything later.", "tone": "heartfelt" },
+        { "t": "Hope your afternoon is as lovely as you are.", "tone": "heartfelt" },
+        { "t": "Good afternoon, sweetheart. Only a few more hours until I see you.", "tone": "heartfelt" },
+        { "t": "Hang in there, love. The evening is almost here, and so am I.", "tone": "heartfelt" },
+        { "t": "Good afternoon! Just a reminder that I'm still completely smitten with you. Carry on.", "tone": "funny" },
+        { "t": "Good afternoon, gorgeous. I'd bring you coffee, but you'll have to settle for this card and my love.", "tone": "funny" },
+        { "t": "Good afternoon, babe. Miss you!", "tone": "short" },
+        { "t": "Afternoon hugs for my favorite girl.", "tone": "short" },
+        { "t": "Counting the hours until dinner with you.", "tone": "short" },
+        { "t": "May God bless the rest of your day, my love. Good afternoon.", "tone": "religious" },
+        { "t": "Like sunshine through afternoon clouds, you brighten every part of my day.", "tone": "poetic" }
+      ]
+    },
+    "boyfriend": {
+      "title": "Good Afternoon Cards for Your Boyfriend",
+      "metaDescription": "Free good afternoon cards for your boyfriend. Send a midday boost, a sweet hello or a hint about tonight on a bright design. No signup, no watermark, no ads.",
+      "intro": "Send your boyfriend a little boost in the middle of his day. A good afternoon card can ask how his meeting went, wish him energy for the last stretch, or hint at plans for tonight. Keep it light and easy to read on the go, so it lands as a quick smile rather than something he has to answer at length.",
+      "messages": [
+        { "t": "Good afternoon, handsome. Hope your day is going great.", "tone": "heartfelt" },
+        { "t": "Good afternoon, love. Thinking of you and sending all my good energy your way.", "tone": "heartfelt" },
+        { "t": "How's your afternoon going? I'm proud of you, whatever's on your plate today.", "tone": "heartfelt" },
+        { "t": "Good afternoon. Just a few more hours and then you're all mine.", "tone": "heartfelt" },
+        { "t": "Good afternoon, love. Finish strong, then call me.", "tone": "heartfelt" },
+        { "t": "Good afternoon! This is your reminder to eat something that didn't come from a vending machine.", "tone": "funny" },
+        { "t": "Good afternoon, babe. I miss you more than I miss my lunch break.", "tone": "funny" },
+        { "t": "Plans tonight? You, me and something delicious. Good afternoon!", "tone": "funny" },
+        { "t": "Good afternoon, handsome!", "tone": "short" },
+        { "t": "Missing you this afternoon.", "tone": "short" },
+        { "t": "May God bless your work this afternoon and bring you home safe tonight.", "tone": "religious" },
+        { "t": "In the slow light of the afternoon, my thoughts keep finding their way to you.", "tone": "poetic" }
+      ]
+    }
+  }
+}

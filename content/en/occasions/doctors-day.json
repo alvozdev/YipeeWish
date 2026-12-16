@@ -1,0 +1,452 @@
+{
+  "slug": "doctors-day",
+  "name": "Doctors' Day",
+  "cardsTitle": "Free Doctors' Day Cards",
+  "metaTitle": "Free Doctors' Day Cards – Thank a Doctor, No Signup",
+  "metaDescription": "Make a free Doctors' Day card to thank a doctor, a whole practice or a colleague. Add your words, then send a link or print it. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Doctors' Day Card",
+  "writeMetaDescription": "Doctors' Day messages for colleagues, your team, Mom or Dad: grateful, formal, funny and short thank-yous to copy into a free card. No signup or watermark.",
+  "headlines": [
+    "Happy Doctors' Day!",
+    "Thank You, Doctor!",
+    "With Gratitude",
+    "Thank You for Caring",
+    "Here's to Our Doctors",
+    "Steady Hands, Big Heart",
+    "You Make a Difference",
+    "Grateful for You",
+    "Thanks for Everything, Doc",
+    "A Day to Say Thanks"
+  ],
+  "sublines": [
+    "Thank you for your skill, your care and your time",
+    "Grateful for every question you patiently answered",
+    "Your work changes lives, one visit at a time",
+    "With thanks for the long hours and the steady hands",
+    "Celebrating the doctors who keep our community going",
+    "Thank you for listening, explaining and caring",
+    "Here's to strong coffee, clear handwriting and good news",
+    "Your dedication does not go unnoticed",
+    "Wishing you rest, recognition and a smooth shift",
+    "Thank you for the care you give every day"
+  ],
+  "intro": [
+    "Most of us have a doctor we're quietly grateful for: the one who listened properly, explained a diagnosis without rushing or stayed calm while we panicked. Doctors' Day is a chance to finally say thank you. The best cards are short and specific. Mention what they did and how it helped, then wish them rest and recognition. Patients can write to a family doctor, colleagues to a mentor or a trusted partner on the ward, and families to a parent who spends long days at the hospital.",
+    "Group cards work especially well for Doctors' Day. Create one card, share the group link with nurses, staff or patients, and everyone can add a note without creating an account. Everything is free, with no signup, no watermark and no ads. Send the finished card as a link, choose how it arrives, such as in an envelope or behind a curtain, or download a PDF to print and leave at the front desk or in the staff room."
+  ],
+  "facts": "Doctors' Day is a day to thank physicians for their work, and its date depends on the country. In the United States, National Doctors' Day is marked on March 30, while India celebrates National Doctors' Day on July 1 in honor of Dr. Bidhan Chandra Roy. Many other countries choose dates of their own, so check your local calendar before you send a card. Common ways to mark the day include thank-you cards from patients and staff, flowers, shared meals at hospitals and clinics, and awards or messages of appreciation from colleagues.",
+  "howTo": [
+    "Choose a Doctors' Day template: hearts, flowers, praying hands or a clean, professional thank-you design.",
+    "Edit the headline and message. Add the doctor's name or the practice, and pick a message from below or write your own.",
+    "Add stickers or a subtle animation, then choose how the card arrives: envelope, gift box, curtain, polaroid or scratch-off.",
+    "Share the group link so colleagues, staff or patients can sign, or set the card to unlock on the morning of Doctors' Day.",
+    "Send the link, or download the card as PNG or PDF to print, or as MP4 or GIF to share."
+  ],
+  "tips": [
+    "Be specific. \"Thank you for taking the time to explain my options\" is warmer than a general thank-you.",
+    "Keep private medical details out of the card, especially if it will be displayed or signed by a group.",
+    "For a mentor or senior colleague, mention something they taught you that you still use.",
+    "Keep the tone respectful. Light humor about pagers, coffee or handwriting is fine; jokes about mistakes are not.",
+    "Thank the whole person, not only the title: their patience, their honesty, their good humor.",
+    "Writing to a parent who's a doctor? Thank them for the work and for the time they still made for you at home.",
+    "Short is fine. Doctors often read cards between patients, so two or three sincere lines are perfect."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a Doctors' Day card?",
+      "a": "Yes. Every Doctors' Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF or send it as a link."
+    },
+    {
+      "q": "When is Doctors' Day?",
+      "a": "It depends on the country. The United States marks National Doctors' Day on March 30 and India on July 1, while other countries have dates of their own. Check your local calendar or ask your hospital or clinic."
+    },
+    {
+      "q": "What do you write in a Doctors' Day card?",
+      "a": "Thank the doctor for something specific, such as how they treated you, explained a decision or supported a colleague. Add a wish for a good day and some rest. Keep it short, sincere and respectful."
+    },
+    {
+      "q": "Can a whole clinic or hospital department sign one card?",
+      "a": "Yes. Create one card and share its group link. Everyone can add their name and message without an account, and you can send the link or print a PDF for the staff room."
+    },
+    {
+      "q": "Is it appropriate for a patient to send a Doctors' Day card?",
+      "a": "Yes, and doctors often value these notes a great deal. Say who you are, what they did and how it helped, and leave out private medical details."
+    }
+  ],
+  "messages": [
+    {
+      "t": "Happy Doctors' Day! Thank you for listening, really listening, when I needed it most.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for your patience, your honesty and the care you bring to every appointment.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You explained things clearly when everything felt confusing. I'm so grateful. Happy Doctors' Day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Doctors' Day to a doctor who treats patients like people and families like partners.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for the long hours, the hard decisions and the kindness behind all of it.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Our family is grateful for your care and your calm. Happy Doctors' Day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Doctors' Day! Thank you for always making time for one more question.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Your care made a real difference to us, and we wanted you to know it.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Doctors' Day! May your coffee be strong and your pager be quiet.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Doctors' Day to someone who has heard \"I looked it up online\" more times than anyone should.",
+      "tone": "funny"
+    },
+    {
+      "t": "Thank you, Doctor! Today's orders: one long lunch, taken sitting down.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Doctors' Day! We promise to stop saying \"it's probably nothing\" about everything.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Doctors' Day to the only person who can say \"this won't hurt a bit\" and almost get away with it.",
+      "tone": "funny"
+    },
+    {
+      "t": "Your handwriting may be a mystery, but your kindness is perfectly clear. Happy Doctors' Day!",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Doctors' Day!",
+      "tone": "short"
+    },
+    {
+      "t": "Thank you for everything, Doctor.",
+      "tone": "short"
+    },
+    {
+      "t": "Grateful for your care. Happy Doctors' Day!",
+      "tone": "short"
+    },
+    {
+      "t": "Thanks, Doc. You're the best.",
+      "tone": "short"
+    },
+    {
+      "t": "With thanks and best wishes.",
+      "tone": "short"
+    },
+    {
+      "t": "Happy Doctors' Day to a true professional.",
+      "tone": "short"
+    },
+    {
+      "t": "On Doctors' Day, please accept our sincere thanks for your expertise, dedication and compassion.",
+      "tone": "formal"
+    },
+    {
+      "t": "With deep appreciation for the care you provide to your patients and our community.",
+      "tone": "formal"
+    },
+    {
+      "t": "Thank you for your commitment to medicine and to the people you serve. Wishing you a very happy Doctors' Day.",
+      "tone": "formal"
+    },
+    {
+      "t": "On behalf of all of us, thank you for your leadership, your knowledge and your steady care.",
+      "tone": "formal"
+    },
+    {
+      "t": "May God bless your hands, your wisdom and every patient you care for. Happy Doctors' Day.",
+      "tone": "religious"
+    },
+    {
+      "t": "Thank you for your care. May the Lord grant you strength, patience and peace in your work.",
+      "tone": "religious"
+    },
+    {
+      "t": "Praying for blessings on you and your family this Doctors' Day, with gratitude for all you do.",
+      "tone": "religious"
+    },
+    {
+      "t": "You meet fear with calm and questions with patience. That is a gift of its own.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Behind every good outcome is a long night someone chose to work. Thank you for choosing it.",
+      "tone": "poetic"
+    },
+    {
+      "t": "In the waiting room of worry, you were the door that opened onto hope.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Steady hands, careful words and a heart that stays. Happy Doctors' Day.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Thank you for carrying so many stories and treating every one of them with care.",
+      "tone": "poetic"
+    },
+    {
+      "t": "To the mentor who taught me how to be a doctor, and how to be a decent one: thank you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Doctors' Day to a colleague whose judgment I trust and whose company I enjoy, even at 2 a.m.",
+      "tone": "funny"
+    },
+    {
+      "t": "Thank you for seeing our kids with such patience, even when they absolutely refused to say \"ah.\"",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Doctors' Day to our family doctor, who has known us through every cough, cast and checkup.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for caring for our community, day after day.",
+      "tone": "short"
+    },
+    {
+      "t": "Wishing you a Doctors' Day with fewer emergencies, more thank-yous and a proper lunch break.",
+      "tone": "funny"
+    }
+  ],
+  "recipients": {
+    "coworker": {
+      "title": "Doctors' Day Cards for a Coworker",
+      "metaDescription": "Free Doctors' Day cards for a coworker: respectful, warm and lightly funny thank-yous for a colleague or mentor. Send a link fast. No signup, no watermark.",
+      "intro": "Whether you're a nurse, a resident, a fellow physician or part of the front desk team, a Doctors' Day card for a colleague should feel collegial and sincere. Thank them for a decision you admired, the way they teach or how they treat patients. Keep the jokes to pagers and coffee, and send it as a link before rounds.",
+      "messages": [
+        {
+          "t": "Happy Doctors' Day! Working with you makes every shift a little smoother and a lot more fun.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Thank you for always taking the time to teach, even when the day is impossibly busy.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day! Let's celebrate with lukewarm coffee and an unexpected free ten minutes.",
+          "tone": "funny"
+        },
+        {
+          "t": "With appreciation for your expertise and your kindness to patients and staff alike.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy Doctors' Day, colleague!",
+          "tone": "short"
+        },
+        {
+          "t": "Thank you for trusting the team and backing us up when it counts.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day! I've finally learned to read your handwriting. Mostly.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing you a very happy Doctors' Day and a year of rewarding work and well-earned rest.",
+          "tone": "formal"
+        },
+        {
+          "t": "May God bless you with strength and wisdom in all your work.",
+          "tone": "religious"
+        },
+        {
+          "t": "You bring calm into the rooms that need it most. Happy Doctors' Day.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Thanks for the second opinions, the late-night consults and the bad jokes in between.",
+          "tone": "funny"
+        },
+        {
+          "t": "Proud to work alongside you. Happy Doctors' Day!",
+          "tone": "short"
+        }
+      ]
+    },
+    "team": {
+      "title": "Doctors' Day Cards for Your Team",
+      "metaDescription": "Free Doctors' Day cards for your medical team, clinic or department. Write one thank-you and gather signatures with a group link. No signup, no watermark.",
+      "intro": "A Doctors' Day card for the whole team lets everyone, from nurses and administrators to grateful patients, thank the physicians together. Celebrate the teamwork behind every good day at the clinic or hospital. Write one main message, share the group link so each person can add a line, then send the link or print the card for the staff room.",
+      "messages": [
+        {
+          "t": "Happy Doctors' Day to our wonderful doctors. Thank you for your care, your leadership and your teamwork.",
+          "tone": "formal"
+        },
+        {
+          "t": "On behalf of all the staff, thank you for everything you do for our patients and for us.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy Doctors' Day! The coffee machine is fixed, the snacks are out and the thanks are sincere.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for making our clinic a place where patients feel heard and staff feel supported.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day, team!",
+          "tone": "short"
+        },
+        {
+          "t": "Every long day you put in makes our community stronger. Thank you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "We all signed this card, which means everyone finally agreed on something. Happy Doctors' Day!",
+          "tone": "funny"
+        },
+        {
+          "t": "With gratitude for your dedication, professionalism and compassion. Happy Doctors' Day to all of you.",
+          "tone": "formal"
+        },
+        {
+          "t": "May God bless each of you and the work of your hands.",
+          "tone": "religious"
+        },
+        {
+          "t": "Together you turn worried mornings into reassured evenings.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Thank you for the knowledge you share and the respect you show every member of the team.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day from all of us!",
+          "tone": "short"
+        }
+      ]
+    },
+    "dad": {
+      "title": "Doctors' Day Cards for Dad",
+      "metaDescription": "Free Doctors' Day cards for Dad: proud, grateful and funny messages for a father who's a doctor. Print a PDF or send a link. No signup, no watermark, no ads.",
+      "intro": "If your dad is a doctor, you've probably watched him leave early, come home late and still show up for the things that mattered. Doctors' Day is a chance to thank him for both jobs: the one at the hospital and the one at home. Tell him you're proud, add a joke about the pager, and send it as a link.",
+      "messages": [
+        {
+          "t": "Happy Doctors' Day, Dad! I'm so proud of the work you do and the man you are.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Thank you for every missed dinner you made up for and every school event you still managed to catch.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day to the dad who diagnosed every scraped knee as \"you'll live.\"",
+          "tone": "funny"
+        },
+        {
+          "t": "Dad, you've cared for so many families and never let ours feel second. Thank you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day, Dad! You're my hero.",
+          "tone": "short"
+        },
+        {
+          "t": "Thanks for teaching me that \"walk it off\" is a professional opinion. Happy Doctors' Day!",
+          "tone": "funny"
+        },
+        {
+          "t": "May God bless you and the work of your hands, Dad, today and always.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your patients see your skill. We see your heart. Happy Doctors' Day, Dad.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Happy Doctors' Day to the best doctor and the best dad I know.",
+          "tone": "short"
+        },
+        {
+          "t": "Thank you for showing me what it looks like to serve others every day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day, Dad. Today, please let someone else be on call.",
+          "tone": "funny"
+        },
+        {
+          "t": "Like a lighthouse on a long night, you've always been there for others and for us.",
+          "tone": "poetic"
+        }
+      ]
+    },
+    "mom": {
+      "title": "Doctors' Day Cards for Mom",
+      "metaDescription": "Free Doctors' Day cards for Mom: proud, loving and lightly funny thank-yous for a mother who's a doctor. Print it or send a link. No signup, no watermark.",
+      "intro": "Having a doctor for a mom means a parent who juggled hospital shifts with homework help and still answered every \"Is this normal?\" text. On Doctors' Day, thank her for the patients she cares for and the family she never stopped caring for. Tell her you're proud, and send the card as a link or print it for her office.",
+      "messages": [
+        {
+          "t": "Happy Doctors' Day, Mom! I'm so proud to be your kid.",
+          "tone": "short"
+        },
+        {
+          "t": "Thank you for caring for so many people and still making our home feel like the safest place on earth.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day to the mom who answers every \"Is this normal?\" text within minutes.",
+          "tone": "funny"
+        },
+        {
+          "t": "Mom, you showed me that strength and kindness can live in the same person. Happy Doctors' Day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day, Mom! You're amazing.",
+          "tone": "short"
+        },
+        {
+          "t": "Thanks for all the free consultations. I promise to stop sending you blurry photos of mystery rashes.",
+          "tone": "funny"
+        },
+        {
+          "t": "May God bless you, Mom, and give you strength on every shift and peace when you come home.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your patients are lucky to have your care. I'm lucky to have your love.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day to my first doctor and my forever role model.",
+          "tone": "short"
+        },
+        {
+          "t": "Thank you for every late night you came home tired and still asked about my day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Doctors' Day, Mom. Today you're officially off call, at least from me.",
+          "tone": "funny"
+        },
+        {
+          "t": "You care with your hands and your heart, and at home we feel both.",
+          "tone": "poetic"
+        }
+      ]
+    }
+  }
+}

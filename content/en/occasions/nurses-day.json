@@ -1,0 +1,452 @@
+{
+  "slug": "nurses-day",
+  "name": "Nurses Day",
+  "cardsTitle": "Free Nurses Day Cards",
+  "metaTitle": "Free Nurses Day Cards – Thank a Nurse Online, No Signup",
+  "metaDescription": "Make a free Nurses Day card to thank a nurse or the whole ward. Add your message, collect signatures with one link, then send or print. No signup, no watermark.",
+  "writeTitle": "What to Write in a Nurses Day Card",
+  "writeMetaDescription": "Nurses Day messages for coworkers, your team, a friend or Mom: grateful, funny, formal and short thank-yous to copy into a free card. No signup needed.",
+  "headlines": [
+    "Happy Nurses Day!",
+    "Thank You, Nurse!",
+    "Happy Nurses Week!",
+    "Heroes in Scrubs",
+    "With Gratitude",
+    "Thank You for Caring",
+    "You Make a Difference",
+    "Care Like Yours",
+    "Kindness on Every Shift",
+    "Nurses Make It Better"
+  ],
+  "sublines": [
+    "Thank you for your skill, your patience and your heart",
+    "Every shift, you make hard days a little easier",
+    "Grateful for the care you give, seen and unseen",
+    "Here's to strong coffee, comfy shoes and great nurses",
+    "Your kindness is remembered long after the shift ends",
+    "Thank you for showing up for others, day and night",
+    "Celebrating the people who hold the hand and do the work",
+    "You bring calm to the hardest moments",
+    "With thanks from everyone whose day you made better",
+    "Wishing you rest, recognition and a quiet shift"
+  ],
+  "intro": [
+    "Nurses are often the people we remember most from a hospital stay, a clinic visit or a parent's long illness: the one who explained things clearly, noticed we were scared or made us laugh at 3 a.m. Nurses Day is a chance to say what there wasn't time to say back then. The strongest cards are specific. Mention one moment, one kindness or one skill you saw, and thank them for it plainly. A few sincere lines will mean far more than any slogan.",
+    "Many units celebrate with a single card signed by everyone, and that's easy to do here. Create one card, share the group link with colleagues or grateful families, and each person adds their own note without making an account. It's all free, with no signup, no watermark and no ads. Send the finished card as a link, set it to unlock at the start of the shift, or download a PDF to print and pin up in the staff room."
+  ],
+  "facts": "International Nurses Day is usually celebrated on May 12, the birthday of Florence Nightingale, whose work helped shape modern nursing. The International Council of Nurses promotes the day each year, often with a theme. Some countries stretch it into a whole week: in the United States, National Nurses Week usually runs from May 6 to May 12, while other countries honor nurses on dates of their own. Hospitals, clinics and nursing schools often mark the occasion with thank-you cards, shared meals, small gifts, awards and messages from patients and their families.",
+  "howTo": [
+    "Pick a Nurses Day template: caring hands, hearts, flowers or a simple thank-you design.",
+    "Edit the headline and message. Add the nurse's name or your unit, and use a message from below or write your own.",
+    "Add stickers or a gentle animation, and choose how the card arrives, such as an envelope, a gift box or a curtain reveal.",
+    "Share the group link so colleagues or families can sign, or set the card to unlock at the start of a shift.",
+    "Send the link, or download the card as PNG or PDF to print for the staff room, or as MP4 or GIF to share."
+  ],
+  "tips": [
+    "Name a specific moment: the night they sat with your dad, the way they explained a scary result, the joke that broke the tension.",
+    "Thank them for their skill as well as their kindness. Nurses are professionals, and it means a lot when people notice both.",
+    "Keep patient details out of a group card. You can thank someone warmly without sharing anything private.",
+    "From a colleague, humor about long shifts, cold coffee and missing pens usually lands well.",
+    "For a whole team, celebrate the teamwork itself: covered shifts, shared snacks, having each other's backs.",
+    "Thank nurses for their own work and judgment, not just for helping someone else do theirs.",
+    "If you're a patient or family member, a simple \"You made a hard time easier\" can be the best line of all."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a Nurses Day card?",
+      "a": "Yes. Every Nurses Day card on YippeeWish is 100% free, with no signup, no watermark and no ads. Design it in your browser, then download PNG, PDF, MP4 or GIF or send it as a link."
+    },
+    {
+      "q": "When is Nurses Day?",
+      "a": "International Nurses Day is usually celebrated on May 12. Some countries mark a whole Nurses Week around it, and others honor nurses on a different date, so check what your hospital or country observes."
+    },
+    {
+      "q": "What do you write in a Nurses Day card?",
+      "a": "Thank the nurse for something specific, such as how they cared for you or a family member, or how they support their colleagues. Add a wish for rest and appreciation. Two or three sincere sentences are enough."
+    },
+    {
+      "q": "How can a whole ward or team sign one card?",
+      "a": "Create one card and share its group link. Everyone can add their own message and name without creating an account. Then send the link or print a PDF for the staff room."
+    },
+    {
+      "q": "Can patients and families send a Nurses Day card?",
+      "a": "Yes, and nurses often treasure these most. Keep it simple: who you are, what they did and how it helped. There's no need to mention private medical details."
+    }
+  ],
+  "messages": [
+    {
+      "t": "Happy Nurses Day! Thank you for the care you give when people are at their most frightened.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You made a very hard week feel survivable. I'll never forget your kindness. Happy Nurses Day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for explaining things patiently, checking in often and treating us like people, not charts.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Nurses Day to someone who brings both skill and heart to every single shift.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Your calm voice and steady hands made all the difference for our family. Thank you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Nurses meet people on their worst days and still find ways to make those days better. Thank you for all you do.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for the care nobody sees: the extra blanket, the second check, the moment you stayed a little longer.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "The world runs on more kindness than it knows, and a lot of it comes from you. Happy Nurses Day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Nurses Day! May your coffee stay hot and your shift stay quiet.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Nurses Day to the people who can calm a toddler, chart like lightning and eat lunch in four minutes flat.",
+      "tone": "funny"
+    },
+    {
+      "t": "You've walked enough miles on shift this year to earn new shoes and a very long nap. Happy Nurses Day!",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Nurses Day! Today's care plan: rest, snacks and zero call lights.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Nurses Day to the professionals who say \"just a little pinch\" with a perfectly straight face.",
+      "tone": "funny"
+    },
+    {
+      "t": "Your superpowers include multitasking, endless patience and never once sitting down. Happy Nurses Day!",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Nurses Day!",
+      "tone": "short"
+    },
+    {
+      "t": "Thank you for everything, nurse!",
+      "tone": "short"
+    },
+    {
+      "t": "Grateful for you today and every day.",
+      "tone": "short"
+    },
+    {
+      "t": "Happy Nurses Week! You're amazing.",
+      "tone": "short"
+    },
+    {
+      "t": "Thank you for caring so well.",
+      "tone": "short"
+    },
+    {
+      "t": "Nurses make the difference. Thank you!",
+      "tone": "short"
+    },
+    {
+      "t": "On International Nurses Day, please accept our sincere thanks for your dedication, skill and compassion.",
+      "tone": "formal"
+    },
+    {
+      "t": "With deep appreciation for your professionalism and the exceptional care you provide every day.",
+      "tone": "formal"
+    },
+    {
+      "t": "Thank you for your commitment to patients and colleagues alike. Wishing you a very happy Nurses Day.",
+      "tone": "formal"
+    },
+    {
+      "t": "On behalf of all of us, thank you for the expertise and humanity you bring to your work.",
+      "tone": "formal"
+    },
+    {
+      "t": "May God bless your hands, your heart and every life you touch. Happy Nurses Day.",
+      "tone": "religious"
+    },
+    {
+      "t": "Thank you for your care. May the Lord give you strength for every shift and peace when you rest.",
+      "tone": "religious"
+    },
+    {
+      "t": "Praying that you're surrounded by the same kindness you give to others. Happy Nurses Day.",
+      "tone": "religious"
+    },
+    {
+      "t": "You carry the quiet of the night shift and the first hope of morning. Thank you for both.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Some heroes wear capes. Ours wear scrubs and very sensible shoes.",
+      "tone": "poetic"
+    },
+    {
+      "t": "In the long hours between worry and relief, you were the light at the end of the hallway.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Every gentle word you speak travels further than you know.",
+      "tone": "poetic"
+    },
+    {
+      "t": "You hold hands, hold steady and hold hope for others. Happy Nurses Day.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Happy Nurses Day to my favorite person to pull a double with. I couldn't do it without you.",
+      "tone": "funny"
+    },
+    {
+      "t": "To every nurse who stayed late, skipped a break or came back the next day anyway: thank you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Thank you for teaching new nurses with patience and leading by example. Happy Nurses Day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Please accept this card as an official order to put your feet up. Happy Nurses Day!",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Nurses Day to a nurse who makes the whole team better.",
+      "tone": "short"
+    },
+    {
+      "t": "Thank you for being the steady one in so many unsteady moments.",
+      "tone": "poetic"
+    }
+  ],
+  "recipients": {
+    "coworker": {
+      "title": "Nurses Day Cards for a Coworker",
+      "metaDescription": "Free Nurses Day cards for a coworker: grateful, funny and short thank-yous for the nurse beside you on every shift. Send a link. No signup, no watermark.",
+      "intro": "Nobody understands a nurse's shift like the colleague working it alongside them. A Nurses Day card for a coworker can laugh about the cold coffee and the call lights, then say the real thing: thank you for having my back. Mention a tough night you got through together and send it as a link before the shift starts.",
+      "messages": [
+        {
+          "t": "Happy Nurses Day to the best shift partner I could ask for. Thanks for always having my back.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'd buy you a coffee, but we both know it would go cold before you drank it. Happy Nurses Day!",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for every time you covered for me, double-checked with me or just made me laugh at 4 a.m.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day! Here's to us, our aching feet and our questionable break room snacks.",
+          "tone": "funny"
+        },
+        {
+          "t": "Working beside you makes the hard shifts easier and the good ones better.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day, teammate!",
+          "tone": "short"
+        },
+        {
+          "t": "I've learned so much from watching how you care for patients. Thank you for the example.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day! May your next shift be quiet and your parking spot be close.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing you a well-deserved day of rest and appreciation. Happy Nurses Day, colleague.",
+          "tone": "formal"
+        },
+        {
+          "t": "May God bless you for the care you give and the kindness you show all of us.",
+          "tone": "religious"
+        },
+        {
+          "t": "You're the calm in the middle of every storm on our unit.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Thank you for being you. Happy Nurses Day!",
+          "tone": "short"
+        }
+      ]
+    },
+    "team": {
+      "title": "Nurses Day Cards for Your Team",
+      "metaDescription": "Free Nurses Day cards for your nursing team, ward or clinic. Write one thank-you and collect signatures with a group link. No signup, no watermark, no ads.",
+      "intro": "A Nurses Day card for the whole team lets managers, doctors, families and the nurses themselves celebrate the unit together. Thank them for the teamwork: the covered shifts, the shared know-how and the way they look after each other. Share the group link so everyone can sign, then send it or print it for the staff room.",
+      "messages": [
+        {
+          "t": "Happy Nurses Day to the most dedicated team we know. Thank you for everything you do, every shift.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Thank you, team, for the skill, compassion and teamwork you bring to every patient and every family.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy Nurses Day! You're proof that great care is a team effort.",
+          "tone": "short"
+        },
+        {
+          "t": "Happy Nurses Day to a team that runs on coffee, compassion and a very busy group chat.",
+          "tone": "funny"
+        },
+        {
+          "t": "On behalf of everyone you care for, thank you. Your work changes lives every day.",
+          "tone": "formal"
+        },
+        {
+          "t": "To our nurses: we see the long hours, the hard calls and the kindness. Thank you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day! Please enjoy the snacks in the staff room before anyone else finds them.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for looking after your patients and for looking after each other.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day, team! We're proud of you.",
+          "tone": "short"
+        },
+        {
+          "t": "May God bless every member of this team with strength, health and peace.",
+          "tone": "religious"
+        },
+        {
+          "t": "Together you turn long nights into safe mornings. Thank you.",
+          "tone": "poetic"
+        },
+        {
+          "t": "With sincere appreciation for your dedication and professionalism. Happy Nurses Week to our whole team.",
+          "tone": "formal"
+        }
+      ]
+    },
+    "friend": {
+      "title": "Nurses Day Cards for a Friend",
+      "metaDescription": "Free Nurses Day cards for a friend who's a nurse: proud, funny and caring messages. Pick a design and send a link in minutes. No signup, no watermark, no ads.",
+      "intro": "If your friend is a nurse, you've probably heard the stories, moved plans around their shifts and quietly admired them from the sidelines. Nurses Day is your chance to tell them so. Be proud, be a little funny and promise them a real night off with you. Send the card as a link that unlocks on the day.",
+      "messages": [
+        {
+          "t": "Happy Nurses Day! I'm so proud of you and everything you do for people you've only just met.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day to my friend who can handle anything except a group chat after a night shift.",
+          "tone": "funny"
+        },
+        {
+          "t": "You're the person I'd want looking after me and the person I'm lucky to call my friend.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day! Dinner's on me as soon as your schedule lets you eat sitting down.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for being so kind, at work and with me. Happy Nurses Day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day, superstar!",
+          "tone": "short"
+        },
+        {
+          "t": "Every time I hear your stories, I'm amazed at how much you give. Save some care for yourself too.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day! Text me when you wake up. Whenever that is.",
+          "tone": "funny"
+        },
+        {
+          "t": "May God watch over you on every shift and bring you home rested and happy.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your patients get your care for a few days. I'm lucky to get your friendship for life.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Proud of you, always. Happy Nurses Day!",
+          "tone": "short"
+        },
+        {
+          "t": "Happy Nurses Week! Let's plan a day off together, if we can find one in your schedule.",
+          "tone": "funny"
+        }
+      ]
+    },
+    "mom": {
+      "title": "Nurses Day Cards for Mom",
+      "metaDescription": "Free Nurses Day cards for Mom: proud, loving and funny thank-yous for a mother who's a nurse. Print a PDF or send a link. No signup, no watermark, no ads.",
+      "intro": "Growing up with a nurse for a mom means early alarms, late dinners and a parent who could handle any scraped knee without blinking. On Nurses Day, thank her for the care she gives at work and the care she gave you at home. Tell her you're proud of her, and send the card as a link or print it for the fridge.",
+      "messages": [
+        {
+          "t": "Happy Nurses Day, Mom! You've cared for so many people, and you still made time to care for us.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Mom, I'm so proud to tell people you're a nurse. Happy Nurses Day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day to the mom who could spot a fake sick day from across the house.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for every night shift, every missed holiday and every hug when you got home.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day, Mom! You're my hero.",
+          "tone": "short"
+        },
+        {
+          "t": "Thanks for the first aid, the bedside manner and the lectures about washing our hands. Happy Nurses Day!",
+          "tone": "funny"
+        },
+        {
+          "t": "May God bless your caring hands, Mom, and give you rest after every shift.",
+          "tone": "religious"
+        },
+        {
+          "t": "You taught me that kindness is a skill as well as a feeling. Happy Nurses Day, Mom.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Happy Nurses Day to the best nurse and the best mom I know.",
+          "tone": "short"
+        },
+        {
+          "t": "Your patients are lucky, but I'm luckier. Happy Nurses Day, Mom.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Nurses Day, Mom! Today, someone else gets to take care of you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Mom, you've always been the steady light in our house and on your ward.",
+          "tone": "poetic"
+        }
+      ]
+    }
+  }
+}

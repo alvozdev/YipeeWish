@@ -64,7 +64,7 @@ function pickPalette(o: Occasion, layoutIdx: number, prefer?: 'dark' | 'light'):
 }
 
 /** Quiet occasions only get calm layouts (no bursts, stripes or confetti). */
-const QUIET = new Set(['sympathy']);
+const QUIET = new Set(['sympathy', 'good-night', 'jumma-mubarak', 'blessed-sunday', 'baptism', 'first-communion', 'vesak']);
 const QUIET_LAYOUTS = new Set<LayoutId>(['framed', 'minimal', 'arch', 'glow', 'polaroid', 'window', 'postcard', 'spotlight']);
 
 export const TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>

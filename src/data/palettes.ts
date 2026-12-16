@@ -52,6 +52,8 @@ export const PALETTES: Palette[] = [
   { id: 'emerald', bg: rad(0.5, 0.2, '#1f7a5a', '#0b4a3a', '#062b24'), ink: '#ffe6a3', ink2: '#d9f2e6', accent: '#f2c14e', accent2: '#ffffff', panel: '#ffffff14', dark: true },
   { id: 'lucky', bg: lin(165, '#c8102e', '#9e0b22'), ink: '#ffd54a', ink2: '#ffe9b0', accent: '#ffd54a', accent2: '#ffffff', panel: '#ffffff1a', dark: true },
   { id: 'spooky', bg: rad(0.5, 0.3, '#3a2a5a', '#1a1030', '#0a0614'), ink: '#ff9a3c', ink2: '#d6c6ff', accent: '#ff7a1a', accent2: '#9bff7a', panel: '#ffffff14', dark: true },
+  { id: 'dawn', bg: lin(175, '#fff3d6', '#ffd6b8', '#f7b7c4'), ink: '#8a3b2a', ink2: '#6b4a3e', accent: '#ff9a5a', accent2: '#f4c04e', panel: '#ffffff', dark: false },
+  { id: 'clover', bg: lin(160, '#e6f7e1', '#b9e6a8'), ink: '#14632f', ink2: '#2f5a33', accent: '#f2b632', accent2: '#2e9a4a', panel: '#ffffff', dark: false },
 ];
 
 export const PALETTE_BY_ID = new Map(PALETTES.map((p) => [p.id, p]));

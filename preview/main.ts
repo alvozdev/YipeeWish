@@ -270,7 +270,7 @@ function mountTiles(root: HTMLElement, list: Template[]) {
 
 let homeOcc = 'birthday';
 let heroScene: Scene | null = null;
-const FEATURED = ['birthday', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
+const FEATURED = ['birthday', 'good-morning', 'good-night', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
 
 function renderHome() {
   const chips = $('#occ-chips');
@@ -1167,8 +1167,16 @@ function renderStrip() {
   }
   $$('#strip .tile').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === S.tpl)));
 }
+const DAILY = new Set(['good-morning', 'good-afternoon', 'good-evening', 'good-night', 'have-a-nice-day', 'happy-monday', 'happy-friday', 'happy-weekend', 'blessed-sunday', 'jumma-mubarak', 'miss-you', 'sending-hugs', 'cheer-up']);
+const OCC_GROUPS: [string, (o: (typeof OCCASIONS)[number]) => boolean][] = [
+  ['Daily wishes', (o) => DAILY.has(o.slug)],
+  ['Feelings and thanks', (o) => o.kind === 'everyday' && !DAILY.has(o.slug)],
+  ['Life events', (o) => o.kind === 'life'],
+  ['Holidays', (o) => o.kind === 'holiday'],
+];
 function renderOccPop() {
-  $('#occ-list').innerHTML = OCCASIONS.map((o) => `<button data-socc="${o.slug}" aria-pressed="${o.slug === stripOcc}">${esc(occName(o.slug))}<small>${templatesFor(o.slug).length}</small></button>`).join('');
+  const btn = (o: (typeof OCCASIONS)[number]) => `<button data-socc="${o.slug}" aria-pressed="${o.slug === stripOcc}">${esc(occName(o.slug))}<small>${templatesFor(o.slug).length}</small></button>`;
+  $('#occ-list').innerHTML = OCC_GROUPS.map(([label, test]) => `<h3 class="occ-h">${label}</h3>${OCCASIONS.filter(test).map(btn).join('')}`).join('');
 }
 
 function renderChrome() {

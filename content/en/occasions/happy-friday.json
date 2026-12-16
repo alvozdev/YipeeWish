@@ -1,0 +1,174 @@
+{
+  "slug": "happy-friday",
+  "name": "Happy Friday",
+  "cardsTitle": "Free Happy Friday Cards",
+  "metaTitle": "Free Happy Friday Cards & Images – No Signup",
+  "metaDescription": "Make a free happy Friday card or image for friends, coworkers or your team. Pick a fun design, add a message and send a link. No signup, no watermark, no ads.",
+  "videoTitle": "Free Happy Friday Video Greetings",
+  "videoMetaDescription": "Create a free happy Friday video greeting with upbeat music, animation and your own words. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Happy Friday Message",
+  "writeMetaDescription": "Happy Friday messages for friends, coworkers and your team: funny, upbeat and short wishes to copy into a free card or image. No signup, no watermark, no ads.",
+  "headlines": [
+    "Happy Friday!",
+    "TGIF!",
+    "Friday Feeling",
+    "You Made It to Friday",
+    "Friday Mode: On",
+    "Hello, Friday!",
+    "Almost Weekend!",
+    "Cheers to Friday",
+    "Fri-Yay!",
+    "Last Push, Then Rest"
+  ],
+  "sublines": [
+    "One more day and the weekend is all yours",
+    "Finish strong and then switch off",
+    "Here's to a short to-do list and an early finish",
+    "You survived the week. Time to celebrate",
+    "Coffee in hand, weekend in sight",
+    "Wishing you an easy, happy Friday",
+    "Thanks for a great week. Enjoy your Friday",
+    "May your Friday be light and your plans be fun",
+    "The weekend is calling. Answer soon",
+    "Sending you Friday energy and good vibes"
+  ],
+  "intro": [
+    "Happy Friday messages are all about shared relief and a little celebration. The week is nearly done, the weekend is in sight, and a quick upbeat note can carry someone through the last few hours. They're especially popular in work chats, where a cheerful Friday image breaks up the to-do lists, and between friends making plans for the evening. A good one is light, a bit playful and often mentions what's coming: drinks after work, a movie night or a long-awaited sleep-in.",
+    "Because Friday wishes are usually shared as images or short clips, keep the words on the card brief and punchy. YippeeWish lets you put a TGIF line on a bright design and download it as a PNG for any chat, or turn it into an MP4 or GIF with music for a bit of extra Friday energy. Managers can share a group card so the whole team adds their own thank you notes before everyone logs off for the weekend."
+  ],
+  "howTo": [
+    "Pick a happy Friday template with confetti, a sunny desk, a coffee cup or bold party colors.",
+    "Write a short Friday wish or paste one from the lists below, then add a name or a team shout-out.",
+    "Add a fun animation and upbeat music, and choose how the card arrives, for example as a scratch-off or in a gift box.",
+    "Share a group card link if you want the whole team to add their own notes.",
+    "Download it as a PNG, PDF, MP4 or GIF to post in a chat, or copy the link and send it."
+  ],
+  "tips": [
+    "Send it in the morning or around lunchtime, so the Friday boost lasts the whole afternoon.",
+    "Keep it short. Friday messages are read quickly between tasks, so one punchy line is ideal.",
+    "For teams, name one thing that went well this week. A specific thank you is the best Friday message there is.",
+    "Keep work humor inclusive. Jokes about coffee, meetings and the weekend work for almost everyone.",
+    "With friends, mention evening or weekend plans to turn the wish into an invitation.",
+    "Remember that some people work weekends or have their busiest day on Friday. 'Hope today goes smoothly' fits everyone."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make happy Friday cards and images?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make happy Friday cards for friends or the office and download them as PNG, PDF, MP4 or GIF, or send a link."
+    },
+    {
+      "q": "What does TGIF mean?",
+      "a": "TGIF stands for 'Thank God it's Friday', or more casually 'Thank goodness it's Friday'. It's a cheerful way to celebrate the end of the work week and is common in friendly and office chats."
+    },
+    {
+      "q": "What is a good happy Friday message for coworkers?",
+      "a": "Something short and upbeat with a nod to the week, like 'Happy Friday! Thanks for all your help this week, enjoy the weekend.' Light humor about coffee or meetings works well."
+    },
+    {
+      "q": "Can I make a happy Friday video for my team chat?",
+      "a": "Yes. Add an animation and music, then download your card as an MP4 or GIF, or send it as a link so it plays in the browser with sound."
+    },
+    {
+      "q": "Is it okay to send happy Friday messages every week?",
+      "a": "Yes, many teams and friend groups turn it into a small ritual. Rotate designs and messages so it stays fresh, and add something specific to that week when you can."
+    }
+  ],
+  "messages": [
+    { "t": "Happy Friday! You worked hard this week, and I hope today is easy on you.", "tone": "heartfelt" },
+    { "t": "Happy Friday! Thanks for being such a bright spot in my week.", "tone": "heartfelt" },
+    { "t": "Wishing you a smooth Friday and a weekend that gives you everything you need.", "tone": "heartfelt" },
+    { "t": "Happy Friday! Be proud of what you got done this week, big or small.", "tone": "heartfelt" },
+    { "t": "You made it to Friday. I hope tonight brings good food and good company.", "tone": "heartfelt" },
+    { "t": "Happy Friday! Here's to finishing strong and resting well.", "tone": "heartfelt" },
+    { "t": "Happy Friday! Whatever you have planned, I hope it's exactly what you need.", "tone": "heartfelt" },
+    { "t": "Happy Friday to someone who made this week better just by being in it.", "tone": "heartfelt" },
+    { "t": "Happy Friday! My weekend plans are to cancel all my weekend plans.", "tone": "funny" },
+    { "t": "It's Friday! Productivity levels are dropping and weekend levels are rising.", "tone": "funny" },
+    { "t": "Happy Friday! Act busy for a few more hours. You've got this.", "tone": "funny" },
+    { "t": "TGIF! My brain clocked out at noon, but the rest of me is still here.", "tone": "funny" },
+    { "t": "Happy Friday! Today's dress code: mentally on the couch.", "tone": "funny" },
+    { "t": "Happy Friday! The three best words today: see you Monday.", "tone": "funny" },
+    { "t": "Happy Friday! May your last meeting get cancelled and your coffee stay hot.", "tone": "funny" },
+    { "t": "It's Friday, so technically it's almost Saturday. I'm counting it.", "tone": "funny" },
+    { "t": "Happy Friday! Sending you just enough energy to get through one last meeting.", "tone": "funny" },
+    { "t": "Happy Friday to you!", "tone": "short" },
+    { "t": "TGIF! Enjoy your day.", "tone": "short" },
+    { "t": "Fri-yay is here!", "tone": "short" },
+    { "t": "Almost weekend. Hang in there!", "tone": "short" },
+    { "t": "Have a fantastic Friday!", "tone": "short" },
+    { "t": "Cheers to Friday!", "tone": "short" },
+    { "t": "Finish strong today!", "tone": "short" },
+    { "t": "Happy Friday! Let's celebrate surviving another week.", "tone": "short" },
+    { "t": "Wishing you a productive Friday and a restful weekend.", "tone": "formal" },
+    { "t": "Thank you for your contributions this week. Have a pleasant Friday.", "tone": "formal" },
+    { "t": "Best wishes for a smooth end to the week.", "tone": "formal" },
+    { "t": "I hope your Friday goes well and your weekend is relaxing.", "tone": "formal" },
+    { "t": "Happy Friday! Thank God for carrying us through another week. Have a blessed weekend.", "tone": "religious" },
+    { "t": "May God bless the rest of your week and give you rest this weekend.", "tone": "religious" },
+    { "t": "Grateful for this week and all its blessings. Have a blessed Friday.", "tone": "religious" },
+    { "t": "Jumu'ah Mubarak! May this blessed Friday bring you peace, mercy and answered prayers.", "tone": "religious" },
+    { "t": "Friday is the doorway to the weekend. Step through it with a smile.", "tone": "poetic" },
+    { "t": "The week is a long climb, and Friday is the view from the top. Enjoy it.", "tone": "poetic" },
+    { "t": "May your Friday glow like late-afternoon sun through an open window.", "tone": "poetic" },
+    { "t": "Let the week fall behind you like leaves on the wind. Happy Friday.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Happy Friday Cards for a Friend",
+      "metaDescription": "Free happy Friday cards for a friend. Send a TGIF image, a funny clip or a link to kick off weekend plans. Pick a design in seconds. No signup, no watermark.",
+      "intro": "A happy Friday card to a friend is the perfect opener for weekend plans. Celebrate surviving the week together, joke about your shared Friday rituals or invite them for pizza, a movie or a walk. Keep it light, add a bright confetti design and drop it in your chat as an image or a short video.",
+      "messages": [
+        { "t": "Happy Friday! Hope your week wasn't too rough. Call me if you want to vent.", "tone": "heartfelt" },
+        { "t": "Happy Friday, friend. Thanks for getting me through this week.", "tone": "heartfelt" },
+        { "t": "Happy Friday! Proud of you for everything you handled this week.", "tone": "heartfelt" },
+        { "t": "Happy Friday! Pizza and a movie tonight? I'm not taking no for an answer.", "tone": "funny" },
+        { "t": "It's Friday! Time to text each other 'we should hang out' and actually do it this time.", "tone": "funny" },
+        { "t": "Happy Friday! Weekend plans: you, me and zero alarms.", "tone": "funny" },
+        { "t": "Happy Friday! I'll bring the snacks if you pick the show.", "tone": "funny" },
+        { "t": "TGIF, friend! We survived another week. Let's celebrate.", "tone": "short" },
+        { "t": "Cheers to Friday and to you!", "tone": "short" },
+        { "t": "Happy Friday! Hope tonight is fun.", "tone": "short" },
+        { "t": "Have a blessed Friday, friend. Hope the weekend brings you rest.", "tone": "religious" },
+        { "t": "Friday light is golden, and so are friends like you.", "tone": "poetic" }
+      ]
+    },
+    "coworker": {
+      "title": "Happy Friday Cards for a Coworker",
+      "metaDescription": "Free happy Friday cards for a coworker with upbeat, friendly and work-safe messages. Send an image or a link before the weekend. No signup, no watermark.",
+      "intro": "A happy Friday message to a coworker adds a little lift to the end of the week. Thank them for covering a shift, wish them a calm last few hours or cheer them through one final meeting. Keep the humor gentle and inclusive, skip anything about next week's workload and send a bright image they can smile at between tasks.",
+      "messages": [
+        { "t": "Happy Friday! Thanks for all your help this week.", "tone": "heartfelt" },
+        { "t": "Happy Friday! Thanks for covering for me on Tuesday. I owe you a coffee.", "tone": "heartfelt" },
+        { "t": "Happy Friday! Great job on the report. Go enjoy your weekend.", "tone": "heartfelt" },
+        { "t": "Happy Friday! One more meeting and we're free.", "tone": "funny" },
+        { "t": "Happy Friday! Our to-do lists can wait until next week.", "tone": "funny" },
+        { "t": "Happy Friday! The coffee tastes better today, doesn't it?", "tone": "funny" },
+        { "t": "Happy Friday to the person who makes Mondays bearable.", "tone": "funny" },
+        { "t": "TGIF! Hope your afternoon is calm and your weekend is great.", "tone": "short" },
+        { "t": "Happy Friday! Enjoy your weekend plans.", "tone": "short" },
+        { "t": "Happy Friday! Log off on time today, you've earned it.", "tone": "short" },
+        { "t": "Wishing you a smooth Friday and a relaxing weekend.", "tone": "formal" },
+        { "t": "Thank you for your support this week. Have a pleasant Friday.", "tone": "formal" }
+      ]
+    },
+    "team": {
+      "title": "Happy Friday Cards for Your Team",
+      "metaDescription": "Free happy Friday cards for your team. Celebrate the week with a fun image, a video or a group card everyone can sign. No signup, no watermark and no ads.",
+      "intro": "A happy Friday card for your team is a quick way to celebrate the week together. Call out a win, thank people for handling a busy stretch and encourage everyone to log off on time. Post a bright image or short video in the team chat, or share a group card so colleagues can thank each other too.",
+      "messages": [
+        { "t": "Happy Friday, team! Thanks for an amazing week. Now go enjoy your weekend.", "tone": "heartfelt" },
+        { "t": "Happy Friday! Shout-out to everyone who made this launch happen.", "tone": "heartfelt" },
+        { "t": "Proud of this team every week, but especially this one. Happy Friday!", "tone": "heartfelt" },
+        { "t": "Happy Friday, team! Here's to small wins, big efforts and a well-earned break.", "tone": "heartfelt" },
+        { "t": "Happy Friday, everyone! Laptops close on time today. Manager's orders.", "tone": "funny" },
+        { "t": "Happy Friday! If anyone needs me, I'll be pretending my inbox is empty.", "tone": "funny" },
+        { "t": "Happy Friday, everyone! May your weekends be longer than our longest meeting.", "tone": "funny" },
+        { "t": "Team, you crushed it this week. Happy Friday!", "tone": "short" },
+        { "t": "TGIF, team! Coffee, wrap-up and then the weekend.", "tone": "short" },
+        { "t": "Happy Friday, team!", "tone": "short" },
+        { "t": "Thank you all for your hard work this week. Wishing you a happy Friday and a restful weekend.", "tone": "formal" },
+        { "t": "On behalf of the leadership team, thank you for a strong week. Have a pleasant weekend.", "tone": "formal" }
+      ]
+    }
+  }
+}

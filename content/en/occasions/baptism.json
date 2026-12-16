@@ -1,0 +1,509 @@
+{
+  "slug": "baptism",
+  "name": "Baptism",
+  "cardsTitle": "Free Baptism & Christening Cards",
+  "metaTitle": "Free Baptism & Christening Cards – Make Online, No Signup",
+  "metaDescription": "Make a free baptism or christening card with a dove, cross or soft flowers. Add a blessing, then print it or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Baptism Card",
+  "writeMetaDescription": "Baptism and christening card messages for a baby, child or adult: blessings, prayers and warm wishes for the family. Copy into a free card. No signup needed.",
+  "headlines": [
+    "Blessings on Your Baptism",
+    "God Bless You, Little One",
+    "A Day of Grace",
+    "Welcome to God's Family",
+    "Baptism Blessings",
+    "Christening Wishes",
+    "Blessed and Beloved",
+    "Child of God",
+    "Joy on Your Baptism Day",
+    "With Love and Prayers"
+  ],
+  "sublines": [
+    "May God's love surround you all the days of your life",
+    "Wishing you joy and blessings on this special day",
+    "A little one, a big blessing, a beautiful day",
+    "May your faith grow as you grow",
+    "Celebrating your baptism with love and prayers",
+    "May His light guide every step you take",
+    "Held in love by family, friends and God",
+    "A precious day for a precious child",
+    "Blessings to you and your family today",
+    "May this day begin a life full of grace"
+  ],
+  "intro": [
+    "A baptism or christening card usually goes to the child, the parents, or both, and the tone is warm and reverent. For a baby, most people write to the family: congratulations, a blessing for the child and thanks for being invited. For an older child or an adult being baptized, you can speak to them directly about faith, courage and belonging. Godparents often add a promise to support the child as they grow. The messages below cover all of these, from simple blessings to fuller prayers and a few gentle, lighthearted notes.",
+    "Many families use 'baptism' and 'christening' for the same ceremony, so follow the wording on the invitation. With YippeeWish you can make the card free, with no signup, no watermark and no ads. Choose a soft template with a dove, a cross, a shell or delicate flowers, write your blessing and the child's name, then print it as a PDF to tuck in with your gift or send a link that opens in any browser. Several relatives can also sign one group card together."
+  ],
+  "howTo": [
+    "Choose a baptism template with a dove, a cross, a scallop shell, an olive branch or soft flowers in white, blue or blush.",
+    "Edit the headline with the child's name, then write your blessing or paste one of the messages below.",
+    "Add a gentle animation or soft music, and choose how the card arrives, such as an envelope or a polaroid.",
+    "Download a PDF or PNG to print and place with your gift, or send the link to the family."
+  ],
+  "tips": [
+    "Use the child's full name if you know it. Many families choose a baptismal name with great care.",
+    "Follow the family's wording. If the invitation says christening, write christening; if it says baptism, use that.",
+    "For a baby, address the parents and the child together, for example 'To little Grace and her proud parents'.",
+    "Match the faith to the family. Even if you're less religious than they are, a simple 'May God bless you' is sincere and appropriate.",
+    "Godparents can add a promise: to pray for the child, to show up for milestones, to be someone they can always talk to.",
+    "Keep humor gentle. A smile about how calmly the baby handled the water is fine; jokes about the church or faith are not.",
+    "Write one line the child can read years from now. Many families keep baptism cards in a memory box."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a baptism card?",
+      "a": "Yes. Every baptism and christening template, sticker and font is free to use, with no signup, no watermark and no ads. Download your card as PNG or PDF to print, or send it as a link."
+    },
+    {
+      "q": "Who do you address a baptism card to?",
+      "a": "For a baby or young child, address it to the child and the parents together, or simply to the family. For an older child, a teenager or an adult, address it to the person being baptized."
+    },
+    {
+      "q": "What is the difference between a baptism card and a christening card?",
+      "a": "Many families use the two words for the same ceremony, and 'christening' is more common in some churches and regions. Use the word the family uses on the invitation."
+    },
+    {
+      "q": "What do godparents write in a baptism card?",
+      "a": "Godparents often write a blessing and a promise: to pray for the child, to support their faith and to be there as they grow. A short personal line about what the role means to you makes it special."
+    },
+    {
+      "q": "Can I print a baptism card to put with a gift?",
+      "a": "Yes. Download it as a PDF or PNG, print it at home and tuck it in with your gift. A printed card also fits neatly into a baby book or memory box."
+    },
+    {
+      "q": "Can several family members sign one baptism card?",
+      "a": "Yes. Share the group link and each person can add their own blessing and name without creating an account."
+    }
+  ],
+  "messages": [
+    {
+      "t": "May God bless you on your baptism day and walk beside you all your life.",
+      "tone": "religious"
+    },
+    {
+      "t": "Welcome to the family of faith, little one. You are loved more than you know.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Wishing you joy, peace and every blessing on your baptism.",
+      "tone": "short"
+    },
+    {
+      "t": "Congratulations on your child's baptism. May this day be the first of many blessings in a life full of grace.",
+      "tone": "formal"
+    },
+    {
+      "t": "The Lord bless you and keep you; the Lord make His face shine upon you.",
+      "tone": "religious"
+    },
+    {
+      "t": "Today you were welcomed with water, prayer and a room full of people who love you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "A little splash of water, a whole lot of love. Happy baptism day!",
+      "tone": "short"
+    },
+    {
+      "t": "May you grow in faith, wisdom and kindness, and always know that you belong.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Like a seed watered with care, may your faith grow strong and beautiful.",
+      "tone": "poetic"
+    },
+    {
+      "t": "With love and prayers on your christening day.",
+      "tone": "short"
+    },
+    {
+      "t": "Thank you for including us in this beautiful day. We'll keep your little one in our prayers.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "May God's light guide your steps and His love fill your heart, today and always.",
+      "tone": "religious"
+    },
+    {
+      "t": "Congratulations on your little one's baptism. May God bless your child and your whole family.",
+      "tone": "formal"
+    },
+    {
+      "t": "The baby handled the water better than most of us handle Monday mornings. Congratulations on a beautiful baptism!",
+      "tone": "funny"
+    },
+    {
+      "t": "Blessings to you on your baptism. May this day remind you that you are deeply loved.",
+      "tone": "religious"
+    },
+    {
+      "t": "Like morning dew on new leaves, may God's grace rest gently on you.",
+      "tone": "poetic"
+    },
+    {
+      "t": "May the angels watch over you, and may every path you take lead you safely home.",
+      "tone": "religious"
+    },
+    {
+      "t": "Warmest wishes to the whole family on this joyful and sacred occasion.",
+      "tone": "formal"
+    },
+    {
+      "t": "Here's to a lifetime of faith, family and very good naps.",
+      "tone": "funny"
+    },
+    {
+      "t": "Your baptism is the beginning of a beautiful journey. We're so glad to walk part of it with you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "May you always know you are a child of God, cherished and never alone.",
+      "tone": "religious"
+    },
+    {
+      "t": "God bless you, little one.",
+      "tone": "short"
+    },
+    {
+      "t": "Today the church welcomed you, but your family has loved you from the very first moment.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "With heartfelt congratulations on this blessed day, and prayers for a life full of faith and happiness.",
+      "tone": "formal"
+    },
+    {
+      "t": "Water, light and love: may these gifts stay with you all your days.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Choosing to be baptized takes courage and faith. We're proud to stand with you today.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "May your faith be your anchor in every storm and your joy on every sunny day.",
+      "tone": "religious"
+    },
+    {
+      "t": "Congratulations on your baptism! We're so happy for you and so grateful to be here.",
+      "tone": "short"
+    },
+    {
+      "t": "May this little one grow up surrounded by kindness, laughter and faith.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "As godparents, we promise to pray for you, cheer for you and always be there when you need us.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Wishing you a lifetime of blessings, starting with this beautiful day.",
+      "tone": "short"
+    },
+    {
+      "t": "The Lord is my shepherd; I shall not want. May you always rest in His care.",
+      "tone": "religious"
+    },
+    {
+      "t": "Best behavior award goes to the baby. Barely a peep during the whole ceremony.",
+      "tone": "funny"
+    },
+    {
+      "t": "May you be blessed with a gentle heart, a curious mind and a faith that grows with you.",
+      "tone": "religious"
+    },
+    {
+      "t": "A precious child, a sacred day, a family overflowing with love. Congratulations.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Please accept our warmest congratulations on the christening of your child, and our prayers for the years ahead.",
+      "tone": "formal"
+    },
+    {
+      "t": "May God hold you close today and every day after.",
+      "tone": "religious"
+    },
+    {
+      "t": "Thank you for letting us share this day. We hope your little one hears the story of it often.",
+      "tone": "heartfelt"
+    }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Baptism Cards for a Friend's Baby",
+      "metaDescription": "Free baptism cards for a friend's baby: blessings and congratulations for the parents and the little one. Print or send a link. No signup, no watermark, no ads.",
+      "intro": "When a friend's baby is baptized, your card speaks to both the parents and the child: congratulations to them, a blessing for the little one. Thank them for including you, add a prayer or wish for the baby, and if you're the godparent, a promise to be there. A soft template with a dove or flowers prints beautifully to tuck in with your gift.",
+      "messages": [
+        {
+          "t": "Congratulations on your little one's baptism. Thank you for letting us share such a special day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May God bless your baby with health, happiness and a heart full of faith.",
+          "tone": "religious"
+        },
+        {
+          "t": "Watching you become parents has been a joy. Seeing your little one baptized today was a blessing.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "With love and prayers for your baby and your whole family.",
+          "tone": "short"
+        },
+        {
+          "t": "May your child grow up knowing how deeply they are loved, by you, by us and by God.",
+          "tone": "religious"
+        },
+        {
+          "t": "Congratulations, friends. Your little one stayed perfectly calm. We can't say the same for the proud parents.",
+          "tone": "funny"
+        },
+        {
+          "t": "Warmest congratulations on your child's christening, and every blessing for the years ahead.",
+          "tone": "formal"
+        },
+        {
+          "t": "I'm honored to be your baby's godparent. I promise to pray, to listen and to show up for every big moment.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "A little life, a big celebration and so much love in one room. Thank you for including us.",
+          "tone": "poetic"
+        },
+        {
+          "t": "May the Lord watch over your child and guide your family with His love.",
+          "tone": "religious"
+        },
+        {
+          "t": "So happy for you all. God bless your sweet baby.",
+          "tone": "short"
+        },
+        {
+          "t": "Today your baby was welcomed into the church and into an even bigger circle of people who adore them.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "sister": {
+      "title": "Baptism Cards for Your Sister's Baby",
+      "metaDescription": "Free baptism cards for your sister's baby: blessings for your niece or nephew and congratulations to your sister. Print or send a link. No signup, no watermark.",
+      "intro": "A baptism in your sister's family is a milestone for you too, as an aunt or uncle and sometimes as a godparent. Tell your sister how proud you are of the parent she has become, bless your niece or nephew, and mention a family tradition you hope to share with them. A gentle floral or dove template prints nicely for the memory box.",
+      "messages": [
+        {
+          "t": "Sis, seeing your baby baptized today filled my heart. You're already an amazing mom.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May God bless your little one, our newest family member, with a life full of faith and joy.",
+          "tone": "religious"
+        },
+        {
+          "t": "Congratulations, sis. Your baby has a wonderful mom and a whole family of people praying for them.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "With love and prayers for your baby on this special day.",
+          "tone": "short"
+        },
+        {
+          "t": "I promise to pray for your little one, spoil them a bit and share all your childhood stories when they're old enough.",
+          "tone": "funny"
+        },
+        {
+          "t": "May the Lord watch over your child and give your family peace and joy in every season.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your baby slept through the whole blessing. Clearly they got your calm, not mine.",
+          "tone": "funny"
+        },
+        {
+          "t": "Our family grew a little bigger and a lot more blessed today. Congratulations, sis.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'm honored to be your baby's godparent. I'll take that promise to heart, every single day.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Our family tree has a new branch, and today it was blessed. Love you, sis.",
+          "tone": "poetic"
+        },
+        {
+          "t": "God bless you, your little one and your whole home.",
+          "tone": "short"
+        },
+        {
+          "t": "Watching you hold your baby during the ceremony, I saw how much you've grown. So proud of you.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "brother": {
+      "title": "Baptism Cards for Your Brother's Baby",
+      "metaDescription": "Free baptism cards for your brother's baby: blessings for your niece or nephew and congratulations to your brother. Print or send a link. No watermark.",
+      "intro": "When your brother's child is baptized, the card celebrates him as a parent and welcomes the newest member of the family. Say how proud you are of him, add a blessing for the baby, and if you're a godparent, make a promise you'll keep. A few warm words from a sibling mean a lot, and a printed card makes a lovely keepsake for the family.",
+      "messages": [
+        {
+          "t": "Congratulations, brother. Seeing you hold your baby at their baptism is something I'll never forget.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May God bless your little one with good health, a kind heart and a life full of faith.",
+          "tone": "religious"
+        },
+        {
+          "t": "Our family is bigger and more blessed today. Congratulations to your whole family.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "With love and prayers for your baby's baptism.",
+          "tone": "short"
+        },
+        {
+          "t": "I promise to pray for your child, teach them the good family stories and hide the embarrassing ones about you. Mostly.",
+          "tone": "funny"
+        },
+        {
+          "t": "May the Lord watch over your baby and give your family peace and strength in every season.",
+          "tone": "religious"
+        },
+        {
+          "t": "You're going to be a wonderful dad. Actually, you already are. Congratulations, brother.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'm honored to be your baby's godparent. Whatever they need, I'll be there.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Warmest congratulations to you and your family on this blessed day.",
+          "tone": "formal"
+        },
+        {
+          "t": "Your baby stayed calmer through the ceremony than you did. Well done, both of you.",
+          "tone": "funny"
+        },
+        {
+          "t": "A new branch on our family tree, blessed and beautiful. Love you, brother.",
+          "tone": "poetic"
+        },
+        {
+          "t": "God bless your little one, brother.",
+          "tone": "short"
+        }
+      ]
+    },
+    "son": {
+      "title": "Baptism Cards for Your Son",
+      "metaDescription": "Free baptism cards for your son: blessings from parents or grandparents for his baptism or christening day. Print or send a link. No signup, no watermark.",
+      "intro": "A baptism card from a parent is one the child may read many times as they grow, so write it for the future too. For a baby boy, share your hopes and prayers for him. For an older son choosing baptism himself, tell him how proud you are of his faith. Print it as a PDF to keep in a memory box with his baptism photos.",
+      "messages": [
+        {
+          "t": "My son, on your baptism day we prayed for you with all our hearts. May God guide you always.",
+          "tone": "religious"
+        },
+        {
+          "t": "You were loved before you were born, and today we gave thanks for you before God. Happy baptism day, son.",
+          "tone": "religious"
+        },
+        {
+          "t": "We're so proud of you for choosing to be baptized. Your faith inspires us.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May you grow into a man of kindness, courage and faith. We love you, son.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Welcome to God's family, little one. Your family here can't stop smiling.",
+          "tone": "short"
+        },
+        {
+          "t": "When you read this one day, know that your baptism was one of the happiest days of our lives.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May the Lord bless you and keep you, my son, today and every day.",
+          "tone": "religious"
+        },
+        {
+          "t": "You wore that little white outfit like a champion. We're so proud of you.",
+          "tone": "funny"
+        },
+        {
+          "t": "Like a young tree planted by the water, may you grow tall, strong and deeply rooted in faith.",
+          "tone": "poetic"
+        },
+        {
+          "t": "With all our love on your baptism day, son.",
+          "tone": "short"
+        },
+        {
+          "t": "Choosing baptism as a young man takes courage. We could not be prouder of you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "You stayed perfectly calm through the whole ceremony. Your parents, on the other hand, cried more than once.",
+          "tone": "funny"
+        }
+      ]
+    },
+    "daughter": {
+      "title": "Baptism Cards for Your Daughter",
+      "metaDescription": "Free baptism cards for your daughter: blessings from parents or grandparents for her baptism or christening. Print or send a link. No signup, no watermark.",
+      "intro": "Your daughter may keep her baptism card for years, so write words she'll be glad to read later. For a baby girl, share your hopes and prayers for her life. For an older daughter choosing baptism herself, tell her how proud you are of her faith and courage. A soft floral or dove template, printed as a PDF, makes a lovely keepsake.",
+      "messages": [
+        {
+          "t": "My daughter, today we watched you baptized and our hearts were full. May God guide you all your life.",
+          "tone": "religious"
+        },
+        {
+          "t": "You are a gift from God, and today we gave thanks for you in His house.",
+          "tone": "religious"
+        },
+        {
+          "t": "We're so proud of you for choosing baptism. Your faith shines, and it inspires us.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May you grow up kind, brave and full of faith. We love you more than words can say.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Welcome to God's family, sweet girl.",
+          "tone": "short"
+        },
+        {
+          "t": "One day you'll read this and know that your baptism was one of the most joyful days we've ever had.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May the Lord bless you and keep you, my daughter, now and always.",
+          "tone": "religious"
+        },
+        {
+          "t": "You slept through most of your baptism, which may be the most peaceful thing you've ever done. We love you.",
+          "tone": "funny"
+        },
+        {
+          "t": "Like a flower turned toward the sun, may you always turn toward God's light.",
+          "tone": "poetic"
+        },
+        {
+          "t": "With all our love on your christening day, darling.",
+          "tone": "short"
+        },
+        {
+          "t": "Choosing to be baptized as a young woman shows real strength. We could not be prouder.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Your grandparents cried, your parents cried, and you simply smiled. What a beautiful day.",
+          "tone": "heartfelt"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "slug": "happy-monday",
+  "name": "Happy Monday",
+  "cardsTitle": "Free Happy Monday Cards",
+  "metaTitle": "Free Happy Monday Cards – Send Online, No Signup",
+  "metaDescription": "Start someone's week with a free happy Monday card. Pick a bright design, add a cheerful note and send a link in a minute. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Happy Monday Card",
+  "writeMetaDescription": "Happy Monday messages for coworkers, your team and friends: funny, upbeat and short lines to copy into a free card. No signup, no watermark, ready in minutes.",
+  "headlines": [
+    "Happy Monday!",
+    "New Week, Fresh Start",
+    "You've Got This Week",
+    "Monday, Let's Do This",
+    "Rise and Shine",
+    "Coffee First, Then Magic",
+    "Hello, New Week",
+    "Make It a Great Week",
+    "Monday Motivation",
+    "Have a Lovely Week"
+  ],
+  "sublines": [
+    "Wishing you a smooth start to a brand-new week",
+    "Seven fresh days, and the first one is all yours",
+    "May your coffee be strong and your inbox be kind",
+    "Here's to small wins and a good week ahead",
+    "Sending a little sunshine for your Monday morning",
+    "You handled last week. This one doesn't stand a chance",
+    "Take it one task at a time. You've got this",
+    "Hoping your week starts gently and ends well",
+    "A cheerful hello to kick off the week",
+    "Monday is better with people like you in it"
+  ],
+  "intro": [
+    "Monday has a reputation: the early alarm, the overflowing inbox, the long stretch until Friday. A happy Monday card flips that around with a small, cheerful hello right when the week begins. It works in a team chat, as a welcome for a colleague's first full week, or as a nudge to a friend who has been dreading a deadline. Because nobody expects a card on a Monday, even a two-line note tends to get a smile before the first meeting starts.",
+    "The best Monday messages are short and specific. Mention something real about the week ahead, like a presentation, a launch or a Friday plan, and keep any jokes aimed at Monday itself rather than at anyone's workload. For coworkers, light and friendly is perfect; for a friend, you can be sillier. If you're making it on Sunday evening, set the card to unlock on Monday morning so it lands right on time."
+  ],
+  "howTo": [
+    "Pick a happy Monday template with a bright, wake-up look, like a sunrise, a steaming mug or bold week-ahead lettering.",
+    "Click the headline and message to edit them. Paste a line from below or write your own, then mention one thing happening this week.",
+    "Add a sticker, a gentle animation or an upbeat tune, and choose how the card arrives, such as an envelope, a curtain or a scratch-off reveal.",
+    "Making it ahead? Set it to unlock on Monday morning, or share the group link so the whole team can add a note.",
+    "Send the link in your team chat or by text, or download the card as a PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Keep it short. Most people read a Monday message on a phone somewhere between the alarm and the first meeting.",
+    "Mention something real about the week ahead, like a launch, a deadline or a long-awaited Friday plan.",
+    "Joke about Monday, not about the person. Teasing someone's workload can land badly if they're already stretched.",
+    "For a team, thank people for one specific win from last week before looking ahead.",
+    "If a friend is dreading the week, skip the pep talk and simply tell them you're rooting for them.",
+    "Keep work requests out of it. Let the card carry only good wishes.",
+    "Timing matters. A card that arrives early on Monday feels more thoughtful than one that shows up after lunch."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a happy Monday card?",
+      "a": "Yes. YippeeWish is 100% free, with no signup, no watermark and no ads. Make your Monday card in the browser, then send it as a link or download it as a PNG, PDF, MP4 or GIF."
+    },
+    {
+      "q": "What do you write in a happy Monday card?",
+      "a": "A warm wish for the week plus one personal touch. Mention something they're working on, a plan for the weekend or simply that you're glad to have them around. One to three sentences is plenty."
+    },
+    {
+      "q": "Is it okay to send happy Monday messages to coworkers?",
+      "a": "Yes, as long as the message stays friendly and light. A short, cheerful note in the team chat can set a good tone for the week. Keep the humor about Mondays and coffee rather than anyone's workload or performance."
+    },
+    {
+      "q": "Can I schedule a happy Monday card in advance?",
+      "a": "Yes. Make the card whenever you have a spare moment, such as Sunday evening, and set it to unlock on Monday morning so it opens right as the week begins."
+    },
+    {
+      "q": "Can the whole team sign one Monday card?",
+      "a": "Yes. Share the card's group link and each person can add their name and a short note, with no accounts needed. It works well for welcoming a new colleague on their first Monday or cheering everyone on before a big week."
+    }
+  ],
+  "messages": [
+    {
+      "t": "Happy Monday! I hope this week brings you good news, easy wins and at least one moment that makes you laugh out loud.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "New week, clean slate. Whatever last week threw at you, I hope this one is kinder.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Just wanted to start your week by saying I'm glad you're in my life. Have a good one.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I know this week is a big one for you. I'm cheering for you from the very first alarm.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Hope your Monday starts slow, your tasks line up nicely and your evening is all yours.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Sending you a little encouragement for the week ahead. You're more ready than you think.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Whatever this week holds, you don't have to carry it all on your own. I'm a message away.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "May this week surprise you in the best possible way.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy Monday! May your coffee be strong and your meetings be short.",
+      "tone": "funny"
+    },
+    {
+      "t": "It's Monday. I'm not saying it'll be easy, but you have survived every single one so far.",
+      "tone": "funny"
+    },
+    {
+      "t": "Monday called. I told it to go easy on you.",
+      "tone": "funny"
+    },
+    {
+      "t": "Friendly reminder: Friday is only four sleeps away.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Monday to everyone who hit snooze at least twice. You're among friends.",
+      "tone": "funny"
+    },
+    {
+      "t": "Today's goal: look like I know what I'm doing until the coffee kicks in. You too?",
+      "tone": "funny"
+    },
+    {
+      "t": "Monday is just Friday's annoying cousin. Be polite, get through it, and the fun one comes back.",
+      "tone": "funny"
+    },
+    {
+      "t": "If Monday were a person, it would definitely hit reply-all. Hang in there.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Monday! I put on real shoes today, so I'm basically unstoppable.",
+      "tone": "funny"
+    },
+    {
+      "t": "Let's both pretend to be morning people today and see how far it gets us.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy Monday! Make it a good one.",
+      "tone": "short"
+    },
+    {
+      "t": "Have a great week ahead.",
+      "tone": "short"
+    },
+    {
+      "t": "New week, new wins.",
+      "tone": "short"
+    },
+    {
+      "t": "Rise, shine, repeat.",
+      "tone": "short"
+    },
+    {
+      "t": "You've got this week.",
+      "tone": "short"
+    },
+    {
+      "t": "Coffee up and conquer.",
+      "tone": "short"
+    },
+    {
+      "t": "Wishing you an easy Monday.",
+      "tone": "short"
+    },
+    {
+      "t": "Wishing you a productive and rewarding week ahead.",
+      "tone": "formal"
+    },
+    {
+      "t": "Good morning and happy Monday. I hope the week brings steady progress and good results.",
+      "tone": "formal"
+    },
+    {
+      "t": "Thank you for all your hard work last week. Wishing you a smooth start to the new one.",
+      "tone": "formal"
+    },
+    {
+      "t": "Best wishes for a successful week. Please let me know if there's anything I can help with.",
+      "tone": "formal"
+    },
+    {
+      "t": "I hope your week begins well and finishes even better.",
+      "tone": "formal"
+    },
+    {
+      "t": "Happy Monday! May God guide your steps and bless the work of your hands this week.",
+      "tone": "religious"
+    },
+    {
+      "t": "Starting the week with a prayer for you: strength for the busy hours and peace for the quiet ones.",
+      "tone": "religious"
+    },
+    {
+      "t": "May this new week be filled with grace, patience and many reasons to be thankful.",
+      "tone": "religious"
+    },
+    {
+      "t": "A new week opens like a fresh page. May you fill it with something you're proud of.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Monday is the sunrise of the week. May yours be bright and full of promise.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Seven new days are waiting like unopened letters. I hope each one holds good news.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Let the week begin softly, like morning light on a kitchen table.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Every great week begins with a single Monday, and every Monday with one brave cup of coffee.",
+      "tone": "poetic"
+    }
+  ],
+  "recipients": {
+    "coworker": {
+      "title": "Happy Monday Cards for a Coworker",
+      "metaDescription": "Free happy Monday cards for a coworker. Send a cheerful start-of-week note with a bright design and a quick link. No signup, no watermark and no ads.",
+      "intro": "A happy Monday card for a coworker works best when it feels like a friendly nod across the desk. Mention the project you're tackling together, the meeting you're both bracing for or the snack drawer you both rely on. Keep it light and kind, skip jokes about their workload, and send it early so it lands before the first meeting.",
+      "messages": [
+        {
+          "t": "Happy Monday! If you need me, I'll be by the coffee machine pretending it's still the weekend.",
+          "tone": "funny"
+        },
+        {
+          "t": "Glad I get to start another week working alongside you. Have a good one!",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Monday survival plan: you bring the good mood, I'll bring the snacks.",
+          "tone": "funny"
+        },
+        {
+          "t": "Good luck with the presentation this week. You've prepared well and it's going to show.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Monday, desk neighbor!",
+          "tone": "short"
+        },
+        {
+          "t": "Another week, another chance to nod confidently in meetings. Let's do this.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing you a productive week, and thank you for your help on last week's project.",
+          "tone": "formal"
+        },
+        {
+          "t": "Thanks for always making Monday mornings feel a bit lighter. It doesn't go unnoticed.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Have a great week, teammate.",
+          "tone": "short"
+        },
+        {
+          "t": "Happy Monday! May the printer work on the first try and every meeting end early.",
+          "tone": "funny"
+        },
+        {
+          "t": "Good morning and happy Monday. I'm looking forward to working with you this week.",
+          "tone": "formal"
+        },
+        {
+          "t": "A new week at work is a blank page in our shared notebook. Let's write something good.",
+          "tone": "poetic"
+        }
+      ]
+    },
+    "team": {
+      "title": "Happy Monday Cards for Your Team",
+      "metaDescription": "Free happy Monday cards for your team. Kick off the week with thanks and encouragement, and let everyone add a note. No signup, no watermark, no ads.",
+      "intro": "A Monday card for your team sets the tone for the whole week. Thank everyone for a specific win from last week, name the goal you're heading toward and keep it upbeat without piling on pressure. Share it in the team channel first thing, or set it to unlock on Monday morning so it greets everyone as they log in.",
+      "messages": [
+        {
+          "t": "Happy Monday, team! Last week you pulled off something great. Let's keep that energy going.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Good morning, everyone. Thank you for your hard work last week. Wishing you all a focused and rewarding week ahead.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy Monday, team! Cameras optional, coffee mandatory.",
+          "tone": "funny"
+        },
+        {
+          "t": "Whatever this week brings, I know we'll handle it together. Proud to work with all of you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "New week, same great team. Let's go!",
+          "tone": "short"
+        },
+        {
+          "t": "Team, it's Monday. Let's be gentle with each other and ruthless with the to-do list.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing the whole team a smooth start to the week. My door and my inbox are always open.",
+          "tone": "formal"
+        },
+        {
+          "t": "Big week ahead with the launch. Thank you for every extra hour and every good idea. We're nearly there.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Monday, team. You've got this.",
+          "tone": "short"
+        },
+        {
+          "t": "Monday agenda: item one, coffee. Item two, more coffee. Item three, remember we're a great team.",
+          "tone": "funny"
+        },
+        {
+          "t": "Like rowers in one boat, we go further when we pull together. Here's to a strong week, team.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Let's start this week remembering that good work and kindness go together. Happy Monday, everyone.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "friend": {
+      "title": "Happy Monday Cards for a Friend",
+      "metaDescription": "Free happy Monday cards for a friend. Send a funny or cheerful start-of-week hello with a bright design and a link. No signup, no watermark, no ads.",
+      "intro": "A happy Monday card for a friend is a small way to say you're in their corner before the week gets busy. If they're dreading a deadline or a tough conversation, keep it warm and steady. If they're just Monday-grumpy, poke fun at the alarm clock, suggest a plan for the weekend and remind them who's cheering them on.",
+      "messages": [
+        {
+          "t": "Happy Monday, friend! I'd say I'm wide awake, but we both know that would be a lie.",
+          "tone": "funny"
+        },
+        {
+          "t": "Hope your week is full of good surprises. You deserve every one of them.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Let's make a deal: we both survive Monday, then complain about it together over dinner.",
+          "tone": "funny"
+        },
+        {
+          "t": "I know this week feels like a lot. Just remember I'm one text away, any time.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy Monday, friend. Go get 'em.",
+          "tone": "short"
+        },
+        {
+          "t": "Friendly reminder that you're wonderful, even on a Monday, even before coffee.",
+          "tone": "funny"
+        },
+        {
+          "t": "Starting my week by being grateful for you. Have a lovely one.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Thinking of you this Monday!",
+          "tone": "short"
+        },
+        {
+          "t": "Monday mood: wrapped in a blanket and negotiating with the alarm clock. Hope yours is going better.",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy Monday, friend. May God bless your week with peace and plenty of laughter.",
+          "tone": "religious"
+        },
+        {
+          "t": "May your week unfold like a good book: easy to start and hard to put down.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Counting down to the weekend so we can finally catch up. Have a great week until then.",
+          "tone": "heartfelt"
+        }
+      ]
+    }
+  }
+}

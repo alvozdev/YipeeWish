@@ -1,0 +1,512 @@
+{
+  "slug": "promotion",
+  "name": "Promotion",
+  "cardsTitle": "Free Promotion Congratulations Cards",
+  "metaTitle": "Free Promotion Cards – Congratulate Online, No Signup",
+  "metaDescription": "Make a free promotion card to congratulate someone on a new title or role. Add your message, confetti and music, then send a link. No signup, no watermark.",
+  "videoTitle": "Free Promotion Video Greetings",
+  "videoMetaDescription": "Celebrate a promotion with a free video greeting: your words, confetti and music. Download an MP4 or GIF or send it as a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Promotion Card",
+  "writeMetaDescription": "Promotion congratulations messages for a coworker, boss, friend, husband or wife: proud, funny and formal wording to copy into a free card. No signup needed.",
+  "headlines": [
+    "Congrats on the Promotion!",
+    "Well Deserved!",
+    "Moving On Up!",
+    "Look Who Leveled Up",
+    "Hard Work Pays Off",
+    "So Proud of You",
+    "New Title, Same Star",
+    "Cheers to Your Promotion",
+    "The Next Step Is Yours",
+    "Onward and Upward"
+  ],
+  "sublines": [
+    "Your hard work didn't go unnoticed",
+    "New title, bigger desk, same brilliant you",
+    "They promoted exactly the right person",
+    "Here's to new challenges and well-earned success",
+    "You earned every bit of this",
+    "Proud of how far you've come",
+    "Wishing you confidence and success in your new role",
+    "Celebrate tonight, before the new inbox finds you",
+    "The best is still ahead of you",
+    "Cheering you on as you take the next step"
+  ],
+  "intro": [
+    "A promotion is recognition of months, sometimes years, of quiet effort: late evenings, extra projects, patience while waiting for the right moment. A good promotion card names that effort. Instead of only writing 'congratulations', mention something specific you've seen them do, like the way they calm a difficult client or help new hires find their feet, and say what you expect them to do with the new role. Below are messages for coworkers, bosses, friends and partners, from proud and sincere to lightly funny.",
+    "YippeeWish is free from start to finish: no signup, no watermark and no ads. Choose a template, put their new title in the headline, add confetti or music, and send a link or download a PNG, PDF, MP4 or GIF. For workplace promotions, start a group card so the whole team can sign it, or use a scheduled unlock so the card opens on the morning the news is announced. You can even pick how it arrives, such as a curtain reveal or a gift box."
+  ],
+  "howTo": [
+    "Choose a promotion template: confetti, a rising arrow, a trophy, a toast or a clean professional layout.",
+    "Edit the headline and message. Add their new job title and one line about something they did to earn it.",
+    "Add stickers, turn on confetti or music, and pick how the card arrives, such as an envelope, a curtain reveal or a gift box.",
+    "For a team card, share the group link so colleagues can sign, or schedule it to unlock on the day of the announcement.",
+    "Send the link, or download the card as PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Use the new title. 'Congratulations, Senior Designer' feels more specific and celebratory than a plain congrats.",
+    "Name what they did to earn it: a project they led, a problem they solved, the way they support the people around them.",
+    "Keep it about them, not the company. Leave out salary, office politics and anyone else who wanted the role.",
+    "With a boss or senior colleague, stay warm but professional. One short, sincere line beats a long, flattering one.",
+    "Light humor works best when it's about the bigger inbox or the extra meetings, never about whether they can handle it.",
+    "Look forward. A line like 'I can't wait to see what you build with this team' shows confidence in them.",
+    "For a partner or close friend, be proud and personal: mention the late nights, the doubts they pushed through, the plans you'll celebrate with."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a promotion card?",
+      "a": "Yes. Every promotion template, sticker, animation and music track is free, with no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link."
+    },
+    {
+      "q": "What do you write in a promotion card?",
+      "a": "Congratulate them by name, mention their new role and add one specific reason they earned it. Finish with a forward-looking wish, such as success with the new team. Two or three sentences is plenty."
+    },
+    {
+      "q": "What should I write to my boss on their promotion?",
+      "a": "Keep it sincere and professional. Thank them for something concrete, like their guidance on a project or how they supported the team, and wish them success in the new role. Avoid flattery and jokes about pay."
+    },
+    {
+      "q": "Can the whole team sign one promotion card?",
+      "a": "Yes. Create the card, then share its group link. Each colleague can add a message and their name without creating an account, which works well for both offices and remote teams."
+    },
+    {
+      "q": "Can I time the card to the announcement?",
+      "a": "Yes. Use the scheduled unlock so the card opens at the time you choose, for example on the morning the promotion is announced. Until then the link stays locked."
+    },
+    {
+      "q": "Should I congratulate a coworker who got a role I applied for?",
+      "a": "If you can do it sincerely, yes. A short, gracious note such as 'Congratulations, you'll do great things in this role' reflects well on you and helps the working relationship. Keep it brief and leave any disappointment out of the card."
+    }
+  ],
+  "messages": [
+    {
+      "t": "Congratulations on your promotion! Everyone who has worked with you knows this was a long time coming.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "They finally made it official: you're as good as we always said you were.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Congrats on the promotion! Please remember us little people when you get the corner office.",
+      "tone": "funny"
+    },
+    {
+      "t": "Congratulations on your well-deserved promotion.",
+      "tone": "short"
+    },
+    {
+      "t": "Please accept my warmest congratulations on your promotion. I wish you every success in your new position.",
+      "tone": "formal"
+    },
+    {
+      "t": "New title, new responsibilities, same person who makes everything look easy. Congratulations!",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You've been doing the job for months. Now you finally get the title. Congrats!",
+      "tone": "funny"
+    },
+    {
+      "t": "Congratulations! Your inbox is about to get much bigger, so enjoy tonight while it lasts.",
+      "tone": "funny"
+    },
+    {
+      "t": "So proud of you. Onward and upward!",
+      "tone": "short"
+    },
+    {
+      "t": "Hard work isn't always noticed. This time it was, and I couldn't be happier for you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Congratulations on your promotion. Your dedication, judgment and kindness to others have truly earned it.",
+      "tone": "formal"
+    },
+    {
+      "t": "May God guide you in this new role and bless the work of your hands.",
+      "tone": "religious"
+    },
+    {
+      "t": "Thanking God with you for this promotion. May He give you wisdom for every new decision.",
+      "tone": "religious"
+    },
+    {
+      "t": "A step up the ladder, and the view suits you.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Every late night and extra effort has added up to this moment. Enjoy every bit of it.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Congrats! Does this mean you're buying the coffee now?",
+      "tone": "funny"
+    },
+    {
+      "t": "Well deserved and long overdue. Congratulations!",
+      "tone": "short"
+    },
+    {
+      "t": "You grew into this role long before anyone gave you the title. Congratulations on making it official.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Wishing you confidence, good colleagues and continued success as you take on this new challenge.",
+      "tone": "formal"
+    },
+    {
+      "t": "Congratulations on the promotion! Try not to let the new business cards go to your head.",
+      "tone": "funny"
+    },
+    {
+      "t": "The seeds you planted with patience are finally in bloom. Congratulations.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Big congratulations on your promotion. You make leadership look natural.",
+      "tone": "short"
+    },
+    {
+      "t": "They picked the right person. Congratulations and good luck in the new role!",
+      "tone": "short"
+    },
+    {
+      "t": "Promotion unlocked. Next level: remembering everyone's name in the bigger meetings.",
+      "tone": "funny"
+    },
+    {
+      "t": "Congratulations on your new role. I look forward to seeing everything you'll achieve.",
+      "tone": "formal"
+    },
+    {
+      "t": "This promotion is proof that doing good work, and doing it kindly, still pays off.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You climbed this step by step and never forgot to help others up with you. Congratulations.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "New title, bigger challenges, and I'm sure you're ready for every one of them.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Congratulations! I'd tell you not to work too hard, but we both know that's how you got here.",
+      "tone": "funny"
+    },
+    {
+      "t": "Cheers to your promotion and to all the success still ahead.",
+      "tone": "short"
+    },
+    {
+      "t": "On behalf of all of us, congratulations on your promotion and best wishes in your new position.",
+      "tone": "formal"
+    },
+    {
+      "t": "Some people chase titles. You earned yours by showing up and doing the work, every single day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Quiet effort has a way of becoming visible. Today, yours is shining. Congratulations.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Congratulations! Celebrate tonight, before the new to-do list finds you.",
+      "tone": "funny"
+    },
+    {
+      "t": "Proud of you, today and always. Congrats on the promotion!",
+      "tone": "short"
+    },
+    {
+      "t": "May this new role bring you growth, fulfillment and a team that appreciates you as much as we do.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Your promotion is a reminder to all of us that good work gets noticed. Congratulations and well done.",
+      "tone": "formal"
+    },
+    {
+      "t": "Congrats on the promotion. You've officially earned the right to a very long lunch.",
+      "tone": "funny"
+    }
+  ],
+  "recipients": {
+    "coworker": {
+      "title": "Promotion Cards for a Coworker",
+      "metaDescription": "Free promotion cards for a coworker: congratulations for a new title or role. Start a group card the whole team can sign. No signup, no watermark, no ads.",
+      "intro": "When a coworker gets promoted, the best card mixes sincere recognition with the easy humor you share at work. Mention a project they led or how they help others, and wish them well in the new role. If the whole team wants to sign, start a group card and set it to unlock on announcement day. A clean, upbeat template suits most offices.",
+      "messages": [
+        {
+          "t": "Congratulations on the promotion! The team is lucky to keep learning from you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Well deserved. Nobody works harder or helps more than you do.",
+          "tone": "short"
+        },
+        {
+          "t": "Congrats! Please don't forget the way to our desks now that you're moving up.",
+          "tone": "funny"
+        },
+        {
+          "t": "We'll miss you in the daily standup, but we're thrilled for you. Congratulations!",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations on your new role. Your work on every project has shown exactly why you earned it.",
+          "tone": "formal"
+        },
+        {
+          "t": "Promoted! I'm already practicing my 'I knew them when' speech.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for all the help over the years. Congratulations on a promotion you truly earned.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Wishing you every success in your new position. Congratulations from all of us.",
+          "tone": "formal"
+        },
+        {
+          "t": "Congrats! This calls for the good snacks, not the ones from the vending machine.",
+          "tone": "funny"
+        },
+        {
+          "t": "So happy for you. Can't wait to see what you do with this.",
+          "tone": "short"
+        },
+        {
+          "t": "You make the hard parts of this job look easy. Congratulations on the promotion.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations! First rule of the new role: keep being exactly who you are.",
+          "tone": "short"
+        }
+      ]
+    },
+    "friend": {
+      "title": "Promotion Cards for a Friend",
+      "metaDescription": "Free promotion cards for a friend: proud, funny and heartfelt congratulations on a new job title. Add confetti and music, send a link. No signup, no watermark.",
+      "intro": "You've heard about the long days, the tough projects and maybe the doubts, so a friend's promotion feels personal to you too. Say how proud you are, mention what you watched them push through, and suggest a celebration. A confetti or toast template with music fits the mood, and a gift box reveal makes the link feel like a little present.",
+      "messages": [
+        {
+          "t": "I've heard every work story for years, so trust me: nobody deserves this promotion more than you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congrats on the promotion! Drinks are on you, obviously. Kidding. Mostly.",
+          "tone": "funny"
+        },
+        {
+          "t": "So proud of you, friend. Onward and upward!",
+          "tone": "short"
+        },
+        {
+          "t": "You doubted yourself more than anyone else ever did. Look at you now. Congratulations.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Promoted! I'm officially telling everyone I know someone important.",
+          "tone": "funny"
+        },
+        {
+          "t": "Congratulations on your promotion. I hope the new role brings you as much joy as you bring your friends.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "From complaining about your first job to landing this promotion. What a journey. Congrats!",
+          "tone": "funny"
+        },
+        {
+          "t": "Let's celebrate this weekend. You've earned a night off and a very good dinner.",
+          "tone": "short"
+        },
+        {
+          "t": "May God bless this new chapter of your career and give you strength for every challenge.",
+          "tone": "religious"
+        },
+        {
+          "t": "Watching you grow into this has been one of my favorite things. Congratulations, my friend.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "New title, same friend who still answers my late-night texts. Congrats!",
+          "tone": "funny"
+        },
+        {
+          "t": "You planted this success one hard day at a time. Enjoy the harvest.",
+          "tone": "poetic"
+        }
+      ]
+    },
+    "husband": {
+      "title": "Promotion Cards for Your Husband",
+      "metaDescription": "Free promotion cards for your husband: proud, loving and funny congratulations on his new role. Add music, then send a link or print. No signup, no watermark.",
+      "intro": "You saw the side of his promotion that colleagues didn't: the early alarms, the work talk at dinner, the nerves before the big meeting. Mention that in his card. Tell him you're proud, name something he did to earn it, and plan a proper celebration together. Pick a classic or bold template, add music, and send it so it's waiting when he checks his phone.",
+      "messages": [
+        {
+          "t": "I've watched you work so hard for this, and I couldn't be prouder. Congratulations, my love.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congrats on the promotion! I'll be expecting a slightly fancier dinner date.",
+          "tone": "funny"
+        },
+        {
+          "t": "So proud of you. Tonight, we celebrate.",
+          "tone": "short"
+        },
+        {
+          "t": "You carried this goal quietly for a long time. Today it's yours, and so is all my admiration.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations, husband of mine. I always knew they'd figure out how great you are.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank God for this blessing. May He guide you in your new role and keep you well.",
+          "tone": "religious"
+        },
+        {
+          "t": "Every early morning and late night was worth it. Congratulations on your promotion.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "New title, same guy who still can't find his keys. Love you. Congrats!",
+          "tone": "funny"
+        },
+        {
+          "t": "Very proud of you, my love. Congrats on the promotion!",
+          "tone": "short"
+        },
+        {
+          "t": "You've always been my favorite success story. Today the rest of the world caught up.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Whatever the new role brings, I'm on your team, today and always. Congratulations.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations! Let's celebrate this weekend, phones off and no work emails allowed.",
+          "tone": "short"
+        }
+      ]
+    },
+    "wife": {
+      "title": "Promotion Cards for Your Wife",
+      "metaDescription": "Free promotion cards for your wife: proud, loving and funny congratulations on her new role. Add music, then send a link or print it. No signup, no watermark.",
+      "intro": "Nobody saw the work behind your wife's promotion like you did: the preparation, the late calls, the confidence she built one project at a time. Let her card say so. Tell her how proud you are, mention one thing she did to earn it, and suggest how you'll celebrate. An elegant or confetti template with music feels right, and a curtain reveal adds a little ceremony.",
+      "messages": [
+        {
+          "t": "I've always known how brilliant you are. Now your company knows it too. Congratulations, my love.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "So proud of you. Tonight is all about celebrating you.",
+          "tone": "short"
+        },
+        {
+          "t": "Congratulations on your promotion! I'll happily be your plus-one at every work event from now on.",
+          "tone": "funny"
+        },
+        {
+          "t": "You worked so hard for this, often when no one was watching. I was watching, and I'm so proud.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "New title, same amazing woman who still steals the blankets. Congrats!",
+          "tone": "funny"
+        },
+        {
+          "t": "May God bless your new role and give you wisdom, peace and joy in every day of it.",
+          "tone": "religious"
+        },
+        {
+          "t": "Congrats, my love! I'm booking the restaurant. You just pick the dessert.",
+          "tone": "funny"
+        },
+        {
+          "t": "You make hard things look graceful. This promotion is just the world noticing.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Proud of you every day, and today just a little bit more. Congratulations.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations on the promotion. Whatever comes next, I'm right behind you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Promoted and still the smartest person in our house. Congrats!",
+          "tone": "funny"
+        },
+        {
+          "t": "Congratulations, my love. You earned every bit of this.",
+          "tone": "short"
+        }
+      ]
+    },
+    "boss": {
+      "title": "Promotion Cards for Your Boss",
+      "metaDescription": "Free promotion cards for your boss: warm, professional congratulations on a new role. Make a team group card or send a link. No signup, no watermark, no ads.",
+      "intro": "Congratulating a boss calls for warmth without flattery. Thank them for something concrete, such as their guidance on a project or how they backed the team, and wish them success in the new role. Keep humor light and workplace-safe. A group card signed by the whole team often means the most, and a clean, professional template keeps the tone right.",
+      "messages": [
+        {
+          "t": "Congratulations on your promotion. Your leadership has made a real difference to our team.",
+          "tone": "formal"
+        },
+        {
+          "t": "Thank you for your guidance and support. We're delighted to see it recognized. Congratulations!",
+          "tone": "formal"
+        },
+        {
+          "t": "Congratulations on your new role. You've been a great leader, and your new team is lucky to have you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Well deserved! Thank you for always having our backs.",
+          "tone": "short"
+        },
+        {
+          "t": "Congratulations! We'll try to keep things running smoothly without you. No promises about the coffee machine.",
+          "tone": "funny"
+        },
+        {
+          "t": "On behalf of the whole team, congratulations on your well-earned promotion and best wishes for the road ahead.",
+          "tone": "formal"
+        },
+        {
+          "t": "You taught us a lot about doing good work and treating people well. Congratulations on your promotion.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congratulations on the promotion. We look forward to seeing what you achieve next.",
+          "tone": "formal"
+        },
+        {
+          "t": "Your new team is about to discover what we've known for a while. Congratulations!",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Congrats on the promotion! We'll miss your meeting agendas. Well, most of them.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing you continued success, strong teams and good decisions in your new position.",
+          "tone": "formal"
+        },
+        {
+          "t": "Congratulations. Thank you for believing in us. It's great to see someone believe in you.",
+          "tone": "heartfelt"
+        }
+      ]
+    }
+  }
+}

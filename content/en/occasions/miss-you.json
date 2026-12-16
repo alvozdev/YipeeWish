@@ -1,0 +1,562 @@
+{
+  "slug": "miss-you",
+  "name": "Miss You",
+  "cardsTitle": "Free Miss You Cards",
+  "metaTitle": "Free Miss You Cards – Make & Send Online, No Signup",
+  "metaDescription": "Make a free miss you card for someone far away. Choose a design, write from the heart and send a link in minutes. No signup, no watermark and no ads.",
+  "videoTitle": "Free Miss You Video Greetings",
+  "videoMetaDescription": "Create a free miss you video greeting with your own words, soft animation and music. Download an MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Miss You Card",
+  "writeMetaDescription": "Miss you messages for your partner, a friend or Mom: sweet, funny, short and romantic lines to copy into a free card. No signup, no watermark, ready to send.",
+  "headlines": [
+    "Miss You!",
+    "Missing You Like Crazy",
+    "Wish You Were Here",
+    "Come Back Soon",
+    "Counting the Days",
+    "Not the Same Without You",
+    "Missing Your Smile",
+    "Miles Apart, Close at Heart",
+    "Missing Your Face",
+    "Until We Meet Again"
+  ],
+  "sublines": [
+    "Every day feels a little longer without you",
+    "Saving all my hugs for when I see you next",
+    "The distance is temporary. My love isn't",
+    "Nothing is quite as fun without you here",
+    "Counting down the days until we're together again",
+    "You're far away, but never out of my heart",
+    "Wish I could send myself instead of this card",
+    "Missing our talks, our laughs and you",
+    "The world feels a little quieter without you",
+    "Can't wait to see you soon"
+  ],
+  "intro": [
+    "A miss you card is for the gaps between visits: a partner on a long work trip, a friend who moved to another city, a child away at college or a parent you haven't seen since the holidays. Texts and calls keep you in touch, but a card says something slightly different. It tells the person that their absence is noticed in the small, everyday moments, like the empty chair at dinner or the joke nobody else understands.",
+    "The most touching miss you messages name one specific thing you miss and end on something hopeful, such as your next call or the date you'll see each other. With a partner you can be romantic or playful, with a friend a shared memory works well, and with Mom a recipe or a phrase of hers is perfect. You can turn the card into a short video greeting with music, or choose a polaroid or envelope reveal."
+  ],
+  "howTo": [
+    "Pick a miss you template that suits the person, such as a starry night, a hand-drawn heart, a map or a photo-style frame.",
+    "Write your message. Start with a line below, then add the exact thing you miss, like their laugh, their cooking or your Sunday calls.",
+    "Add a soft animation and music, or switch to a video greeting, then choose how it arrives: an envelope, a polaroid, a gift box or a curtain.",
+    "Planning ahead? Set the card to unlock on a day that matters, like the halfway point before your next visit.",
+    "Send the link by text or chat, or download the card as a PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Name one specific thing you miss. \"I miss your terrible puns at breakfast\" says more than \"I miss you so much\".",
+    "Mention a plan, even a small one, like a video call on Sunday or the date of your next visit.",
+    "Keep it warm rather than sad. The goal is to make them feel loved, not guilty for being away.",
+    "If they moved for a job or school, add that you're proud of them so the card supports their choice.",
+    "With a partner, a private nickname or memory makes the card feel like it's just for them.",
+    "Avoid keeping score of calls or visits. A miss you card is a gift, not a complaint."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a miss you card?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make your miss you card or video greeting, then send a link or download it as a PNG, PDF, MP4 or GIF."
+    },
+    {
+      "q": "What should I write in a miss you card?",
+      "a": "Say that you miss them, name something specific you miss and add a hopeful line about seeing them again. Two or three sentences are enough. A shared memory or an inside joke makes it feel personal."
+    },
+    {
+      "q": "How do I say I miss you without sounding sad?",
+      "a": "Pair the missing with something warm or funny, like a memory that makes you smile or a plan for your next visit. End on what you're looking forward to rather than on how hard the distance is."
+    },
+    {
+      "q": "Can I send a miss you card as a video?",
+      "a": "Yes. Turn your card into a short video greeting with animation and music, then send it as a link or download it as an MP4. A GIF keeps the animation without sound."
+    },
+    {
+      "q": "Is a miss you card a good idea in a long-distance relationship?",
+      "a": "Very much so. It's a small, unexpected way to close the distance between calls. Try setting one to unlock on a day that matters to you both, like your anniversary or the halfway point before your next visit."
+    }
+  ],
+  "messages": [
+    {
+      "t": "I miss you more than I can say, and I'm counting the days until I can hug you again.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Everything reminds me of you lately: the coffee shop, the song in the car, the empty seat at dinner.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "It's funny how quiet things get when you're not around. I miss your voice.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You're far away, but you're in almost every thought I have. I can't wait to see you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I keep saving up little stories to tell you. The list is getting long, so please come back soon.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Missing you is hard, but it reminds me how lucky I am to have someone worth missing.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "No video call will ever beat sitting next to you, but I'll take every one I can get until then.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I'm proud of you for chasing the thing that took you so far away. I just miss you while you do it.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I miss the ordinary days with you most: grocery runs, bad TV and talking until it got late.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "No matter how long it's been, you're still the first person I want to tell everything to.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Nobody laughs at my jokes the way you do. Please come back. The audience here is tough.",
+      "tone": "funny"
+    },
+    {
+      "t": "Missing you is now my full-time job, and honestly, the pay is terrible.",
+      "tone": "funny"
+    },
+    {
+      "t": "I tried to replace you with a houseplant. It's not going well. It doesn't laugh at anything.",
+      "tone": "funny"
+    },
+    {
+      "t": "Come home soon. I've run out of people who know where the good snacks are hidden.",
+      "tone": "funny"
+    },
+    {
+      "t": "I'd mail myself to you, but I don't think I'd fit in the envelope.",
+      "tone": "funny"
+    },
+    {
+      "t": "Things I miss: you. Things I don't miss: you stealing my fries. Okay, I miss that too.",
+      "tone": "funny"
+    },
+    {
+      "t": "Day twelve without you: I've started talking to the toaster. It's a terrible listener.",
+      "tone": "funny"
+    },
+    {
+      "t": "Miss you already.",
+      "tone": "short"
+    },
+    {
+      "t": "Wish you were here.",
+      "tone": "short"
+    },
+    {
+      "t": "Can't wait to see you.",
+      "tone": "short"
+    },
+    {
+      "t": "Missing you lots.",
+      "tone": "short"
+    },
+    {
+      "t": "Come back soon!",
+      "tone": "short"
+    },
+    {
+      "t": "Thinking of you, always.",
+      "tone": "short"
+    },
+    {
+      "t": "Counting down the days.",
+      "tone": "short"
+    },
+    {
+      "t": "Missing you, near or far.",
+      "tone": "short"
+    },
+    {
+      "t": "It has been far too long since we last met. I miss our conversations and hope to see you soon.",
+      "tone": "formal"
+    },
+    {
+      "t": "You are greatly missed here. Wishing you well until we're together again.",
+      "tone": "formal"
+    },
+    {
+      "t": "Just a note to say you're missed and thought of often. I look forward to catching up.",
+      "tone": "formal"
+    },
+    {
+      "t": "Please know that you are missed by all of us here. With warm regards until we meet again.",
+      "tone": "formal"
+    },
+    {
+      "t": "May God keep you safe and bring you home to me soon.",
+      "tone": "religious"
+    },
+    {
+      "t": "I'm praying for you every day and trusting the Lord to watch over you while we're apart.",
+      "tone": "religious"
+    },
+    {
+      "t": "Until we meet again, may God hold you in the palm of His hand.",
+      "tone": "religious"
+    },
+    {
+      "t": "The same moon shines on both of us tonight. I like to think it's carrying my love to you.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Distance is just the space between two hearts that still beat in time.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Every mile between us is a mile I'd gladly walk to see your smile.",
+      "tone": "poetic"
+    },
+    {
+      "t": "You took a piece of my heart with you when you left. Keep it safe until you bring it back.",
+      "tone": "poetic"
+    },
+    {
+      "t": "The days are long and the nights are longer, but every one of them brings you closer.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Somewhere between your sky and mine, my thoughts are always on their way to you.",
+      "tone": "poetic"
+    }
+  ],
+  "recipients": {
+    "girlfriend": {
+      "title": "Miss You Cards for Your Girlfriend",
+      "metaDescription": "Free miss you cards for your girlfriend. Write a sweet or playful note, add music or make a video, and send a link. No signup, no watermark, no ads.",
+      "intro": "When your girlfriend is away, a miss you card fills the gap between texts and calls. Mention the little things you're missing, like her laugh or the way she steals the blanket, and give her something to look forward to, such as your next date or trip. Add soft music and a gentle animation to turn it into a small love letter.",
+      "messages": [
+        {
+          "t": "I miss you, beautiful. My days just aren't as bright without you in them.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I miss you so much I've started rereading our old texts like a novel. Great novel, by the way.",
+          "tone": "funny"
+        },
+        {
+          "t": "I keep reaching for your hand and remembering you're not here. Come back soon.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "You're my favorite place to be, and right now I'm very far from home.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Miss you, my love.",
+          "tone": "short"
+        },
+        {
+          "t": "The blanket is all mine while you're away, and I hate it. Please come steal it back.",
+          "tone": "funny"
+        },
+        {
+          "t": "Every night before I sleep, I cross off one more day until I see you again.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'm so proud of you for this trip. I just wish I could have come along in your suitcase.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Counting down to our next date.",
+          "tone": "short"
+        },
+        {
+          "t": "The stars look the same from here, but they're so much prettier when I'm looking at them with you.",
+          "tone": "poetic"
+        },
+        {
+          "t": "May God keep you safe and happy until I can hold you again.",
+          "tone": "religious"
+        },
+        {
+          "t": "Fair warning: when I see you again, I'm not letting go for at least an hour.",
+          "tone": "funny"
+        }
+      ]
+    },
+    "boyfriend": {
+      "title": "Miss You Cards for Your Boyfriend",
+      "metaDescription": "Free miss you cards for your boyfriend. Send a sweet, funny or flirty note with music or as a video greeting, then share a link. No signup, no watermark.",
+      "intro": "Missing your boyfriend can make even a busy week feel slow. Tell him exactly what you miss, from his hoodie to his terrible jokes, and remind him of the next thing you'll do together. Keep it light if he's away for work or study, or go fully romantic if the distance is long. Either way, make it unmistakably yours.",
+      "messages": [
+        {
+          "t": "I miss you, babe. Everything is way too quiet without you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I've been wearing your hoodie so often it's basically mine now. Come back and fight me for it.",
+          "tone": "funny"
+        },
+        {
+          "t": "Missing your hugs most of all. Save a big one for me.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I miss your terrible jokes. I never thought I'd say that, so please don't let it go to your head.",
+          "tone": "funny"
+        },
+        {
+          "t": "Miss you like crazy.",
+          "tone": "short"
+        },
+        {
+          "t": "You're the first person I want to tell about my day, and lately I have so much to tell you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Even with all these miles between us, you're still the closest person to my heart.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Day five without you and I've had cereal for dinner three times. Please come home and save me.",
+          "tone": "funny"
+        },
+        {
+          "t": "Come home soon, handsome.",
+          "tone": "short"
+        },
+        {
+          "t": "I'm so proud of what you're doing out there. Just hurry back when it's done.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Praying for you every night and asking God to bring you home to me safely.",
+          "tone": "religious"
+        },
+        {
+          "t": "I can't wait for the moment I spot you at the arrivals gate.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "wife": {
+      "title": "Miss You Cards for Your Wife",
+      "metaDescription": "Free miss you cards for your wife. Write a loving note while you're apart, add music or make a video, and send a link. No signup, no watermark, no ads.",
+      "intro": "Whether you're away on a work trip or she's the one traveling, a miss you card tells your wife that home doesn't feel like home without her. Mention the routines you share, like morning coffee or evening walks, and thank her for holding things together. A soft design and a quiet song make it feel like a love letter.",
+      "messages": [
+        {
+          "t": "I miss you, my love. The house feels empty and my coffee tastes worse without you across the table.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Every hotel room feels the same, and none of them feel like home. Home is you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I miss you so much I even made the bed. Twice. Please come back before I start folding towels.",
+          "tone": "funny"
+        },
+        {
+          "t": "Thank you for keeping everything running while I'm away. I miss you and I'm so grateful for you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Missing my wife. Come home soon.",
+          "tone": "short"
+        },
+        {
+          "t": "After all these years, I still count the hours until I see you.",
+          "tone": "poetic"
+        },
+        {
+          "t": "The dog keeps checking the door for you. Honestly, so do I.",
+          "tone": "funny"
+        },
+        {
+          "t": "One day apart and I already miss you. I hope that never changes.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Can't wait to hold you again.",
+          "tone": "short"
+        },
+        {
+          "t": "Thanking God for you every day and asking Him to bring us back together soon.",
+          "tone": "religious"
+        },
+        {
+          "t": "You're the quiet in my noise and the light I look for at the end of every day.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Counting down to our first evening back together: dinner, our couch and you.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "husband": {
+      "title": "Miss You Cards for Your Husband",
+      "metaDescription": "Free miss you cards for your husband. Send a loving, funny or short note while you're apart, with music or as a video. No signup, no watermark, no ads.",
+      "intro": "A miss you card for your husband turns a long trip, a run of night shifts or a few weeks apart into a chance to say what usually goes unsaid. Tell him which everyday moments you miss most, tease him gently about the chores waiting at home and remind him you're counting the days. Send it as a link or a video greeting.",
+      "messages": [
+        {
+          "t": "I miss you, honey. The bed is too big and the house is too quiet without you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I miss you, and so does the trash can that nobody else remembers to take out.",
+          "tone": "funny"
+        },
+        {
+          "t": "I keep making two cups of coffee out of habit. Come home and drink yours.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'm so proud of how hard you work, but I miss my husband. Hurry back.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Missing you, my love.",
+          "tone": "short"
+        },
+        {
+          "t": "Come home soon. Nobody here appreciates my singing in the kitchen the way you pretend to.",
+          "tone": "funny"
+        },
+        {
+          "t": "Years together, and I still feel the empty space beside me the moment you're gone.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Thank you for everything you do for us. I miss you more each day you're away.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Come home soon.",
+          "tone": "short"
+        },
+        {
+          "t": "May God watch over you on your travels and bring you safely home to me.",
+          "tone": "religious"
+        },
+        {
+          "t": "Fair warning: I've been sleeping on your side of the bed. You'll have to win it back.",
+          "tone": "funny"
+        },
+        {
+          "t": "I can't wait to hear your key in the door again.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "friend": {
+      "title": "Miss You Cards for a Friend",
+      "metaDescription": "Free miss you cards for a friend who's far away. Send a funny or heartfelt note, add music and share a link in minutes. No signup, no watermark, no ads.",
+      "intro": "When a friend moves to a new city, starts a demanding new job or simply drifts out of your weekly routine, a miss you card keeps the friendship warm. Bring up a shared memory, admit what's boring without them and suggest a real plan, like a call on Sunday or a visit next month. A light, funny tone usually works best.",
+      "messages": [
+        {
+          "t": "I miss you, friend. Our coffee dates just aren't the same over video.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Nobody else gets my jokes. I've been forced to laugh at them myself. It's embarrassing.",
+          "tone": "funny"
+        },
+        {
+          "t": "Since you moved, I've realized how much of my happiness was just hanging out with you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I miss you. Also, I still have your book. This is me pretending it's a reason to visit.",
+          "tone": "funny"
+        },
+        {
+          "t": "Miss you, friend!",
+          "tone": "short"
+        },
+        {
+          "t": "Let's not let the distance win. Call me this weekend?",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "My other friends are nice, but none of them know all my embarrassing stories. Come back.",
+          "tone": "funny"
+        },
+        {
+          "t": "Some friendships don't fade with distance. They just wait patiently for the next hello.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Wish you were here, friend.",
+          "tone": "short"
+        },
+        {
+          "t": "I keep seeing things you'd love and wanting to text you. So here's a whole card instead.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Praying for you, my friend, and hoping God brings us together again soon.",
+          "tone": "religious"
+        },
+        {
+          "t": "Our group chat is a ghost town without you. Please come back and start the chaos again.",
+          "tone": "funny"
+        }
+      ]
+    },
+    "mom": {
+      "title": "Miss You Cards for Mom",
+      "metaDescription": "Free miss you cards for Mom. Tell her you miss her cooking, her hugs and her voice, with a warm design and a link. No signup, no watermark, no ads.",
+      "intro": "Living far from Mom often means the little things hit hardest: her cooking, her advice, her voice on the other end of the phone. A miss you card lets her know you think of her more than she might guess. Mention a recipe you tried, a phrase of hers you caught yourself saying, or the date of your next visit home.",
+      "messages": [
+        {
+          "t": "I miss you, Mom. No one else's hugs work quite like yours.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Tried your recipe again. The smoke alarm went off. I miss you, and I miss your cooking even more.",
+          "tone": "funny"
+        },
+        {
+          "t": "I hear your advice in my head every day, Mom. I just wish I could hear it in person.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Being far away has taught me how much you did for me. Thank you, and I miss you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Miss you, Mom. Love you lots.",
+          "tone": "short"
+        },
+        {
+          "t": "Mom, I'm a grown-up now, but I still want to call you to ask how long to boil an egg. Miss you.",
+          "tone": "funny"
+        },
+        {
+          "t": "Counting down the days until I'm home and sitting at your kitchen table again.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I thank God for you every day, Mom, and pray He keeps you well until I'm home.",
+          "tone": "religious"
+        },
+        {
+          "t": "The world is wide, Mom, but every road I take still leads back to you.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Wish I could hug you right now, Mom.",
+          "tone": "short"
+        },
+        {
+          "t": "Nobody here tells me to wear a jacket. I miss you, Mom, and I'm a little cold.",
+          "tone": "funny"
+        },
+        {
+          "t": "Let's plan a long call this weekend, Mom. I want to hear about everything.",
+          "tone": "heartfelt"
+        }
+      ]
+    }
+  }
+}

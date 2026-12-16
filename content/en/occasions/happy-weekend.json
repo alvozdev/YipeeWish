@@ -1,0 +1,174 @@
+{
+  "slug": "happy-weekend",
+  "name": "Happy Weekend",
+  "cardsTitle": "Free Happy Weekend Cards",
+  "metaTitle": "Free Happy Weekend Cards & Images – No Signup",
+  "metaDescription": "Make a free happy weekend card or image for friends or coworkers. Pick a fun design, add your message and share a link. No signup, no watermark and no ads.",
+  "videoTitle": "Free Happy Weekend Video Greetings",
+  "videoMetaDescription": "Create a free happy weekend video greeting with animation, music and your own message. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Happy Weekend Message",
+  "writeMetaDescription": "Happy weekend messages for friends, coworkers and your team: funny, relaxing and short wishes to copy into a free card or image. No signup, no watermark.",
+  "headlines": [
+    "Happy Weekend!",
+    "Enjoy Your Weekend",
+    "Weekend Mode: On",
+    "Rest, Relax, Repeat",
+    "Have a Great Weekend",
+    "Hello, Weekend!",
+    "Time to Recharge",
+    "Sleep In, You Earned It",
+    "Out of Office Vibes",
+    "Weekend, Here We Come"
+  ],
+  "sublines": [
+    "Hope your weekend is full of good food and good company",
+    "Switch off, slow down and enjoy every minute",
+    "Wishing you lazy mornings and late breakfasts",
+    "Two whole days of doing what you love",
+    "Go recharge. Monday can wait",
+    "May your plans be fun and your alarm stay silent",
+    "Sending sunshine for your days off",
+    "Rest up, you've had a big week",
+    "Here's to adventures, naps and everything in between",
+    "Have a happy, peaceful weekend"
+  ],
+  "intro": [
+    "A happy weekend message marks the moment almost everyone looks forward to: the switch from work mode to free time. Friends send them to make plans or share the excitement, managers send them to thank a team after a busy week, and families send them as a warm hello. The best ones mention what the person is actually doing, whether that's a hike, a birthday party, a long sleep or finally fixing the garden fence.",
+    "Many people share weekend wishes as an image in group chats, so a bright design with one short line works well. With YippeeWish you can make a happy weekend card in a minute and download it as a PNG, or turn it into a short video with music to post on Friday afternoon. For an office, share one group card link so everyone on the team can add their own note before the weekend starts."
+  ],
+  "howTo": [
+    "Choose a happy weekend template: sunshine and sunglasses, a coffee and a newspaper, a picnic or a cozy couch.",
+    "Write your wish or paste one of the messages below, and add a name or a plan like 'Enjoy the beach!'",
+    "Turn on an animation, add upbeat music and choose how the card arrives, such as a curtain reveal or a polaroid.",
+    "For a team, share the group card link so colleagues can add their own weekend wishes.",
+    "Download it as a PNG, PDF, MP4 or GIF to drop into a chat, or copy the link and send it."
+  ],
+  "tips": [
+    "Send it on Friday afternoon or Saturday morning, when people are switching into weekend mode.",
+    "Mention their plans. 'Have fun at the wedding' beats a general weekend wish every time.",
+    "For coworkers and teams, add a quick thank you for the week. It makes the message feel earned, not automatic.",
+    "Respect time off. Don't slip a work request into a weekend wish.",
+    "Keep the text on an image short and readable, and save longer words for the chat message.",
+    "Remember that not everyone has Saturday and Sunday off. For shift workers, 'Enjoy your days off' works better."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make happy weekend cards and images?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make happy weekend cards for friends, family or your whole team and download them as PNG, PDF, MP4 or GIF, or send a link."
+    },
+    {
+      "q": "What is a good happy weekend message for coworkers?",
+      "a": "Thank them for the week and wish them a restful break, for example: 'Thanks for all your hard work this week. Enjoy a well-deserved weekend!' Keep it friendly and leave Monday's tasks out of it."
+    },
+    {
+      "q": "When should I send a happy weekend message?",
+      "a": "Friday afternoon is the most common time, especially in work chats. For friends and family, Saturday morning is also a nice time to say hello and ask about their plans."
+    },
+    {
+      "q": "Can a whole team sign one weekend card?",
+      "a": "Yes. Create the card, then share its group link. Each person can add their own short note and name, with no account needed."
+    },
+    {
+      "q": "Can I send a happy weekend video?",
+      "a": "Yes. Add an animation and music, then download your card as an MP4 or GIF, or send it as a link that plays in the browser."
+    }
+  ],
+  "messages": [
+    { "t": "Happy weekend! I hope you get plenty of rest and time with the people you love.", "tone": "heartfelt" },
+    { "t": "You've had a long week. I hope this weekend gives you exactly what you need.", "tone": "heartfelt" },
+    { "t": "Have a wonderful weekend. Do something that makes you feel like yourself again.", "tone": "heartfelt" },
+    { "t": "Happy weekend! Wishing you slow mornings, good meals and no rush at all.", "tone": "heartfelt" },
+    { "t": "I hope your weekend is full of laughter and the kind of rest that actually recharges you.", "tone": "heartfelt" },
+    { "t": "Enjoy your weekend! You worked hard for it, so make it count.", "tone": "heartfelt" },
+    { "t": "Have a lovely weekend, and take a moment to be proud of everything you did this week.", "tone": "heartfelt" },
+    { "t": "Happy weekend! Let's finally get that coffee we keep talking about.", "tone": "heartfelt" },
+    { "t": "Have the best weekend. You deserve every lazy minute of it.", "tone": "heartfelt" },
+    { "t": "Happy weekend! May your alarm clock forget you exist until Monday.", "tone": "funny" },
+    { "t": "Weekend plan: eat, sleep, repeat. Hope yours is just as ambitious.", "tone": "funny" },
+    { "t": "Happy weekend! The laundry can wait. It's not going anywhere.", "tone": "funny" },
+    { "t": "Have a great weekend! I officially declare all chores optional.", "tone": "funny" },
+    { "t": "It's the weekend! Time to do all the things we said we'd do. Or nap. Probably nap.", "tone": "funny" },
+    { "t": "Happy weekend! Don't check your email. I'll know.", "tone": "funny" },
+    { "t": "Wishing you a weekend with more naps than notifications.", "tone": "funny" },
+    { "t": "Happy weekend! Whatever your plans are, I hope they include sunshine and a good nap.", "tone": "funny" },
+    { "t": "Happy weekend to you!", "tone": "short" },
+    { "t": "Enjoy your days off!", "tone": "short" },
+    { "t": "Have a great weekend!", "tone": "short" },
+    { "t": "Rest up and have fun!", "tone": "short" },
+    { "t": "Weekend mode: activated.", "tone": "short" },
+    { "t": "Have a relaxing weekend.", "tone": "short" },
+    { "t": "See you Monday. Enjoy!", "tone": "short" },
+    { "t": "Have a fantastic weekend! Tell me all about it on Monday.", "tone": "short" },
+    { "t": "Wishing you a pleasant and restful weekend.", "tone": "formal" },
+    { "t": "Thank you for your hard work this week. Have an enjoyable weekend.", "tone": "formal" },
+    { "t": "Best wishes for a relaxing weekend with your family.", "tone": "formal" },
+    { "t": "I hope you have a refreshing weekend and return feeling recharged.", "tone": "formal" },
+    { "t": "Have a blessed weekend. May God give you rest, joy and time with your loved ones.", "tone": "religious" },
+    { "t": "Wishing you a peaceful weekend and a blessed time of rest and worship.", "tone": "religious" },
+    { "t": "May the Lord refresh your body and spirit this weekend.", "tone": "religious" },
+    { "t": "May your weekend unfold slowly, like a long breakfast in the sun.", "tone": "poetic" },
+    { "t": "Let the weekend wash away the week, the way waves smooth the sand.", "tone": "poetic" },
+    { "t": "Two days of sunshine, stories and rest. Here's to the best of them.", "tone": "poetic" },
+    { "t": "May your Saturday be bright and your Sunday soft and slow.", "tone": "poetic" },
+    { "t": "Close the week like a good book and open the weekend like a gift.", "tone": "poetic" }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Happy Weekend Cards for a Friend",
+      "metaDescription": "Free happy weekend cards for a friend. Send a funny or chill weekend wish as an image, video or link, or use it to make plans. No signup, no watermark, no ads.",
+      "intro": "A happy weekend card for a friend is half wish, half invitation. Tease them about their sleeping-in plans, wish them luck with the move or the big party, or use the card to suggest a brunch or a walk. Friends love a laugh, so a fun design and one playful line, dropped into your group chat, works great.",
+      "messages": [
+        { "t": "Have the best weekend, friend. You've earned a proper break.", "tone": "heartfelt" },
+        { "t": "Happy weekend! Good luck with the move. Call me if you need an extra pair of hands.", "tone": "heartfelt" },
+        { "t": "Happy weekend! Miss you. Let's plan a real catch-up soon.", "tone": "heartfelt" },
+        { "t": "Happy weekend! Brunch on Sunday? I'll bring the appetite, you bring the gossip.", "tone": "funny" },
+        { "t": "Happy weekend! Please do something fun so I can live through your photos.", "tone": "funny" },
+        { "t": "Weekend plan: you, me and absolutely no responsibilities.", "tone": "funny" },
+        { "t": "Happy weekend! Sleep in, eat well and text me when you surface.", "tone": "funny" },
+        { "t": "Have a fun weekend, friend!", "tone": "short" },
+        { "t": "Enjoy every minute of the weekend!", "tone": "short" },
+        { "t": "Hope your weekend is as great as you are.", "tone": "short" },
+        { "t": "Have a blessed weekend, my friend. May it be full of rest and joy.", "tone": "religious" },
+        { "t": "May your weekend be full of sun, laughter and long talks that wander wherever they like.", "tone": "poetic" }
+      ]
+    },
+    "coworker": {
+      "title": "Happy Weekend Cards for a Coworker",
+      "metaDescription": "Free happy weekend cards for a coworker with friendly, professional and lightly funny wishes. Share an image or a link on Friday. No signup, no watermark.",
+      "intro": "A happy weekend note to a coworker is a simple way to end the week on a good note. Thank them for help on a project, wish them fun at the event they mentioned or simply tell them to switch off. Keep it friendly and work-safe, skip any Monday tasks, and send it as a quick image in your team chat or as a link.",
+      "messages": [
+        { "t": "Have a great weekend! Thanks for all your help this week.", "tone": "heartfelt" },
+        { "t": "Happy weekend! Hope you get some real time off after that deadline.", "tone": "heartfelt" },
+        { "t": "Thanks for making this week easier. Have a wonderful weekend.", "tone": "heartfelt" },
+        { "t": "Enjoy your weekend! Don't even think about your inbox until Monday.", "tone": "funny" },
+        { "t": "Happy weekend! May your weekend be long and your Monday meetings short.", "tone": "funny" },
+        { "t": "Happy weekend! The office plants and I will hold down the fort.", "tone": "funny" },
+        { "t": "Have a relaxing weekend. You've more than earned it.", "tone": "short" },
+        { "t": "Have a fun weekend and enjoy the concert!", "tone": "short" },
+        { "t": "Enjoy your days off, and see you next week!", "tone": "short" },
+        { "t": "Have a great weekend with your family. See you Monday!", "tone": "short" },
+        { "t": "Wishing you a calm, pleasant weekend away from your desk.", "tone": "formal" },
+        { "t": "Thank you for your hard work this week. Enjoy your well-deserved break.", "tone": "formal" }
+      ]
+    },
+    "team": {
+      "title": "Happy Weekend Cards for Your Team",
+      "metaDescription": "Free happy weekend cards for your team. Thank everyone for the week with one image or a group card the whole team can sign. No signup, no watermark, no ads.",
+      "intro": "A happy weekend card for your team is a small habit that goes a long way. Thank everyone for something specific from the week, like a launch, a busy rush or a tricky client, and encourage them to fully switch off. Post it as an image in the team chat, or share a group card so colleagues can add their own wishes too.",
+      "messages": [
+        { "t": "Happy weekend, team! Thanks for a fantastic week. Switch off and enjoy.", "tone": "heartfelt" },
+        { "t": "Great work this week, everyone. Have a restful weekend, you've earned it.", "tone": "heartfelt" },
+        { "t": "Team, thank you for pulling together on the launch. Enjoy a well-deserved weekend!", "tone": "heartfelt" },
+        { "t": "Proud of what we did this week. Go enjoy your people, your hobbies and your sleep.", "tone": "heartfelt" },
+        { "t": "Happy weekend! Laptops closed, notifications off. That's an order.", "tone": "funny" },
+        { "t": "Happy weekend, team! Whoever plans to finish the snacks in the kitchen, please do it before Monday.", "tone": "funny" },
+        { "t": "May your weekend be as smooth as this week's launch. Smoother, ideally.", "tone": "funny" },
+        { "t": "Have a great weekend, team. See you Monday, refreshed and ready.", "tone": "short" },
+        { "t": "Weekend wishes to the best team around!", "tone": "short" },
+        { "t": "Have a fantastic weekend, everyone!", "tone": "short" },
+        { "t": "Thank you all for your hard work this week. Wishing you a pleasant and restful weekend.", "tone": "formal" },
+        { "t": "On behalf of the whole department, thank you for your effort. Enjoy your weekend.", "tone": "formal" }
+      ]
+    }
+  }
+}

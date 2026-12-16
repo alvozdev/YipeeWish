@@ -1,0 +1,400 @@
+{
+  "slug": "cheer-up",
+  "name": "Cheer Up",
+  "cardsTitle": "Free Cheer Up Cards",
+  "metaTitle": "Free Cheer Up Cards – Send Online, No Signup",
+  "metaDescription": "Make a free cheer up card for someone having a hard time. Choose a bright design, write a kind word and send a link in minutes. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Cheer Up Card",
+  "writeMetaDescription": "Cheer up messages for a friend, your best friend or a coworker: kind, encouraging and gently funny words for a free card. No signup and no watermark.",
+  "headlines": [
+    "Chin Up, Friend",
+    "You've Got This",
+    "Better Days Are Coming",
+    "Rooting for You",
+    "A Little Sunshine for You",
+    "Hang in There",
+    "You're Not Alone",
+    "Sending Good Vibes",
+    "Hey, You're Amazing",
+    "One Step at a Time"
+  ],
+  "sublines": [
+    "Just a little sunshine for a cloudy day",
+    "Rough days don't last, but good friends do",
+    "I'm in your corner, today and every day",
+    "Here's a smile, in case you need to borrow one",
+    "You're stronger than this week makes you feel",
+    "Hoping tomorrow is kinder to you",
+    "Whatever happened, you don't have to face it alone",
+    "You're doing better than you think you are",
+    "Sending a pocketful of good vibes your way",
+    "Brighter days are on their way"
+  ],
+  "intro": [
+    "A cheer up card is for the setbacks that knock someone sideways: a job offer that didn't come through, a failed exam, a breakup, a trip that got cancelled or just a week where nothing went right. It isn't meant to fix the problem. Its job is to remind the person that they're liked, capable and not on their own. A few honest, kind lines can land better than a long phone call when someone isn't ready to talk yet.",
+    "Start by acknowledging what happened in plain words, without shrinking it or making it bigger. Then remind them of a real strength you've seen in them and offer something concrete, like coffee on Friday or a walk this weekend. Light humor helps if they enjoy it, as long as you're laughing with them at the situation. Leave out phrases like \"everything happens for a reason\", and let them know they don't need to reply."
+  ],
+  "howTo": [
+    "Choose a cheer up template with a bright, friendly look, like sunshine, a rainbow, a silly animal or bold \"You've got this\" lettering.",
+    "Write your message. Start with a line below and add something specific, such as what you admire about them or a plan to get together.",
+    "Add a sticker, a playful animation or upbeat music, then pick how it arrives: a scratch-off, a curtain reveal or a gift box adds a small surprise.",
+    "Want more voices? Share the group link so friends or coworkers can each add a short note.",
+    "Send the link by text or chat, or download the card as a PNG, PDF, MP4 or GIF."
+  ],
+  "tips": [
+    "Acknowledge what happened in plain words. \"That news really stinks\" feels more honest than pretending nothing happened.",
+    "Skip lines like \"it could be worse\" or \"everything happens for a reason\". They can leave people feeling brushed off.",
+    "Remind them of a real strength you've seen in them, ideally with a short example.",
+    "Humor helps when it's on their side: laugh with them at the situation, never at them.",
+    "Offer something concrete, like a walk, a call or dinner on you, instead of a vague \"let me know if you need anything\".",
+    "Keep advice out of it unless they asked for it. The card's job is to lift them up, not to solve things.",
+    "Tell them there's no need to reply, so the card feels like a gift rather than a task."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to send a cheer up card?",
+      "a": "Yes. YippeeWish is completely free, with no signup, no watermark and no ads. Make a cheer up card in a couple of minutes, then send a link or download it as a PNG, PDF, MP4 or GIF."
+    },
+    {
+      "q": "What do you write in a cheer up card?",
+      "a": "Acknowledge that things are hard, remind them of something good about themselves and let them know you're there. A short, specific message, like \"You handled a brutal week with so much grace. Dinner's on me Friday\", works better than a long speech."
+    },
+    {
+      "q": "Is it okay to be funny in a cheer up card?",
+      "a": "Yes, if the person enjoys a joke and the setback isn't too serious. Keep the humor gentle and aimed at the situation, not at them. For a loss or a frightening time, choose warm, sincere words instead."
+    },
+    {
+      "q": "What should I avoid saying to someone who's feeling down?",
+      "a": "Avoid shrinking the problem (\"it's not a big deal\"), comparing (\"others have it worse\") or rushing them (\"just think positive\"). Being kind and showing up count for more than finding the perfect words."
+    },
+    {
+      "q": "What's the difference between a cheer up card and a get well card?",
+      "a": "A get well card is for an illness or recovery. A cheer up card is for disappointments and tough stretches, such as a bad week, a breakup, a rejection or a plan that fell through."
+    },
+    {
+      "q": "Can a team send a cheer up card to a coworker?",
+      "a": "Yes. Share the card's group link and each colleague can add a short note and their name, with no accounts needed. Keep the messages kind and general, and leave out private details about what the person is going through."
+    }
+  ],
+  "messages": [
+    {
+      "t": "I'm sorry things have been so hard. I'm here, and I'm not going anywhere.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You don't have to pretend you're okay with me. I just want you to know I'm on your side.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "This setback doesn't change how brilliant you are. Not one bit.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I know today hurt. I hope tomorrow is gentler, and I'll be around for both.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "You've gotten through hard things before, and I've watched you do it. You'll get through this too.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Some weeks are just heavy. Here's a little something to make this one lighter.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "If you want to vent, laugh or just sit quietly, I'm a phone call away.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Whatever happened, it doesn't define you. The kindness and grit you bring every day do.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I believe in you, even on the days you're not so sure. Especially on those days.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "No pressure to reply. I just wanted to remind you how much you're loved.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I'd fight this week for you, but I skipped arm day. Here's a card instead.",
+      "tone": "funny"
+    },
+    {
+      "t": "On a scale of one to ten, this week was a solid \"nope\". Next week has to try harder.",
+      "tone": "funny"
+    },
+    {
+      "t": "Here's a card, a smile and a strongly worded complaint to the universe on your behalf.",
+      "tone": "funny"
+    },
+    {
+      "t": "Bad days are like bad haircuts. Annoying, a bit dramatic, and they always grow out.",
+      "tone": "funny"
+    },
+    {
+      "t": "If this week were a restaurant, I'd leave it a terrible review. You deserve better service.",
+      "tone": "funny"
+    },
+    {
+      "t": "I've officially appointed myself your cheerleader. The pom-poms are on order.",
+      "tone": "funny"
+    },
+    {
+      "t": "This card is ninety percent encouragement and ten percent a reminder that I owe you dessert.",
+      "tone": "funny"
+    },
+    {
+      "t": "I wanted to send you a puppy, but it wouldn't fit in the envelope. Please accept this paper puppy instead.",
+      "tone": "funny"
+    },
+    {
+      "t": "Chin up. I've got you.",
+      "tone": "short"
+    },
+    {
+      "t": "Rooting for you, always.",
+      "tone": "short"
+    },
+    {
+      "t": "Better days are coming.",
+      "tone": "short"
+    },
+    {
+      "t": "You've got this.",
+      "tone": "short"
+    },
+    {
+      "t": "Here if you need me.",
+      "tone": "short"
+    },
+    {
+      "t": "Sending sunshine your way.",
+      "tone": "short"
+    },
+    {
+      "t": "You're not alone in this.",
+      "tone": "short"
+    },
+    {
+      "t": "One step at a time. I'm right here.",
+      "tone": "short"
+    },
+    {
+      "t": "I was sorry to hear about the recent news. Please know you have my full support.",
+      "tone": "formal"
+    },
+    {
+      "t": "Wishing you strength and brighter days ahead. Don't hesitate to reach out if I can help.",
+      "tone": "formal"
+    },
+    {
+      "t": "Thinking of you during this challenging time and sending my very best wishes.",
+      "tone": "formal"
+    },
+    {
+      "t": "Your hard work and dedication haven't gone unnoticed. I'm confident better news is ahead.",
+      "tone": "formal"
+    },
+    {
+      "t": "Praying for you today. May God lift your spirits and give you peace for whatever comes next.",
+      "tone": "religious"
+    },
+    {
+      "t": "May the Lord carry you through this hard season and fill your heart with fresh hope.",
+      "tone": "religious"
+    },
+    {
+      "t": "Keeping you in my prayers. Remember, you are never walking this road alone.",
+      "tone": "religious"
+    },
+    {
+      "t": "Even the longest night ends with a sunrise. Yours is on the way.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Storms pass. Skies clear. And you, my dear, are still standing.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Plant a little hope today. I'll help you water it.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Not every chapter is a happy one, but your story is far from over.",
+      "tone": "poetic"
+    },
+    {
+      "t": "May the clouds part soon and leave you a little brighter than before.",
+      "tone": "poetic"
+    }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Cheer Up Cards for a Friend",
+      "metaDescription": "Free cheer up cards for a friend going through a rough patch. Send a kind, gently funny note and a plan to meet up. No signup, no watermark and no ads.",
+      "intro": "When a friend is down, the best cheer up card sounds exactly like you. Name what happened without making it bigger or smaller, remind them of something you love about them and offer a plan, like takeout on Friday or a long walk. A little shared humor can help, as long as you're laughing with them.",
+      "messages": [
+        {
+          "t": "I'm so sorry this happened, friend. You didn't deserve it, and I'm here for whatever you need.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I've cleared my schedule for complaining about this with you. Snacks are on me.",
+          "tone": "funny"
+        },
+        {
+          "t": "You're one of the strongest people I know, but you don't have to be strong with me.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Chin up, friend. I've got you.",
+          "tone": "short"
+        },
+        {
+          "t": "Friendly reminder: you're still amazing. This week just didn't get the memo.",
+          "tone": "funny"
+        },
+        {
+          "t": "Let's get out this weekend, even just for a coffee and a walk. My treat.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "No matter how this turns out, I'm proud of you for trying.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "If you need someone to glare at whoever caused this, I'm very good at glaring.",
+          "tone": "funny"
+        },
+        {
+          "t": "Cheering you on, friend.",
+          "tone": "short"
+        },
+        {
+          "t": "Praying that God gives you comfort today and better news tomorrow, my friend.",
+          "tone": "religious"
+        },
+        {
+          "t": "Rain doesn't last forever, and I'll hold the umbrella until it stops.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Take all the time you need. When you're ready to talk or laugh again, I'm here.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "best-friend": {
+      "title": "Cheer Up Cards for Your Best Friend",
+      "metaDescription": "Free cheer up cards for your best friend. Send inside jokes, real encouragement and a promise to show up, with a bright design. No signup, no watermark.",
+      "intro": "Nobody can cheer up your best friend quite like you. You know which jokes land, which snacks help and when to just sit together quietly. Use the card to say what you'd say in person: that you're in their corner, that this rough patch won't last, and that a proper catch-up is already on the calendar.",
+      "messages": [
+        {
+          "t": "Hey, you. I know it's been a rough one. I'm here, same as always.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Best friend protocol activated: blankets, snacks and complaining about everyone who wronged you.",
+          "tone": "funny"
+        },
+        {
+          "t": "You've seen me at my worst and stayed. Now it's my turn to stay with you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "I'd tell you to cheer up, but I know you'd roll your eyes. So here's a card. Roll your eyes at the card.",
+          "tone": "funny"
+        },
+        {
+          "t": "I've got you, bestie. Always.",
+          "tone": "short"
+        },
+        {
+          "t": "This doesn't change anything about how incredible you are. I'll remind you as often as it takes.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Your track record for getting through bad days is one hundred percent. I checked.",
+          "tone": "funny"
+        },
+        {
+          "t": "Let's plan a do-nothing day soon: just you, me and whatever we feel like eating.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Better days are coming, bestie.",
+          "tone": "short"
+        },
+        {
+          "t": "If the world feels grey right now, let me be a little bit of color for you.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Praying for you, best friend. May God lift this weight and fill your heart with hope.",
+          "tone": "religious"
+        },
+        {
+          "t": "Whatever happened, I'm on your side. Even if you're wrong. Especially then.",
+          "tone": "funny"
+        }
+      ]
+    },
+    "coworker": {
+      "title": "Cheer Up Cards for a Coworker",
+      "metaDescription": "Free cheer up cards for a coworker having a tough time. Send a kind, professional note of support and let the team sign it. No signup, no watermark.",
+      "intro": "A cheer up card for a coworker should be kind, brief and respectful of privacy. Acknowledge that it's been a hard stretch without mentioning details they haven't shared, thank them for something they bring to the team and offer practical support, like covering a task or grabbing lunch. A group link lets the whole team add a note.",
+      "messages": [
+        {
+          "t": "Sorry you're having a tough week. Just wanted you to know the team has your back.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Thinking of you and wishing you strength. Please let me know if I can take anything off your plate.",
+          "tone": "formal"
+        },
+        {
+          "t": "I can't fix the week, but I can bring you a coffee. Consider it on its way.",
+          "tone": "funny"
+        },
+        {
+          "t": "You bring so much good energy to this team. We're all rooting for you.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Hang in there. We're with you.",
+          "tone": "short"
+        },
+        {
+          "t": "Wishing you brighter days ahead. Your hard work and kindness are truly appreciated here.",
+          "tone": "formal"
+        },
+        {
+          "t": "Lunch is on me this week. It's not a solution, but it is a sandwich.",
+          "tone": "funny"
+        },
+        {
+          "t": "Take whatever time you need. We'll keep things running here, so don't worry about work for now.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Rooting for you!",
+          "tone": "short"
+        },
+        {
+          "t": "Rough patches happen to the best of us, and you're one of the best. Chin up.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Every hard week ends eventually. Here's hoping yours ends with a little sunshine.",
+          "tone": "poetic"
+        },
+        {
+          "t": "With best wishes from all of us. We're glad to have you on the team.",
+          "tone": "formal"
+        }
+      ]
+    }
+  }
+}

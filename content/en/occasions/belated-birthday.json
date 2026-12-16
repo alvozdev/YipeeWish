@@ -1,0 +1,571 @@
+{
+  "slug": "belated-birthday",
+  "name": "Belated Birthday",
+  "cardsTitle": "Free Belated Birthday Cards",
+  "metaTitle": "Free Belated Birthday Cards – Make & Send, No Signup",
+  "metaDescription": "Forgot the date? Make a free belated birthday card in minutes with funny or sincere wishes, music and animation. Send a link today. No signup, no watermark.",
+  "videoTitle": "Free Belated Birthday Video Greetings",
+  "videoMetaDescription": "Make a free belated birthday video greeting with confetti, music and your own apology. Download MP4 or GIF or send a link. No signup, no watermark, no ads.",
+  "writeTitle": "What to Write in a Belated Birthday Card",
+  "writeMetaDescription": "Belated birthday messages for friends, mom, dad, siblings and coworkers: funny, sheepish and sincere wishes to copy into a free card. No signup, no watermark.",
+  "headlines": [
+    "Happy Belated Birthday!",
+    "Oops, I'm Late!",
+    "Better Late Than Never",
+    "Fashionably Late Wishes",
+    "Still Celebrating You",
+    "Sorry I Missed It!",
+    "Belated but Sincere",
+    "The Party Isn't Over",
+    "Late Wishes, Big Hugs",
+    "Birthday Week Extended"
+  ],
+  "sublines": [
+    "My calendar let me down, but my wishes are right on time",
+    "Late to the party, still bringing the cake",
+    "Consider your birthday officially extended",
+    "I missed the day, but never the reason to celebrate you",
+    "Belated wishes with an extra helping of love",
+    "Hope your birthday was every bit as great as you are",
+    "Some wishes take the scenic route",
+    "Sorry I'm late. You're still worth celebrating",
+    "Here's to you, a few days after the candles",
+    "The wishes are late, the love is not"
+  ],
+  "intro": [
+    "Missing someone's birthday happens to everyone: a busy week, a phone that never reminded you, a date you were sure was next Thursday. A belated birthday card fixes it gracefully. The trick is to admit the slip in one light line, then move on quickly to what matters, which is the person. Don't spend the whole card apologizing. Below you'll find funny, sheepish and sincere belated wishes you can copy as they are or adjust, plus ideas for mom, dad, siblings, friends and coworkers.",
+    "Because you're already late, speed helps. YippeeWish is completely free, with no account to create, no watermark and no ads, so you can pick a template, type your message and send a link within a few minutes. Want to make up for lost time? Add music and a confetti animation, export it as an MP4 or GIF, or choose how it arrives, such as a gift box or a scratch-off reveal. You can also download a PNG or PDF to print and hand over in person."
+  ],
+  "howTo": [
+    "Choose a belated birthday template: a cake with the candles already blown out, a calendar page, balloons or a clean typographic design.",
+    "Edit the headline and message. Start with one light line about being late, then paste or write the birthday wish itself.",
+    "Add stickers, turn on confetti or a birthday tune, and choose how the card arrives, such as an envelope, a gift box or a scratch-off reveal.",
+    "If others missed the day too, share the group link so everyone can add their own note to one card.",
+    "Send the link right away, or download the card as PNG, PDF, MP4 or GIF to print or post."
+  ],
+  "tips": [
+    "Apologize once, then move on. One short line about being late is enough; the rest of the card should be about them.",
+    "Skip the list of excuses. A simple 'I lost track of the date' is honest and reads better than a long story about your week.",
+    "Make the joke at your own expense, never theirs. Tease your memory, your calendar or your phone, not their age.",
+    "Ask about the day. 'I want to hear how you celebrated' turns a late card into the start of a conversation.",
+    "Offer a make-up plan if you can: coffee next week, a belated slice of cake, a call on Sunday. It shows you mean it.",
+    "Send it as soon as you notice. A card that is three days late still feels thoughtful; waiting another week to make it perfect doesn't help.",
+    "For a coworker or boss, keep it brief and upbeat. 'Belated happy birthday, I hope it was a great one' is perfectly professional."
+  ],
+  "faq": [
+    {
+      "q": "Is it really free to make a belated birthday card?",
+      "a": "Yes. Every template, sticker, animation and music track is free. There's no signup, no watermark and no ads. Download your card as PNG, PDF, MP4 or GIF, or send it as a link the moment you finish."
+    },
+    {
+      "q": "How late is too late for a belated birthday card?",
+      "a": "There's no strict cutoff. Within a week or two, most people are simply glad you remembered. Even a month later it still works, especially for a close friend or family member; just keep the apology light and the rest of the card warm."
+    },
+    {
+      "q": "Should I apologize in a belated birthday card?",
+      "a": "A short acknowledgment is enough. One line such as 'Sorry this is late' or a joke about your calendar shows you noticed. After that, focus on wishing them well rather than on the delay."
+    },
+    {
+      "q": "What do I write in a belated birthday card for a coworker?",
+      "a": "Keep it short and friendly, for example: 'Belated happy birthday! I hope you had a great day and that someone brought cake.' Avoid long apologies and personal jokes."
+    },
+    {
+      "q": "Can several people sign one belated birthday card?",
+      "a": "Yes. Share the card's group link and everyone can add their own message and name, with no accounts needed. It's an easy fix when a whole team or family missed the date."
+    },
+    {
+      "q": "Can I make a belated birthday video greeting?",
+      "a": "Yes. Add animation and music, then export it as an MP4 or send it as a link so the motion and sound play. A GIF keeps the animation without sound."
+    }
+  ],
+  "messages": [
+    {
+      "t": "Happy belated birthday! I missed the day, but I didn't miss the chance to tell you how glad I am you were born.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I'm late, I know. But I hope your birthday was full of good food, good company and at least one perfect slice of cake.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "My calendar and I are no longer on speaking terms. Happy belated birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "I didn't forget your birthday. I just decided to celebrate it longer than everyone else.",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy belated birthday!",
+      "tone": "short"
+    },
+    {
+      "t": "Belated wishes, sincere as ever.",
+      "tone": "short"
+    },
+    {
+      "t": "Please accept my belated birthday wishes, along with my hope that the year ahead brings you good health and success.",
+      "tone": "formal"
+    },
+    {
+      "t": "Happy belated birthday. I hope your new year has started well and only gets better from here.",
+      "tone": "formal"
+    },
+    {
+      "t": "Consider this card proof that birthdays can last a whole week. Yours just got extended.",
+      "tone": "funny"
+    },
+    {
+      "t": "I'm a few days late, which technically makes me very early for next year. Happy belated birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "Some wishes arrive with the candles. Mine waited until the wax had cooled, but it's just as warm.",
+      "tone": "poetic"
+    },
+    {
+      "t": "The day has passed, but the reason to celebrate you hasn't gone anywhere.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Late cards are like leftover cake: still sweet, maybe even sweeter. Happy belated birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "Sorry I missed your birthday. You deserved a card on time, and you definitely deserve this one now.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I may have missed the date, but I never forget how lucky I am to know you. Happy belated birthday.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "May God bless the year ahead of you with good health, peace and plenty of reasons to smile. Happy belated birthday.",
+      "tone": "religious"
+    },
+    {
+      "t": "Belated, but no less blessed. May this new year of your life be full of grace and good things.",
+      "tone": "religious"
+    },
+    {
+      "t": "Happy belated birthday! I hope someone else remembered on time and spoiled you properly.",
+      "tone": "funny"
+    },
+    {
+      "t": "Hope your birthday was wonderful. Sorry I'm late to say it!",
+      "tone": "short"
+    },
+    {
+      "t": "My excuse? I was saving my wishes so they'd stand out from the crowd. Happy belated birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "In my defense, the days have been running together. In your honor, I'm wishing you a very happy belated birthday.",
+      "tone": "funny"
+    },
+    {
+      "t": "I'm sorry this is late. I hope the day was as kind to you as you are to everyone around you.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Happy belated birthday. Let's celebrate properly soon, my treat, to make up for my timing.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Late wishes, big hugs.",
+      "tone": "short"
+    },
+    {
+      "t": "A belated note to say happy birthday and to wish you a year that treats you very well.",
+      "tone": "formal"
+    },
+    {
+      "t": "With apologies for the delay, I send you warm wishes for a happy and successful year ahead.",
+      "tone": "formal"
+    },
+    {
+      "t": "Birthdays shouldn't fit into one day anyway. Here's a little extra celebration, delivered fashionably late.",
+      "tone": "funny"
+    },
+    {
+      "t": "If you're still eating birthday leftovers, this card counts as on time.",
+      "tone": "funny"
+    },
+    {
+      "t": "Candles go out quickly. Good wishes don't. Here are mine, a little late and still burning bright.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Even the moon rises late some nights, and no one loves it any less. Happy belated birthday.",
+      "tone": "poetic"
+    },
+    {
+      "t": "Happy belated birthday! Tell me everything about how you celebrated.",
+      "tone": "short"
+    },
+    {
+      "t": "I missed your birthday, but I'm not missing this: you matter to me, today and every day.",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "I've set three reminders for next year. Until then, happy belated birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "Belated wishes for a year of good health, real rest and happy surprises.",
+      "tone": "short"
+    },
+    {
+      "t": "Thank God for another year of you. My card is late, but my gratitude is right on time.",
+      "tone": "religious"
+    },
+    {
+      "t": "The cake may be gone, but the celebration of you continues. Happy belated birthday!",
+      "tone": "heartfelt"
+    },
+    {
+      "t": "Officially late, unofficially still celebrating. Happy birthday!",
+      "tone": "funny"
+    },
+    {
+      "t": "Happy belated birthday. I hope the year ahead gives you even more than you wished for.",
+      "tone": "short"
+    }
+  ],
+  "recipients": {
+    "friend": {
+      "title": "Belated Birthday Cards for a Friend",
+      "metaDescription": "Free belated birthday cards for a friend: funny and sincere wishes for when you missed the date. Add music, then send a link. No signup, no watermark, no ads.",
+      "intro": "Good friends forgive a missed birthday quickly, especially when you own it with a grin. Tease yourself rather than them, mention something you love about them, and suggest a belated celebration: a coffee, a dinner, a long walk. Pick a bright confetti or balloon template, add one of the messages below, and send the link today before it gets any later.",
+      "messages": [
+        {
+          "t": "Happy belated birthday to the friend who would never let me hear the end of it if the roles were reversed. Please be merciful.",
+          "tone": "funny"
+        },
+        {
+          "t": "I missed your birthday, but I'd never miss a chance to tell you how much our friendship means to me.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "You remember my coffee order, my worst haircut and my birthday. I remembered yours eventually. Happy belated!",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday, friend. Dinner's on me this week to make up for it.",
+          "tone": "short"
+        },
+        {
+          "t": "Late again, as you probably predicted. Happy belated birthday to the one person who still puts up with me.",
+          "tone": "funny"
+        },
+        {
+          "t": "The day slipped past me, but you never do. Happy belated birthday to a true friend.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Belated birthday wishes to my favorite person to laugh with.",
+          "tone": "short"
+        },
+        {
+          "t": "I hope you had a brilliant birthday. Let's have a second one together soon, with cake and no reminders needed.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Friendship rule number one: a late card still counts. I checked. Happy belated birthday!",
+          "tone": "funny"
+        },
+        {
+          "t": "May this year bring you the same warmth you bring to every friendship you have. Happy belated birthday.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Like a good friend, the best wishes still show up, even when they're running late.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Happy belated birthday! I owe you cake, a hug and a full report on why I'm terrible with dates.",
+          "tone": "funny"
+        },
+        {
+          "t": "God bless you this year, my friend, with health, peace and plenty of laughter. Sorry these wishes are late.",
+          "tone": "religious"
+        }
+      ]
+    },
+    "mom": {
+      "title": "Belated Birthday Cards for Mom",
+      "metaDescription": "Free belated birthday cards for Mom: sweet, funny and sincere wishes for when you missed her day. Add music, then send a link or print. No signup, no watermark.",
+      "intro": "Mom has probably never missed one of your birthdays, so missing hers stings a little. Say sorry simply, skip the excuses, and spend the rest of the card on her: something she did for you this year, a call you'll make, a visit you'll plan. A floral or soft pastel template feels right, and a printed copy looks lovely on the fridge.",
+      "messages": [
+        {
+          "t": "Happy belated birthday, Mom. You've never once forgotten mine, and I promise to do better next year.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Mom, I'm late with this card, but never with my love. Happy belated birthday.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "You taught me to say sorry when I get things wrong. So: sorry I'm late, Mom. Happy belated birthday!",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday, Mom! Please don't tell Grandma I was late.",
+          "tone": "funny"
+        },
+        {
+          "t": "Belated birthday hugs to the best mom there is.",
+          "tone": "short"
+        },
+        {
+          "t": "I owe you a phone call, a slice of cake and a very big hug. Happy belated birthday, Mom.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Mom, you always said I'd be late to my own wedding. Apparently I'm practicing on your birthday.",
+          "tone": "funny"
+        },
+        {
+          "t": "May God bless you with good health and joy all year, Mom. My wishes are late, but they come from my whole heart.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your love has always arrived right on time. Mine is a little late, but it's all here.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Happy belated birthday, Mom. Let me take you out for lunch this week to make up for it.",
+          "tone": "short"
+        },
+        {
+          "t": "Sorry I missed your day, Mom. I hope you were spoiled by everyone who managed to be on time.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "You remember every birthday in the family, including the dog's. I clearly didn't inherit that. Happy belated birthday, Mom!",
+          "tone": "funny"
+        }
+      ]
+    },
+    "dad": {
+      "title": "Belated Birthday Cards for Dad",
+      "metaDescription": "Free belated birthday cards for Dad with funny and heartfelt wishes for when you missed the day. Add music, then print or send a link. No signup, no watermark.",
+      "intro": "Dads often claim birthdays don't matter, then quietly notice who remembered. If you missed his, a belated card with a dry joke and one honest line works well. Mention something he taught you or a plan to catch up, like a game, a meal or a project in the garage. Pick a simple, classic template and send it as a link or print it.",
+      "messages": [
+        {
+          "t": "Happy belated birthday, Dad. You taught me to be on time. That lesson clearly needs a refresher.",
+          "tone": "funny"
+        },
+        {
+          "t": "Dad, I'm late with this card, but I've never been late in being grateful for you. Happy belated birthday.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy belated birthday, Dad. Hope you got a day off from fixing everything.",
+          "tone": "short"
+        },
+        {
+          "t": "I know you'll say birthdays aren't a big deal. You're a big deal to me, so happy belated birthday.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Dad, I'd blame the calendar, but you'd just tell me to write things down. You'd be right. Happy belated birthday!",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday to the man who taught me how to change a tire and still answers when I call to ask again.",
+          "tone": "funny"
+        },
+        {
+          "t": "Belated birthday wishes, Dad. Let's grab a meal this week, my treat.",
+          "tone": "short"
+        },
+        {
+          "t": "May God grant you strength, good health and many more birthdays, Dad. Sorry my wishes are late.",
+          "tone": "religious"
+        },
+        {
+          "t": "Your advice always arrived right when I needed it. My card, sadly, did not. Happy belated birthday, Dad.",
+          "tone": "funny"
+        },
+        {
+          "t": "Like an old tree, you never asked to be noticed, only gave shade. I notice, Dad, even when my card runs late.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Dad, I hope your birthday was relaxed and full of the things you love. Thank you for everything, always.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy belated birthday, Dad. Still my hero, even when I'm late.",
+          "tone": "short"
+        }
+      ]
+    },
+    "sister": {
+      "title": "Belated Birthday Cards for Your Sister",
+      "metaDescription": "Free belated birthday cards for your sister: funny, sweet and sincere wishes for when you missed her day. Add music, then send a link. No signup, no watermark.",
+      "intro": "Your sister knows exactly how forgetful you are and will probably bring this up for years. Lean into it. A belated card that teases your own memory, recalls a shared childhood moment and promises a proper catch-up goes a long way. Pick a bright or pretty template, choose a fun reveal like a gift box, and send it today.",
+      "messages": [
+        {
+          "t": "Happy belated birthday, sis! Feel free to add this to the list of things you'll remind me about forever.",
+          "tone": "funny"
+        },
+        {
+          "t": "I missed your birthday, but I could never miss how lucky I am to have you as my sister.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Sorry I'm late, sis. Mom says I've been running behind since the day I learned to walk.",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday to my sister, my first friend and my longest-running argument.",
+          "tone": "funny"
+        },
+        {
+          "t": "Belated birthday hugs, sis. Let's celebrate properly this weekend.",
+          "tone": "short"
+        },
+        {
+          "t": "We've shared a bathroom, secrets and every family drama. Today I'm sharing a slightly late happy birthday.",
+          "tone": "funny"
+        },
+        {
+          "t": "Sis, I hope your birthday was as bright and generous as you are. Sorry my wishes are late.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May God bless you, my sister, with a year of joy, health and peace. Forgive my late wishes.",
+          "tone": "religious"
+        },
+        {
+          "t": "Happy belated birthday to the one person who knows all my secrets. Please keep them, even though I forgot.",
+          "tone": "funny"
+        },
+        {
+          "t": "A sister is a gift that never expires. Neither, it turns out, do my birthday wishes.",
+          "tone": "poetic"
+        },
+        {
+          "t": "Happy belated birthday, sis. Love you more than I love being on time.",
+          "tone": "short"
+        },
+        {
+          "t": "A card can't make up for missing the day, so I'm adding dinner. Happy belated birthday, sis.",
+          "tone": "heartfelt"
+        }
+      ]
+    },
+    "brother": {
+      "title": "Belated Birthday Cards for Your Brother",
+      "metaDescription": "Free belated birthday cards for your brother: funny and sincere wishes for when you forgot the date. Add music, then send a link. No signup, no watermark.",
+      "intro": "Brothers rarely make a fuss about birthdays, but they do notice who forgot. A belated card is a chance to laugh at yourself, bring up an old shared story and slip in one sincere line he won't expect. A bold, simple template or a scratch-off reveal suits most brothers, and an animated MP4 is easy to share in the family chat.",
+      "messages": [
+        {
+          "t": "Happy belated birthday, bro. I'd say the card got lost in the mail, but we both know better.",
+          "tone": "funny"
+        },
+        {
+          "t": "I'm late, but you've been late to enough family dinners that I think we're even. Happy belated birthday!",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday to my brother, my first teammate and my favorite opponent.",
+          "tone": "funny"
+        },
+        {
+          "t": "Bro, I missed the day, but I never forget how lucky I am to have you in my corner.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Belated birthday wishes, brother. Next round's on me.",
+          "tone": "short"
+        },
+        {
+          "t": "Happy belated birthday! I've been told an apology works better with snacks, so expect some.",
+          "tone": "funny"
+        },
+        {
+          "t": "You've had my back since we were kids. Sorry I didn't have your birthday on my calendar. Happy belated, brother.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "May God bless you with health, strength and a great year ahead, brother. Sorry my wishes are late.",
+          "tone": "religious"
+        },
+        {
+          "t": "Happy belated birthday. Let's just say I gave you a bonus day of suspense.",
+          "tone": "funny"
+        },
+        {
+          "t": "Brothers grow up and move apart, but the bond stays put, even when the card arrives late.",
+          "tone": "poetic"
+        },
+        {
+          "t": "I hope your birthday was everything you wanted, brother, and that the year ahead is even better.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Happy belated birthday, bro. Late card, same old love.",
+          "tone": "short"
+        }
+      ]
+    },
+    "coworker": {
+      "title": "Belated Birthday Cards for a Coworker",
+      "metaDescription": "Free belated birthday cards for a coworker: short, friendly wishes for a missed birthday. Make a group card or send a link. No signup, no watermark.",
+      "intro": "When a coworker's birthday slips by, a quick belated card is a kind, low-key fix. Keep the apology to a few words, stay light and avoid personal jokes. If the whole team missed it, start a group card so everyone can add a line, then send the link in your work chat. A clean, simple template works best.",
+      "messages": [
+        {
+          "t": "Happy belated birthday! Sorry this is late. I hope the day was great and the cake was even better.",
+          "tone": "funny"
+        },
+        {
+          "t": "Belated birthday wishes from all of us. Thank you for making work a better place to be.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy belated birthday! Our team calendar clearly needs some work. You, on the other hand, are great as you are.",
+          "tone": "funny"
+        },
+        {
+          "t": "Wishing you a happy belated birthday and a successful year ahead.",
+          "tone": "formal"
+        },
+        {
+          "t": "Sorry we missed your birthday. Consider this the official, slightly overdue celebration.",
+          "tone": "funny"
+        },
+        {
+          "t": "Happy belated birthday. Thanks for all your help this year.",
+          "tone": "short"
+        },
+        {
+          "t": "I hope your birthday was relaxing, ideally with no meetings at all.",
+          "tone": "funny"
+        },
+        {
+          "t": "Please accept our belated birthday wishes and our thanks for everything you bring to the team.",
+          "tone": "formal"
+        },
+        {
+          "t": "Happy belated birthday! Cake in the break room this week to make up for it?",
+          "tone": "short"
+        },
+        {
+          "t": "Your birthday flew by while we were all busy, but we're very glad you're on this team. Happy belated birthday.",
+          "tone": "heartfelt"
+        },
+        {
+          "t": "Late to the birthday, right on time with the appreciation. Happy belated!",
+          "tone": "funny"
+        },
+        {
+          "t": "Belated birthday wishes for a year of good projects, kind deadlines and well-earned time off.",
+          "tone": "heartfelt"
+        }
+      ]
+    }
+  }
+}
