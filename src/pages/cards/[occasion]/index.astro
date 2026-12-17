@@ -1,4 +1,7 @@
 ---
+import { LAYOUT_NAME, layoutDetail } from '../../../data/layout-labels';
+import PremiumShelf from '../../../components/PremiumShelf.astro';
+import { premiumTemplatesFor } from '../../../data/templates';
 import Base from '../../../layouts/Base.astro';
 import { OCCASIONS, pickTemplates, makeLink, related, holiday2027, rowText, groupOf, aOrAn } from '../../../lib/pages';
 import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../lib/content';
@@ -79,11 +82,13 @@ const jsonLd = [
     </section>
   )}
 
+  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} occasionLabel={nameLc} />
+
   <h2>{tpls.length} free {nameLc} card designs</h2>
   <p>Pick a design to open it in the card maker. You can change every word, the colors, stickers, music and animation, then download it or send it.</p>
-  <ul class="grid">
+  <ul class="grid template-folios">
     {tpls.map((t, i) => (
-      <li class="tpl"><a href={makeLink(t.id)} rel="nofollow"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" loading="lazy" decoding="async" alt={alt(i)} /><span>Use this design</span></a></li>
+      <li class="tpl"><a href={makeLink(t.id)} rel="nofollow"><span class="tpl-mat"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" loading="lazy" decoding="async" alt={alt(i)} /></span><span class="tpl-label"><span class="tpl-text"><b>{LAYOUT_NAME[t.layout]}</b><small>{layoutDetail(t)}</small></span><span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7" /></svg></span><span class="visually-hidden">Use this design</span></span></a></li>
     ))}
   </ul>
 

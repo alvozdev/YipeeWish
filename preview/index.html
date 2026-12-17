@@ -85,10 +85,14 @@ header .sp{flex:1}
 .stats div{padding:16px 12px 0 0}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
-.heroart{position:relative;display:grid;place-items:center;height:min(76dvh,680px)}
-.heroart .frame{padding:12px;border-radius:30px;animation:floaty 7s ease-in-out infinite}
-@keyframes floaty{50%{transform:translateY(-10px) rotate(.6deg)}}
-#hero-cv{display:block;border-radius:20px;max-width:100%}
+/* Intrinsically sized runway: transformed cards never determine the hero row height. */
+.heroart{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
+.hero-orbit{position:absolute;inset:0;perspective:950px;transform-style:preserve-3d;pointer-events:none}
+.hero-card{position:absolute;top:50%;left:50%;width:min(58%,310px,43svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
+.hero-card canvas{display:block;width:100%;height:100%;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
+.hero-card:first-child{z-index:2}
+.hero-card:nth-child(2){transform:translate(-50%,-50%) translate(-24cqw,9px) scale(.76) rotate(-9deg)}
+.hero-card:nth-child(3){transform:translate(-50%,-50%) translate(24cqw,9px) scale(.76) rotate(9deg)}
 section.blk{padding:clamp(56px,8vw,104px) 0}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
@@ -101,6 +105,31 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .tile.ready canvas{animation:none;background:none}
 .tile:hover canvas,.tile:focus-visible canvas{transform:translateY(-6px) rotateX(4deg) rotateY(-5deg);box-shadow:0 26px 40px -22px rgba(24,24,27,.55)}
 .tile span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+#templates{--shelf:light-dark(#eae9ec,#202025)}
+.shelf-heading{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.2rem 1.4rem}
+.shelf-heading h2{max-width:21ch}
+.shelf-heading .sub{margin:.55rem 0 0}
+.shelf-heading>a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-2);font-weight:600;text-underline-offset:.25em}
+.shelf-controls{margin:1.15rem 0 1.35rem;border-block:1px solid var(--line)}
+.shelf-controls .chips{padding:10px 0}
+.folio-filters{display:flex;flex-wrap:wrap;gap:2px .9rem;border-top:1px solid var(--line);align-items:center}
+.folio-filter{appearance:none;min-height:44px;border:0;border-bottom:2px solid transparent;color:var(--mut);background:none;padding:3px 2px 1px;font:inherit;font-weight:500}
+.folio-filter[aria-pressed=true]{border-color:var(--accent);color:var(--ink);font-weight:650}
+#home-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.58rem,1.5vw,1.4rem)}
+#home-tiles .folio{display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0;border-radius:19px;background:var(--surface);border:1px solid var(--line)}
+#home-tiles .folio:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#home-tiles .folio span{margin:0}
+#home-tiles .folio-mat{display:grid;place-items:center;aspect-ratio:4/4.8;padding:clamp(.45rem,1.4vw,1.15rem);background:var(--shelf)}
+#home-tiles .folio canvas{width:82%;max-width:82%;height:auto!important;border-radius:8px;box-shadow:0 21px 36px -27px #21192799}
+#home-tiles .folio:hover canvas,#home-tiles .folio:focus-visible canvas{transform:translateY(-3px) rotate(-.6deg)}
+#home-tiles .folio-meta{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.35rem;padding:.72rem clamp(.45rem,1.3vw,1.05rem);border-top:1px solid var(--line)}
+.folio-meta strong,.folio-meta small{display:block;line-height:1.22}
+.folio-meta strong{font-size:clamp(.85rem,1.55vw,1.04rem);color:var(--ink);font-weight:650;overflow-wrap:anywhere}
+.folio-meta small{font-size:clamp(.68rem,1.25vw,.8rem);margin-top:.22rem;color:var(--mut)}
+.folio-meta i{display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;color:var(--accent-2);border-radius:50%;border:1px solid var(--line);transition:transform .4s var(--spring)}
+.folio:hover .folio-meta i{transform:translate(2px,-2px)}
+@media(max-width:940px){#home-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.folio-meta i{width:24px;height:24px}#home-tiles .folio{border-radius:13px}}
 @keyframes shim{to{background-position:-150% 0}}
 .split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:start}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
@@ -112,7 +141,7 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);list-style:none;padding:0;margin:36px 0 0}
 .why li{padding:22px 0;border-top:1px solid var(--line);font-size:17px;color:var(--mut)}
 .why strong{display:block;color:#fafafa;font-weight:600;font-size:20px;margin-bottom:4px;letter-spacing:-.01em}
-.msgs-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:0;list-style:none}
+.msgs-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding:0;list-style:none}
 .msgs-home li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .msgs-home p{font-size:17px}
 .msgs-home div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -236,6 +265,7 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 #inline-ed{position:absolute;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px dashed var(--accent);border-radius:12px;resize:none;padding:6px 10px;outline:none;overflow:hidden;z-index:4}
 .st-bottom{display:flex;align-items:center;gap:12px;margin:4px 16px 14px;padding:10px 12px;border-radius:24px;z-index:5}
 .occ-btn{flex:none;display:flex;flex-direction:column;align-items:flex-start;border:0;background:var(--bg2);border-radius:16px;padding:10px 14px;min-width:132px;text-align:start;transition:transform .45s var(--spring)}
+.strip-premium{flex:none;min-height:44px;align-self:center}
 .occ-btn:active{transform:scale(.96)}
 .occ-btn b{display:flex;align-items:center;gap:6px;font-weight:600}
 .occ-btn small{color:var(--mut);font-size:12px}
@@ -353,7 +383,7 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 #rcp-sound{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:30}
 #burst{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
 .rcp-actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:clamp(18px,3vh,30px);width:min(460px,100%)}
-.rcp-tools{display:flex;gap:10px}
+.rcp-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .rcp-tools .ib{width:48px;height:48px;border-radius:50%}
 .rcp-main{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
 .rcp-main .btn{flex:1 1 180px}
@@ -388,7 +418,35 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px}
 .check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .qr{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-.qr img{width:96px;height:96px;border-radius:10px;background:#fff}
+.qr img{width:112px;height:112px;border-radius:10px;background:#fff}
+.share-result{display:grid;gap:10px;margin-top:12px}
+.share-result .row{flex-wrap:wrap;gap:8px}
+.share-result input{min-width:0;width:100%;font:inherit}
+.send-lead{max-width:38ch;color:var(--mut);line-height:1.55;margin:0 0 16px}
+.send-primary{width:100%;min-height:48px}
+.send-options{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.send-options summary{cursor:pointer;width:fit-content;min-height:36px;display:list-item;line-height:36px;color:var(--ink);font-weight:600}
+.send-options summary::marker{color:var(--mut)}
+.send-options .row{gap:8px;flex-wrap:wrap}
+.send-options .fld{margin-top:8px}
+.send-group-copy{margin:4px 0 12px;max-width:48ch;line-height:1.5}
+#card-share-status:empty,#group-share-status:empty{display:none}
+#dlg-send{max-height:min(92dvh,780px);overflow:auto}
+#dlg-send .hint.legal{margin-top:14px}
+#dlg-send .share-result{padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.group-notes{width:100%;margin-block:14px 6px;text-align:start;color:#262121}
+.group-notes h2{font-family:Fraunces,Outfit,system-ui,sans-serif;font-size:clamp(26px,5vw,38px);font-weight:400;letter-spacing:-.025em;margin:.18em 0 .55em}
+.group-notes .eyebrow{color:#a13d37;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0}
+.group-notes ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.group-notes li{position:relative;overflow:hidden;padding:22px 24px 18px;border:1px solid #e7dedb;border-radius:3px 12px 3px 3px;background:#fcf8f3;box-shadow:0 3px 6px #3827210b}
+.group-notes li::after{content:"";position:absolute;top:-1px;inset-inline-end:-1px;width:12px;aspect-ratio:1;border-inline-start:1px solid #e7dedb;border-bottom:1px solid #e7dedb;border-end-start-radius:3px;background:#f3eae1}
+.group-notes blockquote{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:16px;line-height:1.6}
+.group-notes cite{display:block;overflow-wrap:anywhere;margin-block-start:10px;color:#a13d37;font-size:14px;font-style:normal;font-weight:600}
+.group-notes cite::before{content:"— ";font-weight:400}
+#rcp-status{width:min(100%,400px);margin:22px auto;padding:20px}
+#rcp-locked-date{display:block;margin-top:8px;font-weight:600}
+body[data-shared-card] #privacy-settings{display:none}
+
 .note{font-size:14px;background:var(--tint);border-radius:14px;padding:10px 12px;margin:10px 0}
 .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
 #result img,#result video{display:block;max-width:100%;max-height:60vh;margin:0 auto;border-radius:12px}
@@ -404,8 +462,14 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 @media(max-width:899px){
  nav.main{display:none}
  .note-pill{display:none}
- .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:24px}
- .heroart{height:440px;order:-1}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:30px;gap:0}
+ .hero-copy{display:contents}
+ .hero .eyebrow{margin-bottom:14px}
+ .hero .lead{margin:14px 0 20px}
+ .heroart{grid-row:5;margin-top:14px}
+ .heroart{height:clamp(260px,88vw,460px);min-height:0}
+ .hero-card{width:min(57%,255px)}
+ .hero .stats{grid-row:6;margin-top:8px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .split,.why{grid-template-columns:minmax(0,1fr)}
  .st-top{padding:8px 8px 2px;gap:6px}
@@ -425,6 +489,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
  #strip .tile{width:60px}
  #occ-pop{bottom:96px;left:8px}
 }
+@media(max-width:420px){.hero h1{font-size:clamp(34px,10vw,40px)}.hero .lead{font-size:16px}.hero .row{gap:8px}.hero .row .btn{font-size:14px;padding-inline:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -445,20 +510,31 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 <main>
 <div data-view="home">
  <div class="hero"><div class="wrap">
-  <div>
+  <div class="hero-copy">
    <p class="eyebrow"><i></i>Free forever. No signup, no watermark, no ads.</p>
    <h1>Cards that <em>move</em>, made in a minute.</h1>
    <p class="lead">Pick a design, write your wish, add 3D stickers, music and layered effects, then send a link that opens like a real envelope, or download a video for Stories.</p>
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <div class="heroart"><div class="frame glass"><canvas id="hero-cv" width="10" height="14" role="img" aria-label="Animated birthday card example"></canvas></div></div>
+  <div class="heroart" role="img" aria-label="Birthday, wedding, and thank-you greeting card examples">
+   <div class="hero-orbit" aria-hidden="true">
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+   </div>
+  </div>
  </div></div>
 
  <section class="blk" id="templates"><div class="wrap">
-  <h2 id="occ-title">Free card templates</h2>
-  <p class="sub" id="occ-count"></p>
-  <div class="chips" id="occ-chips" role="toolbar" aria-label="Occasions"></div>
+  <div class="shelf-heading">
+   <div><h2 id="occ-title">Free card templates</h2><p class="sub" id="occ-count" aria-live="polite"></p></div>
+   <a href="/cards/birthday/" id="occasion-collection">Birthday collection</a>
+  </div>
+  <div class="shelf-controls">
+   <div class="chips" id="occ-chips" role="group" aria-label="Occasions"></div>
+   <div class="folio-filters" id="style-chips" role="group" aria-label="Filter designs by style"></div>
+  </div>
   <div class="tiles" id="home-tiles"></div>
  </div></section>
 
@@ -523,6 +599,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
   </div>
   <div class="st-bottom glass">
    <button class="occ-btn" id="occ-btn" aria-haspopup="true"><b><span id="occ-name">Birthday</span><span data-ico="chevron" data-s="16"></span></b><small id="strip-count"></small></button>
+   <button class="chip strip-premium" type="button" id="strip-premium" aria-label="Show only premium designs" aria-pressed="false">Premium</button>
    <div id="strip" role="listbox" aria-label="Templates for this occasion"></div>
   </div>
   <div id="occ-pop" class="glass" hidden><h4 style="margin-top:0">Occasion</h4><div id="occ-list"></div></div>
@@ -542,15 +619,23 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
    <b id="rcp-count"></b>
    <button class="link" data-act="open-anyway">Preview it anyway</button>
   </div>
+  <div id="rcp-status" class="sealed glass" hidden>
+   <p id="rcp-status-text" role="status"></p>
+   <time id="rcp-locked-date" hidden></time>
+   <button class="btn ghost" data-act="card-retry" hidden>Try again</button>
+   <button class="btn ghost" data-act="card-delete" hidden>Disable this link</button>
+   <a class="btn ghost" href="/">Make a free card</a>
+  </div>
   <div id="rcp-stage" class="loading">
    <div id="rcp-card" role="img" tabindex="-1" aria-label="Your card"><canvas id="rcp-cv" width="10" height="14"></canvas></div>
    <button id="rv-hit" data-act="rcp-open" aria-label="Open your card" disabled></button>
   </div>
   <p class="sr-only" id="rcp-live" aria-live="polite"></p>
   <div class="rcp-actions" id="rcp-after" hidden>
+   <section id="rcp-signatures" class="group-notes" hidden aria-label="Messages from the group"><p class="eyebrow">Signed with love</p><h2>Wishes for you</h2><ul id="rcp-signatures-list"></ul></section>
    <div class="rcp-tools">
     <button class="ib glass" data-act="rcp-replay" aria-label="Open it again" title="Open it again" data-ico="replay"></button>
-    <button class="ib glass" data-act="rcp-save" aria-label="Save as a picture" title="Save as a picture" data-ico="download"></button>
+    <button class="btn ghost" data-act="rcp-download" data-ico="download" data-s="18">Download card</button>
     <button class="ib glass" data-act="rcp-share" aria-label="Share" title="Share" data-ico="share"></button>
    </div>
    <div class="rcp-main">
@@ -571,26 +656,53 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 <dialog id="dlg-dl"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Download</h2>
- <p class="hint">Made on your device. No watermark.</p>
+ <p class="hint" id="download-note">Made on your device. No watermark.</p>
  <div class="opts">
   <button data-act="exp" data-kind="png"><b>Image</b><span>PNG, high resolution</span></button>
-  <button data-act="exp" data-kind="pdf"><b>Print</b><span>PDF, 5×7 in, with QR on the back</span></button>
+  <button data-act="exp" data-kind="pdf"><b>Print</b><span>Print-ready PDF · for a QR, use Send</span></button>
   <button data-act="exp" data-kind="mp4"><b>Video</b><span>MP4 with music</span></button>
   <button data-act="exp" data-kind="gif"><b>Animated GIF</b><span>Loops anywhere</span></button>
  </div>
- <label class="fld">Video size<select id="vid-fmt"><option value="story">9:16 · Stories, WhatsApp status, Reels</option><option value="square">1:1 · Feeds</option><option value="landscape">16:9 · YouTube, email</option><option value="card">Same as card</option></select></label>
+ <label class="fld" id="vid-fmt-label">Video size<select id="vid-fmt"><option value="story">9:16 · Stories, WhatsApp status, Reels</option><option value="square">1:1 · Feeds</option><option value="landscape">16:9 · YouTube, email</option><option value="card">Same as card</option></select></label>
+ <label class="check" id="print-qr-option" hidden><input id="print-with-qr" type="checkbox"> Add recipient QR to the PDF</label>
 </div></dialog>
 
 <dialog id="dlg-send"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Send your card</h2>
- <p class="note">Share links go live once the site is deployed. In this preview you can see exactly what the recipient will get.</p>
- <label class="fld">Your name on the card (optional)<input id="opt-from" maxlength="40" autocomplete="nickname" placeholder="For example, Sam"></label>
- <p class="dlv-line">How it arrives: <b id="send-dlv"></b> <button class="link" data-act="change-dlv">Change</button></p>
- <label class="fld">Open on a date (optional)<input type="date" id="opt-date"></label>
- <button class="btn wide" data-act="preview">See it as the recipient</button>
+ <p class="send-lead">Send the card as it is. No name or signature needed.</p>
+ <button class="btn send-primary" id="create-card-link" data-act="create-card-link">Create recipient link</button>
+ <p id="card-share-status" class="hint" role="status"></p>
+ <div id="card-share-result" class="share-result" hidden>
+  <label class="fld">Recipient link<input id="card-share-link" type="url" readonly></label>
+  <div class="row"><button class="btn" data-act="copy-card-link">Copy link</button><button class="btn ghost" data-act="native-card-share" hidden>Share…</button><a class="link" id="open-card-link" target="_blank" rel="noopener noreferrer">Open link</a></div>
+  <div class="qr"><img id="qr-img" alt="QR code for this greeting card"><div><b>QR for this card</b><p class="hint">Opens the same card when scanned.</p><button class="link" data-act="qr">Download QR</button><br><button class="link" data-act="card-qr-pdf">Print PDF with this QR</button></div></div>
+  <details><summary>Manage access</summary><p class="hint" id="card-link-expiry"></p><p class="hint">Save the private management link if you want to disable this card later. Don't send it to the recipient.</p><label class="fld">Private management link<input id="card-manage-link" type="url" readonly></label><button class="link" data-act="copy-manage-link">Copy management link</button></details>
+ </div>
+ <div class="send-options">
+  <details>
+   <summary>Personalize delivery</summary>
+   <label class="fld">Sender name (optional)<input id="opt-from" maxlength="40" autocomplete="nickname" placeholder="Leave blank to send without a name"></label>
+   <p class="dlv-line">How it arrives: <b id="send-dlv"></b> <button class="link" data-act="change-dlv">Change</button></p>
+   <label class="fld">Open on a date (optional)<input type="date" id="opt-date"></label>
+   <button class="btn ghost" data-act="preview">Preview for recipient</button>
+  </details>
+  <details id="send-group-options">
+   <summary>Invite people to sign</summary>
+   <p class="hint send-group-copy" id="group-invite-disclosure">Anyone with the signing link can see this card and the wishes already left. Once you finish collecting wishes, you'll get a separate link for the recipient.</p>
+   <button class="btn ghost" id="create-group-link" data-act="create-group-link" aria-describedby="group-invite-disclosure">Create signing link</button>
+   <p id="group-share-status" class="hint" role="status"></p>
+ <div id="group-share-result" class="share-result" hidden data-private>
+  <label class="fld">Send this link to people who will sign<input id="group-invite-link" type="url" readonly></label>
+  <button class="btn" data-act="copy-group-invite">Copy signing link</button>
+  <label class="fld">Private organizer link<input id="group-manage-link" type="url" readonly></label>
+  <div class="row"><button class="btn ghost" data-act="copy-group-manage">Copy organizer link</button><a class="link" id="open-group-manage" target="_blank" rel="noopener noreferrer">Manage and finish</a></div>
+  <p class="hint">Save the organizer link for yourself. Finish the card there when everyone has signed, then copy the separate recipient link or QR.</p>
+ </div>
+  </details>
+ </div>
+ <p class="hint">Anyone with the recipient link or QR code can open the card. Your card and photos are uploaded only when you create a link. Shared photos are resized to fit 384 px per side; regular downloads are unchanged.</p>
  <p class="hint legal">By sending, you agree to our <button class="link" data-act="terms">Terms of Use</button>. You're responsible for what you put on your card. Cards can't hold links or other QR codes.</p>
- <div class="qr"><img id="qr-img" alt="QR code"><div><b>QR code for printed cards</b><p class="hint">Opens the animated card when scanned.</p><button class="link" data-act="qr">Download QR</button></div></div>
  <div class="qr" style="display:block"><b>Never miss it next year</b><div class="row"><label class="fld" style="flex:1">Date<input type="date" id="rem-date"></label><button class="btn ghost small" data-act="ics" style="margin-bottom:10px">Save reminder (.ics)</button></div></div>
 </div></dialog>
 
@@ -620,7 +732,7 @@ dialog::backdrop{background:rgba(9,9,11,.3);-webkit-backdrop-filter:blur(6px);ba
 <dialog id="dlg-report"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Report this card</h2>
- <div class="chipset" style="margin:14px 0"><button>Spam or scam</button><button>Harassment or hate</button><button>Sexual content</button><button>Violence or harm</button><button>Copyright</button><button>Something else</button></div>
+ <label class="fld">Reason<select id="report-reason"><option value="scam">Spam or scam</option><option value="harassment">Harassment or hate</option><option value="sexual">Sexual content</option><option value="violence">Violence or harm</option><option value="copyright">Copyright</option><option value="other">Something else</option></select></label>
  <button class="btn" data-act="report-send">Send report</button>
 </div></dialog>
 

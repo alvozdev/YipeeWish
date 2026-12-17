@@ -27,6 +27,19 @@ await build({
   logLevel: 'warning',
 });
 
+const groupDir = path.join(dist, 'group');
+fs.mkdirSync(groupDir, { recursive: true });
+fs.copyFileSync(path.join(root, 'preview/group.html'), path.join(groupDir, 'index.html'));
+await build({
+  entryPoints: [path.join(root, 'preview/group.ts')],
+  bundle: true,
+  minify: true,
+  format: 'iife',
+  target: 'es2022',
+  outfile: path.join(dist, 'group.js'),
+  logLevel: 'warning',
+});
+
 // UI font (Outfit, OFL), self-hosted. Card fonts are in /fonts/fonts.css.
 const outfitPkg = path.join(root, 'node_modules/@fontsource/outfit');
 const outfitDir = path.join(dist, 'fonts/outfit');
@@ -56,7 +69,6 @@ const swaps = [
   [/<title>[^<]*<\/title>/, `<title>YippeeWish: free greeting cards and video greetings</title>\n<meta name="description" content="${description}">\n<link rel="canonical" href="{{SITE_URL}}/">\n<meta property="og:title" content="YippeeWish: free greeting cards and video greetings">\n<meta property="og:description" content="${description}">\n<meta property="og:url" content="{{SITE_URL}}/">\n<meta property="og:type" content="website">`],
   [/<meta name="claude:search"[^>]*>\n?/, ''],
   [/\s*<span class="note-pill">Preview build<\/span>/, ''],
-  [/Share links go live once the site is deployed\. In this preview you can see exactly what the recipient will get\./, 'Share links are coming soon. For now, download your card or see exactly what the recipient will get.'],
 ];
 for (const [re, to] of swaps) {
   if (!re.test(html)) throw new Error(`build-app: pattern not found: ${re}`);
@@ -64,6 +76,11 @@ for (const [re, to] of swaps) {
 }
 if (html.includes('fonts.googleapis') || html.includes('%FONTS%')) throw new Error('build-app: third-party font link left');
 fs.writeFileSync(path.join(dist, 'index.html'), html);
+const cardDir = path.join(dist, 'card');
+fs.mkdirSync(cardDir, { recursive: true });
+fs.writeFileSync(path.join(cardDir, 'index.html'), html
+  .replace(/<title>[\s\S]*?<meta property="og:type" content="website">/, '<title>A card for you · YippeeWish</title>\n<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<meta property="og:title" content="A card for you · YippeeWish">\n<meta property="og:description" content="Open your greeting card.">')
+  .replace('src="app.js"', 'src="/app.js"'));
 
 fs.writeFileSync(
   path.join(dist, '404.html'),

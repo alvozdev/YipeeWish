@@ -1,13 +1,31 @@
-// Cloudflare Workers deploy config: a static-assets Worker, no server code.
+// Cloudflare Worker: static site plus the card-sharing API.
 // Build: npm run build (writes ./dist). Deploy: npx wrangler deploy.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "yipeewish",
   "compatibility_date": "2026-12-01",
+  "main": "worker/share.ts",
+  "compatibility_flags": ["nodejs_compat"],
+  "r2_buckets": [{ "binding": "SHARE_CARDS", "bucket_name": "yipeewish-shared-cards" }],
+  "ratelimits": [{
+    "name": "SHARE_WRITE_LIMIT",
+    "namespace_id": "73421",
+    "simple": { "limit": 12, "period": 60 }
+  }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/cards", "/api/cards/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "observability": { "enabled": true }
+  "previews": {
+    "r2_buckets": [{ "binding": "SHARE_CARDS", "bucket_name": "yipeewish-shared-cards-preview" }],
+    "ratelimits": [{
+      "name": "SHARE_WRITE_LIMIT",
+      "namespace_id": "73422",
+      "simple": { "limit": 12, "period": 60 }
+    }]
+  },
+  "observability": { "enabled": false }
 }

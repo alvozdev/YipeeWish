@@ -123,3 +123,29 @@ Rules:
 - Filler such as "Scroll to explore" or bouncing chevrons.
 - Copywriting clichés such as "Elevate", "Seamless", "Unleash", "Next-Gen".
 - Fake round statistics. Every number on the site is counted from real data.
+
+## Group invitation: the shared desk
+
+The artwork, not a form, is the first thing an invited signer sees. The
+asymmetric desktop spread sets the complete card on a neutral zinc mat and
+a single correspondence list beside it. On narrow screens the complete
+card leads the wishes, with no crop or horizontal overflow. Offer the option
+to write a wish as a compact disclosure rather than an open form. Use one
+subtle type treatment in the headline: Outfit with a Fraunces accent word.
+The calm neutral chrome uses deep coral (#A13D37 light, #F58F86 dark) for
+accessible links, signing and ink rules. Notes are chronological with
+line breaks preserved, not pasted banner text. The mat settles with a short
+perspective spring and can replay the existing card animation on request;
+loaded notes stagger into place once. All animation respects reduced motion.
+
+## Catalogue: a gallery of folios
+
+The card is the main image, displayed whole on a zinc presentation mat.
+An unembellished caption pairs the design name with its real format or
+collection, using a single open-arrow mark to signal the action. Keep the
+main shelf responsive and offer style filters without adding crawlable
+filtered URLs. Public occasion and recipient galleries remain static
+linked WebP previews; use the same image paths, route slugs, canonicals
+and structured data. The fine-stationery subset uses original engraved
+Atelier ornaments where the motif fits. Preserve richer illustrations
+for playful and culturally specific designs.

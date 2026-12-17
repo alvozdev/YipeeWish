@@ -3,9 +3,11 @@
  * one page, running the real scene engine. Bundled with esbuild into app.js.
  * The production site is the Astro SSG build; this file only powers the preview.
  */
+import { recipientDedication } from '../src/data/recipient-editions';
 import { OCCASIONS, OCCASION_BY_SLUG } from '../src/data/occasions';
+import { LAYOUT_NAME, COLLECTIONS, layoutDetail } from '../src/data/layout-labels';
 import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
-import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, buildScene, type Template } from '../src/data/templates';
+import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, premiumTemplatesFor, premiumTitle, buildScene, type Template } from '../src/data/templates';
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
 import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
 import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
@@ -22,6 +24,7 @@ import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource,
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
+import { BUNDLED_ART, CARD_ID, MAX_CARD_BYTES, MAX_PHOTOS, MAX_PHOTO_SIDE, cardUrl, inviteUrl, groupOrganizerUrl, type SharedCard, type Signature } from '../src/lib/shared-card';
 import { findLinks, stripLinks, hasQRCode } from '../src/lib/safety';
 
 type Msg = { t: string; tone: string };
@@ -34,10 +37,12 @@ const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = docu
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const assets: AssetMap = new Map();
-const LAYOUT_NAME: Record<string, string> = {
-  hero: 'Big Smile', framed: 'Classic Frame', bold: 'Bold Type', arch: 'Arch Window', polaroid: 'Polaroid', blob: 'Bubble Pop', minimal: 'Clean Lines', glow: 'Night Glow', burst: 'Sunburst', ribbon: 'Ribbon Banner',
-  pop3d: 'Pop Out', stack: 'Big Stack', trio: 'Trio', window: 'Glass Window', ticket: 'Invitation', neon: 'Neon Night', garland: 'Garland', postcard: 'Postcard', spotlight: 'Spotlight', orbit: 'Orbit',
-};
+const sharedPage = /^\/card\/?$/.test(location.pathname);
+const incomingId = sharedPage ? new URLSearchParams(location.search).get('id') ?? '' : '';
+const managementToken = sharedPage ? new URLSearchParams(location.hash.slice(1)).get('manage') ?? '' : '';
+let incomingCard: SharedCard | null = null;
+let incomingSignatures: Signature[] = [];
+let incomingTimer = 0;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const occName = (slug: string) => OCC[slug]?.name ?? cap(slug.replace(/-/g, ' '));
 
@@ -81,6 +86,7 @@ const ICON: Record<string, string> = {
   mute: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5',
   share: 'M12 15V4M8 7.5l4-3.5 4 3.5M6 11.5H5v8.5h14v-8.5h-1',
   heart: 'M12 19.5s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 12 7.7a4.1 4.1 0 0 1 7.5 2.2c0 5-7.5 9.6-7.5 9.6z',
+  'folio-open': 'M6 18 18 6m-7 0h7v7',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
 };
 const ico = (n: string, s = 20) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
@@ -252,24 +258,31 @@ const thumbIO = new IntersectionObserver(async (entries) => {
     const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
     const s = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
     await prepare(s);
+    if (!cv.isConnected) continue;
     const scale = fitCanvas(cv, s, cv.clientWidth || 180, 9999);
     renderScene(cv.getContext('2d')!, s, { t: Infinity, scale, assets, noEffect: true });
     cv.closest('.tile')?.classList.add('ready');
   }
 }, { rootMargin: '300px' });
 
-function tileHTML(t: Template) {
-  return `<button class="tile" data-use="${t.id}" aria-label="${esc(LAYOUT_NAME[t.layout])} ${esc(occName(t.occasion))} card template"><canvas data-tpl="${t.id}" width="10" height="14"></canvas><span>${esc(LAYOUT_NAME[t.layout])}</span></button>`;
+function tileHTML(t: Template, catalog = false) {
+  const name = esc(premiumTitle(t) ?? LAYOUT_NAME[t.layout]);
+  const card = `<canvas data-tpl="${t.id}" width="10" height="14" aria-hidden="true"></canvas>`;
+  const body = catalog
+    ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
+    : card + '<span>' + name + '</span>';
+  return `<button class="tile${catalog ? ' folio' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
 }
-function mountTiles(root: HTMLElement, list: Template[]) {
-  root.innerHTML = list.map(tileHTML).join('');
+function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
+  $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.unobserve(c));
+  root.innerHTML = list.map((t) => tileHTML(t, catalog)).join('');
   $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.observe(c));
 }
 
 /* -------------------------------------------------------------- home view */
 
 let homeOcc = 'birthday';
-let heroScene: Scene | null = null;
+let homeStyle: (typeof COLLECTIONS)[number]['id'] = 'all';
 const FEATURED = ['birthday', 'good-morning', 'good-night', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
 
 function renderHome() {
@@ -277,29 +290,104 @@ function renderHome() {
   const list = FEATURED.filter((s) => OCCASION_BY_SLUG.has(s)).concat(OCCASIONS.map((o) => o.slug).filter((s) => !FEATURED.includes(s)));
   chips.innerHTML = list.map((s) => `<button class="chip${s === homeOcc ? ' on' : ''}" data-occ="${s}" aria-pressed="${s === homeOcc}">${esc(occName(s))}</button>`).join('');
   $('#occ-title').textContent = `Free ${occName(homeOcc).toLowerCase()} card templates`;
-  $('#occ-count').textContent = `${templatesFor(homeOcc).length} designs · ${TEMPLATES.length} in total across ${OCCASIONS.length} occasions`;
-  mountTiles($('#home-tiles'), templatesFor(homeOcc));
+  renderCatalogStyles();
   const c = OCC[homeOcc];
   $('#write-title').textContent = `What to write in a ${occName(homeOcc).toLowerCase()} card`;
   $('#write-intro').textContent = c?.intro ?? '';
   $('#write-list').innerHTML = (c?.messages ?? []).slice(0, 6).map((m, i) => `<li><p>${esc(m.t)}</p><div><span class="tone">${esc(cap(m.tone))}</span><button class="link" data-copy="${i}">Copy</button><button class="link" data-usemsg="${i}">Use in a card</button></div></li>`).join('');
 }
 
-async function startHero() {
-  const t = TEMPLATE_BY_ID.get('birthday-pop3d-berry')!;
-  heroScene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-  await prepare(heroScene);
-  const cv = $<HTMLCanvasElement>('#hero-cv');
-  const t0 = performance.now();
-  const loop = (now: number) => {
-    if (view !== 'home') return requestAnimationFrame(loop);
-    const box = cv.parentElement!.getBoundingClientRect();
-    const scale = fitCanvas(cv, heroScene!, box.width, Math.min(box.height || 560, 620));
-    const t = reduced ? Infinity : ((now - t0) / 1000) % 12;
-    renderScene(cv.getContext('2d')!, heroScene!, { t, scale, assets, noEffect: reduced });
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+function renderCatalogStyles(restoreFocus = false) {
+  const designs = templatesFor(homeOcc);
+  const usable = COLLECTIONS.filter((style) => designs.some(style.match));
+  const active = usable.find((style) => style.id === homeStyle) ?? COLLECTIONS[0];
+  homeStyle = active.id;
+  const filtered = designs.filter(active.match);
+  const filter = $('#style-chips');
+  filter.innerHTML = usable.map(({ id, label }) => `<button class="folio-filter" data-shelf-style="${id}" aria-pressed="${id === homeStyle}">${label}</button>`).join('');
+  $('#occ-count').textContent = homeStyle === 'all'
+    ? `${designs.length} designs · ${TEMPLATES.length.toLocaleString('en')} in total across ${OCCASIONS.length} occasions`
+    : `${filtered.length} of ${designs.length} designs`;
+  mountTiles($('#home-tiles'), filtered, true);
+  const route = $<HTMLAnchorElement>('#occasion-collection');
+  route.href = '/cards/' + encodeURIComponent(homeOcc) + '/';
+  route.textContent = occName(homeOcc) + ' collection';
+  if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
+}
+
+function startHero() {
+  const stage = $('.heroart');
+  const orbit = $('.hero-orbit', stage);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const examples = [
+    TEMPLATE_BY_ID.get('birthday-premium-nocturne') ?? templatesFor('birthday')[0],
+    TEMPLATE_BY_ID.get('wedding-premium-engraving') ?? templatesFor('wedding')[0],
+    TEMPLATE_BY_ID.get('thank-you-premium-modernist') ?? templatesFor('thank-you')[0],
+  ];
+  const cards = $$<HTMLCanvasElement>('canvas', orbit).map((cv, i) => {
+    const t = examples[i];
+    const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
+    return { cv, frame: cv.parentElement!, scene, ready: false, scale: 1, lastTime: NaN };
+  });
+  let visible = false;
+  let frame = 0;
+  let width = 0;
+
+  const request = () => { if (visible && !frame) frame = requestAnimationFrame(draw); };
+  function draw() {
+    frame = 0;
+    if (!visible || view !== 'home' || !width) return;
+    const { top, height } = stage.getBoundingClientRect();
+    const compact = matchMedia('(max-width: 899px)').matches;
+    const distance = compact ? Math.min(window.scrollY, innerHeight * .67 - top) : window.scrollY;
+    // Rotate by one place as the visitor passes the artwork; reverse exactly
+    // when scrolling back. The floor arc and depth share one angular phase.
+    const p = motion.matches ? 0 : Math.min(1, Math.max(0, distance / Math.min(innerHeight * .44, height * .85)));
+    const sceneScroll = p * Math.PI * 2 / 3;
+    cards.forEach((card, i) => {
+      const angle = sceneScroll + i * Math.PI * 2 / 3;
+      const x = -Math.sin(angle);
+      const depth = (1 + Math.cos(angle)) / 2;
+      const y = (1 - depth) * Math.min(58, width * .14);
+      card.frame.style.transform = `translate(-50%,-50%) translate3d(${x * width * .275}px,${y}px,${(depth - 1) * 150}px) rotateY(${-x * 25}deg) rotateZ(${x * 8}deg) scale(${.72 + depth * .28})`;
+      card.frame.style.zIndex = String(Math.round(depth * 100));
+      const t = motion.matches || i > 0 ? Infinity : 2.7 + p * 3;
+      if (card.ready && t !== card.lastTime) {
+        card.lastTime = t;
+        renderScene(card.cv.getContext('2d')!, card.scene, { t, scale: card.scale, assets, noEffect: motion.matches || i > 0 });
+      }
+    });
+  }
+
+  new ResizeObserver(([entry]) => {
+    width = entry.contentRect.width;
+    for (const card of cards) {
+      const w = card.cv.clientWidth;
+      if (!w) continue;
+      card.cv.width = Math.round(w * Math.min(devicePixelRatio || 1, 2));
+      card.cv.height = Math.round(card.cv.width * card.scene.h / card.scene.w);
+      card.scale = card.cv.width / card.scene.w;
+      card.lastTime = NaN;
+    }
+    request();
+  }).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    request();
+    // Asset preparation is deferred until the examples can actually be seen.
+    if (visible && !stage.dataset.loading) {
+      stage.dataset.loading = 'true';
+      for (const card of cards) void prepare(card.scene).then(() => {
+        card.ready = true;
+        request();
+      }).catch(console.warn);
+    }
+  }, { rootMargin: '140px 0px' }).observe(stage);
+  window.addEventListener('scroll', request, { passive: true });
+  motion.addEventListener('change', () => {
+    for (const card of cards) card.lastTime = NaN;
+    request();
+  });
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -1157,13 +1245,22 @@ function paletteBg() {
 /* ----------------------------------------------------------- bottom strip */
 
 let stripOcc = '';
+let stripPremium = false;
+let stripCache = '';
 function renderStrip() {
-  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  const tpl = TEMPLATE_BY_ID.get(S.tpl)!;
+  const occ = tpl.occasion;
+  if (stripOcc !== occ || !stripCache) stripPremium = !!tpl.premium;
+  stripOcc = occ;
+  const filter = $<HTMLButtonElement>('#strip-premium');
+  filter.setAttribute('aria-pressed', String(stripPremium));
   $('#occ-name').textContent = occName(occ);
-  if (stripOcc !== occ) {
-    stripOcc = occ;
-    mountTiles($('#strip'), templatesFor(occ));
-    $('#strip-count').textContent = `${templatesFor(occ).length} designs`;
+  const key = `${occ}:${stripPremium}`;
+  if (stripCache !== key) {
+    stripCache = key;
+    const templates = stripPremium ? premiumTemplatesFor(occ) : templatesFor(occ);
+    mountTiles($('#strip'), templates);
+    $('#strip-count').textContent = `${templates.length} designs`;
   }
   $$('#strip .tile').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === S.tpl)));
 }
@@ -1191,7 +1288,7 @@ function renderChrome() {
   placeOverlay();
 }
 
-function setTemplate(id: string, keepText = true) {
+function setTemplate(id: string, keepText = true, dedication?: string) {
   const t = TEMPLATE_BY_ID.get(id);
   if (!t) return;
   commit();
@@ -1205,6 +1302,7 @@ function setTemplate(id: string, keepText = true) {
     S.format = prev.format;
     S.music = prev.music;
   }
+  if (dedication) S.ov.subline = { text: dedication };
   S.from = prev.from;
   if (!occChanged || prev.dlvSet) { S.delivery = prev.delivery; S.dlvSet = prev.dlvSet; }
   select(null);
@@ -1251,6 +1349,7 @@ function bindStudio() {
     ev.stopPropagation();
     setTemplate(b.dataset.use!, true);
   });
+  $('#strip-premium').addEventListener('click', () => { stripPremium = !stripPremium; renderStrip(); });
   $('#occ-btn').addEventListener('click', () => {
     const p = $('#occ-pop');
     if (p.hidden) { renderOccPop(); p.hidden = false; requestAnimationFrame(() => p.classList.add('on')); }
@@ -1343,8 +1442,15 @@ async function deliver(filename: string, blob: Blob, kind: 'image' | 'video' | '
   // Fallback: show the file so it can be saved with right-click or long-press.
   const url = URL.createObjectURL(blob);
   const box = $('#result');
-  box.innerHTML = kind === 'video' ? `<video src="${url}" controls autoplay loop playsinline></video>` : kind === 'image' ? `<img src="${url}" alt="Your card">` : `<p>Your ${esc(filename.split('.').pop()!.toUpperCase())} is ready (${(blob.size / 1024).toFixed(0)} KB). Downloads open on the live site; this preview can show it only.</p>`;
-  $('#result-note').textContent = kind === 'file' ? '' : 'Right-click or long-press to save it. On the live site this downloads straight away.';
+  box.innerHTML = kind === 'video' ? `<video src="${url}" controls autoplay loop playsinline></video>` : kind === 'image' ? `<img src="${url}" alt="Your card">` : '<p>Your file is ready.</p>';
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = filename;
+  download.textContent = 'Download ' + filename.split('.').pop()!.toUpperCase();
+  download.className = 'btn';
+  box.append(download);
+  $('#result-note').textContent = kind === 'file' ? '' : 'You can also save the image by right-clicking or long-pressing it.';
+  $('#dlg-result').addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60_000), { once: true });
   openDialog('#dlg-result');
 }
 
@@ -1356,85 +1462,229 @@ function progress(label: string, p: number) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-async function exportPNG() {
-  const s = makeScene();
-  await prepare(s);
+type ExportCard = { scene: Scene; signatures: Signature[]; name: string; link?: string };
+const notePaper = '#fcf8f3', noteInk = '#262121', noteAccent = '#a13d37', noteRule = '#e7dedb';
+const noteFont = 'Outfit, system-ui, sans-serif';
+const noteTitleFont = 'Fraunces, Outfit, system-ui, sans-serif';
+async function prepareExport({ scene, signatures }: ExportCard) {
+  const tasks: Promise<unknown>[] = [prepare(scene)];
+  if (signatures.length && 'fonts' in document) {
+    tasks.push(document.fonts.load('400 24px Fraunces', 'Wishes for you'));
+    tasks.push(document.fonts.load('400 16px Outfit', signatures.map(({ message }) => message).join(' ').slice(0, 120)));
+  }
+  await Promise.allSettled(tasks);
+}
+type NoteBlock = { name: string; lines: string[]; continued: boolean };
+type NoteSheet = { blocks: NoteBlock[]; lines: number };
+
+function exportCanvas(w: number, h: number) {
   const cv = document.createElement('canvas');
-  const k = 1600 / Math.max(s.w, s.h);
-  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
-  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const blob = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
-  await deliver(`yippeewish-${S.tpl}.png`, blob, 'image');
+  cv.width = w; cv.height = h;
+  return cv;
 }
 
-async function exportPDF() {
-  const s = makeScene();
-  await prepare(s);
-  const cv = document.createElement('canvas');
-  // 300 dpi on a 5x7 in card plus bleed-free trim.
-  const k = 2100 / Math.max(s.w, s.h);
-  cv.width = Math.round(s.w * k); cv.height = Math.round(s.h * k);
+function canvasPNG(cv: HTMLCanvasElement) {
+  return new Promise<Blob>((resolve, reject) => cv.toBlob((b) => b ? resolve(b) : reject(new Error('Could not render the paper')), 'image/png'));
+}
+
+function wraps(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  const glyphs = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  for (const paragraph of text.split(/\r?\n/)) {
+    let line = '';
+    for (const word of paragraph.split(/[\t ]+/).filter(Boolean)) {
+      if (line && ctx.measureText(line + ' ' + word).width <= maxWidth) { line += ' ' + word; continue; }
+      if (line) { lines.push(line); line = ''; }
+      for (const { segment } of glyphs?.segment(word) ?? Array.from(word, (segment) => ({ segment }))) {
+        if (line && ctx.measureText(line + segment).width > maxWidth) { lines.push(line); line = ''; }
+        line += segment;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+function noteMetrics(w: number, h: number) {
+  const unit = Math.min(w, h);
+  const pad = Math.round(unit * .085), top = Math.round(unit * .235), bottom = Math.round(unit * .09);
+  const font = Math.max(12, Math.round(unit * .043)), line = Math.ceil(font * 1.36), nameHeight = Math.ceil(line * 1.35);
+  return { pad, top, bottom, font, line, nameHeight, gap: Math.round(line * .52) };
+}
+
+function noteSheets(notes: Signature[], w: number, h: number): NoteSheet[] {
+  if (!notes.length) return [];
+  const ctx = exportCanvas(1, 1).getContext('2d')!;
+  const { pad, top, bottom, font, line, nameHeight, gap } = noteMetrics(w, h);
+  ctx.font = `${font}px ${noteFont}`;
+  const result: NoteSheet[] = [];
+  let sheet: NoteSheet = { blocks: [], lines: 0 }, y = top;
+  const advance = () => { if (sheet.blocks.length) result.push(sheet); sheet = { blocks: [], lines: 0 }; y = top; };
+  for (const note of notes) {
+    const paragraphs = wraps(ctx, note.message, w - 2 * pad);
+    let continued = false, offset = 0;
+    while (offset < paragraphs.length) {
+      const room = Math.floor((h - bottom - y - nameHeight - gap) / line);
+      if (sheet.blocks.length && (room < 2 || (!continued && room < paragraphs.length && paragraphs.length - room < 2))) { advance(); continue; }
+      const lines = paragraphs.slice(offset, offset + Math.max(1, room));
+      sheet.blocks.push({ name: note.name, lines, continued });
+      sheet.lines += lines.length;
+      y += nameHeight + line * lines.length + gap;
+      offset += lines.length;
+      continued = true;
+      if (offset < paragraphs.length) advance();
+    }
+  }
+  advance();
+  return result;
+}
+
+function drawNoteSheet(ctx: CanvasRenderingContext2D, sheet: NoteSheet, index: number, total: number,
+  w = ctx.canvas.width, h = ctx.canvas.height) {
+  const { pad, top, bottom, font, line, nameHeight, gap } = noteMetrics(w, h);
+  ctx.save();
+  ctx.scale(ctx.canvas.width / w, ctx.canvas.height / h);
+  ctx.fillStyle = notePaper; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = noteRule; ctx.lineWidth = Math.max(1, pad / 24);
+  ctx.strokeRect(pad * .45, pad * .45, w - pad * .9, h - pad * .9);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = noteAccent; ctx.font = `600 ${Math.round(font * .63)}px ${noteFont}`;
+  ctx.fillText('S I G N E D   W I T H   L O V E', pad, pad * .9);
+  ctx.fillStyle = noteInk; ctx.font = `italic ${Math.round(font * 1.52)}px ${noteTitleFont}`;
+  ctx.fillText('Wishes for you', pad, pad + font * .9, w - 2 * pad);
+  let y = top;
+  for (const block of sheet.blocks) {
+    ctx.fillStyle = noteAccent;
+    ctx.font = `600 ${Math.round(font * .8)}px ${noteFont}`;
+    ctx.fillText(block.name + (block.continued ? ' · continued' : ''), pad, y, w - pad * 2);
+    y += nameHeight;
+    ctx.fillStyle = noteInk; ctx.font = `${font}px ${noteFont}`;
+    for (const text of block.lines) { ctx.fillText(text, pad, y); y += line; }
+    y += gap;
+  }
+  ctx.fillStyle = noteAccent; ctx.font = `600 ${Math.round(font * .65)}px ${noteFont}`;
+  ctx.fillText(`${String(index + 1).padStart(2, '0')}  /  ${String(total).padStart(2, '0')}`, pad, h - bottom * .82);
+  ctx.restore();
+}
+
+async function exportPNG({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  if (signatures.length) {
+    // Set signature pages behind the card in reading order, adapting the
+    // contact sheet to remain below Safari's canvas area/dimension limits.
+    const w = 620, h = 850, gap = 20;
+    const pages = noteSheets(signatures, w, h);
+    const count = pages.length + 1;
+    const cols = count <= 3 ? 1 : Math.min(4, Math.ceil(Math.sqrt(count)));
+    const rows = Math.ceil(count / cols);
+    const fullW = w * cols + gap * (cols + 1), fullH = h * rows + gap * (rows + 1);
+    const ratio = Math.min(1.45, 7800 / fullW, 7800 / fullH, Math.sqrt(12_000_000 / (fullW * fullH)));
+    const cv = exportCanvas(Math.floor(fullW * ratio), Math.floor(fullH * ratio));
+    const ctx = cv.getContext('2d')!;
+    ctx.scale(ratio, ratio);
+    ctx.fillStyle = noteRule; ctx.fillRect(0, 0, fullW, fullH);
+    ctx.fillStyle = notePaper; ctx.fillRect(gap, gap, w, h);
+    const k = Math.min(w / s.w, h / s.h);
+    const art = exportCanvas(Math.ceil(s.w * k * ratio), Math.ceil(s.h * k * ratio));
+    renderScene(art.getContext('2d')!, s, { t: Infinity, scale: k * ratio, assets, noEffect: true });
+    ctx.drawImage(art, gap + (w - s.w * k) / 2, gap + (h - s.h * k) / 2, s.w * k, s.h * k);
+    const sheetCanvas = exportCanvas(Math.round(w * ratio), Math.round(h * ratio));
+    const sheetCtx = sheetCanvas.getContext('2d')!;
+    pages.forEach((page, i) => {
+      drawNoteSheet(sheetCtx, page, i, pages.length, w, h);
+      const pageIndex = i + 1;
+      ctx.drawImage(sheetCanvas, gap + (pageIndex % cols) * (w + gap), gap + Math.floor(pageIndex / cols) * (h + gap), w, h);
+    });
+    await deliver(`${name}.png`, await canvasPNG(cv), 'image');
+    return;
+  }
+  const k = 1600 / Math.max(s.w, s.h);
+  const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
   renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const png = await new Promise<Blob>((r) => cv.toBlob((b) => r(b!), 'image/png'));
+  await deliver(`${name}.png`, await canvasPNG(cv), 'image');
+}
+
+async function exportPDF({ scene: s, signatures, name, link }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = 2100 / Math.max(s.w, s.h);
+  const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
   const pdf = await PDFDocument.create();
   pdf.setTitle('Greeting card');
   pdf.setCreator('YippeeWish (free)');
-  const img = await pdf.embedPng(await png.arrayBuffer());
+  const img = await pdf.embedPng(await (await canvasPNG(cv)).arrayBuffer());
   const long = 7 * 72, short = (7 * 72 * Math.min(s.w, s.h)) / Math.max(s.w, s.h);
   const [pw, ph] = s.w >= s.h ? [long, short] : [short, long];
   const page = pdf.addPage([pw, ph]);
   page.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
-  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 300, color: { dark: '#2a0f3d', light: '#ffffff' } });
-  const back = pdf.addPage([pw, ph]);
-  const q = await pdf.embedPng(qr);
-  back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
+  const sheets = noteSheets(signatures, 840, 1176);
+  const notePage = exportCanvas(840, 1176);
+  for (const [i, sheet] of sheets.entries()) {
+    drawNoteSheet(notePage.getContext('2d')!, sheet, i, sheets.length);
+    const paper = pdf.addPage([360, 504]);
+    const artwork = await pdf.embedPng(await (await canvasPNG(notePage)).arrayBuffer());
+    paper.drawImage(artwork, { x: 0, y: 0, width: 360, height: 504 });
+  }
+  if (link) {
+    const qr = await makeQr(link);
+    const back = pdf.addPage([pw, ph]);
+    const q = await pdf.embedPng(qr);
+    back.drawImage(q, { x: pw / 2 - 54, y: ph / 2 - 54, width: 108, height: 108 });
+  }
   const bytes = await pdf.save();
-  await deliver(`yippeewish-${S.tpl}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
+  await deliver(`${name}.pdf`, new Blob([bytes as BlobPart], { type: 'application/pdf' }), 'file');
 }
 
-async function exportGIF(fmt: FormatId) {
-  const s = makeScene(S, fmt);
-  await prepare(s);
-  const k = 420 / Math.max(s.w, s.h);
+async function exportGIF({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = (signatures.length ? 590 : 420) / Math.max(s.w, s.h);
   const w = Math.round(s.w * k), h = Math.round(s.h * k);
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
+  const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d', { willReadFrequently: true })!;
   const fps = 15, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const notes = noteSheets(signatures, w, h);
   const gif = GIFEncoder();
-  for (let i = 0; i < n; i++) {
-    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+  const frame = (delay: number) => {
     const data = ctx.getImageData(0, 0, w, h).data;
     const pal = quantize(data, 256);
-    gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay: Math.round(1000 / fps) });
-    if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+    gif.writeFrame(applyPalette(data, pal), w, h, { palette: pal, delay });
+  };
+  for (let i = 0; i < n; i++) {
+    renderScene(ctx, s, { t: i / fps, scale: k, assets });
+    frame(Math.round(1000 / fps));
+    if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / (n + notes.length)) * 100)}%`, i / (n + notes.length)); await tick(); }
+  }
+  for (const [i, note] of notes.entries()) {
+    drawNoteSheet(ctx, note, i, notes.length);
+    frame(Math.round(Math.min(13, Math.max(3.6, 1.6 + note.lines * .75)) * 1000));
   }
   gif.finish();
   progress('', 1);
-  await deliver(`yippeewish-${S.tpl}-${fmt}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
+  await deliver(`${name}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
 }
 
-async function exportMP4(fmt: FormatId) {
-  const s = makeScene(S, fmt);
-  await prepare(s);
-  const long = 1280;
-  const k = long / Math.max(s.w, s.h);
+async function exportMP4({ scene: s, signatures, name }: ExportCard) {
+  await prepareExport({ scene: s, signatures, name });
+  const k = 1280 / Math.max(s.w, s.h);
   const w = Math.round((s.w * k) / 2) * 2, h = Math.round((s.h * k) / 2) * 2;
   if (!(await canEncodeVideo('avc', { width: w, height: h }).catch(() => false))) {
-    toast("This browser can't create MP4 videos. Try Chrome, Edge or Safari 17+, or download a GIF.");
+    toast("This browser can't make MP4. Try Chrome, Edge or Safari 17+, or choose GIF.");
     return;
   }
-  const cv = document.createElement('canvas');
-  cv.width = w; cv.height = h;
+  const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d')!;
-  const fps = 30, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const fps = 30, n = Math.round(fps * (s.duration ?? 8)), dur = n / fps;
+  // A held encoded frame preserves each note sheet without spending RAM/CPU
+  // on thirty identical frames per second. Keep the original soundtrack.
+  const sheets = noteSheets(signatures, w, h);
+  const hold = sheets.map((sheet) => Math.min(13, Math.max(3.6, 1.6 + sheet.lines * .75)));
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
   const video = new CanvasSource(cv, { codec: 'avc', bitrate: QUALITY_HIGH });
   output.addVideoTrack(video, { frameRate: fps });
   let audio: AudioBufferSource | null = null;
   let audioBuf: AudioBuffer | null = null;
-  if (S.music) {
-    audioBuf = await renderTrack(S.music, dur);
+  if (s.music) {
+    audioBuf = await renderTrack(s.music, dur);
     const codec = (await canEncodeAudio('aac').catch(() => false)) ? 'aac' : (await canEncodeAudio('opus').catch(() => false)) ? 'opus' : null;
     if (audioBuf && codec) {
       audio = new AudioBufferSource({ codec, bitrate: QUALITY_MEDIUM });
@@ -1445,32 +1695,55 @@ async function exportMP4(fmt: FormatId) {
   for (let i = 0; i < n; i++) {
     renderScene(ctx, s, { t: i / fps, scale: k, assets });
     await video.add(i / fps, 1 / fps);
-    if (i % 4 === 0) { progress(`Creating your video… ${Math.round((i / n) * 100)}%`, i / n); await tick(); }
+    if (i % 4 === 0) { progress(`Creating your video… ${Math.round((i / (n + sheets.length)) * 100)}%`, i / (n + sheets.length)); await tick(); }
+  }
+  let at = dur;
+  for (let i = 0; i < sheets.length; i++) {
+    drawNoteSheet(ctx, sheets[i], i, sheets.length);
+    await video.add(at, hold[i], { keyFrame: true });
+    at += hold[i];
   }
   video.close();
   if (audio && audioBuf) { await audio.add(audioBuf); audio.close(); }
   await output.finalize();
   progress('', 1);
   const buf = (output.target as BufferTarget).buffer!;
-  await deliver(`yippeewish-${S.tpl}-${fmt}.mp4`, new Blob([buf], { type: 'video/mp4' }), 'video');
+  await deliver(`${name}.mp4`, new Blob([buf], { type: 'video/mp4' }), 'video');
 }
 
+let exportTarget: ExportCard | null = null;
+let isExporting = false;
+function openDownloads(target: ExportCard | null = null) {
+  if (isExporting) { toast('An export is already running.'); return; }
+  exportTarget = target;
+  $('#download-note').textContent = target?.signatures.length
+    ? 'Every format includes the finished card and all its signed wishes.'
+    : 'Made on your device. No watermark.';
+  $('#vid-fmt-label').hidden = !!target;
+  $('#print-qr-option').hidden = !target?.link;
+  $<HTMLInputElement>('#print-with-qr').checked = false;
+  openDialog('#dlg-dl');
+}
 async function runExport(kind: string, fmt: FormatId) {
-  removeLinks();
+  if (isExporting) return;
+  const target = exportTarget;
+  if (!target) removeLinks();
+  const animated = kind === 'mp4' || kind === 'gif';
+  const card: ExportCard = target
+    ? { ...target, link: kind === 'pdf' && $<HTMLInputElement>('#print-with-qr').checked ? target.link : undefined }
+    : { scene: animated ? makeScene(S, fmt) : makeScene(), signatures: [], name: `yippeewish-${S.tpl}${kind === 'png' || kind === 'pdf' ? '' : '-' + fmt}` };
   closeDialogs();
-  const busy = $('#exp-bar');
-  busy.hidden = false;
+  isExporting = true;
   progress(`Creating your ${kind.toUpperCase()}…`, 0);
   try {
-    if (kind === 'png') await exportPNG();
-    if (kind === 'pdf') await exportPDF();
-    if (kind === 'gif') await exportGIF(fmt);
-    if (kind === 'mp4') await exportMP4(fmt);
+    if (kind === 'png') await exportPNG(card);
+    if (kind === 'pdf') await exportPDF(card);
+    if (kind === 'gif') await exportGIF(card);
+    if (kind === 'mp4') await exportMP4(card);
   } catch (e) {
     console.error(e);
-    toast(`Sorry, ${kind.toUpperCase()} didn't work in this browser. PNG always works.`);
-  }
-  busy.hidden = true;
+    toast(`${kind.toUpperCase()} didn’t work in this browser. Try PNG or PDF instead.`);
+  } finally { progress('', 1); isExporting = false; }
 }
 
 /* -------------------------------------------------------------- send flow */
@@ -1498,13 +1771,224 @@ function removeLinks(): number {
   return n;
 }
 
-async function openSend() {
+let issued: { url: string; qr: string; scene: Scene; manageUrl: string; expiresAt: number; snapshot: string } | null = null;
+let groupIssued: { invite: string; manage: string; snapshot: string } | null = null;
+const makeQr = (url: string) => QRCode.toDataURL(url, { margin: 4, width: 512, errorCorrectionLevel: 'M' });
+const shareStatus = (msg: string, group = false) => { $(group ? '#group-share-status' : '#card-share-status').textContent = msg; };
+
+function setShareResult() {
+  $('#group-share-result').hidden = !groupIssued;
+  if (groupIssued) {
+    $<HTMLInputElement>('#group-invite-link').value = groupIssued.invite;
+    $<HTMLInputElement>('#group-manage-link').value = groupIssued.manage;
+    $<HTMLAnchorElement>('#open-group-manage').href = groupIssued.manage;
+  } else {
+    $<HTMLInputElement>('#group-invite-link').value = '';
+    $<HTMLInputElement>('#group-manage-link').value = '';
+    $<HTMLAnchorElement>('#open-group-manage').removeAttribute('href');
+  }
+  $('#card-share-result').hidden = !issued;
+  if (!issued) return;
+  $<HTMLInputElement>('#card-share-link').value = issued.url;
+  $<HTMLInputElement>('#card-manage-link').value = issued.manageUrl;
+  $<HTMLAnchorElement>('#open-card-link').href = issued.url;
+  $<HTMLImageElement>('#qr-img').src = issued.qr;
+  $('[data-act=native-card-share]').hidden = !navigator.share;
+  $('#card-link-expiry').textContent = 'Available until ' + new Date(issued.expiresAt).toLocaleDateString(undefined, { dateStyle: 'long' }) + '.';
+}
+
+function openSend() {
   if (removeLinks()) toast("Links and e-mail addresses were taken out of your card. Undo brings them back, but they can't be sent.");
-  const qr = await QRCode.toDataURL(`${SITE_URL}/`, { margin: 1, width: 240, color: { dark: '#2a0f3d', light: '#ffffff' } });
-  $<HTMLImageElement>('#qr-img').src = qr;
   $<HTMLInputElement>('#opt-from').value = S.from ?? '';
   $('#send-dlv').textContent = REVEALS.find((r) => r.id === S.delivery.kind)!.label;
+  shareStatus('');
+  shareStatus('', true);
+  refreshShareResult();
+  $<HTMLDetailsElement>('#send-group-options').open = !!groupIssued;
   openDialog('#dlg-send');
+}
+
+const shareSnapshot = () => JSON.stringify([S, $<HTMLInputElement>('#opt-date').value]);
+function refreshShareResult() {
+  const snapshot = shareSnapshot();
+  if (issued?.snapshot !== snapshot) issued = null;
+  if (groupIssued?.snapshot !== snapshot) groupIssued = null;
+  setShareResult();
+}
+$('#opt-date').addEventListener('change', () => { refreshShareResult(); shareStatus(''); shareStatus('', true); });
+
+async function prepareShareScene(s: Scene) {
+  const photos = new Map<string, string>();
+  for (const el of s.elements) {
+    if (el.type !== 'sticker' && el.type !== 'image') continue;
+    if (BUNDLED_ART.test(el.src)) { el.src = '/' + el.src.replace(/^\//, ''); continue; }
+    if (el.type !== 'image' || !el.src.startsWith('blob:')) throw new Error("This card contains an image that can't be shared.");
+    if (!photos.has(el.src)) {
+      if (photos.size >= MAX_PHOTOS) throw new Error('For a shareable link, use up to four photos.');
+      const img = new Image();
+      img.src = el.src;
+      await img.decode();
+      const k = Math.min(1, MAX_PHOTO_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * k));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const ctx = cv.getContext('2d', { alpha: false })!;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      photos.set(el.src, cv.toDataURL('image/jpeg', 0.82));
+    }
+    el.src = photos.get(el.src)!;
+  }
+  return s;
+}
+
+async function createCardLink(group = false) {
+  const button = $<HTMLButtonElement>('#create-card-link');
+  const groupButton = $<HTMLButtonElement>('#create-group-link');
+  if (button.disabled || groupButton.disabled) return;
+  removeLinks();
+  const snapshot = shareSnapshot();
+  if ((group ? groupIssued : issued)?.snapshot === snapshot) {
+    setShareResult();
+    shareStatus(group ? 'Your signing link is ready.' : 'Your recipient link is ready.', group);
+    return;
+  }
+  if (group) groupIssued = null; else issued = null;
+  setShareResult();
+  const date = $<HTMLInputElement>('#opt-date');
+  const fromInput = $<HTMLInputElement>('#opt-from');
+  button.disabled = groupButton.disabled = date.disabled = fromInput.disabled = true;
+  shareStatus(group ? 'Creating a signing link…' : 'Creating a recipient link…', group);
+  try {
+    const opensAt = date.value ? new Date(date.value + 'T00:00:00').getTime() : undefined;
+    const card: SharedCard = { version: 1, scene: structuredClone(makeScene()), occasion: TEMPLATE_BY_ID.get(S.tpl)!.occasion,
+      palette: S.palette, delivery: structuredClone(S.delivery), from: stripLinks(S.from ?? '').text.trim().slice(0, 40) };
+    await prepareShareScene(card.scene);
+    const photos = [...new Set(card.scene.elements.flatMap((el) => el.type === 'image' && el.src.startsWith('data:image/jpeg;') ? [el.src] : []))];
+    const photoProofs: string[] = [];
+    // Validate one photo per request to keep each Worker invocation bounded.
+    for (const [i, photo] of photos.entries()) {
+      shareStatus('Checking photo ' + (i + 1) + ' of ' + photos.length + '…', group);
+      if (photo.length > 420_000) throw new Error('A photo is too large to share. Try a smaller image.');
+      const checked = await fetch('/api/cards/photo-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ photo }) });
+      const result = await checked.json().catch(() => ({}));
+      if (!checked.ok || typeof result.proof !== 'string') throw new Error(checked.status === 400
+        ? 'A photo could not be shared. Use an image without a QR code.'
+        : checked.status === 429 ? 'Too many attempts. Wait a minute and try again.'
+        : 'Could not check the photo right now. Wait a moment, then try creating the link again.');
+      photoProofs.push(result.proof);
+    }
+    shareStatus('Creating a link…', group);
+    const body = JSON.stringify({ card, opensAt, group, ...(photoProofs.length ? { photoProofs } : {}), ...(group ? { showOnInvite: true } : {}) });
+    if (new TextEncoder().encode(body).byteLength > MAX_CARD_BYTES) throw new Error('This card is too large to share. Try fewer photos.');
+    let response: Response;
+    try { response = await fetch('/api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); }
+    catch { throw new Error('Could not reach YippeeWish. Check your connection and try again.'); }
+    if (!response.ok) {
+      const errors: Record<number, string> = {
+        400: 'This card could not be shared. Check for links or QR codes on the card or try fewer photos.',
+        413: 'This card is too large to share. Try fewer photos.',
+        429: 'Too many attempts. Wait a minute and try again.',
+        503: 'Link sharing is temporarily unavailable. You can still download your card.',
+      };
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error === 'date' ? 'Choose an opening date within the next two years.'
+        : error.error === 'photo_proof' ? 'The photo checks expired. Try creating the link again. If this repeats, reload the editor.'
+        : errors[response.status] ?? 'Could not create the link. Please try again.');
+    }
+    const data = await response.json();
+    if (group) {
+      const { inviteId, organizerId, organizerToken } = data;
+      if (![inviteId, organizerId, organizerToken].every((v) => typeof v === 'string' && CARD_ID.test(v))) throw new Error('Could not read the group links.');
+      groupIssued = { invite: inviteUrl(inviteId, location.origin), manage: groupOrganizerUrl(organizerId, organizerToken, location.origin), snapshot };
+      setShareResult();
+      shareStatus('The signing link is ready. Keep the organizer link private.', true);
+      return;
+    }
+    const { id, deleteToken, expiresAt } = data;
+    if (!CARD_ID.test(id) || !CARD_ID.test(deleteToken) || !Number.isFinite(expiresAt)) throw new Error('Could not read the new link.');
+    const url = cardUrl(id, location.origin);
+    issued = { url, manageUrl: url + '#manage=' + deleteToken, expiresAt, qr: await makeQr(url), scene: card.scene, snapshot };
+    setShareResult();
+    shareStatus('Your link is ready. Changes to the draft won’t change this shared version.');
+  } catch (error) {
+    shareStatus(error instanceof Error ? error.message : 'Could not create your link.', group);
+  } finally {
+    button.disabled = groupButton.disabled = fromInput.disabled = date.disabled = false;
+  }
+}
+
+async function copyField(selector: string) {
+  const field = $<HTMLInputElement>(selector);
+  if (!field.value) return;
+  const group = selector.startsWith('#group-');
+  try { await navigator.clipboard.writeText(field.value); shareStatus('Link copied.', group); }
+  catch { field.focus(); field.select(); shareStatus('Copy the selected link.', group); }
+}
+async function nativeCardShare(url: string) {
+  if (navigator.share) {
+    try { await navigator.share({ title: 'A card for you', url }); return; }
+    catch (error) { if ((error as Error).name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(url); toast('Link copied.'); }
+  catch { if (!sharedPage) await copyField('#card-share-link'); else toast('Copy the card link from your address bar.'); }
+}
+
+function incomingStatus(title: string, msg: string, opts: { retry?: boolean; manage?: boolean; date?: Date } = {}) {
+  $('#rcp-title').textContent = title;
+  $('#rcp-hint').hidden = true;
+  $('#rcp-stage').hidden = true;
+  $('#rcp-after').hidden = true;
+  $('#rcp-sealed').hidden = true;
+  $('#rcp-status').hidden = false;
+  $('#rcp-status-text').textContent = msg;
+  $('[data-act=card-retry]').hidden = !opts.retry;
+  $('[data-act=card-delete]').hidden = !opts.manage;
+  const date = $<HTMLTimeElement>('#rcp-locked-date');
+  date.hidden = !opts.date;
+  date.textContent = opts.date?.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }) ?? '';
+  date.dateTime = opts.date?.toISOString() ?? '';
+}
+
+async function loadIncoming() {
+  clearTimeout(incomingTimer);
+  if (!CARD_ID.test(incomingId)) { incomingStatus('Card not found', 'Check the link and try again.'); return; }
+  if (managementToken) {
+    if (!CARD_ID.test(managementToken)) { incomingStatus('Invalid management link', 'Check that you copied the whole link.'); return; }
+    incomingStatus('Manage your card', 'Disabling this link also stops its QR code from opening the card.', { manage: true });
+    return;
+  }
+  incomingStatus('Opening your card…', 'One moment.');
+  try {
+    const r = await fetch('/api/cards/' + incomingId);
+    if (r.status === 404) { incomingStatus('This card is no longer available', 'The sender may have disabled it, or the link may have expired.'); return; }
+    if (!r.ok) throw new Error();
+    const body = await r.json();
+    if (body.locked) {
+      const date = new Date(body.opensAt);
+      incomingStatus('You have a card waiting', 'You can open it on:', { date });
+      incomingTimer = window.setTimeout(() => void loadIncoming(), Math.max(500, Math.min(60_000, +date - Date.now())));
+      return;
+    }
+    if (body.card?.version !== 1) throw new Error();
+    incomingCard = body.card;
+    incomingSignatures = Array.isArray(body.signatures) ? body.signatures : [];
+    await showRecipient();
+  } catch { incomingStatus('Could not open this card', 'Check your connection and try again.', { retry: true }); }
+}
+
+async function deleteIncoming(btn: HTMLButtonElement) {
+  if (!CARD_ID.test(incomingId) || !CARD_ID.test(managementToken) || !confirm('Disable this link and its QR code permanently?')) return;
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/cards/' + incomingId, { method: 'DELETE', headers: { Authorization: 'Bearer ' + managementToken } });
+    if (r.status === 404) { incomingStatus('Could not disable this card', 'This link is unavailable or the management link is invalid.'); return; }
+    if (!r.ok) throw new Error();
+    history.replaceState(null, '', location.pathname + location.search);
+    incomingStatus('Link disabled', 'The card and its QR code can no longer be opened.');
+  } catch { incomingStatus('Could not disable this card', 'Check your connection and try again.', { manage: true }); }
+  finally { btn.disabled = false; }
 }
 
 function icsFor(dateStr: string, name: string) {
@@ -1528,16 +2012,30 @@ const HINTS: Record<RevealKind, string> = {
   polaroid: 'Tap the photo to develop it',
   scratch: 'Scratch the foil to see your card',
 };
-const senderName = () => (S.from ?? '').trim().slice(0, 40);
+const senderName = () => (incomingCard?.from ?? S.from ?? '').trim().slice(0, 40);
 const cardText = (s: Scene) => s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text.trim()).filter(Boolean).join('. ');
 function burstColors() {
-  const p = PALETTE_BY_ID.get(S.palette);
+  const p = PALETTE_BY_ID.get(incomingCard?.palette ?? S.palette);
   return [p?.accent ?? '#e8615a', '#e8615a', '#f6d35b', '#ffffff', '#2f7fbf', '#3f8f6b', '#d94f70', '#f2a541'];
 }
 
 async function showRecipient() {
   const token = ++rcpToken;
-  removeLinks();
+  if (!sharedPage) removeLinks();
+  $('#rcp-status').hidden = true;
+  const notes = $('#rcp-signatures-list');
+  notes.replaceChildren();
+  for (const signature of incomingSignatures) {
+    const li = document.createElement('li'), name = document.createElement('cite'), message = document.createElement('blockquote');
+    name.textContent = signature.name;
+    message.textContent = signature.message;
+    message.dir = name.dir = 'auto';
+    li.append(message, name);
+    notes.append(li);
+  }
+  $('#rcp-signatures').hidden = !incomingSignatures.length;
+  $('[data-act=rcp-share]').hidden = !sharedPage;
+  $('[data-act=report]').hidden = !sharedPage;
   stopMusic();
   cancelAnimationFrame(rcpRaf);
   rcpRun?.destroy();
@@ -1555,8 +2053,8 @@ async function showRecipient() {
   gsap.set(card, { clearProps: 'all' });
   card.classList.remove('lit');
   const from = senderName();
-  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
-  const D = S.delivery;
+  const occ = incomingCard?.occasion ?? TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  const D = incomingCard?.delivery ?? S.delivery;
   $('#rcp-eyebrow').textContent = `${occName(occ)} card`;
   $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
   $('#rcp-hint').textContent = HINTS[D.kind];
@@ -1566,7 +2064,7 @@ async function showRecipient() {
   hit.hidden = false;
   hit.disabled = true;
   hit.classList.toggle('pass', D.kind === 'scratch');
-  const s = makeScene();
+  const s = incomingCard?.scene ?? makeScene();
   rcpScene = s;
   const cv = $<HTMLCanvasElement>('#rcp-cv');
   const maxW = Math.min(innerWidth - 32, 460);
@@ -1583,7 +2081,7 @@ async function showRecipient() {
   renderScene(ctx, s, { t: D.kind === 'scratch' ? Infinity : 0, scale, assets, noEffect: true });
   card.setAttribute('aria-label', `Your card: ${cardText(s) || occName(occ)}`);
   const sealed = $('#rcp-sealed');
-  const when = $<HTMLInputElement>('#opt-date').value;
+  const when = sharedPage ? '' : $<HTMLInputElement>('#opt-date').value;
   const target = when ? new Date(when + 'T00:00:00') : null;
   if (target && target.getTime() > Date.now()) {
     sealed.hidden = false;
@@ -1657,17 +2155,6 @@ function setSound(on: boolean) {
   else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8);
 }
 
-async function saveCardImage() {
-  const s = rcpScene ?? makeScene();
-  await prepare(s);
-  const k = Math.min(2, 2000 / Math.max(s.w, s.h));
-  const c = document.createElement('canvas');
-  c.width = Math.round(s.w * k);
-  c.height = Math.round(s.h * k);
-  renderScene(c.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
-  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png'));
-  if (blob) await deliver('yippeewish-card.png', blob, 'image');
-}
 
 const THANKS = [
   'Thank you so much for the card{n}! It made my day.',
@@ -1750,18 +2237,22 @@ function paintRevealThumbs() {
 // link navigation, so pressing "Studio" while already in the studio still works.
 let view = 'home';
 function show(v: string, scrollTo?: string) {
+  if (sharedPage && v !== 'card') {
+    location.assign(v === 'editor' ? '/#editor' : '/' + (scrollTo ? '#' + encodeURIComponent(scrollTo) : ''));
+    return;
+  }
   view = v === 'editor' || v === 'card' ? v : 'home';
   $$('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
   $$('[data-go]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.go === view && !a.dataset.to)));
   document.body.dataset.page = view;
   $('#cta').hidden = view === 'editor';
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
-  try { history.replaceState(null, '', `#${view}`); } catch {}
+  if (!sharedPage) try { history.replaceState(null, '', `#${view}`); } catch {}
   if (view !== 'card') { cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
   if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
   else { closeRadial(); closeHud(); }
-  if (view === 'card') showRecipient();
+  if (view === 'card' && (!sharedPage || incomingCard)) showRecipient();
   if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
 }
@@ -1785,13 +2276,18 @@ function toast(msg: string) {
 
 function bind() {
   document.addEventListener('click', async (ev) => {
-    const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
+    const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-shelf-style],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
     if (!b || b.closest('#pop,#hud,#strip,#radial')) return;
     const d = b.dataset;
     if (d.go) { ev.preventDefault(); show(d.go, d.to); return; }
     if (d.close != null) { closeDialogs(); return; }
     if (d.use) { setTemplate(d.use, false); go('editor'); return; }
-    if (d.occ) { homeOcc = d.occ; renderHome(); return; }
+    if (d.occ) { homeOcc = d.occ; renderHome(); $<HTMLButtonElement>('[aria-pressed=true]', $('#occ-chips'))?.focus({ preventScroll: true }); return; }
+    if (d.shelfStyle) {
+      const style = COLLECTIONS.find((x) => x.id === d.shelfStyle);
+      if (style) { homeStyle = style.id; renderCatalogStyles(true); }
+      return;
+    }
     if (d.copy) {
       const m = OCC[homeOcc].messages[+d.copy];
       try { await navigator.clipboard.writeText(m.t); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); }
@@ -1814,8 +2310,25 @@ function bind() {
         drawEditor(); renderChrome(); break;
       case 'replay': restartAnim(); renderChrome(); break;
       case 'reset': commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
-      case 'download': openDialog('#dlg-dl'); break;
+      case 'download': openDownloads(); break;
       case 'send': openSend(); break;
+      case 'create-card-link': await createCardLink(); break;
+      case 'create-group-link': await createCardLink(true); break;
+      case 'copy-group-invite': await copyField('#group-invite-link'); break;
+      case 'copy-group-manage': await copyField('#group-manage-link'); break;
+      case 'copy-card-link': await copyField('#card-share-link'); break;
+      case 'copy-manage-link': await copyField('#card-manage-link'); break;
+      case 'native-card-share': if (issued) await nativeCardShare(issued.url); break;
+      case 'card-qr-pdf':
+        if (issued) {
+          const version = issued;
+          closeDialogs();
+          try { await exportPDF({ scene: version.scene, signatures: [], name: `yippeewish-${S.tpl}`, link: version.url }); }
+          catch { toast('Could not create the PDF. Please try again.'); }
+        }
+        break;
+      case 'card-retry': await loadIncoming(); break;
+      case 'card-delete': await deleteIncoming(b as HTMLButtonElement); break;
       case 'exp': runExport(d.kind!, ($<HTMLSelectElement>('#vid-fmt').value || 'story') as FormatId); break;
       case 'preview': closeDialogs(); stopMusic(); go('card'); break;
       case 'ics': {
@@ -1826,29 +2339,40 @@ function bind() {
         break;
       }
       case 'qr': {
-        const blob = await (await fetch($<HTMLImageElement>('#qr-img').src)).blob();
-        await deliver('yippeewish-qr.png', blob, 'image');
+        if (!issued) break;
+        const a = document.createElement('a');
+        a.href = issued.qr;
+        a.download = 'yippeewish-qr.png';
+        a.click();
         break;
       }
       case 'rcp-sound': setSound(!soundOn); break;
       case 'rcp-open': openCard(); break;
       case 'rcp-replay': showRecipient(); break;
-      case 'rcp-save': saveCardImage(); break;
-      case 'rcp-share': {
-        const url = location.href.split('#')[0];
-        try {
-          if (navigator.share) await navigator.share({ title: 'A card for you', url });
-          else { await navigator.clipboard.writeText(url); toast('Link copied.'); }
-        } catch {}
+      case 'rcp-download':
+        if (rcpScene) openDownloads({ scene: rcpScene, signatures: [...incomingSignatures], name: 'yippeewish-card',
+          link: sharedPage && CARD_ID.test(incomingId) ? cardUrl(incomingId, location.origin) : undefined });
         break;
-      }
+      case 'rcp-share': if (sharedPage && CARD_ID.test(incomingId) && !managementToken) await nativeCardShare(cardUrl(incomingId, location.origin)); break;
       case 'rcp-thanks': openThanks(); break;
       case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); } break;
       case 'thx-share': try { await navigator.share({ text: $<HTMLTextAreaElement>('#thx-text').value }); } catch {} break;
       case 'change-dlv': closeDialogs(); setTool('delivery'); break;
       case 'report': openDialog('#dlg-report'); break;
       case 'terms': openDialog('#dlg-terms'); break;
-      case 'report-send': closeDialogs(); toast('Thank you. In the live version this goes to our moderators.'); break;
+      case 'report-send': {
+        if (!sharedPage || !incomingCard) break;
+        const btn = b as HTMLButtonElement;
+        btn.disabled = true;
+        try {
+          const response = await fetch('/api/cards/' + incomingId + '/report', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reason: $<HTMLSelectElement>('#report-reason').value }) });
+          if (!response.ok) throw new Error();
+          closeDialogs(); toast('Report sent. Thank you.');
+        } catch { toast('Report not sent. Please try again.'); }
+        finally { btn.disabled = false; }
+        break;
+      }
       case 'open-anyway': $('#rcp-sealed').hidden = true; $('#rcp-stage').hidden = false; $('#rcp-hint').hidden = false; break;
     }
   });
@@ -1881,25 +2405,36 @@ $('#thx-list').addEventListener('click', (ev) => {
 $('#opt-from').addEventListener('input', (ev) => {
   const v = (ev.target as HTMLInputElement).value.replace(/(https?:\/\/|www\.)\S*/gi, '').replace(/\S+@\S+/g, '').replace(/[<>]/g, '');
   S.from = v.slice(0, 40);
+  refreshShareResult();
+  shareStatus('');
+  shareStatus('', true);
   save();
 });
 $('#rail').innerHTML = TOOLS.map(([id, label, icon]) => `<button data-tool="${id}" aria-pressed="false" aria-label="${label}">${ico(icon, 22)}<span>${label}</span></button>`).join('');
-restore();
 bind();
-bindStudio();
 bindTilt();
-renderHome();
-startHero();
-// Deep link from the card pages: /?t=<templateId>#editor opens that design.
-{
-  const t = new URLSearchParams(location.search).get('t');
-  if (t && TEMPLATE_BY_ID.has(t)) {
-    setTemplate(t, false);
-    history.replaceState(null, '', location.pathname + location.hash);
+if (sharedPage) {
+  document.body.dataset.sharedCard = '';
+  show('card');
+  void loadIncoming();
+} else {
+  restore();
+  bindStudio();
+  renderHome();
+  startHero();
+  // Deep link from the card pages: /?t=<templateId>#editor opens that design.
+  {
+    const params = new URLSearchParams(location.search);
+    const t = params.get('t');
+    if (t && TEMPLATE_BY_ID.has(t)) {
+      const dedication = TEMPLATE_BY_ID.get(t)?.premium ? recipientDedication(params.get('for') ?? '') : undefined;
+      setTemplate(t, false, dedication);
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
   }
+  show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
+  requestAnimationFrame(editorLoop);
 }
-show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
-requestAnimationFrame(editorLoop);
 $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
 $('#stat-occ').textContent = String(OCCASIONS.length);
 $('#stat-stk').textContent = String(PACKS.reduce((n, p) => n + p.items.length, 0));
@@ -1923,6 +2458,5 @@ function consentBanner() {
   if (!demo && (!analyticsEnabled() || getConsent() !== null)) { loadAnalytics(); return; }
   setTimeout(open, 1200);
 }
-consentBanner();
-installHorizontalScroll();
+if (!sharedPage) { consentBanner(); installHorizontalScroll(); }
 

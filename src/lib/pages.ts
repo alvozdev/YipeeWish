@@ -1,7 +1,7 @@
 // Shared data for the static SEO pages (src/pages) and the thumbnail
 // renderer (scripts/render-thumbs.mjs). Node-safe: no browser APIs.
 import { OCCASIONS, OCCASION_BY_SLUG, type Occasion } from '../data/occasions';
-import { templatesFor, type Template } from '../data/templates';
+import { templatesFor, premiumTemplatesFor, type Template } from '../data/templates';
 import { HOLIDAY_2027, HOLIDAYS_2027, type HolidayRow } from '../data/holidays';
 
 export const KIND_LABEL: Record<Occasion['kind'], string> = {
@@ -27,7 +27,7 @@ export const groupOf = (o: Occasion) => GROUPS.find((g) => g.test(o))!;
 
 /** Templates shown on an occasion page: one per layout first, then the rest. */
 export function pickTemplates(slug: string, n = 8): Template[] {
-  const all = templatesFor(slug);
+  const all = templatesFor(slug).filter((t) => !t.premium);
   const seen = new Set<string>();
   const first: Template[] = [];
   const rest: Template[] = [];
@@ -38,9 +38,24 @@ export function pickTemplates(slug: string, n = 8): Template[] {
 }
 
 /** Every template that gets a pre-rendered thumbnail. */
-export const THUMB_TEMPLATES = (): Template[] => OCCASIONS.flatMap((o) => pickTemplates(o.slug));
+export const THUMB_TEMPLATES = (): Template[] => OCCASIONS.flatMap((o) => [...pickTemplates(o.slug), ...premiumTemplatesFor(o.slug)]);
 
-export const makeLink = (templateId: string) => `/?t=${encodeURIComponent(templateId)}#editor`;
+export function makeLink(templateId: string, recipient?: string) {
+  const query = new URLSearchParams({ t: templateId });
+  if (recipient) query.set('for', recipient);
+  return `/?${query.toString()}#editor`;
+}
+
+export const premiumThumb = (template: Template, recipient?: string) =>
+  `/thumbs/${template.id}${recipient ? `--${recipient}` : ''}.webp`;
+
+// One editorial design per style, selected from different occasions where possible.
+export function groupPremium(test: (occasion: Occasion) => boolean, preferred: readonly string[] = []) {
+  const occasions = OCCASIONS.filter(test);
+  const slugs = [...new Set([...preferred.filter((slug) => occasions.some((o) => o.slug === slug)), ...occasions.map((o) => o.slug)])];
+  return Array.from({ length: 4 }, (_, i) => slugs.length ? premiumTemplatesFor(slugs[i % slugs.length])[i] : undefined)
+    .filter((t): t is Template => Boolean(t));
+}
 
 /** Related occasions: same group first, then the same kind. */
 export function related(o: Occasion, n = 6): Occasion[] {

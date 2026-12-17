@@ -11,6 +11,7 @@ import { fontForScript, LANG_SCRIPT } from '../engine/fonts';
 import { FORMATS, type El, type FormatId, type Scene, type Effect, type EffectLayer, type CameraMove, type PatternKind, type TextEl } from '../engine/types';
 import { hashString } from '../engine/geometry';
 import STICKER_PACKS from './stickers.json';
+import { PREMIUM_STYLES, premiumMotif, premiumScene, type PremiumStyle } from './premium';
 
 export type LayoutId =
   | 'hero' | 'framed' | 'bold' | 'arch' | 'polaroid' | 'blob' | 'minimal' | 'glow' | 'burst' | 'ribbon'
@@ -25,6 +26,7 @@ export interface Template {
   headlineIdx: number;
   sublineIdx: number;
   tags: string[];
+  premium?: PremiumStyle;
 }
 
 export const LAYOUTS: { id: LayoutId; tags: string[]; prefer?: 'dark' | 'light' }[] = [
@@ -67,7 +69,7 @@ function pickPalette(o: Occasion, layoutIdx: number, prefer?: 'dark' | 'light'):
 const QUIET = new Set(['sympathy', 'good-night', 'jumma-mubarak', 'blessed-sunday', 'baptism', 'first-communion', 'vesak']);
 const QUIET_LAYOUTS = new Set<LayoutId>(['framed', 'minimal', 'arch', 'glow', 'polaroid', 'window', 'postcard', 'spotlight']);
 
-export const TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
+const LEGACY_TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
   LAYOUTS.filter((l) => !QUIET.has(o.slug) || QUIET_LAYOUTS.has(l.id)).flatMap((l, i) => {
     const out: Template[] = [];
     const seen = new Set<string>();
@@ -93,6 +95,18 @@ export const TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
   }),
 );
 
+// Separate additions keep existing templates and their published editor IDs intact.
+const PREMIUM_TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
+  PREMIUM_STYLES.map(({ id, layout, palette }, i) => ({
+    id: `${o.slug}-premium-${id}`, occasion: o.slug, layout, palette,
+    stickers: [o.sticker], headlineIdx: i, sublineIdx: i, premium: id,
+    tags: ['premium', id, id === 'nocturne' ? 'dark' : 'light', o.kind],
+  })),
+);
+export const TEMPLATES: Template[] = [...LEGACY_TEMPLATES, ...PREMIUM_TEMPLATES];
+export const premiumTemplatesFor = (slug: string) => PREMIUM_TEMPLATES.filter((t) => t.occasion === slug);
+export const premiumTitle = (t: Template) => PREMIUM_STYLES.find(({ id }) => id === t.premium)?.title;
+
 export const TEMPLATE_BY_ID = new Map(TEMPLATES.map((t) => [t.id, t]));
 export const templatesFor = (occasion: string) => TEMPLATES.filter((t) => t.occasion === occasion);
 
@@ -108,9 +122,23 @@ const HAS_3D = new Set((STICKER_PACKS.packs.find((p) => p.id === 'fluent-3d')?.i
 /** 3D version of a sticker where one exists, else the flat one. */
 const st3 = (name: string) => (HAS_3D.has(name) ? `/packs/fluent-3d/${name}.webp` : st(name));
 
+// Atelier artwork is drawn for these light stationery layouts only. Festival
+// and faith-specific occasions, darker palettes and playful layouts stay intact.
+const ATELIER_LAYOUTS = new Set<LayoutId>(['framed', 'minimal', 'window', 'postcard', 'spotlight']);
+const ATELIER_MOTIF = new Map([
+  ['birthday', 'candle-cake'], ['belated-birthday', 'candle-cake'],
+  ['anniversary', 'interlocking-rings'], ['wedding', 'interlocking-rings'], ['engagement', 'interlocking-rings'],
+  ['thank-you', 'botanical-bouquet'], ['get-well', 'botanical-bouquet'],
+  ['sympathy', 'olive-branch'], ['love', 'stitched-heart'], ['thinking-of-you', 'stitched-heart'],
+  ['graduation', 'academic-laurel'], ['new-baby', 'tiny-booties'], ['baby-shower', 'tiny-booties'],
+]);
+
 /** Build the full scene for a template in a language and format. */
 export function buildScene(t: Template, input: BuildInput): Scene {
   const occ = OCCASIONS.find((o) => o.slug === t.occasion)!;
+  const motifPath = t.premium && premiumMotif(t.occasion);
+  if (t.premium && motifPath) return premiumScene(t.premium, motifPath, input, occ.music,
+    t.palette === PREMIUM_STYLES.find((style) => style.id === t.premium)?.palette ? undefined : PALETTE_BY_ID.get(t.palette));
   const pal = PALETTE_BY_ID.get(t.palette)!;
   const { w: W, h: H } = FORMATS[input.format ?? 'card'];
   const s = Math.min(W, H) / 1000;
@@ -332,6 +360,11 @@ export function buildScene(t: Template, input: BuildInput): Scene {
       els.push(text({ id: 'subline', role: 'subline', text: subline, font: font('nunito'), weight: 700, size: 42 * s, x: cx, y: H * (tall ? 0.82 : 0.88), w: W * 0.76, h: 120 * s, color: pal.ink2, anim: { in: 'rise', delay: 1.7 } }));
       break;
     }
+  }
+  const motif = !dark && ATELIER_LAYOUTS.has(t.layout) ? ATELIER_MOTIF.get(occ.slug) : undefined;
+  if (motif) {
+    const main = els.find((el) => el.type === 'sticker' && el.id === 'main');
+    if (main?.type === 'sticker') main.src = `/stickers/atelier/${motif}.svg`;
   }
   void s3;
   return {
