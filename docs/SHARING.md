@@ -2,7 +2,7 @@
 
 In the studio, select **Send → Create recipient link** (no sender name or signatures required). The link and downloadable QR both open the same snapshot in a separate browser, without an account or local draft. **Print PDF with this QR** adds a back page with that same link. A regular PDF export remains local and has no QR. Editing the draft does not edit a shared copy; create a new link to send a revision.
 
-Anyone with the recipient link can view it. Keep the separate management link if you need to disable it. Revocation removes the stored card and invalidates its QR, but cannot erase copies someone already saved. A scheduled card is withheld by the API until midnight on the selected date in the sender's time zone (the viewer sees the equivalent local time). Up to four browser-normalized JPEG photos travel with the shared card. Cards can contain the site's art, but no external image references or links in the card text. QR checks are automated and do not replace abuse review.
+Anyone with the recipient link can view it. Keep the separate management link if you need to disable it. Revocation removes the stored card and invalidates its QR, but cannot erase copies someone already saved. A scheduled card is withheld by the API until midnight on the selected date in the sender's time zone (the viewer sees the equivalent local time). Up to four browser-normalized JPEG photos travel with the shared card, with a longest side of up to 384 pixels. This bound applies only to new shared snapshots; the editor, regular local exports and existing shared cards are unaffected. Cards can contain the site's art, but no external image references or links in the card text. QR checks are automated and do not replace abuse review.
 
 ## Group cards
 

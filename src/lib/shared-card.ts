@@ -14,7 +14,7 @@ export const CARD_ID = /^[a-f0-9]{32}$/;
 export const BUNDLED_ART = /^\/?(?:packs|stickers)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:svg|png|webp|jpg)$/i;
 export const MAX_CARD_BYTES = 1_500_000;
 export const MAX_PHOTOS = 4;
-export const MAX_PHOTO_SIDE = 896;
+export const MAX_PHOTO_SIDE = 384;
 export const CARD_LIFE = 730 * 86_400_000;
 
 export function cardUrl(id: string, origin: string) {
