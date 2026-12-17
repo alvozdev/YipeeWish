@@ -18,7 +18,6 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
-import { bindCardRail } from './card-rail';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -29,7 +28,7 @@ import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
 import QRCode from 'qrcode';
 import { BUNDLED_ART, CARD_ID, MAX_CARD_BYTES, MAX_PHOTOS, MAX_PHOTO_SIDE, cardUrl, inviteUrl, groupOrganizerUrl, type SharedCard, type Signature } from '../src/lib/shared-card';
-import { findLinks, stripLinks, hasQRCode } from '../src/lib/safety';
+import { stripLinks, hasQRCode } from '../src/lib/safety';
 
 type Msg = { t: string; tone: string };
 const OCC: Record<string, { name: string; headlines: string[]; sublines: string[]; intro: string; messages: Msg[] }> = (DATA as any).occ;
@@ -443,6 +442,86 @@ function renderCatalogStyles(restoreFocus = false) {
   route.href = '/cards/' + encodeURIComponent(homeOcc) + '/';
   route.textContent = occName(homeOcc) + ' collection';
   if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
+}
+
+/**
+ * Model the old three-cover orbit with picture links. Only the link wrappers
+ * transform; artwork never repaints in a canvas while the page is scrolling.
+ */
+function startHeroOrbit() {
+  const deck = $<HTMLUListElement>('#hero-rail');
+  if (!deck || deck.children.length !== 3) return;
+  const cards = $$<HTMLLIElement>('.hero-slide', deck);
+  const links = $$<HTMLAnchorElement>('.hero-link', deck);
+  const controls = $<HTMLElement>('.hero-rail-controls');
+  const prev = $<HTMLButtonElement>('#hero-rail-prev');
+  const next = $<HTMLButtonElement>('#hero-rail-next');
+  const count = $('#hero-rail-count'), status = $('#hero-rail-status');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (n: number, hi = 2) => Math.min(hi, Math.max(0, n));
+  let width = 0, height = 0, start = 0, range = 1, offset = 0, active = -1;
+  let raf = 0, pinned = false, visible = true, last = NaN, overlay = 0;
+  function measure() {
+    const r = deck.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    width = r.width;
+    height = r.height;
+    start = Math.max(0, r.top + scrollY - innerHeight * .57);
+    range = Math.max(175, Math.min(innerHeight * .46, height * .96));
+    last = NaN; queue();
+  }
+  function scrollPhase() { return reduced.matches ? 0 : clamp(2 * (scrollY - start) / range); }
+  function draw() {
+    raf = 0;
+    if (!visible || document.hidden || pinned || !width || view !== 'home') return;
+    const phase = clamp(offset + scrollPhase());
+    if (phase === last) return;
+    last = phase;
+    for (const [i, card] of cards.entries()) {
+      const angle = (i - phase) * 2 * Math.PI / 3;
+      const depth = (.5 + Math.cos(angle) * .5), x = Math.sin(angle);
+      // When the back cover crosses the centre, lift it clear of both
+      // foreground covers instead of letting it disappear under them.
+      const y = Math.abs(x) * height * .061 - Math.pow(1 - depth, 3) * height * .24;
+      const tilt = reduced.matches ? 0 : x;
+      card.style.transform = `translate(-50%,-50%) translate3d(${x * width * .319}px,${y}px,${(depth - 1) * 88}px) rotateY(${-tilt * 17}deg) rotateZ(${tilt * 7}deg) scale(${.75 + depth * .25})`;
+      card.style.zIndex = String(1 + Math.round(depth * 100));
+    }
+    const chosen = Math.round(phase);
+    if (chosen === active) return;
+    active = chosen;
+    count.textContent = `${active + 1} / 3`;
+    count.setAttribute('aria-label', `Design ${active + 1} of 3`);
+    prev.setAttribute('aria-disabled', String(active === 0));
+    next.setAttribute('aria-disabled', String(active === 2));
+  }
+  function queue() { if (!raf && visible && !pinned && !document.hidden) raf = requestAnimationFrame(draw); }
+  function step(delta: number) {
+    const target = clamp(active + delta);
+    if (target === active) return;
+    pinned = false;
+    offset = target - scrollPhase();
+    draw();
+    status.textContent = `Design ${target + 1} of 3. ${links[target].getAttribute('aria-label') ?? ''}`;
+  }
+  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  controls.hidden = false;
+  // Pause phase updates between press and release so a tap lands on the same
+  // link even if the mobile address bar or native scroll position settles.
+  deck.addEventListener('pointerdown', () => { pinned = true; if (overlay) clearTimeout(overlay); });
+  const resume = () => {
+    if (!pinned) return;
+    overlay = window.setTimeout(() => { pinned = false; overlay = 0; queue(); }, 90);
+  };
+  window.addEventListener('pointerup', resume, { passive: true });
+  window.addEventListener('pointercancel', resume, { passive: true });
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', measure, { passive: true });
+  reduced.addEventListener('change', () => { offset = 0; last = NaN; queue(); });
+  document.addEventListener('visibilitychange', queue);
+  new ResizeObserver(measure).observe(deck);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) measure(); }).observe(deck);
+  measure();
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -1061,40 +1140,58 @@ function bindHud() {
 
 /* ------------------------------------------------------- inline text edit */
 
+function positionTextEditor() {
+  const d = $<HTMLDialogElement>('#dlg-edit-text');
+  const v = window.visualViewport;
+  const w = v?.width ?? innerWidth, h = v?.height ?? innerHeight;
+  d.style.setProperty('--text-left', `${(v?.offsetLeft ?? 0) + w / 2}px`);
+  d.style.setProperty('--text-top', `${(v?.offsetTop ?? 0) + h / 2}px`);
+  d.style.setProperty('--text-width', `${Math.max(1, w - 24)}px`);
+  d.style.setProperty('--text-height', `${Math.max(1, h - 20)}px`);
+}
 function startInline(id: string) {
   const el = scene.elements.find((e) => e.id === id);
-  if (!el || el.type !== 'text') return;
+  if (view !== 'editor' || !el || el.type !== 'text' || inlineId) return;
   select(id);
+  closeRadial();
   closeHud();
-  commit();
+  if (playing) {
+    playing = false;
+    scrubT = null;
+    if (editorFrame) cancelAnimationFrame(editorFrame);
+    editorFrame = 0;
+    if (timelineSound) stopMusic();
+    syncPlaybackButton();
+  }
   inlineId = id;
-  const k = cssK();
   const ta = $<HTMLTextAreaElement>('#inline-ed');
   ta.value = el.text;
-  ta.style.font = `${el.italic ? 'italic ' : ''}${el.weight ?? 400} ${Math.max(14, el.size * k)}px/${el.lineHeight ?? 1.15} ${fontStack(el.font)}`;
-  ta.style.color = el.color;
-  ta.style.textAlign = el.align ?? 'center';
-  ta.style.width = `${Math.max(140, el.w * k + 24)}px`;
-  ta.style.left = `${el.x * k}px`;
-  ta.style.top = `${el.y * k}px`;
-  ta.style.textTransform = el.uppercase ? 'uppercase' : 'none';
-  ta.hidden = false;
-  fitInline();
-  placeOverlay();
-  ta.focus();
-  ta.select();
+  drawEditor();
+  positionTextEditor();
+  // Keep focus in the original tap: iOS won't open the keyboard after a timer.
+  $<HTMLDialogElement>('#dlg-edit-text').showModal();
+  ta.focus({ preventScroll: true });
+  ta.setSelectionRange(0, 0);
+  ta.scrollTop = 0;
 }
-function fitInline() {
-  const ta = $<HTMLTextAreaElement>('#inline-ed');
-  ta.style.height = 'auto';
-  ta.style.height = `${ta.scrollHeight + 4}px`;
-}
-function endInline() {
+function endInline(apply = true) {
   if (!inlineId) return;
+  const id = inlineId;
   inlineId = null;
-  removeLinks();
-  $('#inline-ed').hidden = true;
-  refresh();
+  const el = scene.elements.find((e) => e.id === id);
+  const ta = $<HTMLTextAreaElement>('#inline-ed');
+  $<HTMLDialogElement>('#dlg-edit-text').close();
+  if (apply && el?.type === 'text' && ta.value !== el.text) {
+    const { text, removed } = stripLinks(ta.value);
+    if (text !== el.text) {
+      commit();
+      (S.ov[id] ??= {}).text = text;
+      save();
+      void refresh();
+    }
+    if (removed.length) toast("Cards can't hold web links or e-mail addresses, so they'll be left out.");
+  }
+  drawEditor();
 }
 
 /* ------------------------------------------------------------ tool panels */
@@ -1426,7 +1523,7 @@ function bindPop() {
     } else if (d.preset) {
       const p = TEXT_PRESETS[+d.preset];
       addExtra({ type: 'text', id: `t${Date.now()}${uid++}`, role: 'text', text: p.text, font: p.font, size: p.size, weight: p.weight, color: contrastOf(paletteBg()), align: 'center', x: 0, y: 0, w: 800, h: p.size * 1.4, anim: { in: 'rise3d', delay: 0.2 } } as TextEl);
-      setTimeout(() => startInline(selected!), 60);
+      if (selected) startInline(selected);
     } else if (d.stk) {
       if (replacement?.kind === 'sticker') { replaceAsset(replacement, d.stk); return; }
       const icon = d.stk.startsWith('packs/icons/');
@@ -1636,9 +1733,16 @@ function bindStudio() {
     if (b) setTool(b.dataset.tool!);
   });
   const ta = $<HTMLTextAreaElement>('#inline-ed');
-  ta.addEventListener('input', () => { if (inlineId) { (S.ov[inlineId] ??= {}).text = ta.value; warnLinks(ta.value); fitInline(); quick(); } });
-  ta.addEventListener('blur', endInline);
-  ta.addEventListener('keydown', (e) => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); ta.blur(); } });
+  const textDialog = $<HTMLDialogElement>('#dlg-edit-text');
+  $('#edit-text-done').addEventListener('click', () => endInline());
+  $('#edit-text-cancel').addEventListener('click', () => endInline(false));
+  textDialog.addEventListener('cancel', (e) => { e.preventDefault(); endInline(false); });
+  textDialog.addEventListener('close', () => { if (!textDialog.open && inlineId) endInline(false); });
+  ta.addEventListener('keydown', (e) => {
+    if (!e.isComposing && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault(); endInline();
+    }
+  });
   const sc = $<HTMLInputElement>('#scrub');
   sc.addEventListener('pointerdown', () => (scrubbing = true));
   sc.addEventListener('input', () => {
@@ -1672,7 +1776,11 @@ function bindStudio() {
   });
   const editorResize = new ResizeObserver(() => { if (view === 'editor') { drawEditor(); positionHud(); } });
   for (const id of ['#ed-stage', '#pop', '#hud']) editorResize.observe($(id));
-  window.visualViewport?.addEventListener('resize', () => { if (view === 'editor') drawEditor(); }, { passive: true });
+  window.visualViewport?.addEventListener('resize', () => {
+    if (inlineId) positionTextEditor();
+    else if (view === 'editor') drawEditor();
+  }, { passive: true });
+  window.visualViewport?.addEventListener('scroll', () => { if (inlineId) positionTextEditor(); }, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (view !== 'editor') return;
     if (document.hidden) {
@@ -2183,12 +2291,6 @@ async function runExport(kind: string, fmt: FormatId) {
 
 /* ------------------------------------------------------------ link guard */
 // Owner decision: cards carry no web links at all, not even as text.
-let linkWarned = 0;
-function warnLinks(text: string) {
-  if (!findLinks(text).length || Date.now() - linkWarned < 6000) return;
-  linkWarned = Date.now();
-  toast("Cards can't hold web links or e-mail addresses, so they'll be left out.");
-}
 /** Removes links from every text on the card. Returns how many were removed. */
 function removeLinks(): number {
   let n = 0;
@@ -2735,6 +2837,7 @@ let previewSequence = 0;
 let previewReturning = false;
 
 function show(v: string, scrollTo?: string, options: { keepRoute?: boolean; restoreDraft?: boolean } = {}) {
+  if (v !== 'editor' && inlineId) endInline();
   if (v !== 'editor' && replacement) setTool(null);
   if (sharedPage && v !== 'card') {
     releasePageAudio();
@@ -3006,7 +3109,7 @@ function bind() {
     if (view === 'card' && !sharedPage && e.key === 'Escape' && !$('dialog[open]')) {
       e.preventDefault(); returnFromStudioPreview(); return;
     }
-    if (view !== 'editor') return;
+    if (view !== 'editor' || inlineId) return;
     if (e.key === 'Escape') { if (rad) closeRadial(true); else if (hudKind) closeHud(); else if (tool) setTool(null); else select(null); return; }
     if ((e.target as HTMLElement).matches('input,textarea,select,button,a,[contenteditable]')) return;
     const el = cur();
@@ -3049,7 +3152,7 @@ if (sharedPage) {
   restore();
   bindStudio();
   renderHome();
-  bindCardRail($<HTMLUListElement>('#hero-rail'));
+  startHeroOrbit();
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
   {
     const params = new URLSearchParams(location.search);
