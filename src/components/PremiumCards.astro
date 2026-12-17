@@ -1,0 +1,58 @@
+---
+import { buildScene, premiumTitle, type Template } from '../data/templates';
+import { makeLink, premiumThumb } from '../lib/pages';
+import { recipientDedication } from '../data/recipient-editions';
+import { COPY } from '../lib/content';
+
+interface Props {
+  templates: Template[];
+  compact?: boolean;
+  recipient?: string;
+  occasionLabel?: string;
+}
+const { templates, compact = false, recipient, occasionLabel } = Astro.props;
+const dedication = recipient ? recipientDedication(recipient) : undefined;
+const editionName = (template: Template) => premiumTitle(template) ?? 'Studio Edition';
+const reel = (template: Template) => {
+  const copy = COPY.get(template.occasion);
+  if (!copy) return undefined;
+  return JSON.stringify(buildScene(template, {
+    headline: copy.headlines[template.headlineIdx % copy.headlines.length],
+    subline: dedication ?? copy.sublines[template.sublineIdx % copy.sublines.length],
+    lang: 'en', format: 'card',
+  }));
+};
+---
+      {templates.map((template, i) => (
+        <li class="tpl premium-tile">
+          <a href={makeLink(template.id, dedication ? recipient : undefined)} rel="nofollow">
+            <span class="tpl-mat">
+              {!compact && <span class="edition-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+              <span class="motion-plate">
+              <img src={premiumThumb(template, dedication ? recipient : undefined)} width="300" height="420" alt={occasionLabel ? `${editionName(template)} · ${occasionLabel}` : editionName(template)} loading="lazy" decoding="async" />
+              <canvas aria-hidden="true" width="150" height="210" data-motion-scene={reel(template)}></canvas>
+              </span>
+            </span>
+            <span class="tpl-label">
+              <span class="tpl-text"><b>{editionName(template)}</b>{compact ? <small class="premium-tag">Premium</small> : <small>{occasionLabel ?? template.occasion.replaceAll('-', ' ')}</small>}</span>
+              <span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span>
+              <span class="visually-hidden">Use this design</span>
+            </span>
+          </a>
+        </li>
+      ))}
+<style>
+  .premium-tile .tpl-mat { position:relative; }
+  .premium-tile .tpl-text .premium-tag { color:var(--catalog-accent); font-weight:650; letter-spacing:.025em; }
+  .edition-index { position:absolute; z-index:1; left:4.5%; top:6%; color:light-dark(#724735,#edc3a4); font: .65rem/1 monospace; }
+  .tpl-text small { text-transform:capitalize; }
+  .premium-tile .motion-plate { position:relative; width:82%; aspect-ratio:5/7; margin:0; display:block; overflow:hidden; border-radius:8px; box-shadow:0 21px 35px -26px #211927aa; }
+  .premium-tile .motion-plate img, .motion-plate canvas { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; border-radius:0; margin:0; box-shadow:none; transform:none; }
+  .motion-plate canvas { opacity:0; pointer-events:none; }
+  .motion-plate[data-motion-ready=true] canvas { opacity:1; }
+  .premium-tile a:hover .motion-plate img { transform:none; }
+</style>
+<script>
+  import { mountEditionPreviews } from '../lib/edition-previews';
+  mountEditionPreviews();
+</script>

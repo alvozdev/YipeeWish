@@ -20,6 +20,7 @@ import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
 import { clampUnit, orbitPose } from './home-orbit';
 import { gsap } from 'gsap';
+import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
 import { bindOpeningGesture, gestureIcon, gestureName } from './opening-gesture';
 import { REVEALS, MATERIALS, ACCENTS, FOILS, LINERS, QUIET, defaultDelivery, normDelivery, mountReveal, revealOption, makeSfx, celebrate, type Delivery, type RevealKind, type RevealRun } from './reveal';
@@ -353,7 +354,7 @@ const thumbIO = new IntersectionObserver((entries) => {
 function syncThumbControls() {
   $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
     const target = $(`#${button.getAttribute('aria-controls')}`);
-    button.hidden = thumbMotion.matches || !target.querySelector(target.id === 'dive-orbit' ? '.hero-card' : target.id === 'home-tiles' ? '.tile' : '.tile-premium');
+    button.hidden = thumbMotion.matches || !target.querySelector(target.id === 'home-tiles' ? '.tile' : '.tile-premium');
     button.setAttribute('aria-pressed', String(thumbPaused));
     button.title = thumbPaused ? 'Play animated previews' : 'Pause animated previews';
     button.setAttribute('aria-label', button.title);
@@ -363,7 +364,7 @@ function syncThumbControls() {
 document.addEventListener('visibilitychange', reconcileThumbs);
 thumbMotion.addEventListener('change', () => { syncThumbControls(); reconcileThumbs(); });
 $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
-  button.addEventListener('click', () => { thumbPaused = !thumbPaused; document.body.toggleAttribute('data-motion-paused', thumbPaused); syncThumbControls(); reconcileThumbs(); window.dispatchEvent(new Event('yw-home-motion')); });
+  button.addEventListener('click', () => { thumbPaused = !thumbPaused; syncThumbControls(); reconcileThumbs(); window.dispatchEvent(new Event('yw-home-motion')); });
 });
 
 function premiumFirst(list: Template[]): Template[] {
@@ -427,136 +428,118 @@ function renderCatalogStyles(restoreFocus = false) {
   if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
 }
 
-function orbitTemplate(occasion: string, id?: string) {
-  return (id && TEMPLATE_BY_ID.get(id)) || templatesFor(occasion).find((t) => !t.premium)!;
-}
-
-function startOrbit(stage: HTMLElement, examples: Template[], chapter?: HTMLElement) {
-  const orbit = $('.hero-orbit', stage);
-  const screen = chapter && $('.dive-screen', chapter);
-  const caption = chapter && $('#dive-card-name');
-  const order = chapter && $('#dive-card-order');
-  const choose = chapter && $<HTMLButtonElement>('#dive-use');
-  const prev = chapter && $<HTMLButtonElement>('#dive-prev');
-  const next = chapter && $<HTMLButtonElement>('#dive-next');
-  orbit.innerHTML = examples.map((t) => `<div class="hero-card" data-orbit-card="${t.id}"><canvas width="5" height="7"></canvas></div>`).join('');
-  const cards = $$<HTMLCanvasElement>('canvas', orbit).map((cv, i) => {
+function startHomeOrbit() {
+  const stage = $('.heroart'), orbit = $('.hero-orbit', stage);
+  const examples = [
+    'birthday-premium-nocturne',
+    'wedding-premium-engraving',
+    'thank-you-premium-modernist',
+    'anniversary-premium-letterpress',
+    'congratulations-premium-nocturne',
+    'new-baby-premium-engraving',
+    'christmas-premium-letterpress',
+    'good-morning-premium-modernist',
+  ].map((id) => TEMPLATE_BY_ID.get(id)!);
+  orbit.innerHTML = examples.map((t) => `<div class="hero-card" data-orbit-card="${t.id}"><div class="hero-medium"><img width="300" height="420" alt="" decoding="async"><canvas width="5" height="7"></canvas></div></div>`).join('');
+  const cards = $$('.hero-card', orbit).map((frame, i) => {
     const t = examples[i];
+    const cv = $<HTMLCanvasElement>('canvas', frame);
+    const poster = $<HTMLImageElement>('img', frame);
     const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    return { cv, frame: cv.parentElement!, ctx: cv.getContext('2d')!, scene, requested: false, ready: false, scale: 1, lastTime: NaN };
+    return { cv, frame, poster, ctx: cv.getContext('2d')!, scene, requested: false, ready: false, scale: 1, lastTime: NaN };
   });
-  const last = cards.length - 1;
-  let near = false, width = 0, raf = 0, manual = 0, active = -1, lastPaint = -Infinity, lastPosition = NaN;
-  let entered = 0;
+  let near = false, shown = false, width = 0, frame = 0, active = -1;
+  let timer = 0, entered = 0, lastPosition = NaN;
+  const still = () => thumbMotion.matches || thumbPaused || document.hidden;
+  const request = () => { if (near && !document.hidden && !frame) frame = requestAnimationFrame(layout); };
 
-  const request = () => { if (near && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
   function prepareCard(i: number) {
     const card = cards[i];
     if (card.requested) return;
     card.requested = true;
     void prepare(card.scene).catch(() => {}).then(() => { card.ready = true; request(); });
   }
-  function trackLength() {
-    return chapter && screen ? Math.max(1, chapter.offsetHeight - screen.offsetHeight) : 1;
+  function paint(i: number, t: number) {
+    const card = cards[i];
+    if (!card.ready || t === card.lastTime) return;
+    card.lastTime = t;
+    renderScene(card.ctx, card.scene, { t, scale: card.scale, assets });
+    card.frame.dataset.paint = '';
   }
-  function draw(now: number) {
-    raf = 0;
+  function scheduleMotion() {
+    if (timer || still() || !shown || view !== 'home' || active < 0) return;
+    const tick = () => {
+      timer = 0;
+      if (still() || !shown || view !== 'home') return;
+      const age = performance.now() - entered;
+      // Scroll never waits for canvas rendering or scene/sticker loads.
+      // A scene loads only after its poster has held the front slot briefly.
+      if (age < 140) { timer = window.setTimeout(tick, 140 - age); return; }
+      if (!cards[active].ready) { prepareCard(active); return; }
+      const t = age / 1000 + .55;
+      const dur = cards[active].scene.duration ?? 8;
+      if (t >= dur) { delete cards[active].frame.dataset.paint; return; }
+      paint(active, t);
+      timer = window.setTimeout(tick, 1000 / 22);
+    };
+    timer = window.setTimeout(tick, 1000 / 22);
+  }
+  function layout(now: number) {
+    frame = 0;
     if (!near || view !== 'home' || !width || document.hidden) return;
-    const { top, bottom, height } = stage.getBoundingClientRect();
-    const onscreen = bottom > 60 && top < innerHeight;
-    const still = thumbMotion.matches || thumbPaused;
-    const start = matchMedia('(max-width: 899px)').matches ? Math.max(0, scrollY + top - innerHeight * .72) : 0;
-    const distance = scrollY - start;
-    const progress = chapter ? clampUnit((60 - chapter.getBoundingClientRect().top) / trackLength())
-      : clampUnit(distance / Math.min(innerHeight * .55, height * .90));
-    const position = still ? manual : progress * last;
+    const { top, height } = stage.getBoundingClientRect();
+    const compact = matchMedia('(max-width: 899px)').matches;
+    const start = compact ? Math.max(0, scrollY + top - innerHeight * .72) : 0;
+    const span = compact ? Math.min(innerHeight * .55, height * .90) : Math.min(innerHeight * .31, height * .51);
+    const progress = clampUnit((scrollY - start) / span);
+    const position = thumbMotion.matches ? 0 : thumbPaused ? (active < 0 ? 0 : active) : progress * (cards.length - 1);
     const index = Math.round(position);
     if (index !== active) {
+      if (active >= 0) delete cards[active].frame.dataset.paint;
       active = index;
-      entered = now;
       orbit.dataset.active = String(index + 1);
-      if (caption && order && choose && prev && next) {
-        caption.textContent = occName(examples[index].occasion);
-        order.textContent = `${index + 1} / ${cards.length}`;
-        choose.dataset.use = examples[index].id;
-        prev.setAttribute('aria-disabled', String(index === 0));
-        next.setAttribute('aria-disabled', String(index === last));
-      }
+      entered = now;
     }
-
-    const elapsed = (now - entered) / 1000;
-    const animate = !still && onscreen && elapsed < (cards[index].scene.duration ?? 8);
-    const paintFrame = now - lastPaint >= 1000 / 22;
-    if (paintFrame) lastPaint = now;
-    cards.forEach((card, i) => {
+    if (position !== lastPosition) cards.forEach((card, i) => {
       const pose = orbitPose(i, cards.length, position, width, height);
-      if (pose.opacity > 0 || Math.abs(i - index) <= 1) prepareCard(i);
-      if (position !== lastPosition) {
-        card.frame.style.transform = `translate(-50%,-50%) translate3d(${pose.x}px,${pose.y}px,${pose.z}px) rotateY(${pose.turn}deg) rotateZ(${pose.tilt}deg) scale(${pose.scale})`;
-        card.frame.style.zIndex = String(pose.layer);
-        card.frame.style.opacity = String(pose.opacity);
-      }
-      if (!card.ready || !pose.opacity) return;
-      const t = animate && i === index ? elapsed : Infinity;
-      if ((!paintFrame && t !== Infinity && Number.isFinite(card.lastTime)) || t === card.lastTime) return;
-      card.lastTime = t;
-      renderScene(card.ctx, card.scene, { t, scale: card.scale, assets, noEffect: t === Infinity });
+      card.frame.style.transform = `translate(-50%,-50%) translate3d(${pose.x}px,${pose.y}px,${pose.z}px) rotateY(${pose.turn}deg) rotateZ(${pose.tilt}deg) scale(${pose.scale})`;
+      card.frame.style.zIndex = String(pose.layer);
+      card.frame.style.opacity = String(pose.opacity);
+      if (pose.opacity && !card.poster.hasAttribute('src')) card.poster.src = `/thumbs/${examples[i].id}.webp`;
     });
+    if (still() || !shown) delete cards[active].frame.dataset.paint;
     lastPosition = position;
-    if (animate) request();
-  }
-  function step(by: number) {
-    if (!chapter) return;
-    const i = Math.max(0, Math.min(last, active + by));
-    if (thumbMotion.matches || thumbPaused) { manual = i; request(); return; }
-    if (i === active) return;
-    const y = scrollY + chapter.getBoundingClientRect().top - 60;
-    window.scrollTo({ top: y + trackLength() * i / last, behavior: 'smooth' });
+    scheduleMotion();
   }
 
-  prev?.addEventListener('click', () => step(-1));
-  next?.addEventListener('click', () => step(1));
   new ResizeObserver(([entry]) => {
     width = entry.contentRect.width;
     lastPosition = NaN;
     for (const card of cards) {
       const w = card.cv.clientWidth;
       if (!w) continue;
-      card.cv.width = Math.min(430, Math.round(w * Math.min(devicePixelRatio || 1, 1.5)));
+      card.cv.width = Math.min(360, Math.round(w * Math.min(devicePixelRatio || 1, 1.5)));
       card.cv.height = Math.round(card.cv.width * card.scene.h / card.scene.w);
       card.scale = card.cv.width / card.scene.w;
       card.lastTime = NaN;
     }
     request();
   }).observe(stage);
+  new IntersectionObserver(([entry]) => { near = entry.isIntersecting; request(); }, { rootMargin: '100px 0px' }).observe(stage);
   new IntersectionObserver(([entry]) => {
-    near = entry.isIntersecting;
+    shown = entry.isIntersecting && entry.intersectionRatio >= .34;
+    if (shown) entered = performance.now();
     request();
-  }, { rootMargin: '120px 0px' }).observe(stage);
+  }, { threshold: .34, rootMargin: '-60px 0px 0px' }).observe(stage);
   window.addEventListener('scroll', request, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) entered = performance.now(); request(); });
-  const changeMotion = () => { manual = Math.max(0, active); entered = performance.now(); request(); };
+  const changeMotion = () => {
+    if (timer) { clearTimeout(timer); timer = 0; }
+    if (!document.hidden) entered = performance.now();
+    request();
+  };
+  document.addEventListener('visibilitychange', changeMotion);
   thumbMotion.addEventListener('change', changeMotion);
   window.addEventListener('yw-home-motion', changeMotion);
-}
-
-function startHomeOrbits() {
-  startOrbit($('.heroart'), [
-    orbitTemplate('birthday', 'birthday-premium-nocturne'),
-    orbitTemplate('wedding', 'wedding-premium-engraving'),
-    orbitTemplate('thank-you', 'thank-you-premium-modernist'),
-  ]);
-  startOrbit($('.dive-art'), [
-    orbitTemplate('good-morning'),
-    orbitTemplate('birthday', 'birthday-pop3d-berry'),
-    orbitTemplate('anniversary', 'anniversary-premium-nocturne'),
-    orbitTemplate('new-baby'),
-    orbitTemplate('congratulations', 'congratulations-premium-modernist'),
-    orbitTemplate('good-night'),
-    orbitTemplate('christmas', 'christmas-premium-engraving'),
-    orbitTemplate('thank-you'),
-  ], $('#scroll-dive'));
-  syncThumbControls();
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -909,7 +892,7 @@ function chips<T extends string>(name: string, opts: [T, string][], val: string)
  * Every panel is the same compact dock under the card: a head line (title or
  * tabs, the current value, close), at most one control line (one slider, one
  * row of swatches or one row of choices), and a horizontal strip of things to
- * pick. Nothing scrolls vertically, and the card stays fully visible above.
+ * pick. Music keeps its larger catalogue in a bounded, scrollable grid.
  */
 function dk(head: string, row = '', strip = '') {
   return `<div class="dk-head">${head}<button class="ib sm dk-x" data-dkx aria-label="Close">${ico('close', 16)}</button></div>`
@@ -1148,6 +1131,14 @@ const paletteCss = (id: string) => {
 };
 
 const STUDIO_TRACKS: Record<string, string> = {
+  'mirrorball': 'Disco guitar & bass',
+  'woodland-postcard': 'Fingerpicked acoustic guitar',
+  'velvet-room': 'Neo-soul keys',
+  'snow-globe': 'Holiday celesta',
+  'silver-screen': 'Cinematic strings',
+  'after-hours-trio': 'Jazz trio',
+  'neon-letter': 'Electropop',
+  'mango-sunrise': 'Afro-Cuban groove',
   'first-light': 'Cinematic piano',
   'terrace-bossa': 'Nylon guitar & brushes',
   'paper-lanterns': 'Lo-fi Rhodes & dusty drums',
@@ -1227,16 +1218,20 @@ function popHTML(t: string): string {
     }
     case 'music': {
       const selected = TRACKS.find((m) => m.id === S.music);
-      const subtitle = selected ? 'Selected: ' + selected.label : 'Optional. Included in your MP4.';
+      const subtitle = selected ? 'Selected: ' + selected.label.split(' · ')[0] : 'No music selected. MP4 will be silent.';
       const head = `<div class="rd-lead"><b>Soundtrack</b><span class="hint1">${esc(subtitle)}</span></div><span class="sp"></span>`
-        + (selected ? `<button class="chip" id="play-music">${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? 'Stop' : 'Listen'}</button>` : '');
+        + (selected ? `<button class="chip" id="play-music">${studioListenLabel()}</button>` : '');
       const row = SOUND_FILTERS.map(([id, text]) =>
         `<button class="chip" data-sndfilter="${id}" aria-pressed="${soundFilter === id}">${esc(text)}</button>`).join('');
-      const choices = [...TRACKS].sort((a, b) => Number(Boolean(STUDIO_TRACKS[b.id])) - Number(Boolean(STUDIO_TRACKS[a.id])))
+      const order = Object.keys(STUDIO_TRACKS);
+      const rank = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
+      const choices = [...TRACKS].sort((a, b) => rank(a.id) - rank(b.id))
         .filter((m) => matchesSoundMood(m.mood));
       const tracks = choices.map((m) => `<button class="chip sound-choice" data-mus="${m.id}" aria-pressed="${m.id === S.music}">
         <span>${esc(STUDIO_TRACKS[m.id] ? m.label.split(' · ')[0] : m.label)}</span><small>${esc(STUDIO_TRACKS[m.id] ?? (m.mood[0].toUpperCase() + m.mood.slice(1)))}</small></button>`).join('');
-      return dk(head, row, `<button class="chip sound-choice" data-mus="" aria-pressed="${!S.music}"><span>No music</span><small>Silent card</small></button>` + tracks);
+      const count = soundFilter === 'all' ? `${TRACKS.length} tracks` : `${choices.length} of ${TRACKS.length} tracks`;
+      return dk(head, row) + `<p class="sound-help">${count} · Tap a track to hear it.</p><div class="sound-grid" role="group" aria-label="Choose a soundtrack">
+        <button class="chip sound-choice" data-mus="" aria-pressed="${!S.music}"><span>No music</span><small>Silent card</small></button>${tracks}</div>`;
     }
     case 'delivery': {
       const D = S.delivery;
@@ -1284,6 +1279,9 @@ function renderPop(force = false) {
   const same = lastTool === tool;
   const keep = same ? $('.dk-strip', pop)?.scrollLeft ?? 0 : 0;
   const keepRow = same ? $('.dk-row', pop)?.scrollLeft ?? 0 : 0;
+  const keepMusic = same && tool === 'music' ? $('.sound-grid', pop)?.scrollTop ?? 0 : 0;
+  const focusedMusic = same && tool === 'music' && pop.contains(document.activeElement)
+    ? (document.activeElement as HTMLElement).dataset.mus : undefined;
   pop.setAttribute('aria-label', TOOLS.find((x) => x[0] === tool)![1]);
   pop.dataset.tool = tool;
   pop.innerHTML = popHTML(tool);
@@ -1296,6 +1294,10 @@ function renderPop(force = false) {
   }
   const row = $('.dk-row', pop);
   if (row) row.scrollLeft = keepRow;
+  if (tool === 'music') {
+    $('.sound-grid', pop).scrollTop = keepMusic;
+    if (focusedMusic != null) $$<HTMLButtonElement>('[data-mus]', pop).find((b) => b.dataset.mus === focusedMusic)?.focus({ preventScroll: true });
+  }
   lastTool = tool;
   thumbDirty = true;
   if (tool === 'delivery') paintRevealThumbs();
@@ -1363,7 +1365,13 @@ function bindPop() {
       const choice = SOUND_FILTERS.find(([id]) => id === d.sndfilter);
       if (choice) { soundFilter = choice[0]; renderPop(true); }
     }
-    else if (d.mus != null) { commit(); S.music = d.mus; if (musicOn) startMusic(); await refresh(); renderPop(true); }
+    else if (d.mus != null) {
+      if (S.music !== d.mus) { commit(); S.music = d.mus; }
+      studioMuted = false;
+      if (S.music) void startMusic(); else stopMusic();
+      await refresh();
+      renderPop(true);
+    }
     else if (d.ttab) { textTab = d.ttab as typeof textTab; renderPop(true); }
     else if (d.msg) {
       const m = OCC[TEMPLATE_BY_ID.get(S.tpl)!.occasion].messages[+d.msg];
@@ -1397,7 +1405,7 @@ function bindPop() {
     else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; await refresh(); renderPop(true); }
     else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; thumbDirty = true; await refresh(); renderPop(true); }
     else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
-    else if (b.id === 'play-music') { musicOn ? stopMusic() : startMusic(); renderPop(true); }
+    else if (b.id === 'play-music') toggleStudioSound();
     else if (d.rv) { commit(); const k = d.rv as RevealKind; const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion; const def = defaultDelivery(occ); S.delivery = k === 'scratch' ? { ...S.delivery, kind: k, color: FOILS[1][0] } : { ...(def.kind === k ? def : S.delivery), kind: k, ...(S.delivery.kind === 'scratch' ? { color: def.color } : {}) }; S.dlvSet = true; save(); renderPop(true); }
     else if (d.rvtab) { rvTab = d.rvtab as typeof rvTab; renderPop(true); }
     else if (d.rvc) { commit(); S.delivery = { ...S.delivery, color: d.rvc }; S.dlvSet = true; save(); renderPop(true); }
@@ -1496,6 +1504,7 @@ function renderChrome() {
   $('#redo').toggleAttribute('disabled', !redoStack.length);
   $('#play').innerHTML = ico(playing ? 'pause' : 'play', 18);
   $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  syncStudioSound();
   renderPop();
   renderStrip();
   if (hudKind && cur() && !$('#hud').contains(document.activeElement)) openHud(hudKind);
@@ -1518,6 +1527,7 @@ function setTemplate(id: string, keepText = true, dedication?: string) {
   }
   if (dedication) S.ov.subline = { text: dedication };
   S.from = prev.from;
+  if (S.music !== prev.music) stopMusic();
   if (!occChanged || prev.dlvSet) { S.delivery = prev.delivery; S.dlvSet = prev.dlvSet; }
   select(null);
   restartAnim();
@@ -1550,6 +1560,7 @@ function bindStudio() {
   sc.addEventListener('pointerdown', () => (scrubbing = true));
   sc.addEventListener('input', () => {
     playing = false;
+    if (musicOn) stopMusic();
     scrubT = (+sc.value / 1000) * DUR();
     scrubbing = false;
     drawEditor();
@@ -1584,13 +1595,16 @@ function bindStudio() {
 let actx: AudioContext | null = null;
 let musicNode: AudioBufferSourceNode | null = null;
 let musicOn = false;
+let studioMuted = false;
 let musicRequest = 0;
 let musicGain: GainNode | null = null;
-const loopCache = new Map<string, Promise<AudioBuffer | null>>();
-function loopFor(id: string) {
-  if (!loopCache.has(id)) loopCache.set(id, renderLoop(id, 16));
-  return loopCache.get(id)!;
+function audioDeadline<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  return Promise.race([promise, new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Audio took too long to load')), ms);
+  })]).finally(() => clearTimeout(timer));
 }
+const loopFor = retryCache((id: string) => audioDeadline(renderLoop(id, 16), 15_000));
 // Media Session metadata is best-effort for Web Audio. In particular, Android
 // Chrome may not expose a notification for audio that lacks a media element.
 let ownsMediaSession = false;
@@ -1622,34 +1636,72 @@ function clearCardMediaSession() {
   }
 }
 
+function studioListenLabel() {
+  return `${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? (musicNode ? 'Stop' : 'Cancel loading') : 'Listen'}`;
+}
+function syncStudioSound() {
+  const control = $<HTMLButtonElement>('#studio-sound');
+  const ready = musicOn && Boolean(musicNode);
+  const label = !S.music ? 'Choose music' : musicOn ? (ready ? 'Mute Studio sound' : 'Cancel sound loading') : 'Play Studio sound';
+  control.setAttribute('aria-label', label);
+  control.title = label;
+  control.setAttribute('aria-pressed', String(ready));
+  control.innerHTML = ico(ready ? 'volume' : musicOn ? 'pause' : 'mute', 18);
+  const listen = $('#play-music');
+  if (listen) listen.innerHTML = studioListenLabel();
+}
+function toggleStudioSound() {
+  if (!S.music) { if (tool !== 'music') setTool('music'); return; }
+  if (musicOn) { studioMuted = true; stopMusic(); }
+  else { studioMuted = false; void startMusic(S.music, .18, false, editorTime()); }
+}
+function editorTime() {
+  return playing ? Math.min(DUR(), (performance.now() - editorStart) / 1000) : scrubT ?? 0;
+}
+function playStudioSoundAt(seconds: number) {
+  if (S.music && !studioMuted) void startMusic(S.music, .18, false, seconds);
+}
+
 function audio() {
   actx ??= new AudioContext();
   return actx;
 }
 /** Starts the card's music with a short fade-in. Must follow a tap or click (browser autoplay rules). */
-async function startMusic(id = S.music, fade = 0.25, recipient = false) {
+async function startMusic(id = S.music, fade = 0.25, recipient = false, offset = 0) {
   stopMusic();
   if (!id || document.hidden) return;
   const request = musicRequest;
   musicOn = true;
-  const a = audio();
-  await a.resume().catch(() => {});
-  const buf = await loopFor(id);
-  if (request !== musicRequest || document.hidden) return;
-  if (!buf || a.state !== 'running') {
-    musicOn = false;
-    return;
+  const sync = () => {
+    if (recipient) syncSoundControl();
+    else if (view === 'editor') syncStudioSound();
+  };
+  sync();
+  try {
+    const a = audio();
+    // Call resume in the gesture itself, not after an asynchronous fetch.
+    const waking = audioDeadline(a.resume(), 10_000);
+    const [buf] = await Promise.all([loopFor(id), waking]);
+    if (request !== musicRequest || document.hidden) return;
+    if (!buf || a.state !== 'running') throw new Error('Music playback could not start');
+    musicNode = a.createBufferSource();
+    musicNode.buffer = buf;
+    musicNode.loop = true;
+    musicGain = a.createGain();
+    musicGain.gain.setValueAtTime(0.0001, a.currentTime);
+    musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + Math.max(0.05, fade));
+    musicNode.connect(musicGain).connect(a.destination);
+    musicNode.start(0, Math.max(0, offset) % buf.duration);
+    if (recipient) setCardMediaSession();
+    sync();
+  } catch {
+    if (request !== musicRequest || document.hidden) return;
+    if (recipient) setSound(false);
+    else { stopMusic(); sync(); }
+    toast(recipient ? 'Sound could not play. Tap Play sound to retry.' : 'Sound could not play. Tap Listen to retry.');
   }
-  musicNode = a.createBufferSource();
-  musicNode.buffer = buf;
-  musicNode.loop = true;
-  musicGain = a.createGain();
-  musicGain.gain.setValueAtTime(0.0001, a.currentTime);
-  musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + Math.max(0.05, fade));
-  musicNode.connect(musicGain).connect(a.destination);
-  musicNode.start();
-  if (recipient) setCardMediaSession();
 }
+
 function stopMusic() {
   musicRequest++;
   musicOn = false;
@@ -1657,6 +1709,7 @@ function stopMusic() {
   const n = musicNode, g = musicGain;
   musicNode = null;
   musicGain = null;
+  if (view === 'editor') syncStudioSound();
   if (!n) return;
   try {
     const t = actx!.currentTime;
@@ -1670,6 +1723,7 @@ const sfx = makeSfx(() => (soundOn && !document.hidden ? actx : null));
 
 function releasePageAudio() {
   // Drop pending starts and every playing source, including fading tracks and reveal effects.
+  $<HTMLVideoElement>('#result video')?.pause();
   const ctx = actx;
   if (view === 'card' && rcpOpen) setSound(false);
   else stopMusic();
@@ -1718,7 +1772,11 @@ async function deliver(filename: string, blob: Blob, kind: 'image' | 'video' | '
   download.className = 'btn';
   box.append(download);
   $('#result-note').textContent = kind === 'file' ? '' : 'You can also save the image by right-clicking or long-pressing it.';
-  $('#dlg-result').addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60_000), { once: true });
+  const video = $<HTMLVideoElement>('video', box);
+  $('#dlg-result').addEventListener('close', () => {
+    video?.pause();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }, { once: true });
   openDialog('#dlg-result');
 }
 
@@ -1931,7 +1989,8 @@ async function exportGIF({ scene: s, signatures, name }: ExportCard) {
   await deliver(`${name}.gif`, new Blob([gif.bytes() as BlobPart], { type: 'image/gif' }), 'image');
 }
 
-async function exportMP4({ scene: s, signatures, name }: ExportCard) {
+class MP4SoundError extends Error {}
+async function exportMP4({ scene: s, signatures, name }: ExportCard, silent = false) {
   await prepareExport({ scene: s, signatures, name });
   const k = 1280 / Math.max(s.w, s.h);
   const w = Math.round((s.w * k) / 2) * 2, h = Math.round((s.h * k) / 2) * 2;
@@ -1951,13 +2010,13 @@ async function exportMP4({ scene: s, signatures, name }: ExportCard) {
   output.addVideoTrack(video, { frameRate: fps });
   let audio: AudioBufferSource | null = null;
   let audioBuf: AudioBuffer | null = null;
-  if (s.music) {
-    audioBuf = await renderTrack(s.music, dur);
+  if (s.music && !silent) {
+    audioBuf = await renderTrack(s.music, dur).catch(() => null);
+    if (!audioBuf) throw new MP4SoundError('The soundtrack could not load. Try again, or choose Download MP4 without sound.');
     const codec = (await canEncodeAudio('aac').catch(() => false)) ? 'aac' : (await canEncodeAudio('opus').catch(() => false)) ? 'opus' : null;
-    if (audioBuf && codec) {
-      audio = new AudioBufferSource({ codec, bitrate: QUALITY_MEDIUM });
-      output.addAudioTrack(audio);
-    }
+    if (!codec) throw new MP4SoundError('This browser cannot encode MP4 sound. Try another browser, or choose Download MP4 without sound.');
+    audio = new AudioBufferSource({ codec, bitrate: QUALITY_MEDIUM });
+    output.addAudioTrack(audio);
   }
   await output.start();
   for (let i = 0; i < n; i++) {
@@ -1983,10 +2042,12 @@ let exportTarget: ExportCard | null = null;
 let isExporting = false;
 function openDownloads(target: ExportCard | null = null) {
   if (isExporting) { toast('An export is already running.'); return; }
+  if (view === 'editor' && musicOn) stopMusic();
   exportTarget = target;
   $('#download-note').textContent = target?.signatures.length
     ? 'Every format includes the finished card and all its signed wishes.'
     : 'Made on your device. No watermark.';
+  $('#mp4-silent').hidden = true;
   $('#vid-fmt-label').hidden = !!target;
   $('#print-qr-option').hidden = !target?.link;
   $<HTMLInputElement>('#print-with-qr').checked = false;
@@ -1996,6 +2057,8 @@ async function runExport(kind: string, fmt: FormatId) {
   if (isExporting) return;
   const target = exportTarget;
   if (!target) removeLinks();
+  const silent = kind === 'mp4-silent';
+  if (silent) kind = 'mp4';
   const animated = kind === 'mp4' || kind === 'gif';
   const card: ExportCard = target
     ? { ...target, link: kind === 'pdf' && $<HTMLInputElement>('#print-with-qr').checked ? target.link : undefined }
@@ -2007,10 +2070,17 @@ async function runExport(kind: string, fmt: FormatId) {
     if (kind === 'png') await exportPNG(card);
     if (kind === 'pdf') await exportPDF(card);
     if (kind === 'gif') await exportGIF(card);
-    if (kind === 'mp4') await exportMP4(card);
+    if (kind === 'mp4') await exportMP4(card, silent);
   } catch (e) {
-    console.error(e);
-    toast(`${kind.toUpperCase()} didn’t work in this browser. Try PNG or PDF instead.`);
+    if (e instanceof MP4SoundError) {
+      $('#download-note').textContent = e.message;
+      $('#mp4-silent').hidden = false;
+      openDialog('#dlg-dl');
+      $('#download-note').focus();
+    } else {
+      console.error(e);
+      toast(`${kind.toUpperCase()} didn’t work in this browser. Try PNG or PDF instead.`);
+    }
   } finally { progress('', 1); isExporting = false; }
 }
 
@@ -2408,6 +2478,7 @@ async function showRecipient() {
   hit.disabled = false;
   openingGuide(D, !stage.hidden);
   showCardSound(stage.hidden);
+  syncSoundControl();
 }
 
 function showCardSound(locked = false) {
@@ -2452,16 +2523,21 @@ async function openCard() {
   if (byKeyboard) $('#rcp-card').focus({ preventScroll: true });
 }
 
+function syncSoundControl() {
+  const pending = soundOn && musicOn && !musicNode;
+  const b = $('#rcp-sound');
+  const label = soundOn ? (pending ? 'Cancel sound loading' : (rcpOpen ? 'Stop card sound' : 'Mute card sound')) : 'Play card sound';
+  b.innerHTML = ico(soundOn ? 'volume' : 'mute', 20);
+  b.setAttribute('aria-label', label);
+  b.title = label;
+  $('#rcp-sound-toggle').textContent = pending ? 'Cancel loading sound' : soundOn ? 'Stop sound' : 'Play sound';
+  b.setAttribute('aria-pressed', String(!soundOn));
+}
 function setSound(on: boolean) {
   soundOn = on;
-  const b = $('#rcp-sound');
-  b.innerHTML = ico(on ? 'volume' : 'mute', 20);
-  b.setAttribute('aria-label', on ? 'Stop card sound' : 'Play card sound');
-  b.title = on ? 'Stop card sound' : 'Play card sound';
-  $('#rcp-sound-toggle').textContent = on ? 'Stop sound' : 'Play sound';
-  b.setAttribute('aria-pressed', String(!on));
   if (!on) stopMusic();
-  else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8, true);
+  else if (rcpOpen && rcpScene?.music) void startMusic(rcpScene.music, 0.8, true);
+  syncSoundControl();
 }
 
 
@@ -2620,14 +2696,25 @@ function bind() {
     }
     switch (d.act) {
       case 'make': go('editor'); break;
-      case 'undo': if (undoStack.length) { redoStack.push(JSON.stringify(S)); S = JSON.parse(undoStack.pop()!); refresh(); } break;
-      case 'redo': if (redoStack.length) { undoStack.push(JSON.stringify(S)); S = JSON.parse(redoStack.pop()!); refresh(); } break;
+      case 'undo':
+      case 'redo': {
+        const back = d.act === 'undo' ? undoStack : redoStack, forward = d.act === 'undo' ? redoStack : undoStack;
+        if (back.length) {
+          forward.push(JSON.stringify(S));
+          const previousMusic = S.music;
+          S = JSON.parse(back.pop()!);
+          if (S.music !== previousMusic) stopMusic();
+          refresh();
+        }
+        break;
+      }
       case 'play':
-        if (playing) { scrubT = (performance.now() - editorStart) / 1000; playing = false; }
-        else { const from = scrubT != null && scrubT < DUR() - 0.05 ? scrubT : 0; editorStart = performance.now() - from * 1000; playing = true; scrubT = null; }
+        if (playing) { scrubT = editorTime(); playing = false; stopMusic(); }
+        else { const from = scrubT != null && scrubT < DUR() - 0.05 ? scrubT : 0; editorStart = performance.now() - from * 1000; playing = true; scrubT = null; playStudioSoundAt(from); }
         drawEditor(); renderChrome(); break;
-      case 'replay': restartAnim(); renderChrome(); break;
-      case 'reset': commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
+      case 'replay': restartAnim(); playStudioSoundAt(0); renderChrome(); break;
+      case 'studio-sound': toggleStudioSound(); break;
+      case 'reset': stopMusic(); commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
       case 'download': openDownloads(); break;
       case 'send': openSend(); break;
       case 'create-card-link': await createCardLink(); break;
@@ -2745,7 +2832,7 @@ if (sharedPage) {
   restore();
   bindStudio();
   renderHome();
-  startHomeOrbits();
+  startHomeOrbit();
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
   {
     const params = new URLSearchParams(location.search);

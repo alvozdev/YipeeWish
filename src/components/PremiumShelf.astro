@@ -1,9 +1,6 @@
 ---
-import { buildScene, premiumTitle, type Template } from '../data/templates';
-import { makeLink, premiumThumb } from '../lib/pages';
-import { recipientDedication } from '../data/recipient-editions';
-import { COPY } from '../lib/content';
-
+import PremiumCards from './PremiumCards.astro';
+import type { Template } from '../data/templates';
 interface Props {
   templates: Template[];
   id: string;
@@ -12,17 +9,6 @@ interface Props {
   occasionLabel?: string;
 }
 const { templates, id, title = 'Studio Editions', recipient, occasionLabel } = Astro.props;
-const dedication = recipient ? recipientDedication(recipient) : undefined;
-const editionName = (template: Template) => premiumTitle(template) ?? 'Studio Edition';
-const reel = (template: Template) => {
-  const copy = COPY.get(template.occasion);
-  if (!copy) return undefined;
-  return JSON.stringify(buildScene(template, {
-    headline: copy.headlines[template.headlineIdx % copy.headlines.length],
-    subline: dedication ?? copy.sublines[template.sublineIdx % copy.sublines.length],
-    lang: 'en', format: 'card',
-  }));
-};
 ---
 {templates.length > 0 && (
   <section class="premium-shelf" aria-labelledby={id} data-premium-shelf>
@@ -35,24 +21,7 @@ const reel = (template: Template) => {
       </button>
     </div>
     <ul class="grid template-folios premium-folios">
-      {templates.map((template, i) => (
-        <li class="tpl">
-          <a href={makeLink(template.id, dedication ? recipient : undefined)} rel="nofollow">
-            <span class="tpl-mat">
-              <span class="edition-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="motion-plate">
-              <img src={premiumThumb(template, dedication ? recipient : undefined)} width="300" height="420" alt={occasionLabel ? `${editionName(template)} · ${occasionLabel}` : editionName(template)} loading="lazy" decoding="async" />
-              <canvas aria-hidden="true" width="150" height="210" data-motion-scene={reel(template)}></canvas>
-              </span>
-            </span>
-            <span class="tpl-label">
-              <span class="tpl-text"><b>{editionName(template)}</b><small>{occasionLabel ?? template.occasion.replaceAll('-', ' ')}</small></span>
-              <span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span>
-              <span class="visually-hidden">Use this design</span>
-            </span>
-          </a>
-        </li>
-      ))}
+      <PremiumCards {templates} {recipient} {occasionLabel} />
     </ul>
   </section>
 )}
@@ -64,21 +33,10 @@ const reel = (template: Template) => {
   .shelf-copy .shelf-mark { display:flex; align-items:center; gap:.48rem; color:light-dark(#80421d,#e9b88b); font-size:.66rem; font-weight:700; letter-spacing:.16em; }
   .premium-folios { grid-template-columns:repeat(4,minmax(0,1fr)); --catalog-mat:light-dark(#e8dbcd,#2e282d); }
   .premium-folios .tpl-mat { position:relative; background:radial-gradient(ellipse at 40% 14%,light-dark(#fff6ea,#473941),transparent 76%),var(--catalog-mat); }
-  .edition-index { position:absolute; z-index:1; left:4.5%; top:6%; color:light-dark(#724735,#edc3a4); font: .65rem/1 monospace; }
-  .tpl-text small { text-transform:capitalize; }
   @media(max-width:760px) { .premium-folios { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media(max-width:360px) { .premium-folios .tpl-arrow { display:none; } }
-  .premium-folios .tpl .motion-plate { position:relative; width:82%; aspect-ratio:5/7; margin:0; display:block; overflow:hidden; border-radius:8px; box-shadow:0 21px 35px -26px #211927aa; }
-  .premium-folios .tpl .motion-plate img, .motion-plate canvas { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; border-radius:0; margin:0; box-shadow:none; transform:none; }
-  .motion-plate canvas { opacity:0; pointer-events:none; }
-  .motion-plate[data-motion-ready=true] canvas { opacity:1; }
-  .premium-folios .tpl a:hover .motion-plate img { transform:none; }
   .motion-toggle { display:inline-flex; align-items:center; gap:.42rem; min-height:44px; margin-top:.65rem; padding:.35rem .85rem; border:1px solid var(--line); border-radius:100px; background:var(--surface); color:inherit; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
   .motion-toggle[hidden] { display:none; }
   .motion-toggle svg { width:16px; height:16px; }
   .motion-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 </style>
-<script>
-  import { mountEditionPreviews } from '../lib/edition-previews';
-  mountEditionPreviews();
-</script>

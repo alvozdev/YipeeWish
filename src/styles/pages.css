@@ -162,3 +162,12 @@ main { padding-bottom: 72px; }
   .template-folios a,.cards-editions a{border-radius:13px}
   .template-folios .tpl .tpl-arrow,.cards-editions .tpl-arrow{width:23px;height:23px}
 }
+
+/* Premium cards share the main category grid. Keep its only motion control
+   visually subordinate and the previous deep link usable under the header. */
+.merged-editions-title{display:flex;align-items:baseline;gap:.35rem 1rem;flex-wrap:wrap;justify-content:space-between}
+.merged-editions-title #studio-editions{scroll-margin-top:5rem}
+.merged-motion-toggle{display:inline-flex;align-items:center;gap:.32rem;min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--catalog-accent,var(--mut));font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-underline-offset:.17em}
+.merged-motion-toggle:hover{text-decoration:underline}
+.merged-motion-toggle[hidden]{display:none}
+.merged-motion-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}

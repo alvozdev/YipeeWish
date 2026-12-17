@@ -11,6 +11,7 @@
 
 import { renderRecorded } from './recorded-music';
 import { STUDIO_TRACKS } from './studio-music';
+import { SECOND_STUDIO_TRACKS } from './studio-music-batch-two';
 
 export interface Track {
   id: string;
@@ -274,6 +275,7 @@ export const TRACKS: Track[] = [
     ],
   },
   ...STUDIO_TRACKS,
+  ...SECOND_STUDIO_TRACKS,
 ];
 
 // Individual CC0 recordings, bundled so recipient links and exports do not

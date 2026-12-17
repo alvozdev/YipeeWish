@@ -1,6 +1,6 @@
 ---
 import { LAYOUT_NAME, layoutDetail } from '../../../../data/layout-labels';
-import PremiumShelf from '../../../../components/PremiumShelf.astro';
+import PremiumCards from '../../../../components/PremiumCards.astro';
 import { premiumTemplatesFor } from '../../../../data/templates';
 import Base from '../../../../layouts/Base.astro';
 import { OCCASIONS, pickTemplates, makeLink } from '../../../../lib/pages';
@@ -63,14 +63,20 @@ const jsonLd = [{
     </div>
   </section>
 
-  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} recipient={recipient} occasionLabel={`${c.name} ${who.for}`} />
-
-  <h2>Designs to start from</h2>
+  <section class="merged-editions" aria-labelledby="studio-editions" data-premium-shelf>
+  <div class="merged-editions-title">
+    <h2 id="studio-editions">Designs to start from</h2>
+    <button class="merged-motion-toggle" data-motion-toggle type="button" hidden aria-pressed="false">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><rect x="1.5" y="3" width="13" height="10" rx="2"/><path d="m6.5 5.5 4 2.5-4 2.5z"/></svg><span>Play previews</span>
+    </button>
+  </div>
   <ul class="grid template-folios">
+    <PremiumCards compact templates={premiumTemplatesFor(slug)} recipient={recipient} occasionLabel={`${c.name} ${who.for}`} />
     {tpls.map((t) => (
       <li class="tpl"><a href={makeLink(t.id)} rel="nofollow"><span class="tpl-mat"><img src={`/thumbs/${t.id}.webp`} width="300" height="420" loading="lazy" decoding="async" alt={`${c.name} card ${who.for}`} /></span><span class="tpl-label"><span class="tpl-text"><b>{LAYOUT_NAME[t.layout]}</b><small>{layoutDetail(t)}</small></span><span class="tpl-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 18 18 6m-7 0h7v7" /></svg></span><span class="visually-hidden">Use this design</span></span></a></li>
     ))}
   </ul>
+  </section>
 
   <h2>What to write {who.for}</h2>
   <ul class="msgs">

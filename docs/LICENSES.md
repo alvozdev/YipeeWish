@@ -46,3 +46,9 @@ Individual release pages checked 2026-12-17. No general stock library terms are 
 ### Original Studio masters
 
 `first-light`, `terrace-bossa`, `paper-lanterns`, `confetti-club`, `blue-hour` and `ribbon-parade` are original YippeeWish compositions and recordings synthesized from `src/engine/studio-music.ts` and the instrument code in `src/engine/music.ts`. The matching `public/audio/` MP3s contain no sampled third-party recordings. These masters are used to avoid a slow cold synth render on phones; the original scores remain available as a local fallback. They are offered for YippeeWish cards and their exported videos.
+
+The second Studio set (Mirrorball, Woodland Postcard, Velvet Room, Snow Globe,
+Silver Screen, After Hours Trio, Neon Letter, and Mango Sunrise) consists of
+original compositions and synthesized recordings, with no sampled material.
+The score and synthesis recipe is `tools/music/render-studio-two.py`; the
+matching stereo MP3 masters are bundled for use in cards and their exports.
