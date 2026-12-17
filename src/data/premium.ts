@@ -65,55 +65,106 @@ export const premiumMotif = (slug: string) => ART.get(slug);
 
 const colorways: Record<PremiumStyle, [string, string, string, string]> = {
   engraving: ['#faf4e8', '#40322e', '#94614c', '#e8d5b8'],
-  letterpress: ['#efe4df', '#4b3138', '#905d66', '#f9efdd'],
+  letterpress: ['#efe4df', '#512a2a', '#905449', '#f9efdd'],
   modernist: ['#e2e9db', '#273a31', '#576c50', '#f9f1db'],
   nocturne: ['#252832', '#f8eedc', '#d1b180', '#f1dfb7'],
 };
 
-/** Premium scenes use the same editable elements, motion, and render/export
- * pipeline as ordinary cards. Only original vector artwork is used. */
+/**
+ * Four different little stage productions. Decorations are regular v1
+ * layers, so the same timing plays in editor, delivery and exported video.
+ * The last pose also makes a complete PNG or printable card.
+ */
 export function premiumScene(
   style: PremiumStyle, motif: string, input: { headline: string; subline: string; lang: string; format?: FormatId }, music?: string, customPalette?: Palette,
 ): Scene {
   const { w, h } = FORMATS[input.format ?? 'card'];
-  const d = Math.min(w, h);
-  const wide = w > h * 1.2;
-  const [paper, ink, accent] = colorways[style];
+  const d = Math.min(w, h), wide = w > h * 1.2;
+  const [, ink, accent] = colorways[style];
   const press = style === 'letterpress', modern = style === 'modernist', night = style === 'nocturne';
+  const quiet = motif === 'atelier/olive-branch';
   const script = LANG_SCRIPT[input.lang] ?? 'latin';
-  const artworkX = w * (wide ? .29 : press ? .33 : .5);
-  const textX = w * (wide ? .68 : .5);
-  const artworkY = h * (wide ? .5 : press ? .28 : .33);
-  const headlineY = h * (wide ? .43 : .61);
-  const sublineY = h * (wide ? .67 : .80);
-  const size = d * (night ? .50 : modern ? .49 : press ? .47 : .48);
-  const textWidth = w * (wide ? .49 : .79);
+  const artworkX = w * (wide ? .265 : press ? .39 : modern ? .57 : .5);
+  const artworkY = h * (wide ? .48 : press ? .305 : .32);
+  const textX = w * (wide ? .69 : modern ? .47 : .5);
+  const headlineY = h * (wide ? .405 : .64);
+  const sublineY = h * (wide ? .655 : .83);
+  const size = d * (wide ? .57 : press ? .55 : .60);
+  const textWidth = w * (wide ? .48 : .83);
+  const ruleColor = customPalette?.accent ?? accent;
   const els: El[] = [];
-  els.push({
-    type: 'sticker', id: 'artwork-mount', src: `/stickers/studio/${style}.svg`,
-    x: artworkX, y: artworkY, w: size, h: size,
-    anim: { in: 'fade', dur: .75 },
-  });
-  els.push({
-    type: 'sticker', id: 'main', src: `/stickers/${motif}.svg`, x: artworkX, y: artworkY,
-    w: size * (night || modern || press ? .61 : .72), h: size * (night || modern || press ? .61 : .72),
-    anim: { in: 'rise', delay: .15, dur: .85, loop: 'breathe' },
-  });
-  const line = (id: string, x: number, y: number, width: number): El =>
-    ({ type: 'shape', id, shape: 'line', x, y, w: width, h: d * .002, fill: { type: 'solid', color: customPalette?.accent ?? accent } });
-  if (modern) els.push(line('rule-top', w * .5, h * .085, w * .78), line('rule-bottom', w * .5, h * .915, w * .78));
-  else els.push(line('rule', textX, h * (wide ? .55 : .714), d * (press ? .23 : .105)));
+  const art = (id: string, file: string, x: number, y: number, dim: number, anim: El['anim'], opts: Partial<Pick<El, 'rot' | 'flipX' | 'opacity' | 'z'>> = {}) => {
+    els.push({ type: 'sticker', id, src: `/stickers/${file}.svg`, x, y, w: dim, h: dim, anim, ...opts });
+  };
+  const plate = (id: string, x: number, y: number, width: number, height: number, color: string, anim: El['anim'], rot = 0) =>
+    els.push({ type: 'shape', id, shape: 'rect', x, y, w: width, h: height, rot, radius: d * .017, fill: { type: 'solid', color }, anim });
+  const rule = (id: string, x: number, y: number, width: number, delay: number) =>
+    els.push({ type: 'shape', id, shape: 'line', x, y, w: width, h: d * .0028, fill: { type: 'solid', color: ruleColor }, anim: { in: 'unfold', delay, dur: .8 } });
+  const mount = `studio/${style}`;
+  if (style === 'engraving') {
+    // Copperplate opens from its spine; leaves climb out in two passes.
+    art('engraving-left', 'studio-motion/fern', artworkX - size * .305, artworkY + size * .12, size * .76,
+      { in: 'unfold', delay: .17, dur: 1.5, loop: 'swing' }, { rot: -17, z: .18 });
+    art('engraving-right', 'studio-motion/fern', artworkX + size * .305, artworkY + size * .12, size * .76,
+      { in: 'unfold', delay: .43, dur: 1.5, loop: 'swing' }, { rot: 17, flipX: true, z: .18 });
+    art('artwork-mount', mount, artworkX, artworkY, size * .87, { in: 'unfold', delay: .06, dur: 1.1 }, { z: .35 });
+    art('main', motif, artworkX, artworkY, size * .58, { in: 'blur', delay: .58, dur: 1.1 }, { z: .65 });
+    rule('plate-rule', textX, h * (wide ? .535 : .745), d * .23, .8);
+  } else if (press) {
+    // Offset papers snap into register, and the printed label drops on last.
+    plate('press-shadow', artworkX + size * .21, artworkY + size * .09, size * .69, size * .55, '#a44743',
+      { in: 'slide', delay: .04, dur: .46, loop: 'swing' }, 14);
+    plate('press-paper', artworkX - size * .12, artworkY - size * .05, size * .74, size * .59, '#f8dfab',
+      { in: 'flip', delay: .29, dur: .65, loop: 'hover3d' }, -16);
+    art('press-register', 'studio-motion/register', artworkX + size * .26, artworkY - size * .18, size * .60,
+      { in: 'pop', delay: .59, dur: .45, loop: 'wiggle' }, { rot: 14, z: .3 });
+    art('artwork-mount', mount, artworkX, artworkY, size, { in: 'tilt', delay: .4, dur: .73 }, { z: .44 });
+    art('main', motif, artworkX, artworkY, size * .53, { in: 'drop', delay: .63, dur: .55 }, { z: .7 });
+    rule('press-rule', textX, h * (wide ? .54 : .75), d * .39, .43);
+  } else if (modern) {
+    // The Bauhaus disc turns while signed geometry orbits it in the opposite visual beat.
+    art('orbital-geometry', 'studio-motion/orbit', artworkX, artworkY, size * 1.18,
+      { in: 'spin', delay: .02, dur: .8, loop: 'spin' }, { z: .19 });
+    art('artwork-mount', mount, artworkX, artworkY, size * .89,
+      { in: 'zoom', delay: .18, dur: .65, loop: 'hover3d' }, { z: .51 });
+    art('main', motif, artworkX, artworkY, size * .54, { in: 'pop', delay: .43, dur: .55, loop: 'float' }, { z: .72 });
+    rule('index-top', w * .5, h * .085, w * .8, .04);
+    rule('index-bottom', w * .5, h * .913, w * .8, .21);
+  } else {
+    // Observatory dial: slow revolving constellations and a gilded object
+    // lifting forward into the light. Glints cross the moving medallion.
+    art('celestial-orbit', 'studio-motion/stars', artworkX, artworkY, size * 1.24,
+      { in: 'zoom', delay: 0, dur: 1.3, loop: 'spin' }, { z: .18, opacity: .8 });
+    art('artwork-mount', mount, artworkX, artworkY, size,
+      { in: 'rise3d', delay: .24, dur: 1.18, loop: 'hover3d' }, { z: .48 });
+    art('main', motif, artworkX, artworkY, size * .53,
+      { in: 'rise3d', delay: .31, dur: 1.18, loop: 'hover3d' }, { z: .7 });
+    art('north-light', 'studio-motion/star', artworkX - size * .36, artworkY - size * .28, size * .19,
+      { in: 'pop', delay: .57, dur: .6, loop: 'shimmer' }, { z: .85 });
+    art('south-light', 'studio-motion/star', artworkX + size * .4, artworkY + size * .27, size * .14,
+      { in: 'pop', delay: .88, dur: .65, loop: 'shimmer' }, { z: .86 });
+    rule('gilt-rule', textX, h * (wide ? .535 : .75), d * .19, .97);
+  }
   const text = (id: string, value: string, y: number, main: boolean): TextEl => ({
-    type: 'text', id, role: id, text: value, x: textX, y, w: textWidth, h: h * (main ? .22 : .155),
-    font: fontForScript(main ? (modern ? 'outfit' : press ? 'cormorant' : 'fraunces') : press ? 'outfit' : 'cormorant', script),
-    weight: main ? 600 : 500, align: 'center', size: d * (main ? (wide ? .082 : .093) : .049),
-    lineHeight: main ? 1.02 : 1.16, color: customPalette?.ink ?? ink, letterSpacing: modern && main ? -.02 : 0,
-    anim: { in: main ? 'rise' : 'fade', delay: main ? .44 : .9, dur: .7 },
+    type: 'text', id, role: id, text: value, x: textX, y, w: textWidth, h: h * (main ? .23 : .14),
+    font: fontForScript(main ? (modern ? 'outfit' : press ? 'cormorant' : night ? 'playfair' : 'fraunces') : press ? 'outfit' : 'cormorant', script),
+    weight: main ? 700 : 500, align: 'center', size: d * (main ? (wide ? .087 : .106) : .049),
+    lineHeight: main ? 1.02 : 1.15, color: customPalette?.ink ?? ink, letterSpacing: main && modern ? -.018 : 0,
+    anim: main
+      ? { in: press ? 'tilt' : modern ? 'slide' : night ? 'letters' : 'type', delay: press ? .65 : night ? .94 : .63, dur: night ? 1.36 : .96 }
+      : { in: press ? 'slide' : night ? 'blur' : 'fade', delay: night ? 1.5 : 1.13, dur: .79 },
   });
   els.push(text('headline', input.headline, headlineY, true), text('subline', input.subline, sublineY, false));
+  const bg: Scene['bg'] = press ? { type: 'linear', angle: 154, stops: [[0, '#f9dfbb'], [1, '#eebbb0']] }
+    : modern ? { type: 'linear', angle: 36, stops: [[0, '#eaf1da'], [1, '#b4d5bc']] }
+    : night ? { type: 'radial', cx: .44, cy: .34, stops: [[0, '#3b385b'], [.5, '#24253e'], [1, '#10101d']] }
+    : { type: 'radial', cx: .5, cy: .35, stops: [[0, '#fff8e5'], [1, '#e9d8b2']] };
   return {
-    v: 1, w, h, bg: customPalette?.bg ?? { type: 'solid', color: paper },
-    frame: !modern ? { kind: press ? 'inset' : night ? 'corners' : 'double', color: customPalette?.accent ?? accent, width: d * .0024, inset: d * .048 } : undefined,
-    elements: els, effects: [], music, duration: 8,
+    v: 1, w, h, bg: customPalette?.bg ?? bg,
+    frame: !modern ? { kind: press ? 'inset' : night ? 'corners' : 'double', color: ruleColor, width: d * .0026, inset: d * .047 } : undefined,
+    pattern: !customPalette ? { kind: night ? 'stars' : press ? 'grid' : modern ? 'dots' : 'stripes', color: ruleColor, opacity: night ? .17 : press || modern ? .10 : .035, scale: .75, seed: 56 } : undefined,
+    elements: els,
+    effects: night && !quiet ? [{ kind: 'shine', amount: .86 }, { kind: 'glitter', color: '#ead29d', amount: .52 }] : [],
+    music, duration: 8,
   };
 }
