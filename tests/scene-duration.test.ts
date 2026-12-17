@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ambientCycleSeconds, gifFrameDelayMs, sceneSeconds, studioSeconds, STUDIO_SCENE_SECONDS } from '../src/lib/scene-duration';
+import { ambientCycleSeconds, gifFrameDelayMs, mp4Profile, sceneSeconds, studioSeconds, STUDIO_SCENE_SECONDS } from '../src/lib/scene-duration';
 import { cameraAt } from '../src/engine/render';
 import type { Scene } from '../src/engine/types';
 
@@ -32,5 +32,15 @@ test('30-second ambient loops maintain cadence and seamless camera endpoints', (
     assert.ok(Math.abs(first.x - finish.x) < 1e-9);
     assert.ok(Math.abs(first.y - finish.y) < 1e-9);
     assert.notEqual(cameraAt(scene, period / 4).x, first.x);
+  }
+});
+
+test('MP4 retains the short profile and lowers the long-clip render budget, not duration', () => {
+  assert.deepEqual(mp4Profile(8), { longEdge: 1280, fps: 30 });
+  assert.deepEqual(mp4Profile(16), { longEdge: 1280, fps: 30 });
+  for (const seconds of [20, 30]) {
+    const { longEdge, fps } = mp4Profile(seconds);
+    assert.deepEqual({ longEdge, fps }, { longEdge: 1080, fps: 24 });
+    assert.equal(Math.round(fps * seconds) / fps, seconds);
   }
 });

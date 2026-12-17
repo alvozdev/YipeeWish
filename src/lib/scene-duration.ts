@@ -25,3 +25,8 @@ export function gifFrameDelayMs(frame: number, fps: number, duration: number): n
   const boundary = (i: number) => Math.round(Math.min(duration, i / fps) * 100);
   return (boundary(frame + 1) - boundary(frame)) * 10;
 }
+
+/** Scale the long clip's pixel and frame budget without shortening playback. */
+export function mp4Profile(duration: number): { longEdge: number; fps: number } {
+  return duration >= 20 ? { longEdge: 1080, fps: 24 } : { longEdge: 1280, fps: 30 };
+}

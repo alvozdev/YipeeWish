@@ -19,7 +19,7 @@ import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
 import { changedStudioMotion } from './studio-motion';
-import { DEFAULT_SCENE_SECONDS, STUDIO_SCENE_SECONDS, studioSeconds, sceneSeconds, gifFrameDelayMs, type StudioSeconds } from '../src/lib/scene-duration';
+import { DEFAULT_SCENE_SECONDS, STUDIO_SCENE_SECONDS, studioSeconds, sceneSeconds, gifFrameDelayMs, mp4Profile, type StudioSeconds } from '../src/lib/scene-duration';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -2327,7 +2327,9 @@ async function exportGIF({ scene: s, signatures, name }: ExportCard) {
 class MP4SoundError extends Error {}
 async function exportMP4({ scene: s, signatures, name }: ExportCard, silent = false) {
   await prepareExport({ scene: s, signatures, name });
-  const k = 1280 / Math.max(s.w, s.h);
+  const duration = sceneSeconds(s.duration);
+  const { longEdge, fps } = mp4Profile(duration);
+  const k = longEdge / Math.max(s.w, s.h);
   const w = Math.round((s.w * k) / 2) * 2, h = Math.round((s.h * k) / 2) * 2;
   if (!(await canEncodeVideo('avc', { width: w, height: h }).catch(() => false))) {
     toast("This browser can't make MP4. Try Chrome, Edge or Safari 17+, or choose GIF.");
@@ -2335,7 +2337,7 @@ async function exportMP4({ scene: s, signatures, name }: ExportCard, silent = fa
   }
   const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d')!;
-  const fps = 30, n = Math.max(1, Math.round(fps * sceneSeconds(s.duration))), dur = n / fps;
+  const n = Math.max(1, Math.round(fps * duration)), dur = n / fps;
   // A held encoded frame preserves each note sheet without spending RAM/CPU
   // on thirty identical frames per second. Keep the original soundtrack.
   const sheets = noteSheets(signatures, w, h);
@@ -2383,7 +2385,7 @@ function openDownloads(target: ExportCard | null = null) {
   const detail = target?.signatures.length
     ? 'Signed wishes appear after the animation in video and GIF.'
     : 'Made on your device. No watermark.';
-  $('#download-note').textContent = `${length}-second animation. ${detail}${length >= 20 ? ' Longer clips can take a little while to export.' : ''}`;
+  $('#download-note').textContent = `${length}-second animation. ${detail}${length >= 20 ? ' Longer clips can take a little while to export. MP4 uses up to 1080 pixels on its long edge.' : ''}`;
   $('#mp4-silent').hidden = true;
   $('#vid-fmt-label').hidden = !!target;
   $('#print-qr-option').hidden = !target?.link;
