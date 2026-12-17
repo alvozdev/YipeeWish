@@ -150,10 +150,11 @@ and structured data. The fine-stationery subset uses original engraved
 Atelier ornaments where the motif fits. Preserve richer illustrations
 for playful and culturally specific designs.
 
-### Homepage: Scroll Dive
+### Homepage: featured deck
 
-A single scroll-driven orbit lives beside the hero copy. Eight distinct
-designs take the front position as visitors scroll normally; motion in the
-catalogue continues through the actual card previews, not a second showcase.
-Side cards hold a still frame to keep scrolling light on phones. With
-reduced motion, show still artwork; all catalogue controls remain available.
+A single native horizontal rail lives beside the hero copy. Each of the eight
+posters is a genuine Studio link. The neighboring poster peeks into view;
+swipe, scroll the trackpad, or use the two 44 px arrow controls. Vertical page
+scroll never changes the selected design. There is no autoplay, 3D transform,
+canvas, or frame loop in the rail. Keep motion on the artwork itself: the
+catalogue previews stay available without drawing a wall of animation at once.

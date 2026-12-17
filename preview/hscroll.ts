@@ -8,6 +8,7 @@ const DRAG_PX = 6;
 
 function scroller(from: EventTarget | null): HTMLElement | null {
   let el = from instanceof Element ? (from as HTMLElement) : null;
+  if (el?.closest("[data-native-scroll]")) return null;
   while (el && el !== document.body) {
     if (el.scrollWidth > el.clientWidth + 1) {
       const ox = getComputedStyle(el).overflowX;

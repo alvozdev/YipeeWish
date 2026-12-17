@@ -18,7 +18,7 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
-import { clampUnit, orbitPose } from './home-orbit';
+import { bindCardRail } from './card-rail';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -253,103 +253,93 @@ function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number) 
   return cv.width / s.w;
 }
 
-/* Home folios and Studio premium previews share one bounded, fair scheduler. */
-type AnimatedThumb = { scene: Scene; ctx: CanvasRenderingContext2D; started: number | null; lastSize: number };
-const animatedThumbs = new WeakMap<HTMLCanvasElement, AnimatedThumb>();
-const visibleThumbs = new Set<HTMLCanvasElement>();
-const runningThumbs = new Set<HTMLCanvasElement>();
+/* Browsing is poster-only. At rest, one reusable canvas animates the
+ * focused/hovered card or the card nearest the middle of the viewport. */
+const visibleThumbs = new Set<HTMLElement>();
 const thumbMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const thumbTouch = matchMedia('(pointer: coarse)');
+const thumbCanvas = document.createElement('canvas');
+thumbCanvas.className = 'folio-preview';
+thumbCanvas.setAttribute('aria-hidden', 'true');
 let thumbPaused = false;
+let thumbTarget: HTMLElement | null = null;
+let thumbHover: HTMLElement | null = null;
+let thumbEpoch = 0;
 let thumbTick = 0;
-const THUMBS_PER_TICK = 8;
-let thumbCursor = 0;
-const THUMB_FRAME_MS = 1000 / 15;
+let thumbScrollTimer = 0;
 
-function drawThumb(cv: HTMLCanvasElement, thumb: AnimatedThumb, t: number) {
-  const width = cv.clientWidth;
-  if (!width) return;
-  if (thumb.lastSize !== width) {
-    thumb.lastSize = width;
-    cv.width = Math.max(1, Math.min(360, Math.round(width * Math.min(devicePixelRatio || 1, 1.5))));
-    cv.height = Math.round(cv.width * thumb.scene.h / thumb.scene.w);
-  }
-  renderScene(thumb.ctx, thumb.scene, { t, scale: cv.width / thumb.scene.w, assets, noEffect: t === Infinity });
+function stopThumb() {
+  thumbEpoch++;
+  thumbTarget = null;
+  if (thumbTick) clearTimeout(thumbTick);
+  thumbTick = 0;
+  thumbCanvas.remove();
 }
 
 function reconcileThumbs() {
-  const eligible = !thumbMotion.matches && !thumbPaused && !document.hidden;
-  const next = new Set(eligible ? Array.from(visibleThumbs).filter((cv) => cv.isConnected) : []);
-  for (const cv of runningThumbs) {
-    if (next.has(cv)) continue;
-    runningThumbs.delete(cv);
-    const thumb = animatedThumbs.get(cv)!;
-    thumb.started = null;
-    if (cv.isConnected) drawThumb(cv, thumb, Infinity);
+  if (thumbMotion.matches || thumbPaused || document.hidden || thumbScrollTimer) { stopThumb(); return; }
+  const focused = document.activeElement?.closest<HTMLElement>('[data-use]');
+  let best: HTMLElement | null = null, distance = Infinity;
+  for (const candidate of visibleThumbs) {
+    if (!candidate.isConnected) continue;
+    if (candidate === focused || candidate === thumbHover) { best = candidate; break; }
+    const box = candidate.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    const score = Math.hypot((box.top + box.height / 2 - innerHeight / 2), (box.left + box.width / 2 - innerWidth / 2) * .22);
+    if (score < distance) { distance = score; best = candidate; }
   }
-  for (const cv of next) runningThumbs.add(cv);
-  if (!runningThumbs.size && thumbTick) { clearTimeout(thumbTick); thumbTick = 0; }
-  if (runningThumbs.size && !thumbTick) thumbTick = window.setTimeout(tickThumbs, 0);
+  if (best === thumbTarget) return;
+  stopThumb();
+  if (!best) return;
+  thumbTarget = best;
+  const plate = $('.tile-plate', best);
+  const template = TEMPLATE_BY_ID.get(best.dataset.use!);
+  if (!plate || !template) return;
+  const epoch = thumbEpoch;
+  const scene = fixPaths(buildScene(template, { ...tplText(template), lang: 'en', format: 'card' }));
+  void prepare(scene).then(() => {
+    if (epoch !== thumbEpoch || !plate.isConnected || thumbScrollTimer || document.hidden) return;
+    const w = Math.min(thumbTouch.matches ? 220 : 300, Math.round(plate.clientWidth * Math.min(devicePixelRatio || 1, 1.3)));
+    if (w < 4) return;
+    thumbCanvas.width = w;
+    thumbCanvas.height = Math.round(w * scene.h / scene.w);
+    const ctx = thumbCanvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+    const start = performance.now(), duration = scene.duration ?? 8;
+    const draw = () => {
+      thumbTick = 0;
+      if (epoch !== thumbEpoch || !plate.isConnected || thumbScrollTimer || document.hidden) return;
+      const t = (performance.now() - start) / 1000;
+      if (t > duration + .45) { thumbCanvas.remove(); return; }
+      renderScene(ctx, scene, { t: Math.min(duration, t + .12), scale: w / scene.w, assets });
+      if (thumbCanvas.parentElement !== plate) plate.append(thumbCanvas);
+      thumbTick = window.setTimeout(draw, thumbTouch.matches ? 100 : 72);
+    };
+    draw();
+  }).catch(() => { /* Keep the poster if the animated scene cannot load. */ });
 }
 
-function tickThumbs() {
-  const now = performance.now();
-  const canvases = Array.from(runningThumbs);
-  const limit = Math.min(canvases.length, THUMBS_PER_TICK);
-  for (let i = 0; i < limit; i++) {
-    const cv = canvases[(thumbCursor + i) % canvases.length];
-    const thumb = animatedThumbs.get(cv)!;
-    thumb.started ??= now;
-    const duration = thumb.scene.duration ?? 8;
-    const loop = duration + 1.5;
-    const t = (now - thumb.started) / 1000 % loop;
-    drawThumb(cv, thumb, Math.min(t, duration));
-  }
-  thumbCursor = canvases.length ? (thumbCursor + limit) % canvases.length : 0;
-  thumbTick = runningThumbs.size ? window.setTimeout(tickThumbs, THUMB_FRAME_MS) : 0;
+function waitForThumbScroll() {
+  if (!thumbScrollTimer) stopThumb();
+  else clearTimeout(thumbScrollTimer);
+  thumbScrollTimer = window.setTimeout(() => {
+    thumbScrollTimer = 0;
+    reconcileThumbs();
+  }, 240);
 }
-
-const thumbResize = new ResizeObserver((entries) => {
-  for (const entry of entries) {
-    const cv = entry.target as HTMLCanvasElement;
-    const thumb = animatedThumbs.get(cv);
-    if (thumb && !runningThumbs.has(cv)) drawThumb(cv, thumb, Infinity);
-  }
-});
-
+// Capture both page scrolling and the Studio's horizontal strip. No layout or
+// drawing work happens in the scroll listener.
+document.addEventListener('scroll', waitForThumbScroll, { capture: true, passive: true });
+window.addEventListener('resize', waitForThumbScroll, { passive: true });
+document.addEventListener('focusin', reconcileThumbs);
 const activeThumbIO = new IntersectionObserver((entries) => {
   for (const entry of entries) {
-    const cv = entry.target as HTMLCanvasElement;
-    if (cv.isConnected && entry.intersectionRatio >= .32) visibleThumbs.add(cv);
-    else visibleThumbs.delete(cv);
+    const tile = entry.target as HTMLElement;
+    if (tile.isConnected && entry.intersectionRatio >= .60) visibleThumbs.add(tile);
+    else visibleThumbs.delete(tile);
   }
-  reconcileThumbs();
-}, { threshold: .32 });
-
-const thumbIO = new IntersectionObserver((entries) => {
-  for (const en of entries) {
-    if (!en.isIntersecting) continue;
-    thumbIO.unobserve(en.target);
-    const cv = en.target as HTMLCanvasElement;
-    const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
-    const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    void prepare(scene).catch(() => {}).then(() => {
-      if (!cv.isConnected) return;
-      const ctx = cv.getContext('2d');
-      if (!ctx) return;
-      if (t.premium || cv.closest('#home-tiles')) {
-        const thumb: AnimatedThumb = { scene, ctx, started: null, lastSize: 0 };
-        animatedThumbs.set(cv, thumb);
-        drawThumb(cv, thumb, Infinity);
-        activeThumbIO.observe(cv);
-        thumbResize.observe(cv);
-      } else {
-        const scale = fitCanvas(cv, scene, cv.clientWidth || 180, 9999);
-        renderScene(ctx, scene, { t: Infinity, scale, assets, noEffect: true });
-      }
-      cv.closest('.tile')?.classList.add('ready');
-    });
-  }
-}, { rootMargin: '160px' });
+  if (!thumbScrollTimer) reconcileThumbs();
+}, { threshold: .60 });
 
 function syncThumbControls() {
   $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
@@ -364,7 +354,7 @@ function syncThumbControls() {
 document.addEventListener('visibilitychange', reconcileThumbs);
 thumbMotion.addEventListener('change', () => { syncThumbControls(); reconcileThumbs(); });
 $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
-  button.addEventListener('click', () => { thumbPaused = !thumbPaused; syncThumbControls(); reconcileThumbs(); window.dispatchEvent(new Event('yw-home-motion')); });
+  button.addEventListener('click', () => { thumbPaused = !thumbPaused; syncThumbControls(); reconcileThumbs(); });
 });
 
 function premiumFirst(list: Template[]): Template[] {
@@ -373,22 +363,33 @@ function premiumFirst(list: Template[]): Template[] {
 
 function tileHTML(t: Template, catalog = false) {
   const name = esc(premiumTitle(t) ?? LAYOUT_NAME[t.layout]);
-  const card = `<canvas data-tpl="${t.id}" width="10" height="14" aria-hidden="true"></canvas>`;
+  const card = `<span class="tile-plate"><img src="/thumbs/${t.id}.webp" width="300" height="420" alt="" loading="lazy" decoding="async"></span>`;
   const body = catalog
     ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
     : card + '<span>' + name + '</span>';
   return `<button class="tile${catalog ? ' folio' : ''}${t.premium ? ' tile-premium' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
 }
 function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
-  $$<HTMLCanvasElement>('canvas', root).forEach((c) => {
-    thumbIO.unobserve(c);
-    activeThumbIO.unobserve(c);
-    thumbResize.unobserve(c);
-    visibleThumbs.delete(c);
-  });
-  reconcileThumbs();
+  for (const tile of $$<HTMLElement>('.tile', root)) {
+    activeThumbIO.unobserve(tile);
+    visibleThumbs.delete(tile);
+    if (thumbHover === tile) thumbHover = null;
+  }
+  if (thumbTarget && root.contains(thumbTarget)) stopThumb();
   root.innerHTML = list.map((t) => tileHTML(t, catalog)).join('');
-  $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.observe(c));
+  for (const tile of $$<HTMLElement>(catalog ? '.tile' : '.tile-premium', root)) {
+    activeThumbIO.observe(tile);
+    tile.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      thumbHover = tile;
+      reconcileThumbs();
+    });
+    tile.addEventListener('pointerleave', () => {
+      if (thumbHover !== tile) return;
+      thumbHover = null;
+      reconcileThumbs();
+    });
+  }
   syncThumbControls();
 }
 
@@ -426,120 +427,6 @@ function renderCatalogStyles(restoreFocus = false) {
   route.href = '/cards/' + encodeURIComponent(homeOcc) + '/';
   route.textContent = occName(homeOcc) + ' collection';
   if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
-}
-
-function startHomeOrbit() {
-  const stage = $('.heroart'), orbit = $('.hero-orbit', stage);
-  const examples = [
-    'birthday-premium-nocturne',
-    'wedding-premium-engraving',
-    'thank-you-premium-modernist',
-    'anniversary-premium-letterpress',
-    'congratulations-premium-nocturne',
-    'new-baby-premium-engraving',
-    'christmas-premium-letterpress',
-    'good-morning-premium-modernist',
-  ].map((id) => TEMPLATE_BY_ID.get(id)!);
-  orbit.innerHTML = examples.map((t) => `<div class="hero-card" data-orbit-card="${t.id}"><div class="hero-medium"><img width="300" height="420" alt="" decoding="async"><canvas width="5" height="7"></canvas></div></div>`).join('');
-  const cards = $$('.hero-card', orbit).map((frame, i) => {
-    const t = examples[i];
-    const cv = $<HTMLCanvasElement>('canvas', frame);
-    const poster = $<HTMLImageElement>('img', frame);
-    const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    return { cv, frame, poster, ctx: cv.getContext('2d')!, scene, requested: false, ready: false, scale: 1, lastTime: NaN };
-  });
-  let near = false, shown = false, width = 0, frame = 0, active = -1;
-  let timer = 0, entered = 0, lastPosition = NaN;
-  const still = () => thumbMotion.matches || thumbPaused || document.hidden;
-  const request = () => { if (near && !document.hidden && !frame) frame = requestAnimationFrame(layout); };
-
-  function prepareCard(i: number) {
-    const card = cards[i];
-    if (card.requested) return;
-    card.requested = true;
-    void prepare(card.scene).catch(() => {}).then(() => { card.ready = true; request(); });
-  }
-  function paint(i: number, t: number) {
-    const card = cards[i];
-    if (!card.ready || t === card.lastTime) return;
-    card.lastTime = t;
-    renderScene(card.ctx, card.scene, { t, scale: card.scale, assets });
-    card.frame.dataset.paint = '';
-  }
-  function scheduleMotion() {
-    if (timer || still() || !shown || view !== 'home' || active < 0) return;
-    const tick = () => {
-      timer = 0;
-      if (still() || !shown || view !== 'home') return;
-      const age = performance.now() - entered;
-      // Scroll never waits for canvas rendering or scene/sticker loads.
-      // A scene loads only after its poster has held the front slot briefly.
-      if (age < 140) { timer = window.setTimeout(tick, 140 - age); return; }
-      if (!cards[active].ready) { prepareCard(active); return; }
-      const t = age / 1000 + .55;
-      const dur = cards[active].scene.duration ?? 8;
-      if (t >= dur) { delete cards[active].frame.dataset.paint; return; }
-      paint(active, t);
-      timer = window.setTimeout(tick, 1000 / 22);
-    };
-    timer = window.setTimeout(tick, 1000 / 22);
-  }
-  function layout(now: number) {
-    frame = 0;
-    if (!near || view !== 'home' || !width || document.hidden) return;
-    const { top, height } = stage.getBoundingClientRect();
-    const compact = matchMedia('(max-width: 899px)').matches;
-    const start = compact ? Math.max(0, scrollY + top - innerHeight * .72) : 0;
-    const span = compact ? Math.min(innerHeight * .55, height * .90) : Math.min(innerHeight * .31, height * .51);
-    const progress = clampUnit((scrollY - start) / span);
-    const position = thumbMotion.matches ? 0 : thumbPaused ? (active < 0 ? 0 : active) : progress * (cards.length - 1);
-    const index = Math.round(position);
-    if (index !== active) {
-      if (active >= 0) delete cards[active].frame.dataset.paint;
-      active = index;
-      orbit.dataset.active = String(index + 1);
-      entered = now;
-    }
-    if (position !== lastPosition) cards.forEach((card, i) => {
-      const pose = orbitPose(i, cards.length, position, width, height);
-      card.frame.style.transform = `translate(-50%,-50%) translate3d(${pose.x}px,${pose.y}px,${pose.z}px) rotateY(${pose.turn}deg) rotateZ(${pose.tilt}deg) scale(${pose.scale})`;
-      card.frame.style.zIndex = String(pose.layer);
-      card.frame.style.opacity = String(pose.opacity);
-      if (pose.opacity && !card.poster.hasAttribute('src')) card.poster.src = `/thumbs/${examples[i].id}.webp`;
-    });
-    if (still() || !shown) delete cards[active].frame.dataset.paint;
-    lastPosition = position;
-    scheduleMotion();
-  }
-
-  new ResizeObserver(([entry]) => {
-    width = entry.contentRect.width;
-    lastPosition = NaN;
-    for (const card of cards) {
-      const w = card.cv.clientWidth;
-      if (!w) continue;
-      card.cv.width = Math.min(360, Math.round(w * Math.min(devicePixelRatio || 1, 1.5)));
-      card.cv.height = Math.round(card.cv.width * card.scene.h / card.scene.w);
-      card.scale = card.cv.width / card.scene.w;
-      card.lastTime = NaN;
-    }
-    request();
-  }).observe(stage);
-  new IntersectionObserver(([entry]) => { near = entry.isIntersecting; request(); }, { rootMargin: '100px 0px' }).observe(stage);
-  new IntersectionObserver(([entry]) => {
-    shown = entry.isIntersecting && entry.intersectionRatio >= .34;
-    if (shown) entered = performance.now();
-    request();
-  }, { threshold: .34, rootMargin: '-60px 0px 0px' }).observe(stage);
-  window.addEventListener('scroll', request, { passive: true });
-  const changeMotion = () => {
-    if (timer) { clearTimeout(timer); timer = 0; }
-    if (!document.hidden) entered = performance.now();
-    request();
-  };
-  document.addEventListener('visibilitychange', changeMotion);
-  thumbMotion.addEventListener('change', changeMotion);
-  window.addEventListener('yw-home-motion', changeMotion);
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -2832,7 +2719,7 @@ if (sharedPage) {
   restore();
   bindStudio();
   renderHome();
-  startHomeOrbit();
+  bindCardRail($<HTMLUListElement>('#hero-rail'));
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
   {
     const params = new URLSearchParams(location.search);

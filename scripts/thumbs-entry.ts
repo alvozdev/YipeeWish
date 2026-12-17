@@ -6,7 +6,7 @@ import path from 'node:path';
 (globalThis as any).Path2D = NPath2D;
 (globalThis as any).DOMMatrix = NDOMMatrix;
 (globalThis as any).__ywCanvas = (w: number, h: number) => createCanvas(w, h);
-import { buildScene } from '../src/data/templates';
+import { buildScene, TEMPLATES } from '../src/data/templates';
 import { renderScene } from '../src/engine/render';
 import { THUMB_TEMPLATES } from '../src/lib/pages';
 import { recipientDedication } from '../src/data/recipient-editions';
@@ -29,7 +29,8 @@ const copy = new Map<string, OccasionCopy>();
 const images = new Map<string, any>();
 const W = 300; // 5:7 card -> 300 x 420
 let n = 0;
-for (const t of THUMB_TEMPLATES()) {
+const fullSize = new Set(THUMB_TEMPLATES().map((template) => template.id));
+for (const t of TEMPLATES) {
   if (!copy.has(t.occasion)) copy.set(t.occasion, JSON.parse(fs.readFileSync(path.join(root, `content/en/occasions/${t.occasion}.json`), 'utf8')));
   const c = copy.get(t.occasion)!;
   const text = { headline: c.headlines[t.headlineIdx % c.headlines.length], subline: c.sublines[t.sublineIdx % c.sublines.length], lang: 'en', format: 'card' as const };
@@ -48,7 +49,9 @@ for (const t of THUMB_TEMPLATES()) {
       assets.set(el.src, images.get(el.src));
     }
   }
-  const sc = (W * 2) / scene.w; // 2x for sharp screens; displayed at 300 px wide
+  // SEO and Premium covers retain their high-res images. Remaining Studio
+  // variants only need small covers, not thousands of high-res downloads.
+  const sc = (fullSize.has(t.id) ? W * 2 : 210) / scene.w;
   const canvas = createCanvas(Math.round(scene.w * sc), Math.round(scene.h * sc));
   // A moment into the animation, so entrance effects have settled.
   for (const variant of variants) {
