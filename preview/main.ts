@@ -1082,6 +1082,28 @@ const paletteCss = (id: string) => {
   return p.bg.type === 'solid' ? p.bg.color : `linear-gradient(135deg,${p.bg.stops.map((s) => s[1]).join(',')})`;
 };
 
+const STUDIO_TRACKS: Record<string, string> = {
+  'first-light': 'Cinematic piano',
+  'terrace-bossa': 'Nylon guitar & brushes',
+  'paper-lanterns': 'Lo-fi Rhodes & dusty drums',
+  'confetti-club': 'Muted guitar & funk bass',
+  'blue-hour': 'Ambient nocturne',
+  'ribbon-parade': 'Bright chamber strings',
+  'sax-and-piano': 'Intimate sax & keys · recording',
+  'swingshot': 'Retro swing · recording',
+};
+const SOUND_FILTERS = [['all', 'All'], ['upbeat', 'Upbeat'], ['gentle', 'Gentle'], ['romantic', 'Romantic'], ['holiday', 'Festive']] as const;
+let soundFilter: typeof SOUND_FILTERS[number][0] = 'all';
+function matchesSoundMood(mood: typeof TRACKS[number]['mood']) {
+  switch (soundFilter) {
+    case 'upbeat': return ['happy', 'party', 'playful'].includes(mood);
+    case 'gentle': return ['calm', 'tender'].includes(mood);
+    case 'romantic': return mood === 'romantic';
+    case 'holiday': return mood === 'festive';
+    default: return true;
+  }
+}
+
 function popHTML(t: string): string {
   const tpl = TEMPLATE_BY_ID.get(S.tpl)!;
   switch (t) {
@@ -1139,8 +1161,17 @@ function popHTML(t: string): string {
       return dk(head, row, strip);
     }
     case 'music': {
-      const head = `<b>Music</b><span class="hint1">Free tunes, safe to post anywhere</span>` + (S.music ? `<button class="chip" id="play-music">${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? 'Stop' : 'Listen'}</button>` : '');
-      return dk(head, '', `<button class="chip big" data-mus="" aria-pressed="${!S.music}">No music</button>${TRACKS.map((m) => `<button class="chip big" data-mus="${m.id}" aria-pressed="${m.id === S.music}">${ico('music', 14)} ${esc(m.label)}</button>`).join('')}`);
+      const selected = TRACKS.find((m) => m.id === S.music);
+      const subtitle = selected ? 'Selected: ' + selected.label : 'Optional. Included in your MP4.';
+      const head = `<div class="rd-lead"><b>Soundtrack</b><span class="hint1">${esc(subtitle)}</span></div><span class="sp"></span>`
+        + (selected ? `<button class="chip" id="play-music">${ico(musicOn ? 'pause' : 'play', 14)} ${musicOn ? 'Stop' : 'Listen'}</button>` : '');
+      const row = SOUND_FILTERS.map(([id, text]) =>
+        `<button class="chip" data-sndfilter="${id}" aria-pressed="${soundFilter === id}">${esc(text)}</button>`).join('');
+      const choices = [...TRACKS].sort((a, b) => Number(Boolean(STUDIO_TRACKS[b.id])) - Number(Boolean(STUDIO_TRACKS[a.id])))
+        .filter((m) => matchesSoundMood(m.mood));
+      const tracks = choices.map((m) => `<button class="chip sound-choice" data-mus="${m.id}" aria-pressed="${m.id === S.music}">
+        <span>${esc(STUDIO_TRACKS[m.id] ? m.label.split(' · ')[0] : m.label)}</span><small>${esc(STUDIO_TRACKS[m.id] ?? (m.mood[0].toUpperCase() + m.mood.slice(1)))}</small></button>`).join('');
+      return dk(head, row, `<button class="chip sound-choice" data-mus="" aria-pressed="${!S.music}"><span>No music</span><small>Silent card</small></button>` + tracks);
     }
     case 'delivery': {
       const D = S.delivery;
@@ -1263,6 +1294,10 @@ function bindPop() {
     if (d.dkx != null) { setTool(null); return; }
     if (d.pal) { commit(); S.palette = d.pal; await refresh(); renderPop(true); }
     else if (d.fmt) { commit(); S.format = d.fmt as FormatId; select(null); await refresh(); renderPop(true); }
+    else if (d.sndfilter != null) {
+      const choice = SOUND_FILTERS.find(([id]) => id === d.sndfilter);
+      if (choice) { soundFilter = choice[0]; renderPop(true); }
+    }
     else if (d.mus != null) { commit(); S.music = d.mus; if (musicOn) startMusic(); await refresh(); renderPop(true); }
     else if (d.ttab) { textTab = d.ttab as typeof textTab; renderPop(true); }
     else if (d.msg) {

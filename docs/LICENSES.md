@@ -31,3 +31,18 @@ They are project artwork, not part of the MIT-licensed Fluent Emoji or Phosphor 
 | pdf-lib | 1.17.1 | MIT | Print PDF export. |
 | gifenc | 1.0.3 | MIT | GIF export. |
 | Mediabunny (`mediabunny`) | 1.66.7 | MPL-2.0 (unmodified, file-level copyleft only) | MP4 export. |
+
+## Bundled CC0 music recordings
+
+The two files are same-origin assets fetched only when selected for playback or an MP4 render. The card displays that the sound comes from the card, not a track title or author. Studio titles help senders choose. Original source recordings and this project's excerpts have separate hashes. [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en): only the rights the affirmer has are affected; no clearance against mistaken social-platform claims is promised.
+
+| Track | Evidence and original file | Local edit and SHA-256 |
+|---|---|---|
+| Sax and Piano (free track), Maarten Schellekens | [Track release and individual CC0 license](https://freemusicarchive.org/music/maarten-schellekens/public-domain-1/sax-and-piano-free-track/), [source MP3](https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/TO9pespKwvOS6RWH79akyO4eAyurS0ZSQgQXvdAX.mp3). Its ID3 tags identify Schellekens as artist and composer and CC0 as the license. Source SHA-256: `83b8c88b10bbb21788636bccca8f0aa6817d195ef91557507d0981f323865ff1`. | `public/audio/sax-and-piano.mp3`, first 28 seconds, levels matched, short edge fades, MP3 transcode. SHA-256 `0875431e301deffccb9be118b6c5522ece82b125d95214499ae381591d87809b`. |
+| Swingshot, Haley Halcyon | [Author's track, tracker project and CC0 license](https://opengameart.org/content/nes-chiptune-swingshot-swing-jazz), [source OGG](https://opengameart.org/sites/default/files/swing.ogg), loop starts at 11.36 s. Source SHA-256: `7bf2d9ac367e49c8168b9dd79f12ec5e2bf67cfc9fa66e6c3ced0da2d2aba91b`. | `public/audio/swingshot.mp3`, author's loop region transcoded to MP3 with matched level. SHA-256 `4f344f819d851205f52ecce491f518e3ccd6b18bdeafb1de6f7d6eb1292a4697`. |
+
+Individual release pages checked 2026-12-17. No general stock library terms are treated as permission to redistribute the source files to browsers.
+
+### Original Studio masters
+
+`first-light`, `terrace-bossa`, `paper-lanterns`, `confetti-club`, `blue-hour` and `ribbon-parade` are original YippeeWish compositions and recordings synthesized from `src/engine/studio-music.ts` and the instrument code in `src/engine/music.ts`. The matching `public/audio/` MP3s contain no sampled third-party recordings. These masters are used to avoid a slow cold synth render on phones; the original scores remain available as a local fallback. They are offered for YippeeWish cards and their exported videos.
