@@ -85,6 +85,7 @@ const ICON: Record<string, string> = {
   flip: 'M12 3.5v17M8.5 7L3.5 17h5zM15.5 7l5 10h-5z',
   close: 'M6 6l12 12M18 6L6 18',
   chevron: 'M6 9l6 6 6-6',
+  back: 'M19 12H5m6 6-6-6 6-6',
   plus: 'M12 5v14M5 12h14',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5l5 5',
   camera: 'M3.5 8.5h4l1.5-2.5h6l1.5 2.5h4v11h-17zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
@@ -201,7 +202,12 @@ function makeScene(st: State = S, format: FormatId = st.format): Scene {
   for (const e of els) if (st.extra.some((x) => x.id === e.id) && st.ov[e.id]?.x == null) { e.x = W / 2; e.y = H / 2; }
   if (st.order.length) els.sort((a, b) => idx(st.order, a.id) - idx(st.order, b.id));
   base.elements = els;
-  base.effects = st.effects;
+  const availableAnchors = new Set(els.map((el) => el.id));
+  base.effects = st.effects.map((effect) => {
+    if (effect.plane !== 'after' || availableAnchors.has(effect.after ?? '')) return effect;
+    const { after, ...placed } = effect;
+    return { ...placed, plane: 'front' };
+  });
   delete base.effect;
   base.camera = st.camera;
   base.music = st.music || undefined;
@@ -1097,7 +1103,35 @@ let stkPack = 'fluent-3d';
 let stkQ = '';
 /** Selected effect in the effects dock: an index into S.effects, 'cam' for the camera, or null. */
 let fxSel: number | 'cam' | null = null;
-let fxParam: 'amount' | 'speed' | 'size' | 'color' = 'amount';
+let fxParam: 'amount' | 'speed' | 'size' | 'color' | 'layer' = 'amount';
+function effectPlace(effect: EffectLayer) {
+  if (effect.plane === 'after' && scene.elements.some((el) => el.id === effect.after)) return 'after';
+  return effect.plane === 'behind' ? 'behind' : 'front';
+}
+function effectNeighbor(i: number, direction: number) {
+  const picked = S.effects[i], plane = effectPlace(picked);
+  for (let j = i + direction; j >= 0 && j < S.effects.length; j += direction) {
+    const other = S.effects[j];
+    if (effectPlace(other) === plane && (plane !== 'after' || other.after === picked.after)) return j;
+  }
+  return -1;
+}
+function effectLayerControls(effect: EffectLayer, i: number) {
+  const plane = effectPlace(effect);
+  const options = scene.elements.map((el, index) => {
+    const text = el.type === 'text' ? el.text.replace(/\s+/g, ' ').trim().slice(0, 30) : '';
+    const label = text || (el.type === 'image' ? 'Photo' : el.type === 'shape' ? 'Shape' : el.type === 'sticker' ? 'Sticker' : 'Text');
+    return `<option value="${esc(el.id)}"${el.id === effect.after ? ' selected' : ''}>${index + 1}. ${esc(label)}</option>`;
+  }).join('');
+  const choice = (id: string, label: string, disabled = false) =>
+    `<button type="button" class="chip" data-fxplane="${id}" aria-pressed="${plane === id}"${disabled ? ' disabled' : ''}>${label}</button>`;
+  const move = (direction: number, label: string) =>
+    `<button type="button" class="chip" data-fxorder="${direction}"${effectNeighbor(i, direction) < 0 ? ' disabled' : ''}>${label}</button>`;
+  return `<div class="fx-layer"><div role="group" aria-label="Effect layer">${choice('behind','Behind elements')}${choice('after','After object', !options)}${choice('front','In front')}</div>
+    ${plane === 'after' ? `<label>Place after <select data-fxafter aria-label="Place effect after object">${options}</select></label>` : ''}
+    ${S.effects.length > 1 ? `<div role="group" aria-label="Order among effects on this layer">${move(-1,'Send backward')}${move(1,'Bring forward')}</div>` : ''}
+  </div>`;
+}
 let textTab: 'add' | 'ideas' = 'add';
 let lastTool: string | null = null;
 const TOOLS: [string, string, string][] = [['text', 'Text', 'text'], ['stickers', 'Stickers', 'sticker'], ['photo', 'Photo', 'photo'], ['colors', 'Colors', 'palette'], ['effects', 'Effects', 'effects'], ['music', 'Music', 'music'], ['delivery', 'Delivery', 'gift'], ['size', 'Size', 'size']];
@@ -1183,12 +1217,12 @@ function popHTML(t: string): string {
         row = chips('cam', CAMS, S.camera);
       } else if (f) {
         const info = EFFECT_INFO[f.kind as Exclude<Effect, 'none'>];
-        const params: [string, string][] = [['amount', 'Amount'], ['speed', 'Speed'], ['size', 'Size']];
+        const params: [string, string][] = [['layer', 'Layer'], ['amount', 'Amount'], ['speed', 'Speed'], ['size', 'Size']];
         if (info?.tint) params.push(['color', 'Color']);
         if (fxParam === 'color' && !info?.tint) fxParam = 'amount';
-        const val = fxParam === 'color' ? '' : multFmt((f as any)[fxParam] ?? 1);
+        const val = fxParam === 'color' || fxParam === 'layer' ? '' : multFmt((f as any)[fxParam] ?? 1);
         head = tabs('fxp', params, fxParam) + `<span class="sp"></span><button class="ib sm" data-fxdel aria-label="Remove ${esc(info?.label ?? f.kind)}">${ico('trash', 17)}</button>`;
-        row = fxParam === 'color'
+        row = fxParam === 'layer' ? effectLayerControls(f, fxSel as number) : fxParam === 'color'
           ? `<div class="sws row"><button data-fxc="" aria-pressed="${!f.color}" class="festive" aria-label="Its own colors"></button>${SWATCHES.slice(1, 12).map((c) => `<button data-fxc="${c}" aria-pressed="${f.color === c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}</div>`
           : knobRow('knob', EFFECT_INFO[f.kind as Exclude<Effect, 'none'>]?.label + ' ' + fxParam, toPos((f as any)[fxParam] ?? 1, KNOBS[fxParam])) + `<output id="k-out">${val}</output>`;
       } else {
@@ -1412,6 +1446,28 @@ function bindPop() {
       renderPop(true);
     }
     else if (d.fxp) { fxParam = d.fxp as typeof fxParam; renderPop(true); }
+    else if ((d.fxplane === 'behind' || d.fxplane === 'after' || d.fxplane === 'front') && typeof fxSel === 'number') {
+      const f = S.effects[fxSel];
+      if (f.plane === d.fxplane && effectPlace(f) === d.fxplane) return;
+      const anchor = scene.elements.find((el) => el.id === selected) ?? scene.elements[0];
+      if (d.fxplane === 'after' && !anchor) return;
+      commit();
+      f.plane = d.fxplane;
+      if (d.fxplane === 'after' && anchor) f.after = anchor.id;
+      else delete f.after;
+      await refresh(); renderPop(true);
+      $(`#pop [data-fxplane="${d.fxplane}"]`)?.focus({ preventScroll: true });
+    }
+    else if ((d.fxorder === '-1' || d.fxorder === '1') && typeof fxSel === 'number') {
+      const next = effectNeighbor(fxSel, +d.fxorder);
+      if (next < 0) return;
+      commit();
+      [S.effects[fxSel], S.effects[next]] = [S.effects[next], S.effects[fxSel]];
+      fxSel = next;
+      await refresh(); renderPop(true);
+      const control = $(`#pop [data-fxorder="${d.fxorder}"]:not(:disabled)`) ?? $('#pop [data-fxp="layer"]');
+      control?.focus({ preventScroll: true });
+    }
     else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; await refresh(); renderPop(true); }
     else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; await refresh(); renderPop(true); }
     else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
@@ -1421,17 +1477,24 @@ function bindPop() {
     else if (d.rvc) { commit(); S.delivery = { ...S.delivery, color: d.rvc }; S.dlvSet = true; save(); renderPop(true); }
     else if (d.rva) { commit(); S.delivery = { ...S.delivery, accent: d.rva }; S.dlvSet = true; save(); renderPop(true); }
     else if (d.rvl) { commit(); S.delivery = { ...S.delivery, liner: d.rvl as Delivery['liner'] }; S.dlvSet = true; save(); renderPop(true); }
-    else if (d.rvprev != null) { stopMusic(); go('card'); }
+    else if (d.rvprev != null) { enterStudioPreview('delivery'); }
   });
-  body.addEventListener('change', (ev) => {
+  body.addEventListener('change', async (ev) => {
     const tgt = ev.target as HTMLInputElement;
+    if (tgt.hasAttribute('data-fxafter') && typeof fxSel === 'number' && scene.elements.some((el) => el.id === tgt.value)) {
+      commit();
+      S.effects[fxSel].after = tgt.value;
+      await refresh(); renderPop(true);
+      $('#pop [data-fxafter]')?.focus({ preventScroll: true });
+      return;
+    }
     if (tgt.id === 'rv-seal') { commit(); S.delivery = { ...S.delivery, seal: [...tgt.value.trim()].slice(0, 2).join('') || 'Y' }; S.dlvSet = true; save(); renderPop(true); }
   });
   body.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).matches('#knob')) commit(); });
   body.addEventListener('input', (ev) => {
     const tgt = ev.target as HTMLInputElement;
     if (tgt.id === 'stk-q') { stkQ = tgt.value; const pos = tgt.selectionStart; renderPop(true); const n = $<HTMLInputElement>('#stk-q'); n.focus(); n.setSelectionRange(pos, pos); return; }
-    if (tgt.id === 'knob' && typeof fxSel === 'number' && fxParam !== 'color') {
+    if (tgt.id === 'knob' && typeof fxSel === 'number' && fxParam !== 'color' && fxParam !== 'layer') {
       const f = S.effects[fxSel];
       const v = fromPos(+tgt.value, KNOBS[fxParam]);
       (f as any)[fxParam] = Math.round(v * 100) / 100;
@@ -1944,7 +2007,7 @@ async function exportPNG({ scene: s, signatures, name }: ExportCard) {
     ctx.fillStyle = notePaper; ctx.fillRect(gap, gap, w, h);
     const k = Math.min(w / s.w, h / s.h);
     const art = exportCanvas(Math.ceil(s.w * k * ratio), Math.ceil(s.h * k * ratio));
-    renderScene(art.getContext('2d')!, s, { t: Infinity, scale: k * ratio, assets, noEffect: true });
+    renderScene(art.getContext('2d')!, s, { t: Infinity, scale: k * ratio, assets, stillLayeredEffects: true });
     ctx.drawImage(art, gap + (w - s.w * k) / 2, gap + (h - s.h * k) / 2, s.w * k, s.h * k);
     const sheetCanvas = exportCanvas(Math.round(w * ratio), Math.round(h * ratio));
     const sheetCtx = sheetCanvas.getContext('2d')!;
@@ -1958,7 +2021,7 @@ async function exportPNG({ scene: s, signatures, name }: ExportCard) {
   }
   const k = 1600 / Math.max(s.w, s.h);
   const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
-  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, stillLayeredEffects: true });
   await deliver(`${name}.png`, await canvasPNG(cv), 'image');
 }
 
@@ -1966,7 +2029,7 @@ async function exportPDF({ scene: s, signatures, name, link }: ExportCard) {
   await prepareExport({ scene: s, signatures, name });
   const k = 2100 / Math.max(s.w, s.h);
   const cv = exportCanvas(Math.round(s.w * k), Math.round(s.h * k));
-  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, noEffect: true });
+  renderScene(cv.getContext('2d')!, s, { t: Infinity, scale: k, assets, stillLayeredEffects: true });
   const pdf = await PDFDocument.create();
   pdf.setTitle('Greeting card');
   pdf.setCreator('YippeeWish (free)');
@@ -2416,7 +2479,6 @@ function burstColors() {
 
 async function showRecipient() {
   const token = ++rcpToken;
-  if (!sharedPage) removeLinks();
   clearOpeningGesture?.();
   clearOpeningGesture = undefined;
   $('#rcp-how').hidden = true;
@@ -2456,7 +2518,7 @@ async function showRecipient() {
   const from = senderName();
   const occ = incomingCard?.occasion ?? TEMPLATE_BY_ID.get(S.tpl)!.occasion;
   const D = incomingCard?.delivery ?? S.delivery;
-  $('#rcp-eyebrow').textContent = `${occName(occ)} card`;
+  $('#rcp-eyebrow').textContent = `${sharedPage ? '' : 'Preview · '}${occName(occ)} card`;
   $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
   openingGuide(D, false);
   $('#rcp-live').textContent = '';
@@ -2465,6 +2527,8 @@ async function showRecipient() {
   hit.hidden = false;
   hit.disabled = true;
   const s = incomingCard?.scene ?? makeScene();
+  // Match what recipients can see without modifying the current draft or Undo.
+  if (!sharedPage) for (const el of s.elements) if (el.type === 'text') el.text = stripLinks(el.text).text;
   rcpScene = s;
   const cv = $<HTMLCanvasElement>('#rcp-cv');
   const maxW = Math.min(innerWidth - 32, 460);
@@ -2488,6 +2552,7 @@ async function showRecipient() {
     stage.hidden = true;
     $('#rcp-hint').hidden = true;
     const upd = () => {
+      if (token !== rcpToken || view !== 'card') return;
       const ms = Math.max(0, target.getTime() - Date.now());
       const dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24, mm = Math.floor(ms / 6e4) % 60, ss = Math.floor(ms / 1e3) % 60;
       $('#rcp-count').textContent = `${dd}d ${hh}h ${mm}m ${ss}s`;
@@ -2660,7 +2725,16 @@ function paintRevealThumbs() {
 // Views are switched in-page. The hash is only a bookmark: header buttons do not rely on
 // link navigation, so pressing "Studio" while already in the studio still works.
 let view = 'home';
-function show(v: string, scrollTo?: string) {
+type PreviewOrigin = 'delivery' | 'send' | 'studio';
+type PreviewVisit = {
+  key: number; pushed: boolean; origin: PreviewOrigin; tool: string | null;
+  hud: string | null; hudTab: string; pausedAt: number | null; sendTop: number; stripLeft: number;
+};
+let previewVisit: PreviewVisit | null = null;
+let previewSequence = 0;
+let previewReturning = false;
+
+function show(v: string, scrollTo?: string, options: { keepRoute?: boolean; restoreDraft?: boolean } = {}) {
   if (v !== 'editor' && replacement) setTool(null);
   if (sharedPage && v !== 'card') {
     releasePageAudio();
@@ -2669,21 +2743,89 @@ function show(v: string, scrollTo?: string) {
   }
   if (view === 'card' && v !== 'card') { releasePageAudio(); }
   view = v === 'editor' || v === 'card' ? v : 'home';
+  if (view === 'home' || (view === 'editor' && !options.restoreDraft)) previewVisit = null;
   $$('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
   $$('[data-go]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.go === view && !a.dataset.to)));
   document.body.dataset.page = view;
-  $('#cta').hidden = view === 'editor';
+  const localPreview = view === 'card' && !sharedPage;
+  $('#cta').hidden = view === 'editor' || localPreview;
+  $('#preview-back').hidden = !localPreview;
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
-  if (!sharedPage) try { history.replaceState(null, '', `#${view === 'home' && scrollTo ? scrollTo : view}`); } catch {}
+  if (!sharedPage && !options.keepRoute) try {
+    history.replaceState(null, '', `#${view === 'home' && scrollTo ? scrollTo : view}`);
+  } catch {}
   if (view !== 'card') { clearOpeningGesture?.(); clearOpeningGesture = undefined; cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
-  if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
-  else { closeRadial(); closeHud(); }
+  if (view === 'editor') {
+    if (!options.restoreDraft) restartAnim();
+    requestAnimationFrame(() => refresh());
+  } else { closeRadial(); closeHud(); }
   if (view === 'card' && (!sharedPage || incomingCard)) showRecipient();
   if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
 }
 const go = (v: string) => show(v);
+
+function capturePreviewVisit(origin: PreviewOrigin, key = ++previewSequence): PreviewVisit {
+  return {
+    key, pushed: false, origin, tool, hud: hudKind, hudTab,
+    pausedAt: playing ? editorTime() : scrubT,
+    sendTop: $('#dlg-send').scrollTop, stripLeft: $('.dk-strip', $('#pop'))?.scrollLeft ?? 0,
+  };
+}
+function enterStudioPreview(origin: PreviewOrigin) {
+  if (sharedPage || view !== 'editor') return;
+  if (inlineId) endInline();
+  const visit = capturePreviewVisit(origin);
+  try {
+    history.pushState({ ywStudioPreview: visit.key }, '', '#card');
+    visit.pushed = true;
+  } catch { /* The dedicated return action still works if history is denied. */ }
+  previewVisit = visit;
+  closeDialogs();
+  stopMusic();
+  playing = false;
+  scrubT = visit.pausedAt;
+  if (editorFrame) { cancelAnimationFrame(editorFrame); editorFrame = 0; }
+  show('card', undefined, { keepRoute: visit.pushed });
+  $('#preview-back').focus({ preventScroll: true });
+}
+function restoreStudioPreview(keepRoute = false) {
+  const visit = previewVisit;
+  previewReturning = false;
+  closeDialogs();
+  if (!visit) { show('editor'); return; }
+  tool = visit.tool;
+  playing = false;
+  scrubT = visit.pausedAt;
+  show('editor', undefined, { keepRoute, restoreDraft: true });
+  syncPlaybackButton();
+  renderPop(true);
+  const strip = $('.dk-strip', $('#pop'));
+  if (strip) strip.scrollLeft = visit.stripLeft;
+  if (visit.hud && cur()) { hudKind = visit.hud; hudTab = visit.hudTab; openHud(visit.hud); }
+  if (visit.origin === 'send') {
+    // Reopen the very same modal, not openSend(): that action would reset
+    // options/status and run link stripping again.
+    openDialog('#dlg-send');
+    $('#dlg-send').scrollTop = visit.sendTop;
+    $('[data-act=preview]')?.focus({ preventScroll: true });
+  } else if (visit.origin === 'delivery') {
+    $('[data-rvprev]')?.focus({ preventScroll: true });
+  } else $('[data-go=editor]', $('header.top'))?.focus({ preventScroll: true });
+}
+function returnFromStudioPreview() {
+  if (sharedPage || view !== 'card' || previewReturning) return;
+  if (previewVisit?.pushed && history.state?.ywStudioPreview === previewVisit.key) {
+    previewReturning = true;
+    history.back();
+    window.setTimeout(() => {
+      if (view === 'card' && previewReturning) restoreStudioPreview();
+    }, 800);
+  } else restoreStudioPreview();
+}
+
+
 
 function openDialog(sel: string) {
   const d = $<HTMLDialogElement>(sel);
@@ -2702,11 +2844,39 @@ function toast(msg: string) {
 }
 
 function bind() {
+  window.addEventListener('popstate', (event) => {
+    if (sharedPage) return;
+    const hash = location.hash.slice(1);
+    if (view === 'card' && hash === 'editor' && previewVisit) {
+      restoreStudioPreview(true);
+    } else if (view === 'editor' && hash === 'card' && previewVisit && event.state?.ywStudioPreview === previewVisit.key) {
+      previewVisit = { ...capturePreviewVisit(previewVisit.origin, previewVisit.key), pushed: true };
+      closeDialogs();
+      stopMusic();
+      playing = false;
+      show('card', undefined, { keepRoute: true });
+      $('#preview-back').focus({ preventScroll: true });
+    } else {
+      previewReturning = false;
+      const next = hash === 'card' || hash === 'editor' ? hash : 'home';
+      if (next !== view) {
+        if (next === 'card') previewVisit = null;
+        closeDialogs();
+        show(next, /^(scroll-dive|templates|write)$/.test(hash) ? hash : undefined, { keepRoute: true });
+      }
+    }
+  });
   document.addEventListener('click', async (ev) => {
     const b = (ev.target as HTMLElement).closest('[data-act],[data-use],[data-occ],[data-shelf-style],[data-copy],[data-usemsg],[data-close],[data-go]') as HTMLElement | null;
     if (!b || b.closest('#pop,#hud,#strip,#radial')) return;
     const d = b.dataset;
-    if (d.go) { ev.preventDefault(); show(d.go, d.to); return; }
+    if (d.go) {
+      ev.preventDefault();
+      if (!sharedPage && d.go === 'card' && view === 'editor') enterStudioPreview('studio');
+      else if (!sharedPage && d.go === 'editor' && view === 'card') returnFromStudioPreview();
+      else show(d.go, d.to);
+      return;
+    }
     if (d.close != null) { closeDialogs(); return; }
     if (d.use) { setTemplate(d.use, false); go('editor'); return; }
     if (d.occ) { homeOcc = d.occ; renderHome(); $<HTMLButtonElement>('[aria-pressed=true]', $('#occ-chips'))?.focus({ preventScroll: true }); return; }
@@ -2728,7 +2898,7 @@ function bind() {
       return;
     }
     switch (d.act) {
-      case 'make': go('editor'); break;
+      case 'make': if (view === 'card' && !sharedPage) returnFromStudioPreview(); else go('editor'); break;
       case 'undo':
       case 'redo': {
         const back = d.act === 'undo' ? undoStack : redoStack, forward = d.act === 'undo' ? redoStack : undoStack;
@@ -2778,7 +2948,8 @@ function bind() {
       case 'card-retry': await loadIncoming(); break;
       case 'card-delete': await deleteIncoming(b as HTMLButtonElement); break;
       case 'exp': runExport(d.kind!, ($<HTMLSelectElement>('#vid-fmt').value || 'story') as FormatId); break;
-      case 'preview': closeDialogs(); stopMusic(); go('card'); break;
+      case 'preview': enterStudioPreview('send'); break;
+      case 'preview-back': returnFromStudioPreview(); break;
       case 'ics': {
         const date = $<HTMLInputElement>('#rem-date').value;
         if (!date) { toast('Pick a date first.'); break; }
@@ -2832,6 +3003,9 @@ function bind() {
   });
   addEventListener('resize', () => { if (view === 'editor') drawEditor(); });
   addEventListener('keydown', (e) => {
+    if (view === 'card' && !sharedPage && e.key === 'Escape' && !$('dialog[open]')) {
+      e.preventDefault(); returnFromStudioPreview(); return;
+    }
     if (view !== 'editor') return;
     if (e.key === 'Escape') { if (rad) closeRadial(true); else if (hudKind) closeHud(); else if (tool) setTool(null); else select(null); return; }
     if ((e.target as HTMLElement).matches('input,textarea,select,button,a,[contenteditable]')) return;

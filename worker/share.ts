@@ -33,6 +33,8 @@ const fill = (f: any) => obj(f) && (f.type === 'solid' ? color(f.color) :
   Array.isArray(f.stops) && f.stops.length >= 2 && f.stops.length <= 12 &&
   f.stops.every((s: unknown) => Array.isArray(s) && s.length === 2 && num(s[0], 1) && s[0] >= 0 && color(s[1])));
 const effect = (v: unknown) => one(v, 'none confetti snow hearts sparkles balloons petals fireworks bubbles lanterns bokeh glitter streamers aurora shine');
+const validEffectPlane = (a: Record<string, any>) =>
+  a.plane === 'after' ? id(a.after) : (a.plane === undefined || a.plane === 'behind' || a.plane === 'front') && a.after === undefined;
 
 // Reject pathological dimensions before decompressing and scan in the Worker too.
 // Client scans the original before downsampling; only normalized JPEGs reach storage.
@@ -71,7 +73,7 @@ export function validCard(c: any, collectPhoto?: (photo: string) => boolean): c 
   if (!obj(s) || s.v !== 1 || ![s.w, s.h].every((v) => Number.isInteger(v) && v >= 300 && v <= 2500)
     || !fill(s.bg) || !opts(s.music, id) || !opts(s.duration, (v) => num(v, 30) && v > 0)
     || !opts(s.camera, (v) => one(v, 'none push parallax orbit')) || !opts(s.effect, effect)
-    || !opts(s.effects, (v) => Array.isArray(v) && v.length <= 12 && v.every((a) => obj(a) && effect(a.kind) && opts(a.amount, (x) => num(x, 5)) && opts(a.speed, (x) => num(x, 5)) && opts(a.color, color)))
+    || !opts(s.effects, (v) => Array.isArray(v) && v.length <= 12 && v.every((a) => obj(a) && effect(a.kind) && validEffectPlane(a) && opts(a.amount, (x) => num(x, 5)) && opts(a.speed, (x) => num(x, 5)) && opts(a.color, color)))
     || !opts(s.pattern, (p) => obj(p) && one(p.kind, 'none dots confetti hearts stars stripes sprinkles bokeh petals grid waves lanterns snowflakes')
       && color(p.color) && opts(p.color2, color) && num(p.opacity, 1) && opts(p.scale, (x) => num(x, 10) && x >= 0.1) && opts(p.seed, (x) => num(x, 0xffffffff)))
     || !opts(s.frame, (f) => obj(f) && one(f.kind, 'none inset double dashed scallop corners arch') && color(f.color) && num(f.width, 200) && opts(f.inset, (x) => num(x, 200)))

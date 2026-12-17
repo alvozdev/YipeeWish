@@ -72,8 +72,14 @@ export type Effect =
  * One ambient effect layer. A scene can stack several (e.g. confetti + shine).
  * All parameters are multipliers around 1 so templates stay readable.
  */
+export type EffectPlane = 'behind' | 'front' | 'after';
+
 export interface EffectLayer {
   kind: Effect;
+  /** Omitted = the original foreground behavior. */
+  plane?: EffectPlane;
+  /** For after-object placement. A removed anchor falls back to foreground. */
+  after?: string;
   /** Particle count / strength, 0.2–2.5. */
   amount?: number;
   /** Motion speed, 0.5–3 (rounded internally so video loops stay seamless). */
