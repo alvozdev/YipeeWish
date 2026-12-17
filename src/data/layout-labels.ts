@@ -14,9 +14,11 @@ export const COLLECTIONS = [
   { id: 'playful', label: 'Playful', match: (t: Template) => ['hero', 'blob', 'burst', 'bold', 'ribbon', 'stack', 'garland', 'orbit'].includes(t.layout) },
   { id: 'photo', label: 'Photo cards', match: (t: Template) => t.layout === 'polaroid' },
   { id: 'night', label: 'After dark', match: (t: Template) => ['glow', 'neon'].includes(t.layout) },
+  { id: 'premium', label: 'Premium', match: (t: Template) => t.premium != null },
 ] as const;
 
 export function layoutDetail(t: Template) {
+  if (t.premium) return 'Original vector artwork';
   if (t.layout === 'polaroid') return 'Photo card';
   if (t.layout === 'ticket') return 'Invitation';
   if (t.tags.includes('3d')) return '3D card';

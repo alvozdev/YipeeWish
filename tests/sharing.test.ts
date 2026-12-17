@@ -26,8 +26,9 @@ const setup = () => {
         const value = stored.get(key), etag = versions.get(key);
         return value != null ? { etag, text: async () => value } : null;
       },
-      put: async (key: string, value: string, opts?: { onlyIf: { etagMatches: string } }) => {
-        if (opts && versions.get(key) !== opts.onlyIf.etagMatches) return null;
+      put: async (key: string, value: string, opts?: { onlyIf: { etagMatches?: string; etagDoesNotMatch?: string } }) => {
+        if (opts?.onlyIf.etagMatches && versions.get(key) !== opts.onlyIf.etagMatches) return null;
+        if (opts?.onlyIf.etagDoesNotMatch === "*" && stored.has(key)) return null;
         stored.set(key, value);
         const etag = String(++version);
         versions.set(key, etag);
@@ -107,7 +108,7 @@ test('writes enforce origins, rate and size limits and reject external links and
   assert.equal((await call('/api/cards', 'POST', { card: sample() })).status, 429);
 });
 
-test('a normal JPEG is accepted; an uploaded JPEG containing a QR is not', () => {
+test('a normal JPEG is accepted; an uploaded JPEG containing a QR is not', async () => {
   const card = sample();
   const qr = QRCode.create('https://example.com/', { errorCorrectionLevel: 'M' }).modules;
   const width = (qr.size + 8) * 5;
@@ -125,6 +126,7 @@ test('a normal JPEG is accepted; an uploaded JPEG containing a QR is not', () =>
   }
   photo.src = url();
   assert.equal(validCard(card), false);
+  assert.equal((await setup().call('/api/cards/photo-check', 'POST', { photo: photo.src })).status, 400);
 });
 
 test('group invitation and recipient links are independent and finish freezes a private set of signatures', async () => {
@@ -204,4 +206,38 @@ test('only opted-in open invitations show the exact card and visible text withou
     assert.deepEqual(await (await call(path)).json(), { locked: true, opensAt });
     assert.deepEqual(await (await call(invite)).json(), { status: 'published' });
   }
+});
+
+test('individual photo proofs are required, bound to bytes, short-lived, and race-safe', async () => {
+  const { call, stored } = setup();
+  const jpeg = (color: number) => 'data:image/jpeg;base64,' + Buffer.from(encode({
+    width: 64, height: 64, data: new Uint8Array(64 * 64 * 4).fill(color),
+  }, 85).data).toString('base64');
+  const checkedPath = '/api/cards/photo-check';
+  const check = (photo: unknown) => call(checkedPath, 'POST', { photo });
+  const one = jpeg(240), two = jpeg(55);
+  const make = (src: string) => {
+    const card = sample();
+    card.scene.elements.push({ type:'image', id:'proof-test', src, x:5,y:5,w:50,h:50 });
+    return card;
+  };
+  assert.equal((await check(null)).status,400);
+  assert.equal((await check('data:image/jpeg;base64,AAAA')).status,400);
+  assert.equal((await call(checkedPath)).status,405);
+  assert.equal((await call('/api/cards', 'POST', { card:make(one) })).status,400);
+  const first = await Promise.all([check(one), check(two)]);
+  assert.deepEqual(first.map((r) => r.status), [200,200]);
+  const [{proof}, {proof:proof2}] = await Promise.all(first.map((r)=>r.json()));
+  const create = (photo: string, photoProofs: unknown) => call('/api/cards','POST',{card:make(photo),photoProofs});
+  assert.equal((await create(one, [proof])).status,201);
+  assert.equal((await create(two, [proof2])).status,201);
+  assert.equal((await create(two, [proof])).status,400);
+  assert.equal((await create(one, [proof,proof2])).status,400);
+  assert.equal((await create(one, ['invalid'])).status,400);
+  const {createHash, createHmac} = await import('node:crypto');
+  const expiry = String(Date.now() - 1000);
+  const digest = createHash('sha256').update(one).digest('hex');
+  const key = Buffer.from(stored.get('internal/photo-proof-v1')!, 'hex');
+  const expired = expiry + '.' + createHmac('sha256', key).update('yw:checked-photo:v1:' + expiry + ':' + digest).digest('hex');
+  assert.equal((await create(one, [expired])).status,400);
 });

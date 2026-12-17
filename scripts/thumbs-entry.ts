@@ -9,6 +9,8 @@ import path from 'node:path';
 import { buildScene } from '../src/data/templates';
 import { renderScene } from '../src/engine/render';
 import { THUMB_TEMPLATES } from '../src/lib/pages';
+import { recipientDedication } from '../src/data/recipient-editions';
+import type { OccasionCopy } from '../src/lib/content';
 
 const root = process.argv[2];
 const out = path.join(root, 'dist/thumbs');
@@ -23,15 +25,22 @@ for (const f of fonts) {
   }
 }
 
-const copy = new Map<string, any>();
+const copy = new Map<string, OccasionCopy>();
 const images = new Map<string, any>();
 const W = 300; // 5:7 card -> 300 x 420
 let n = 0;
 for (const t of THUMB_TEMPLATES()) {
-  const file = path.join(out, `${t.id}.webp`);
   if (!copy.has(t.occasion)) copy.set(t.occasion, JSON.parse(fs.readFileSync(path.join(root, `content/en/occasions/${t.occasion}.json`), 'utf8')));
-  const c = copy.get(t.occasion);
-  const scene = buildScene(t, { headline: c.headlines[t.headlineIdx % c.headlines.length], subline: c.sublines[t.sublineIdx % c.sublines.length], lang: 'en', format: 'card' });
+  const c = copy.get(t.occasion)!;
+  const text = { headline: c.headlines[t.headlineIdx % c.headlines.length], subline: c.sublines[t.sublineIdx % c.sublines.length], lang: 'en', format: 'card' as const };
+  const variants = [{ suffix: '', subline: text.subline }];
+  if (t.premium) for (const [key, recipient] of Object.entries(c.recipients)) {
+    const dedication = recipientDedication(key);
+    if (dedication && recipient.title && recipient.intro && recipient.messages.length >= 8) {
+      variants.push({ suffix: `--${key}`, subline: dedication });
+    }
+  }
+  const scene = buildScene(t, text);
   const assets = new Map();
   for (const el of scene.elements as any[]) {
     if ((el.type === 'sticker' || el.type === 'image') && !assets.has(el.src)) {
@@ -42,8 +51,12 @@ for (const t of THUMB_TEMPLATES()) {
   const sc = (W * 2) / scene.w; // 2x for sharp screens; displayed at 300 px wide
   const canvas = createCanvas(Math.round(scene.w * sc), Math.round(scene.h * sc));
   // A moment into the animation, so entrance effects have settled.
-  renderScene(canvas.getContext('2d') as any, scene, { scale: sc, assets, t: 3.5 } as any);
-  fs.writeFileSync(file, await canvas.encode('webp', 78));
-  n++;
+  for (const variant of variants) {
+    const file = path.join(out, `${t.id}${variant.suffix}.webp`);
+    const edition = variant.suffix ? buildScene(t, { ...text, subline: variant.subline }) : scene;
+    renderScene(canvas.getContext('2d') as any, edition, { scale: sc, assets, t: 3.5 } as any);
+    fs.writeFileSync(file, await canvas.encode('webp', 78));
+    n++;
+  }
 }
 console.log(`render-thumbs: ${n} thumbnails`);

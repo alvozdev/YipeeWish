@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { OCCASIONS, GROUPS, pickTemplates, comingUp, shortDate } from '../../lib/pages';
+import PremiumShelf from '../../components/PremiumShelf.astro';
+import { OCCASIONS, GROUPS, groupPremium, pickTemplates, comingUp, shortDate } from '../../lib/pages';
 import { templatesFor } from '../../data/templates';
 import { COPY } from '../../lib/content';
 import { SITE_URL } from '../../config/site';
@@ -8,6 +9,13 @@ import { SITE_URL } from '../../config/site';
 const list = OCCASIONS.filter((o) => COPY.has(o.slug));
 const soon = comingUp(6);
 const total = list.reduce((n, o) => n + templatesFor(o.slug).length, 0);
+const originalTotal = list.reduce((n, o) => n + templatesFor(o.slug).filter((t) => !t.premium).length, 0);
+const highlights: Record<string, string[]> = {
+  daily: ['good-morning', 'good-night', 'sending-hugs', 'miss-you'],
+  feelings: ['thank-you', 'love-you', 'thinking-of-you', 'sorry'],
+  life: ['birthday', 'wedding', 'graduation', 'new-baby'],
+  holidays: ['christmas', 'diwali', 'lunar-new-year', 'new-year'],
+};
 const jsonLd = [{
   '@type': 'CollectionPage',
   '@id': `${SITE_URL}/cards/#page`,
@@ -18,13 +26,15 @@ const jsonLd = [{
   mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/cards/${o.slug}/`, name: COPY.get(o.slug)!.cardsTitle })) },
 }];
 ---
-<Base title="Free Greeting Cards for Every Occasion" description={`Browse ${total.toLocaleString('en')} free greeting card designs for ${list.length} occasions: birthdays, holidays, good morning wishes and more. Edit online, no signup, no watermark.`} path="/cards/" crumbs={[{ name: 'Cards', path: '/cards/' }]} jsonLd={jsonLd}>
+<Base title="Free Greeting Cards for Every Occasion" description={`Browse ${originalTotal.toLocaleString('en')} free greeting card designs for ${list.length} occasions: birthdays, holidays, good morning wishes and more. Edit online, no signup, no watermark.`} path="/cards/" crumbs={[{ name: 'Cards', path: '/cards/' }]} jsonLd={jsonLd}>
   <section class="hero" style="grid-template-columns:1fr">
     <div>
       <h1>Free greeting cards for every occasion</h1>
       <p class="lead">{total.toLocaleString('en')} designs for {list.length} occasions, from a quick good morning to a wedding. Every one is free to edit, download and send, with no signup and no watermark.</p>
     </div>
   </section>
+
+  <PremiumShelf id="studio-editions" templates={groupPremium((o) => COPY.has(o.slug), ['birthday', 'christmas', 'good-morning', 'thank-you'])} />
 
   {soon.length > 0 && (
     <section class="hub-group editions-upcoming">
@@ -41,6 +51,7 @@ const jsonLd = [{
   {GROUPS.map((g) => (
     <section class="hub-group" id={g.id}>
       <h2>{g.label}</h2>
+      <PremiumShelf id={`${g.id}-studio-editions`} title="Studio picks" templates={groupPremium((o) => COPY.has(o.slug) && g.test(o), highlights[g.id])} />
       <ul class="cards-list cards-editions">
         {list.filter(g.test).map((o) => {
           const t = pickTemplates(o.slug, 1)[0];

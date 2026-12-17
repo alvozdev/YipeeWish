@@ -1,5 +1,7 @@
 ---
 import { LAYOUT_NAME, layoutDetail } from '../../../../data/layout-labels';
+import PremiumShelf from '../../../../components/PremiumShelf.astro';
+import { premiumTemplatesFor } from '../../../../data/templates';
 import Base from '../../../../layouts/Base.astro';
 import { OCCASIONS, pickTemplates, makeLink } from '../../../../lib/pages';
 import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../../lib/content';
@@ -60,6 +62,8 @@ const jsonLd = [{
       {tpls.map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
     </div>
   </section>
+
+  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} recipient={recipient} occasionLabel={`${c.name} ${who.for}`} />
 
   <h2>Designs to start from</h2>
   <ul class="grid template-folios">

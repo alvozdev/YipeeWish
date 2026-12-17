@@ -85,10 +85,14 @@ header .sp{flex:1}
 .stats div{padding:16px 12px 0 0}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
-.heroart{position:relative;display:grid;place-items:center;height:min(76dvh,680px)}
-.heroart .frame{padding:12px;border-radius:30px;animation:floaty 7s ease-in-out infinite}
-@keyframes floaty{50%{transform:translateY(-10px) rotate(.6deg)}}
-#hero-cv{display:block;border-radius:20px;max-width:100%}
+/* Intrinsically sized runway: transformed cards never determine the hero row height. */
+.heroart{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
+.hero-orbit{position:absolute;inset:0;perspective:950px;transform-style:preserve-3d;pointer-events:none}
+.hero-card{position:absolute;top:50%;left:50%;width:min(58%,310px,43svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
+.hero-card canvas{display:block;width:100%;height:100%;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
+.hero-card:first-child{z-index:2}
+.hero-card:nth-child(2){transform:translate(-50%,-50%) translate(-24cqw,9px) scale(.76) rotate(-9deg)}
+.hero-card:nth-child(3){transform:translate(-50%,-50%) translate(24cqw,9px) scale(.76) rotate(9deg)}
 section.blk{padding:clamp(56px,8vw,104px) 0}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
@@ -137,7 +141,7 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);list-style:none;padding:0;margin:36px 0 0}
 .why li{padding:22px 0;border-top:1px solid var(--line);font-size:17px;color:var(--mut)}
 .why strong{display:block;color:#fafafa;font-weight:600;font-size:20px;margin-bottom:4px;letter-spacing:-.01em}
-.msgs-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:0;list-style:none}
+.msgs-home{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;padding:0;list-style:none}
 .msgs-home li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .msgs-home p{font-size:17px}
 .msgs-home div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -261,6 +265,7 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 #inline-ed{position:absolute;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px dashed var(--accent);border-radius:12px;resize:none;padding:6px 10px;outline:none;overflow:hidden;z-index:4}
 .st-bottom{display:flex;align-items:center;gap:12px;margin:4px 16px 14px;padding:10px 12px;border-radius:24px;z-index:5}
 .occ-btn{flex:none;display:flex;flex-direction:column;align-items:flex-start;border:0;background:var(--bg2);border-radius:16px;padding:10px 14px;min-width:132px;text-align:start;transition:transform .45s var(--spring)}
+.strip-premium{flex:none;min-height:44px;align-self:center}
 .occ-btn:active{transform:scale(.96)}
 .occ-btn b{display:flex;align-items:center;gap:6px;font-weight:600}
 .occ-btn small{color:var(--mut);font-size:12px}
@@ -457,8 +462,14 @@ body[data-shared-card] #privacy-settings{display:none}
 @media(max-width:899px){
  nav.main{display:none}
  .note-pill{display:none}
- .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:24px}
- .heroart{height:440px;order:-1}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:30px;gap:0}
+ .hero-copy{display:contents}
+ .hero .eyebrow{margin-bottom:14px}
+ .hero .lead{margin:14px 0 20px}
+ .heroart{grid-row:5;margin-top:14px}
+ .heroart{height:clamp(260px,88vw,460px);min-height:0}
+ .hero-card{width:min(57%,255px)}
+ .hero .stats{grid-row:6;margin-top:8px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .split,.why{grid-template-columns:minmax(0,1fr)}
  .st-top{padding:8px 8px 2px;gap:6px}
@@ -478,6 +489,7 @@ body[data-shared-card] #privacy-settings{display:none}
  #strip .tile{width:60px}
  #occ-pop{bottom:96px;left:8px}
 }
+@media(max-width:420px){.hero h1{font-size:clamp(34px,10vw,40px)}.hero .lead{font-size:16px}.hero .row{gap:8px}.hero .row .btn{font-size:14px;padding-inline:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -498,14 +510,20 @@ body[data-shared-card] #privacy-settings{display:none}
 <main>
 <div data-view="home">
  <div class="hero"><div class="wrap">
-  <div>
+  <div class="hero-copy">
    <p class="eyebrow"><i></i>Free forever. No signup, no watermark, no ads.</p>
    <h1>Cards that <em>move</em>, made in a minute.</h1>
    <p class="lead">Pick a design, write your wish, add 3D stickers, music and layered effects, then send a link that opens like a real envelope, or download a video for Stories.</p>
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <div class="heroart"><div class="frame glass"><canvas id="hero-cv" width="10" height="14" role="img" aria-label="Animated birthday card example"></canvas></div></div>
+  <div class="heroart" role="img" aria-label="Birthday, wedding, and thank-you greeting card examples">
+   <div class="hero-orbit" aria-hidden="true">
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
+   </div>
+  </div>
  </div></div>
 
  <section class="blk" id="templates"><div class="wrap">
@@ -581,6 +599,7 @@ body[data-shared-card] #privacy-settings{display:none}
   </div>
   <div class="st-bottom glass">
    <button class="occ-btn" id="occ-btn" aria-haspopup="true"><b><span id="occ-name">Birthday</span><span data-ico="chevron" data-s="16"></span></b><small id="strip-count"></small></button>
+   <button class="chip strip-premium" type="button" id="strip-premium" aria-label="Show only premium designs" aria-pressed="false">Premium</button>
    <div id="strip" role="listbox" aria-label="Templates for this occasion"></div>
   </div>
   <div id="occ-pop" class="glass" hidden><h4 style="margin-top:0">Occasion</h4><div id="occ-list"></div></div>

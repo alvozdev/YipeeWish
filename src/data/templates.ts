@@ -11,6 +11,7 @@ import { fontForScript, LANG_SCRIPT } from '../engine/fonts';
 import { FORMATS, type El, type FormatId, type Scene, type Effect, type EffectLayer, type CameraMove, type PatternKind, type TextEl } from '../engine/types';
 import { hashString } from '../engine/geometry';
 import STICKER_PACKS from './stickers.json';
+import { PREMIUM_STYLES, premiumMotif, premiumScene, type PremiumStyle } from './premium';
 
 export type LayoutId =
   | 'hero' | 'framed' | 'bold' | 'arch' | 'polaroid' | 'blob' | 'minimal' | 'glow' | 'burst' | 'ribbon'
@@ -25,6 +26,7 @@ export interface Template {
   headlineIdx: number;
   sublineIdx: number;
   tags: string[];
+  premium?: PremiumStyle;
 }
 
 export const LAYOUTS: { id: LayoutId; tags: string[]; prefer?: 'dark' | 'light' }[] = [
@@ -67,7 +69,7 @@ function pickPalette(o: Occasion, layoutIdx: number, prefer?: 'dark' | 'light'):
 const QUIET = new Set(['sympathy', 'good-night', 'jumma-mubarak', 'blessed-sunday', 'baptism', 'first-communion', 'vesak']);
 const QUIET_LAYOUTS = new Set<LayoutId>(['framed', 'minimal', 'arch', 'glow', 'polaroid', 'window', 'postcard', 'spotlight']);
 
-export const TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
+const LEGACY_TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
   LAYOUTS.filter((l) => !QUIET.has(o.slug) || QUIET_LAYOUTS.has(l.id)).flatMap((l, i) => {
     const out: Template[] = [];
     const seen = new Set<string>();
@@ -92,6 +94,18 @@ export const TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
     return out;
   }),
 );
+
+// Separate additions keep existing templates and their published editor IDs intact.
+const PREMIUM_TEMPLATES: Template[] = OCCASIONS.flatMap((o) =>
+  PREMIUM_STYLES.map(({ id, layout, palette }, i) => ({
+    id: `${o.slug}-premium-${id}`, occasion: o.slug, layout, palette,
+    stickers: [o.sticker], headlineIdx: i, sublineIdx: i, premium: id,
+    tags: ['premium', id, id === 'nocturne' ? 'dark' : 'light', o.kind],
+  })),
+);
+export const TEMPLATES: Template[] = [...LEGACY_TEMPLATES, ...PREMIUM_TEMPLATES];
+export const premiumTemplatesFor = (slug: string) => PREMIUM_TEMPLATES.filter((t) => t.occasion === slug);
+export const premiumTitle = (t: Template) => PREMIUM_STYLES.find(({ id }) => id === t.premium)?.title;
 
 export const TEMPLATE_BY_ID = new Map(TEMPLATES.map((t) => [t.id, t]));
 export const templatesFor = (occasion: string) => TEMPLATES.filter((t) => t.occasion === occasion);
@@ -122,6 +136,9 @@ const ATELIER_MOTIF = new Map([
 /** Build the full scene for a template in a language and format. */
 export function buildScene(t: Template, input: BuildInput): Scene {
   const occ = OCCASIONS.find((o) => o.slug === t.occasion)!;
+  const motifPath = t.premium && premiumMotif(t.occasion);
+  if (t.premium && motifPath) return premiumScene(t.premium, motifPath, input, occ.music,
+    t.palette === PREMIUM_STYLES.find((style) => style.id === t.premium)?.palette ? undefined : PALETTE_BY_ID.get(t.palette));
   const pal = PALETTE_BY_ID.get(t.palette)!;
   const { w: W, h: H } = FORMATS[input.format ?? 'card'];
   const s = Math.min(W, H) / 1000;

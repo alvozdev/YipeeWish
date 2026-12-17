@@ -11,7 +11,7 @@ Packs are listed in `src/data/stickers.json`; each pack folder keeps a copy of i
 
 ## Original project artwork
 
-`public/stickers/atelier/*.svg` contains original vector ornaments drawn for YippeeWish.
+`public/stickers/atelier/*.svg` and `public/stickers/folio/*.svg` contain original vector ornaments drawn for YippeeWish.
 They are project artwork, not part of the MIT-licensed Fluent Emoji or Phosphor packs, and follow the repository's default rights notice.
 
 ## Checked but not shipped

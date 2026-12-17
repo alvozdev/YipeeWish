@@ -1,5 +1,7 @@
 ---
 import { LAYOUT_NAME, layoutDetail } from '../../../data/layout-labels';
+import PremiumShelf from '../../../components/PremiumShelf.astro';
+import { premiumTemplatesFor } from '../../../data/templates';
 import Base from '../../../layouts/Base.astro';
 import { OCCASIONS, pickTemplates, makeLink, related, holiday2027, rowText, groupOf, aOrAn } from '../../../lib/pages';
 import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../lib/content';
@@ -79,6 +81,8 @@ const jsonLd = [
       <p class="note"><a href="/calendar/2027/">See every holiday in the 2027 calendar</a></p>
     </section>
   )}
+
+  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} occasionLabel={nameLc} />
 
   <h2>{tpls.length} free {nameLc} card designs</h2>
   <p>Pick a design to open it in the card maker. You can change every word, the colors, stickers, music and animation, then download it or send it.</p>

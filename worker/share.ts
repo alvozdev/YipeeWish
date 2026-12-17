@@ -7,7 +7,7 @@ interface ObjectData { etag?: string; text(): Promise<string> }
 interface Env {
   SHARE_CARDS?: {
     get(key: string): Promise<ObjectData | null>;
-    put(key: string, value: string, options?: { onlyIf: { etagMatches: string } }): Promise<unknown>;
+    put(key: string, value: string, options?: { onlyIf: { etagMatches?: string; etagDoesNotMatch?: string } }): Promise<unknown>;
     delete(key: string): Promise<void>;
   };
   SHARE_WRITE_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> };
@@ -61,7 +61,7 @@ function validPhoto(src: string): boolean {
   return !jsQR(new Uint8ClampedArray(img.data), img.width, img.height, { inversionAttempts: 'attemptBoth' });
 }
 
-export function validCard(c: any): c is SharedCard {
+export function validCard(c: any, collectPhoto?: (photo: string) => boolean): c is SharedCard {
   if (!obj(c) || c.version !== 1 || !id(c.occasion) || !id(c.palette) || !plain(c.from, 40)) return false;
   const d = c.delivery;
   if (!obj(d) || !one(d.kind, 'envelope giftbox curtain polaroid scratch') || !hex(d.color) || !hex(d.accent)
@@ -100,7 +100,7 @@ export function validCard(c: any): c is SharedCard {
         || ![e.fx, e.fy, e.zoom].every((v) => opts(v, (x) => num(x, 30)))) return false;
     } else return false;
   }
-  return photos.size <= MAX_PHOTOS && [...photos].every(validPhoto);
+  return photos.size <= MAX_PHOTOS && [...photos].every(collectPhoto ?? validPhoto);
 }
 
 const headers = {
@@ -112,6 +112,52 @@ const json = (data: unknown, status = 200) => Response.json(data, { status, head
 const random = () => [...crypto.getRandomValues(new Uint8Array(16))].map((v) => v.toString(16).padStart(2, '0')).join('');
 const hash = async (v: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const ERR = (code: string, status: number) => json({ error: code }, status);
+
+const PHOTO_TTL_MS = 10 * 60_000;
+const PHOTO_KEY_PATH = 'internal/photo-proof-v1';
+const PROOF = /^(\d{13})\.([a-f0-9]{64})$/;
+const utf8 = new TextEncoder();
+const bytesFromHex = (hex: string) => Uint8Array.from(hex.match(/../g)!, (byte) => parseInt(byte, 16));
+const hexFromBytes = (bytes: Uint8Array) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+const proofPayload = async (photo: string, expires: string) => utf8.encode('yw:checked-photo:v1:' + expires + ':' + await hash(photo));
+
+async function getPhotoKey(bucket: Bucket, create: boolean) {
+  const object = await bucket.get(PHOTO_KEY_PATH);
+  let hex = await object?.text();
+  if (!hex && create) {
+    const proposed = hexFromBytes(crypto.getRandomValues(new Uint8Array(32)));
+    const wrote = await bucket.put(PHOTO_KEY_PATH, proposed, { onlyIf: { etagDoesNotMatch: '*' } });
+    hex = wrote ? proposed : await (await bucket.get(PHOTO_KEY_PATH))?.text();
+  }
+  if (!hex || !/^[a-f0-9]{64}$/.test(hex)) return null;
+  return crypto.subtle.importKey('raw', bytesFromHex(hex), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign','verify']);
+}
+
+async function checkPhoto(request: Request, bucket: Bucket) {
+  const body = await readJson(request, 420_050).catch(() => null);
+  const photo = body?.photo;
+  try { if (typeof photo !== 'string' || !validPhoto(photo)) return ERR('photo', 400); }
+  catch { return ERR('photo', 400); }
+  const key = await getPhotoKey(bucket, true);
+  if (!key) return ERR('unavailable', 503);
+  const expiry = String(Date.now() + PHOTO_TTL_MS);
+  const digest = await crypto.subtle.sign('HMAC', key, await proofPayload(photo, expiry));
+  return json({ proof: expiry + '.' + hexFromBytes(new Uint8Array(digest)) });
+}
+
+async function verifyPhotoProofs(bucket: Bucket, photos: string[], proofs: unknown) {
+  if (!photos.length) return proofs == null || (Array.isArray(proofs) && !proofs.length);
+  if (!Array.isArray(proofs) || proofs.length !== photos.length) return false;
+  const key = await getPhotoKey(bucket, false);
+  if (!key) return false;
+  const now = Date.now();
+  return (await Promise.all(photos.map(async (photo, index) => {
+    const proof = proofs[index];
+    const parts = typeof proof === 'string' && PROOF.exec(proof);
+    if (!parts || Number(parts[1]) <= now || Number(parts[1]) > now + PHOTO_TTL_MS) return false;
+    return crypto.subtle.verify('HMAC', key, bytesFromHex(parts[2]), await proofPayload(photo, parts[1]));
+  }))).every(Boolean);
+}
 
 async function readJson(request: Request, limit: number) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') ?? '')) throw new Error('invalid');
@@ -259,9 +305,10 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/cards')) return env.ASSETS.fetch(request);
+    const photoCheck = url.pathname === '/api/cards/photo-check';
     const route = /^\/api\/cards(?:\/([0-9a-f]{32})(?:\/(report|invite|organize|finish|remove))?)?$/.exec(url.pathname);
-    if (!route) return ERR('not_found', 404);
-    const [, cardId, action] = route;
+    if (!route && !photoCheck) return ERR('not_found', 404);
+    const [, cardId, action] = route ?? [];
     const method = request.method;
     const groupAction = action && action !== 'report';
     if (!groupAction && !((!cardId && method === 'POST') || (cardId && (action ? method === 'POST' : ['GET', 'DELETE'].includes(method))))) return ERR('method', 405);
@@ -273,11 +320,20 @@ export default {
         if (!env.SHARE_WRITE_LIMIT) return ERR('unavailable', 503);
         if (!(await env.SHARE_WRITE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'local' })).success) return ERR('rate', 429);
       }
+      if (photoCheck) return await checkPhoto(request, bucket);
       if (groupAction) return await groupRequest(request, bucket, cardId, action === 'organize' ? undefined : action);
       if (!cardId) {
         let body: any;
         try { body = await readJson(request, MAX_CARD_BYTES); } catch (e) { return (e as Error).message === 'size' ? ERR('size', 413) : ERR('invalid', 400); }
-        try { if (!validCard(body?.card)) return ERR('invalid', 400); } catch { return ERR('invalid', 400); }
+        const photos: string[] = [];
+        try {
+          if (!validCard(body?.card, (photo) => {
+            if (photo.length > 420_000 || !rules.jpeg.test(photo)) return false;
+            photos.push(photo);
+            return true;
+          })) return ERR('invalid', 400);
+        } catch { return ERR('invalid', 400); }
+        if (!(await verifyPhotoProofs(bucket, photos, body.photoProofs))) return ERR('photo_proof', 400);
         const now = Date.now(), opensAt = body.opensAt;
         if (opensAt != null && (!Number.isSafeInteger(opensAt) || opensAt < now - 86_400_000 || opensAt > now + CARD_LIFE - 86_400_000)) return ERR('date', 400);
         const id = random(), deleteToken = random(), expiresAt = now + CARD_LIFE;

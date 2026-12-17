@@ -3,10 +3,11 @@
  * one page, running the real scene engine. Bundled with esbuild into app.js.
  * The production site is the Astro SSG build; this file only powers the preview.
  */
+import { recipientDedication } from '../src/data/recipient-editions';
 import { OCCASIONS, OCCASION_BY_SLUG } from '../src/data/occasions';
 import { LAYOUT_NAME, COLLECTIONS, layoutDetail } from '../src/data/layout-labels';
 import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
-import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, buildScene, type Template } from '../src/data/templates';
+import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, premiumTemplatesFor, premiumTitle, buildScene, type Template } from '../src/data/templates';
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
 import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
 import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
@@ -265,7 +266,7 @@ const thumbIO = new IntersectionObserver(async (entries) => {
 }, { rootMargin: '300px' });
 
 function tileHTML(t: Template, catalog = false) {
-  const name = esc(LAYOUT_NAME[t.layout]);
+  const name = esc(premiumTitle(t) ?? LAYOUT_NAME[t.layout]);
   const card = `<canvas data-tpl="${t.id}" width="10" height="14" aria-hidden="true"></canvas>`;
   const body = catalog
     ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
@@ -282,7 +283,6 @@ function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
 
 let homeOcc = 'birthday';
 let homeStyle: (typeof COLLECTIONS)[number]['id'] = 'all';
-let heroScene: Scene | null = null;
 const FEATURED = ['birthday', 'good-morning', 'good-night', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
 
 function renderHome() {
@@ -315,21 +315,79 @@ function renderCatalogStyles(restoreFocus = false) {
   if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
 }
 
-async function startHero() {
-  const t = TEMPLATE_BY_ID.get('birthday-pop3d-berry')!;
-  heroScene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-  await prepare(heroScene);
-  const cv = $<HTMLCanvasElement>('#hero-cv');
-  const t0 = performance.now();
-  const loop = (now: number) => {
-    if (view !== 'home') return requestAnimationFrame(loop);
-    const box = cv.parentElement!.getBoundingClientRect();
-    const scale = fitCanvas(cv, heroScene!, box.width, Math.min(box.height || 560, 620));
-    const t = reduced ? Infinity : ((now - t0) / 1000) % 12;
-    renderScene(cv.getContext('2d')!, heroScene!, { t, scale, assets, noEffect: reduced });
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+function startHero() {
+  const stage = $('.heroart');
+  const orbit = $('.hero-orbit', stage);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const examples = [
+    TEMPLATE_BY_ID.get('birthday-premium-nocturne') ?? templatesFor('birthday')[0],
+    TEMPLATE_BY_ID.get('wedding-premium-engraving') ?? templatesFor('wedding')[0],
+    TEMPLATE_BY_ID.get('thank-you-premium-modernist') ?? templatesFor('thank-you')[0],
+  ];
+  const cards = $$<HTMLCanvasElement>('canvas', orbit).map((cv, i) => {
+    const t = examples[i];
+    const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
+    return { cv, frame: cv.parentElement!, scene, ready: false, scale: 1, lastTime: NaN };
+  });
+  let visible = false;
+  let frame = 0;
+  let width = 0;
+
+  const request = () => { if (visible && !frame) frame = requestAnimationFrame(draw); };
+  function draw() {
+    frame = 0;
+    if (!visible || view !== 'home' || !width) return;
+    const { top, height } = stage.getBoundingClientRect();
+    const compact = matchMedia('(max-width: 899px)').matches;
+    const distance = compact ? Math.min(window.scrollY, innerHeight * .67 - top) : window.scrollY;
+    // Rotate by one place as the visitor passes the artwork; reverse exactly
+    // when scrolling back. The floor arc and depth share one angular phase.
+    const p = motion.matches ? 0 : Math.min(1, Math.max(0, distance / Math.min(innerHeight * .44, height * .85)));
+    const sceneScroll = p * Math.PI * 2 / 3;
+    cards.forEach((card, i) => {
+      const angle = sceneScroll + i * Math.PI * 2 / 3;
+      const x = -Math.sin(angle);
+      const depth = (1 + Math.cos(angle)) / 2;
+      const y = (1 - depth) * Math.min(58, width * .14);
+      card.frame.style.transform = `translate(-50%,-50%) translate3d(${x * width * .275}px,${y}px,${(depth - 1) * 150}px) rotateY(${-x * 25}deg) rotateZ(${x * 8}deg) scale(${.72 + depth * .28})`;
+      card.frame.style.zIndex = String(Math.round(depth * 100));
+      const t = motion.matches || i > 0 ? Infinity : 2.7 + p * 3;
+      if (card.ready && t !== card.lastTime) {
+        card.lastTime = t;
+        renderScene(card.cv.getContext('2d')!, card.scene, { t, scale: card.scale, assets, noEffect: motion.matches || i > 0 });
+      }
+    });
+  }
+
+  new ResizeObserver(([entry]) => {
+    width = entry.contentRect.width;
+    for (const card of cards) {
+      const w = card.cv.clientWidth;
+      if (!w) continue;
+      card.cv.width = Math.round(w * Math.min(devicePixelRatio || 1, 2));
+      card.cv.height = Math.round(card.cv.width * card.scene.h / card.scene.w);
+      card.scale = card.cv.width / card.scene.w;
+      card.lastTime = NaN;
+    }
+    request();
+  }).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    request();
+    // Asset preparation is deferred until the examples can actually be seen.
+    if (visible && !stage.dataset.loading) {
+      stage.dataset.loading = 'true';
+      for (const card of cards) void prepare(card.scene).then(() => {
+        card.ready = true;
+        request();
+      }).catch(console.warn);
+    }
+  }, { rootMargin: '140px 0px' }).observe(stage);
+  window.addEventListener('scroll', request, { passive: true });
+  motion.addEventListener('change', () => {
+    for (const card of cards) card.lastTime = NaN;
+    request();
+  });
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -1187,13 +1245,22 @@ function paletteBg() {
 /* ----------------------------------------------------------- bottom strip */
 
 let stripOcc = '';
+let stripPremium = false;
+let stripCache = '';
 function renderStrip() {
-  const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion;
+  const tpl = TEMPLATE_BY_ID.get(S.tpl)!;
+  const occ = tpl.occasion;
+  if (stripOcc !== occ || !stripCache) stripPremium = !!tpl.premium;
+  stripOcc = occ;
+  const filter = $<HTMLButtonElement>('#strip-premium');
+  filter.setAttribute('aria-pressed', String(stripPremium));
   $('#occ-name').textContent = occName(occ);
-  if (stripOcc !== occ) {
-    stripOcc = occ;
-    mountTiles($('#strip'), templatesFor(occ));
-    $('#strip-count').textContent = `${templatesFor(occ).length} designs`;
+  const key = `${occ}:${stripPremium}`;
+  if (stripCache !== key) {
+    stripCache = key;
+    const templates = stripPremium ? premiumTemplatesFor(occ) : templatesFor(occ);
+    mountTiles($('#strip'), templates);
+    $('#strip-count').textContent = `${templates.length} designs`;
   }
   $$('#strip .tile').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.use === S.tpl)));
 }
@@ -1221,7 +1288,7 @@ function renderChrome() {
   placeOverlay();
 }
 
-function setTemplate(id: string, keepText = true) {
+function setTemplate(id: string, keepText = true, dedication?: string) {
   const t = TEMPLATE_BY_ID.get(id);
   if (!t) return;
   commit();
@@ -1235,6 +1302,7 @@ function setTemplate(id: string, keepText = true) {
     S.format = prev.format;
     S.music = prev.music;
   }
+  if (dedication) S.ov.subline = { text: dedication };
   S.from = prev.from;
   if (!occChanged || prev.dlvSet) { S.delivery = prev.delivery; S.dlvSet = prev.dlvSet; }
   select(null);
@@ -1281,6 +1349,7 @@ function bindStudio() {
     ev.stopPropagation();
     setTemplate(b.dataset.use!, true);
   });
+  $('#strip-premium').addEventListener('click', () => { stripPremium = !stripPremium; renderStrip(); });
   $('#occ-btn').addEventListener('click', () => {
     const p = $('#occ-pop');
     if (p.hidden) { renderOccPop(); p.hidden = false; requestAnimationFrame(() => p.classList.add('on')); }
@@ -1796,7 +1865,22 @@ async function createCardLink(group = false) {
     const card: SharedCard = { version: 1, scene: structuredClone(makeScene()), occasion: TEMPLATE_BY_ID.get(S.tpl)!.occasion,
       palette: S.palette, delivery: structuredClone(S.delivery), from: stripLinks(S.from ?? '').text.trim().slice(0, 40) };
     await prepareShareScene(card.scene);
-    const body = JSON.stringify({ card, opensAt, group, ...(group ? { showOnInvite: true } : {}) });
+    const photos = [...new Set(card.scene.elements.flatMap((el) => el.type === 'image' && el.src.startsWith('data:image/jpeg;') ? [el.src] : []))];
+    const photoProofs: string[] = [];
+    // Validate one photo per request to keep each Worker invocation bounded.
+    for (const [i, photo] of photos.entries()) {
+      shareStatus('Checking photo ' + (i + 1) + ' of ' + photos.length + '…', group);
+      if (photo.length > 420_000) throw new Error('A photo is too large to share. Try a smaller image.');
+      const checked = await fetch('/api/cards/photo-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ photo }) });
+      const result = await checked.json().catch(() => ({}));
+      if (!checked.ok || typeof result.proof !== 'string') throw new Error(checked.status === 400
+        ? 'A photo could not be shared. Use an image without a QR code.'
+        : checked.status === 429 ? 'Too many attempts. Wait a minute and try again.'
+        : 'Could not check the photo right now. Wait a moment, then try creating the link again.');
+      photoProofs.push(result.proof);
+    }
+    shareStatus('Creating a link…', group);
+    const body = JSON.stringify({ card, opensAt, group, ...(photoProofs.length ? { photoProofs } : {}), ...(group ? { showOnInvite: true } : {}) });
     if (new TextEncoder().encode(body).byteLength > MAX_CARD_BYTES) throw new Error('This card is too large to share. Try fewer photos.');
     let response: Response;
     try { response = await fetch('/api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }); }
@@ -1809,7 +1893,9 @@ async function createCardLink(group = false) {
         503: 'Link sharing is temporarily unavailable. You can still download your card.',
       };
       const error = await response.json().catch(() => ({}));
-      throw new Error(error.error === 'date' ? 'Choose an opening date within the next two years.' : errors[response.status] ?? 'Could not create the link. Please try again.');
+      throw new Error(error.error === 'date' ? 'Choose an opening date within the next two years.'
+        : error.error === 'photo_proof' ? 'The photo checks expired. Try creating the link again. If this repeats, reload the editor.'
+        : errors[response.status] ?? 'Could not create the link. Please try again.');
     }
     const data = await response.json();
     if (group) {
@@ -2338,9 +2424,11 @@ if (sharedPage) {
   startHero();
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
   {
-    const t = new URLSearchParams(location.search).get('t');
+    const params = new URLSearchParams(location.search);
+    const t = params.get('t');
     if (t && TEMPLATE_BY_ID.has(t)) {
-      setTemplate(t, false);
+      const dedication = TEMPLATE_BY_ID.get(t)?.premium ? recipientDedication(params.get('for') ?? '') : undefined;
+      setTemplate(t, false, dedication);
       history.replaceState(null, '', location.pathname + location.hash);
     }
   }
