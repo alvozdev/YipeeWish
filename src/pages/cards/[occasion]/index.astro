@@ -71,6 +71,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} occasionLabel={nameLc} />
+
   {hol && (
     <section class="date-box" aria-labelledby="when">
       <h2 id="when">When is {c.name} in 2027?</h2>
@@ -81,8 +83,6 @@ const jsonLd = [
       <p class="note"><a href="/calendar/2027/">See every holiday in the 2027 calendar</a></p>
     </section>
   )}
-
-  <PremiumShelf id="studio-editions" templates={premiumTemplatesFor(slug)} occasionLabel={nameLc} />
 
   <h2>{tpls.length} free {nameLc} card designs</h2>
   <p>Pick a design to open it in the card maker. You can change every word, the colors, stickers, music and animation, then download it or send it.</p>

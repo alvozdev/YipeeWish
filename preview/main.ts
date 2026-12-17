@@ -249,21 +249,116 @@ function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number) 
   return cv.width / s.w;
 }
 
-/* Thumbnails: rendered once to a canvas when scrolled into view. */
+/* Standard cards are stills. Premium previews share one low-rate playback
+ * scheduler and only occupy a slot while most of the canvas is visible. */
+type AnimatedThumb = { scene: Scene; ctx: CanvasRenderingContext2D; started: number | null; lastSize: number };
+const animatedThumbs = new WeakMap<HTMLCanvasElement, AnimatedThumb>();
+const visibleThumbs = new Set<HTMLCanvasElement>();
+const runningThumbs = new Set<HTMLCanvasElement>();
+const thumbMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let thumbPaused = false;
+let thumbTick = 0;
+const MAX_MOVING_THUMBS = 4;
+const THUMB_FRAME_MS = 1000 / 15;
+
+function drawThumb(cv: HTMLCanvasElement, thumb: AnimatedThumb, t: number) {
+  const width = cv.clientWidth;
+  if (!width) return;
+  if (thumb.lastSize !== width) {
+    thumb.lastSize = width;
+    cv.width = Math.max(1, Math.round(width * Math.min(devicePixelRatio || 1, 1.5)));
+    cv.height = Math.round(cv.width * thumb.scene.h / thumb.scene.w);
+  }
+  renderScene(thumb.ctx, thumb.scene, { t, scale: cv.width / thumb.scene.w, assets, noEffect: t === Infinity });
+}
+
+function reconcileThumbs() {
+  const eligible = !thumbMotion.matches && !thumbPaused && !document.hidden;
+  const next = new Set(eligible ? Array.from(visibleThumbs).filter((cv) => cv.isConnected).slice(0, MAX_MOVING_THUMBS) : []);
+  for (const cv of runningThumbs) {
+    if (next.has(cv)) continue;
+    runningThumbs.delete(cv);
+    const thumb = animatedThumbs.get(cv)!;
+    thumb.started = null;
+    if (cv.isConnected) drawThumb(cv, thumb, Infinity);
+  }
+  for (const cv of next) runningThumbs.add(cv);
+  if (!runningThumbs.size && thumbTick) { clearTimeout(thumbTick); thumbTick = 0; }
+  if (runningThumbs.size && !thumbTick) thumbTick = window.setTimeout(tickThumbs, 0);
+}
+
+function tickThumbs() {
+  const now = performance.now();
+  for (const cv of runningThumbs) {
+    const thumb = animatedThumbs.get(cv)!;
+    thumb.started ??= now;
+    const duration = thumb.scene.duration ?? 8;
+    const loop = duration + 1.5;
+    const t = (now - thumb.started) / 1000 % loop;
+    drawThumb(cv, thumb, Math.min(t, duration));
+  }
+  thumbTick = runningThumbs.size ? window.setTimeout(tickThumbs, THUMB_FRAME_MS) : 0;
+}
+
+const thumbResize = new ResizeObserver((entries) => {
+  for (const entry of entries) {
+    const cv = entry.target as HTMLCanvasElement;
+    const thumb = animatedThumbs.get(cv);
+    if (thumb && !runningThumbs.has(cv)) drawThumb(cv, thumb, Infinity);
+  }
+});
+
+const activeThumbIO = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const cv = entry.target as HTMLCanvasElement;
+    if (cv.isConnected && entry.intersectionRatio >= .55) visibleThumbs.add(cv);
+    else visibleThumbs.delete(cv);
+  }
+  reconcileThumbs();
+}, { threshold: .55 });
+
 const thumbIO = new IntersectionObserver(async (entries) => {
   for (const en of entries) {
     if (!en.isIntersecting) continue;
     thumbIO.unobserve(en.target);
     const cv = en.target as HTMLCanvasElement;
     const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
-    const s = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    await prepare(s);
-    if (!cv.isConnected) continue;
-    const scale = fitCanvas(cv, s, cv.clientWidth || 180, 9999);
-    renderScene(cv.getContext('2d')!, s, { t: Infinity, scale, assets, noEffect: true });
+    const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
+    await prepare(scene);
+    const ctx = cv.getContext('2d');
+    if (!cv.isConnected || !ctx) continue;
+    if (t.premium) {
+      const thumb: AnimatedThumb = { scene, ctx, started: null, lastSize: 0 };
+      animatedThumbs.set(cv, thumb);
+      drawThumb(cv, thumb, Infinity);
+      activeThumbIO.observe(cv);
+      thumbResize.observe(cv);
+    } else {
+      const scale = fitCanvas(cv, scene, cv.clientWidth || 180, 9999);
+      renderScene(ctx, scene, { t: Infinity, scale, assets, noEffect: true });
+    }
     cv.closest('.tile')?.classList.add('ready');
   }
 }, { rootMargin: '300px' });
+
+function syncThumbControls() {
+  $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
+    const target = $(`#${button.getAttribute('aria-controls')}`);
+    button.hidden = thumbMotion.matches || !target.querySelector('.tile-premium');
+    button.setAttribute('aria-pressed', String(thumbPaused));
+    button.title = thumbPaused ? 'Play animated previews' : 'Pause animated previews';
+    button.innerHTML = ico(thumbPaused ? 'play' : 'pause', 16);
+  });
+}
+document.addEventListener('visibilitychange', reconcileThumbs);
+thumbMotion.addEventListener('change', () => { syncThumbControls(); reconcileThumbs(); });
+$$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
+  button.addEventListener('click', () => { thumbPaused = !thumbPaused; syncThumbControls(); reconcileThumbs(); });
+});
+
+function premiumFirst(list: Template[]): Template[] {
+  return [...list.filter((t) => t.premium), ...list.filter((t) => !t.premium)];
+}
 
 function tileHTML(t: Template, catalog = false) {
   const name = esc(premiumTitle(t) ?? LAYOUT_NAME[t.layout]);
@@ -271,12 +366,19 @@ function tileHTML(t: Template, catalog = false) {
   const body = catalog
     ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
     : card + '<span>' + name + '</span>';
-  return `<button class="tile${catalog ? ' folio' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
+  return `<button class="tile${catalog ? ' folio' : ''}${t.premium ? ' tile-premium' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
 }
 function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
-  $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.unobserve(c));
+  $$<HTMLCanvasElement>('canvas', root).forEach((c) => {
+    thumbIO.unobserve(c);
+    activeThumbIO.unobserve(c);
+    thumbResize.unobserve(c);
+    visibleThumbs.delete(c);
+  });
+  reconcileThumbs();
   root.innerHTML = list.map((t) => tileHTML(t, catalog)).join('');
   $$<HTMLCanvasElement>('canvas', root).forEach((c) => thumbIO.observe(c));
+  syncThumbControls();
 }
 
 /* -------------------------------------------------------------- home view */
@@ -298,7 +400,7 @@ function renderHome() {
 }
 
 function renderCatalogStyles(restoreFocus = false) {
-  const designs = templatesFor(homeOcc);
+  const designs = premiumFirst(templatesFor(homeOcc));
   const usable = COLLECTIONS.filter((style) => designs.some(style.match));
   const active = usable.find((style) => style.id === homeStyle) ?? COLLECTIONS[0];
   homeStyle = active.id;
@@ -1258,7 +1360,7 @@ function renderStrip() {
   const key = `${occ}:${stripPremium}`;
   if (stripCache !== key) {
     stripCache = key;
-    const templates = stripPremium ? premiumTemplatesFor(occ) : templatesFor(occ);
+    const templates = stripPremium ? premiumTemplatesFor(occ) : premiumFirst(templatesFor(occ));
     mountTiles($('#strip'), templates);
     $('#strip-count').textContent = `${templates.length} designs`;
   }
