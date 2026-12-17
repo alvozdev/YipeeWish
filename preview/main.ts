@@ -14,7 +14,7 @@ import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
 import { EFFECT_INFO, drawEffect } from '../src/engine/particles';
 import { SITE_URL, SITE_HOST } from '../src/config/site';
 import { analyticsEnabled, getConsent, setConsent, loadAnalytics } from '../src/lib/analytics';
-import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, type EffectLayer, type CameraMove, type AnimSpec, type AnimIn, type AnimLoop } from '../src/engine/types';
+import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, type ShapeKind, type EffectLayer, type CameraMove, type AnimSpec, type AnimIn, type AnimLoop } from '../src/engine/types';
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
@@ -53,6 +53,7 @@ const occName = (slug: string) => OCC[slug]?.name ?? cap(slug.replace(/-/g, ' ')
 /* ------------------------------------------------------------------ icons */
 // Line icons drawn for the preview (24px grid, 1.75 stroke). No emoji in the UI chrome.
 const ICON: Record<string, string> = {
+  replace: 'M5 8h13m-4-4 4 4-4 4M19 16H6m4-4-4 4 4 4',
   text: 'M5 6V4.5h14V6M12 4.5v15M9 19.5h6',
   sticker: 'M14 20.5H8.5a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5V14M14 20.5c0-3.6 2.9-6.5 6.5-6.5M14 20.5l6.5-6.5M9 10h.01M15 10h.01M9 14c1.5 1.3 3.5 1.3 5 0',
   photo: 'M4 5.5h16v13H4zM4 15l4.5-4.5 4 4 2.5-2.5L20 17M15.5 9h.01',
@@ -74,6 +75,8 @@ const ICON: Record<string, string> = {
   drop: 'M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z',
   scale: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',
   style: 'M7 4.5h6a3.75 3.75 0 0 1 0 7.5H7zM7 12h7a4 4 0 0 1 0 8H7z',
+  'layer-up': 'M12 3 3.5 7.25 12 11.5l8.5-4.25L12 3ZM3.5 11l8.5 4.25 8.5-4.25M12 21v-5m-3 2 3-3 3 3',
+  'layer-down': 'M12 3 3.5 7.25 12 11.5l8.5-4.25L12 3ZM3.5 11l8.5 4.25 8.5-4.25M12 15v6m-3-3 3 3 3-3',
   layers: 'M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5l8.5 4.5 8.5-4.5',
   copy: 'M8.5 8.5h11v11h-11zM15.5 8.5V4.5h-11v11h4',
   trash: 'M4.5 7h15M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
@@ -115,7 +118,8 @@ async function prepare(s: Scene) {
 interface Ov {
   x?: number; y?: number; text?: string; font?: string; size?: number; color?: string; weight?: number; italic?: boolean; uppercase?: boolean;
   scale?: number; rot?: number; opacity?: number; flipX?: boolean; anim?: AnimSpec; align?: 'left' | 'center' | 'right'; letterSpacing?: number; lineHeight?: number;
-  outline?: boolean; shadow?: boolean; mask?: string;
+  outline?: boolean; shadow?: boolean; mask?: string; src?: string;
+  shape?: ShapeKind;
 }
 interface State {
   tpl: string;
@@ -175,7 +179,9 @@ function makeScene(st: State = S, format: FormatId = st.format): Scene {
     if (o.opacity != null) e.opacity = o.opacity;
     if (o.flipX != null) e.flipX = o.flipX;
     if (o.anim) e.anim = { ...(e.anim ?? {}), ...o.anim };
+    if (o.src && (e.type === 'sticker' || e.type === 'image')) e.src = o.src;
     if (o.mask && e.type === 'image') e.mask = o.mask as any;
+    if (o.shape && e.type === 'shape') e.shape = o.shape;
     if (e.type === 'text') {
       if (o.text != null) e.text = o.text;
       if (o.font) e.font = o.font;
@@ -222,7 +228,10 @@ function commit() {
   redoStack.length = 0;
 }
 function save() {
-  try { localStorage.setItem('yw-draft2', JSON.stringify({ S: { ...S, extra: S.extra.filter((e) => !(e.type === 'image' && e.src.startsWith('blob:'))) } })); } catch {}
+  // Object URLs are session-only. Persist bundled replacements, but never
+  // leave a dead photo override hiding the original template artwork on reload.
+  const ov = Object.fromEntries(Object.entries(S.ov).map(([id, o]) => [id, o.src?.startsWith('blob:') ? { ...o, src: undefined } : o]));
+  try { localStorage.setItem('yw-draft2', JSON.stringify({ S: { ...S, ov, extra: S.extra.filter((e) => !(e.type === 'image' && e.src.startsWith('blob:'))) } })); } catch {}
 }
 function restore() {
   try {
@@ -442,6 +451,8 @@ let playing = !reduced;
 let scrubT: number | null = null;
 let scrubbing = false;
 let tool: string | null = null;
+type Replacement = { id: string; kind: 'image' | 'sticker'; template: string; previous: string };
+let replacement: Replacement | null = null;
 let hudKind: string | null = null;
 let inlineId: string | null = null;
 const DUR = () => scene.duration ?? 8;
@@ -460,17 +471,22 @@ function syncSheet() {
 function layoutEditor(cv: HTMLCanvasElement) {
   const stage = $('#ed-stage').getBoundingClientRect();
   const wrap = $('#ed-wrap');
-  // Fit to the sheet only when layout changes, not on every animation frame.
+  // The dock scrolls internally on short phones: reserve a real artwork
+  // rectangle instead of applying a minimum canvas height that overlaps it.
   const sh = openSheet();
   const desk = isDesk();
-  const below = sh ? sh.offsetHeight + (desk ? 14 : 72) + 12 : desk ? 56 : 84;
-  const bottom = stage.height - below;
+  const viewport = window.visualViewport;
+  const viewportTop = viewport?.offsetTop ?? 0;
+  const viewportBottom = viewportTop + (viewport?.height ?? innerHeight);
+  const top = Math.max(8, viewportTop - stage.top + 8);
+  const logicalBottom = sh ? sh.offsetTop - 12 : stage.height - (desk ? 56 : 78);
+  const bottom = Math.min(logicalBottom, viewportBottom - stage.top - 8);
   const w = stage.width - (desk ? 200 : 24);
-  const h = bottom - 10;
-  const dy = (10 + bottom) / 2 - stage.height / 2;
+  const h = Math.max(12, bottom - top);
+  const dy = top + h / 2 - stage.height / 2;
   const offset = `0 ${Math.round(dy)}px`;
   if (wrap.style.translate !== offset) wrap.style.translate = offset;
-  editorScale = fitCanvas(cv, scene, Math.max(120, w), Math.max(120, h), desk ? 1.65 : 1.35);
+  editorScale = fitCanvas(cv, scene, Math.max(12, w), h, desk ? 1.65 : 1.35);
   previewDimensions = `${scene.w}:${scene.h}`;
 }
 function drawEditor(reflow = true) {
@@ -532,9 +548,25 @@ function hit(px: number, py: number): El | null {
   return null;
 }
 
+function syncQuickActions(el: El | null | undefined) {
+  const bar = $('#selected-actions');
+  bar.hidden = !el;
+  $('.studio').classList.toggle('has-selection', Boolean(el));
+  if (!el) return;
+  const replace = $('[data-act=replace-object]', bar);
+  const labelText = el.type === 'text' ? 'Edit text' : 'Replace';
+  if (replace.textContent?.trim() !== labelText) replace.innerHTML = ico(el.type === 'text' ? 'edit' : 'replace', 16) + labelText;
+  const layerIndex = scene.elements.indexOf(el);
+  $('[data-act=layer-back]', bar).setAttribute('aria-disabled', String(layerIndex <= 0));
+  $('[data-act=layer-front]', bar).setAttribute('aria-disabled', String(layerIndex >= scene.elements.length - 1));
+  const position = $('#layer-position');
+  const label = `Layer ${layerIndex + 1} of ${scene.elements.length}. Back to front.`;
+  if (position.textContent !== label) position.textContent = label;
+}
 function placeOverlay() {
   const sel = $('#sel');
   const el = cur();
+  syncQuickActions(inlineId ? undefined : el);
   if (!el || inlineId) { sel.hidden = true; return; }
   const k = cssK();
   sel.hidden = false;
@@ -545,7 +577,7 @@ function placeOverlay() {
 }
 
 function select(id: string | null) {
-  if (id !== selected) closeHud();
+  if (id !== selected) { closeHud(); if (replacement && id !== replacement.id) setTool(null); }
   selected = id;
   placeOverlay();
   $('#st-hint').hidden = !!id || undoStack.length > 2;
@@ -557,7 +589,7 @@ function bindStage() {
     const r = $('#ed-cv').getBoundingClientRect();
     return { x: ((ev.clientX - r.left) / r.width) * scene.w, y: ((ev.clientY - r.top) / r.height) * scene.h };
   };
-  let drag: { id: string; ox: number; oy: number; moved: boolean; sx: number; sy: number; pid: number } | null = null;
+  let drag: { id: string; ox: number; oy: number; moved: boolean; held: boolean; sx: number; sy: number; pid: number } | null = null;
   let lp = 0;
   ov.addEventListener('pointerdown', (ev) => {
     if (ev.button === 2) return;
@@ -567,17 +599,12 @@ function bindStage() {
     const e = hit(p.x, p.y);
     if (!e) { select(null); return; }
     select(e.id);
-    drag = { id: e.id, ox: p.x - e.x, oy: p.y - e.y, moved: false, sx: ev.clientX, sy: ev.clientY, pid: ev.pointerId };
+    drag = { id: e.id, ox: p.x - e.x, oy: p.y - e.y, moved: false, held: false, sx: ev.clientX, sy: ev.clientY, pid: ev.pointerId };
     ov.setPointerCapture(ev.pointerId);
     commit();
     clearTimeout(lp);
     lp = window.setTimeout(() => {
-      if (!drag || drag.moved) return;
-      const d = drag;
-      drag = null;
-      undoStack.pop();
-      try { ov.releasePointerCapture(d.pid); } catch {}
-      openRadial(d.sx, d.sy, 'drag');
+      if (drag && !drag.moved) drag.held = true;
     }, 430);
   });
   ov.addEventListener('pointermove', (ev) => {
@@ -596,23 +623,33 @@ function bindStage() {
     if (!playing) drawEditor(); else placeOverlay();
     if (hudKind) positionHud();
   });
-  const end = () => {
+  const end = (ev: PointerEvent) => {
+    if (!drag || drag.pid !== ev.pointerId) return;
     clearTimeout(lp);
-    if (drag && !drag.moved) undoStack.pop();
-    if (drag?.moved) save();
+    const d = drag;
     drag = null;
+    if (!d.moved) undoStack.pop();
+    if (d.moved) save();
+    if (ev.type === 'pointerup' && d.held && !d.moved) {
+      // Wait until this touch has finished dispatching its compatibility click.
+      // The initiating gesture can never click a newly mounted menu item.
+      requestAnimationFrame(() => {
+        if (view === 'editor' && selected === d.id && !rad) openRadial(d.sx, d.sy);
+      });
+    }
     renderChrome();
   };
   ov.addEventListener('pointerup', end);
   ov.addEventListener('pointercancel', end);
+  ov.addEventListener('lostpointercapture', end);
   ov.addEventListener('contextmenu', (ev) => {
     ev.preventDefault();
-    if (rad) return;
+    if (rad || drag) return;
     const p = toScene(ev);
     const e = hit(p.x, p.y);
     if (!e) return;
     select(e.id);
-    openRadial(ev.clientX, ev.clientY, 'click');
+    openRadial(ev.clientX, ev.clientY);
   });
   ov.addEventListener('dblclick', (ev) => {
     const p = toScene(ev);
@@ -627,14 +664,10 @@ function bindStage() {
     const h = (ev.target as HTMLElement).closest('[data-h]') as HTMLElement | null;
     if (!h) return;
     ev.stopPropagation();
+    if (h.dataset.h === 'menu') return; // a normal button click, never pointerdown
     ev.preventDefault();
     const el = cur();
     if (!el) return;
-    if (h.dataset.h === 'menu') {
-      const r = h.getBoundingClientRect();
-      openRadial(r.left + r.width / 2, r.top + r.height / 2, 'drag', ev.clientX, ev.clientY);
-      return;
-    }
     const r = $('#ed-cv').getBoundingClientRect();
     const k = r.width / scene.w;
     const cx = r.left + el.x * k, cy = r.top + el.y * k;
@@ -658,93 +691,91 @@ function bindStage() {
   sel.addEventListener('pointerup', gEnd);
   sel.addEventListener('pointercancel', gEnd);
   sel.addEventListener('click', (ev) => {
-    // Keyboard activation of the dial (Enter/Space) arrives as a click with detail 0.
     const h = (ev.target as HTMLElement).closest('[data-h=menu]') as HTMLElement | null;
-    if (h && ev.detail === 0) { const r = h.getBoundingClientRect(); openRadial(r.left + r.width / 2, r.top + r.height / 2, 'click'); }
+    if (!h) return;
+    ev.stopPropagation();
+    if (rad) { closeRadial(); return; }
+    const r = h.getBoundingClientRect();
+    openRadial(r.left + r.width / 2, r.top + r.height / 2, ev.detail === 0);
   });
 }
 
 /* --------------------------------------------------------- radial menu */
 
 type RItem = { id: string; label: string; icon: string };
-let rad: { cx: number; cy: number; mode: 'drag' | 'click'; items: RItem[]; hot: number; sx: number; sy: number; moved: boolean } | null = null;
+let rad: { items: RItem[] } | null = null;
 function radialItems(el: El): RItem[] {
-  const tail: RItem[] = [{ id: 'motion', label: 'Animation', icon: 'motion' }, { id: 'layers', label: 'Layer', icon: 'layers' }, { id: 'dup', label: 'Duplicate', icon: 'copy' }, { id: 'del', label: 'Delete', icon: 'trash' }];
+  const tail: RItem[] = [{ id: 'motion', label: 'Animation', icon: 'motion' }, { id: 'layers', label: 'Layer order', icon: 'layers' }, { id: 'dup', label: 'Duplicate', icon: 'copy' }];
   if (el.type === 'text') return [{ id: 'edit', label: 'Edit text', icon: 'edit' }, { id: 'font', label: 'Font', icon: 'font' }, { id: 'color', label: 'Color', icon: 'drop' }, { id: 'size', label: 'Size', icon: 'scale' }, { id: 'style', label: 'Style', icon: 'style' }, ...tail];
   const base: RItem[] = [{ id: 'size', label: 'Size', icon: 'scale' }, { id: 'rotate', label: 'Rotate', icon: 'rotate' }, { id: 'opacity', label: 'Opacity', icon: 'opacity' }];
   if (el.type !== 'shape') base.push({ id: 'flip', label: 'Mirror', icon: 'flip' });
   if (el.type === 'image') base.push({ id: 'mask', label: 'Shape', icon: 'photo' });
   return [...base, ...tail];
 }
-function openRadial(x: number, y: number, mode: 'drag' | 'click', sx = x, sy = y) {
+function openRadial(x: number, y: number, keyboard = false) {
   const el = cur();
   if (!el) return;
   closeHud();
-  const R = 96, m = R + 34;
-  const cx = Math.max(m, Math.min(innerWidth - m, x)), cy = Math.max(m, Math.min(innerHeight - m, y));
+  const margin = 136;
+  const cx = Math.max(margin, Math.min(innerWidth - margin, x));
+  const cy = Math.max(margin, Math.min(innerHeight - margin, y));
   const items = radialItems(el);
-  rad = { cx, cy, mode, items, hot: -1, sx, sy, moved: false };
+  const session = { items };
+  rad = session;
   const box = $('#radial');
   box.style.left = `${cx}px`;
   box.style.top = `${cy}px`;
-  box.innerHTML = `<div class="r-hub"><span id="r-label">${mode === 'drag' ? 'Slide to choose' : 'Choose'}</span></div>` + items.map((it, i) => {
+  box.innerHTML = `<button type="button" class="r-hub" role="menuitem" aria-label="Close options"><span id="r-label">Options</span></button>` + items.map((it, i) => {
     const a = -90 + (360 / items.length) * i;
-    return `<button class="r-item${it.id === 'del' ? ' danger' : ''}" data-r="${i}" style="--a:${a}deg;--i:${i}" aria-label="${it.label}">${ico(it.icon, 22)}</button>`;
+    return `<button type="button" class="r-item" role="menuitem" data-r="${i}" style="--a:${a}deg;--i:${i}" aria-label="${it.label}">${ico(it.icon, 22)}</button>`;
   }).join('');
   box.hidden = false;
-  box.setAttribute('aria-label', `Options for ${el.type === 'text' ? 'text' : el.type}`);
-  requestAnimationFrame(() => box.classList.add('on'));
-  setTimeout(() => rad && box.classList.add('ready'), 380);
-  if (mode === 'click') ($('.r-item', box) as HTMLElement)?.focus({ preventScroll: true });
+  $('[data-h=menu]').setAttribute('aria-expanded','true');
+  box.setAttribute('aria-label', `Options for ${el.type}`);
+  requestAnimationFrame(() => { if (rad === session) box.classList.add('on'); });
+  setTimeout(() => { if (rad === session) box.classList.add('ready'); }, 380);
+  if (keyboard) $<HTMLButtonElement>('.r-item', box)?.focus({ preventScroll: true });
 }
-function closeRadial() {
+function closeRadial(returnFocus = false) {
   if (!rad) return;
   rad = null;
   const box = $('#radial');
   box.classList.remove('on', 'ready');
   box.hidden = true;
-}
-function radialPick(i: number) {
-  const it = rad?.items[i];
-  closeRadial();
-  if (it) chooseAction(it.id);
+  const dial = $<HTMLButtonElement>('[data-h=menu]');
+  dial.setAttribute('aria-expanded','false');
+  if (returnFocus) dial.focus({ preventScroll: true });
 }
 function bindRadial() {
   const box = $('#radial');
-  addEventListener('pointermove', (ev) => {
-    if (!rad || rad.mode !== 'drag') return;
-    if (Math.hypot(ev.clientX - rad.sx, ev.clientY - rad.sy) > 8) rad.moved = true;
-    const dx = ev.clientX - rad.cx, dy = ev.clientY - rad.cy;
-    let hot = -1;
-    if (Math.hypot(dx, dy) > 36) {
-      const n = rad.items.length;
-      const a = ((Math.atan2(dy, dx) * 180) / Math.PI + 90 + 360 + 180 / n) % 360;
-      hot = Math.floor(a / (360 / n)) % n;
-    }
-    if (hot !== rad.hot) {
-      rad.hot = hot;
-      $$('.r-item', box).forEach((b, i) => b.classList.toggle('hot', i === hot));
-      $('#r-label').textContent = hot >= 0 ? rad.items[hot].label : 'Slide to choose';
-      if (hot >= 0 && navigator.vibrate) try { navigator.vibrate(4); } catch {}
-    }
-  });
-  addEventListener('pointerup', () => {
-    if (!rad || rad.mode !== 'drag') return;
-    if (rad.hot >= 0) radialPick(rad.hot);
-    else if (!rad.moved) { rad.mode = 'click'; $('#r-label').textContent = 'Choose'; }
-    else closeRadial();
-  });
   box.addEventListener('click', (ev) => {
-    const b = (ev.target as HTMLElement).closest('[data-r]') as HTMLElement | null;
-    if (b && rad?.mode === 'click') radialPick(+b.dataset.r!);
-    else if ((ev.target as HTMLElement).closest('.r-hub')) closeRadial();
+    const target = ev.target as HTMLElement;
+    const b = target.closest<HTMLElement>('[data-r]');
+    if (b && rad) {
+      const item = rad.items[Number(b.dataset.r)];
+      closeRadial();
+      if (item) chooseAction(item.id);
+    } else if (target.closest('.r-hub')) closeRadial(true);
   });
   box.addEventListener('pointerover', (ev) => {
-    const b = (ev.target as HTMLElement).closest('[data-r]') as HTMLElement | null;
-    if (b && rad?.mode === 'click') $('#r-label').textContent = rad.items[+b.dataset.r!].label;
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-r]');
+    if (b && rad && ev.pointerType === 'mouse') $('#r-label').textContent = rad.items[Number(b.dataset.r)].label;
+  });
+  box.addEventListener('keydown', (ev) => {
+    if (!rad) return;
+    if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); closeRadial(true); return; }
+    if (!['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
+    const options = $$<HTMLButtonElement>('[data-r]', box);
+    const i = options.indexOf(document.activeElement as HTMLButtonElement);
+    const n = options.length;
+    const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? n - 1 :
+      (i + (['ArrowLeft','ArrowUp'].includes(ev.key) ? -1 : 1) + n) % n;
+    ev.preventDefault();
+    ev.stopPropagation();
+    options[j]?.focus({ preventScroll: true });
   });
   document.addEventListener('pointerdown', (ev) => {
-    if (rad?.mode === 'click' && !(ev.target as HTMLElement).closest('#radial')) closeRadial();
+    if (rad && !(ev.target as HTMLElement).closest('#radial,[data-h=menu]')) closeRadial();
   }, true);
 }
 
@@ -757,12 +788,26 @@ const ENTR: [AnimIn, string, boolean?][] = [
 ];
 const LOOPS: [AnimLoop, string][] = [['none', 'Still'], ['float', 'Float'], ['breathe', 'Breathe'], ['pulse', 'Pulse'], ['wiggle', 'Wiggle'], ['swing', 'Sway'], ['hover3d', '3D hover'], ['glint', 'Glint'], ['shimmer', 'Shimmer'], ['spin', 'Slow spin']];
 const SWATCHES = ['#1c1726', '#ffffff', '#f4f1ea', '#e8615a', '#d94f70', '#f2a541', '#f6d35b', '#3f8f6b', '#2f7fbf', '#5b4fbf', '#8c5a3c', '#6b7280'];
+const OBJECT_SHAPES: [ShapeKind, string][] = [
+  ['rect', 'Rectangle'], ['circle', 'Oval'], ['arch', 'Arch'], ['heart', 'Heart'],
+  ['star', 'Star'], ['line', 'Line'], ['blob', 'Organic'], ['burst', 'Burst'], ['ribbon', 'Ribbon'],
+];
 const MASKS: [string, string][] = [['polaroid', 'Polaroid'], ['rounded', 'Rounded'], ['circle', 'Circle'], ['heart', 'Heart'], ['arch', 'Arch'], ['star', 'Star'], ['none', 'Square']];
 
 function chooseAction(id: string) {
   const el = cur();
   if (!el) return;
-  if (id === 'edit') return startInline(el.id);
+  if (id === 'edit' || (id === 'replace' && el.type === 'text')) return startInline(el.id);
+  if (id === 'replace' && el.type === 'shape') return openHud('object-shape');
+  if (id === 'replace' && (el.type === 'image' || el.type === 'sticker')) {
+    if (el.type === 'sticker') {
+      stkQ = '';
+      const activePack = PACKS.find((p) => p.items.some((item) => item.file === rel(el.src)));
+      if (activePack) stkPack = activePack.id;
+    }
+    setTool(el.type === 'image' ? 'photo' : 'stickers', { id: el.id, kind: el.type, template: S.tpl, previous: el.src });
+    return;
+  }
   if (id === 'dup') return duplicate(el);
   if (id === 'del') return removeEl(el);
   if (id === 'flip') { commit(); const o = (S.ov[el.id] ??= {}); o.flipX = !el.flipX; refresh(); return; }
@@ -790,11 +835,13 @@ function removeEl(el: El) {
   toast('Deleted. Undo brings it back.');
 }
 function layer(el: El, how: string) {
-  commit();
   const ids = scene.elements.map((e) => e.id);
   const i = ids.indexOf(el.id);
+  if (i < 0) return;
+  const j = how === 'top' ? ids.length - 1 : how === 'bottom' ? 0 : how === 'up' ? Math.min(ids.length - 1, i + 1) : Math.max(0, i - 1);
+  if (i === j) return;
+  commit();
   ids.splice(i, 1);
-  const j = how === 'top' ? ids.length : how === 'bottom' ? 0 : how === 'up' ? Math.min(ids.length, i + 1) : Math.max(0, i - 1);
   ids.splice(j, 0, el.id);
   S.order = ids;
   refresh();
@@ -892,6 +939,8 @@ function hudHTML(kind: string, el: El): string {
     }
     case 'mask':
       return dk(title('Photo shape'), chips('mask', MASKS, (el as any).mask ?? 'none'));
+    case 'object-shape':
+      return el.type === 'shape' ? dk(title('Replace shape'), chips('objectshape', OBJECT_SHAPES, el.shape)) : '';
   }
   return '';
 }
@@ -949,6 +998,16 @@ function bindHud() {
     if (b.dataset.htab) { hudTab = b.dataset.htab; return openHud(hudKind!); }
     if (!el) return;
     const d = b.dataset;
+    if (d.objectshape && el.type === 'shape') {
+      const choice = OBJECT_SHAPES.find(([id]) => id === d.objectshape)?.[0];
+      if (choice && choice !== el.shape) {
+        commit();
+        (S.ov[el.id] ??= {}).shape = choice;
+        await refresh();
+        if (hudKind === 'object-shape') openHud('object-shape');
+      }
+      return;
+    }
     const o = (S.ov[el.id] ??= {});
     const te = el.type === 'text' ? el : null;
     if (d.font) o.font = d.font;
@@ -1106,10 +1165,11 @@ function popHTML(t: string): string {
       const grid = items.length
         ? `<div class="stk2${pack.id === 'icons' ? ' stk-line' : ''}">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img src="${esc(i.file)}" alt="" loading="lazy" width="44" height="44"></button>`).join('')}</div>`
         : '<p class="hint1">Nothing found. Try another word.</p>';
-      return dk(head, '', grid) + (items.length ? `<p class="credit stk-credit">${esc(pack.attribution ?? pack.source)}</p>` : '');
+      const replacing = replacement?.kind === 'sticker';
+      return (replacing ? dk('<b>Replace sticker</b>', head, grid) : dk(head, '', grid)) + (items.length ? `<p class="credit stk-credit">${esc(pack.attribution ?? pack.source)}</p>` : '');
     }
     case 'photo':
-      return dk('<b>Photo</b>', `<label class="btn file sm">${ico('photo', 18)} Add a photo<input type="file" accept="image/*" id="photo-in" hidden></label><span class="hint1 wrap">It stays on this device unless you send the card. Photos with QR codes or links can't be used.</span>`);
+      return dk(replacement?.kind === 'image' ? '<b>Replace photo</b>' : '<b>Photo</b>', `<label class="btn file sm">${ico('photo', 18)} ${replacement?.kind === 'image' ? 'Choose a photo' : 'Add a photo'}<input type="file" accept="image/*" id="photo-in" hidden></label><span class="hint1 wrap">${replacement?.kind === 'image' ? 'Keeps the current frame, crop and animation.' : "It stays on this device unless you send the card. Photos with QR codes or links can't be used."}</span>`);
     case 'colors':
       return dk('<b>Card colors</b>', '', PALETTES.map((p) => `<button class="pal" data-pal="${p.id}" aria-pressed="${p.id === S.palette}" style="background:${paletteCss(p.id)}" aria-label="${p.id} colors"><i style="background:${p.accent}"></i></button>`).join(''));
     case 'effects': {
@@ -1230,8 +1290,9 @@ function renderPop(force = false) {
   if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
   syncSheet();
 }
-function setTool(t: string | null) {
-  tool = t === tool ? null : t;
+function setTool(t: string | null, target: Replacement | null = null) {
+  tool = !target && t === tool ? null : t;
+  replacement = target;
   // Let the tray scroll without a competing card render. Play and Replay
   // are still available if someone deliberately wants to audition the card.
   if (tool && playing) {
@@ -1280,6 +1341,26 @@ function addExtra(el: El) {
   refresh();
 }
 
+function replaceAsset(target: Replacement, src: string): boolean {
+  const el = scene.elements.find((item) => item.id === target.id);
+  if (replacement !== target || view !== 'editor' || S.tpl !== target.template || !el
+    || (el.type !== 'sticker' && el.type !== 'image') || el.type !== target.kind
+    || el.src !== target.previous) return false;
+  if (el.src !== rel(src)) {
+    commit();
+    // Extra elements already have storage; preserve every field but the asset.
+    // Base/template elements instead use their existing stable override key.
+    const own = S.extra.find((item) => item.id === target.id);
+    if (own && (own.type === 'sticker' || own.type === 'image')) own.src = src;
+    else (S.ov[target.id] ??= {}).src = src;
+    selected = target.id;
+    setTool(null);
+    void refresh();
+    toast(target.kind === 'image' ? 'Photo replaced.' : 'Sticker replaced.');
+  } else setTool(null);
+  return true;
+}
+
 function bindPop() {
   const body = $('#pop');
   body.addEventListener('click', async (ev) => {
@@ -1313,6 +1394,7 @@ function bindPop() {
       addExtra({ type: 'text', id: `t${Date.now()}${uid++}`, role: 'text', text: p.text, font: p.font, size: p.size, weight: p.weight, color: contrastOf(paletteBg()), align: 'center', x: 0, y: 0, w: 800, h: p.size * 1.4, anim: { in: 'rise3d', delay: 0.2 } } as TextEl);
       setTimeout(() => startInline(selected!), 60);
     } else if (d.stk) {
+      if (replacement?.kind === 'sticker') { replaceAsset(replacement, d.stk); return; }
       const icon = d.stk.startsWith('packs/icons/');
       addExtra({ type: 'sticker', id: `s${Date.now()}${uid++}`, src: d.stk, x: 0, y: 0, w: icon ? 170 : 240, h: icon ? 170 : 240, anim: { in: 'pop', delay: 0.15, loop: icon ? 'none' : 'hover3d' } });
     } else if (d.pack) { stkPack = d.pack; renderPop(true); }
@@ -1363,11 +1445,11 @@ function bindPop() {
   });
   body.addEventListener('change', (ev) => {
     const tgt = ev.target as HTMLInputElement;
-    if (tgt.id === 'photo-in' && tgt.files?.[0]) addPhoto(tgt.files[0]).finally(() => { tgt.value = ''; });
+    if (tgt.id === 'photo-in' && tgt.files?.[0]) addPhoto(tgt.files[0], replacement?.kind === 'image' ? replacement : null).finally(() => { tgt.value = ''; });
   });
 }
 /** Adds a photo after checking it holds no QR code: a card may only carry our own QR. */
-async function addPhoto(file: File) {
+async function addPhoto(file: File, target: Replacement | null = null) {
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.src = url;
@@ -1382,6 +1464,10 @@ async function addPhoto(file: File) {
   if (await hasQRCode(img)) {
     URL.revokeObjectURL(url);
     toast("This photo has a QR code in it, so it can't go on a card. Please pick another photo.");
+    return;
+  }
+  if (target) {
+    if (!replaceAsset(target, url)) URL.revokeObjectURL(url);
     return;
   }
   addExtra({ type: 'image', id: `p${Date.now()}`, src: url, mask: 'polaroid', x: 0, y: 0, w: 520, h: 520, rot: -3, anim: { in: 'flip', delay: 0.2, loop: 'hover3d' } });
@@ -1523,6 +1609,7 @@ function bindStudio() {
   });
   const editorResize = new ResizeObserver(() => { if (view === 'editor') { drawEditor(); positionHud(); } });
   for (const id of ['#ed-stage', '#pop', '#hud']) editorResize.observe($(id));
+  window.visualViewport?.addEventListener('resize', () => { if (view === 'editor') drawEditor(); }, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (view !== 'editor') return;
     if (document.hidden) {
@@ -2574,6 +2661,7 @@ function paintRevealThumbs() {
 // link navigation, so pressing "Studio" while already in the studio still works.
 let view = 'home';
 function show(v: string, scrollTo?: string) {
+  if (v !== 'editor' && replacement) setTool(null);
   if (sharedPage && v !== 'card') {
     releasePageAudio();
     location.assign(v === 'editor' ? '/#editor' : '/' + (scrollTo ? '#' + encodeURIComponent(scrollTo) : ''));
@@ -2645,6 +2733,7 @@ function bind() {
       case 'redo': {
         const back = d.act === 'undo' ? undoStack : redoStack, forward = d.act === 'undo' ? redoStack : undoStack;
         if (back.length) {
+          if (replacement) setTool(null);
           forward.push(JSON.stringify(S));
           const previousMusic = S.music;
           S = JSON.parse(back.pop()!);
@@ -2659,6 +2748,15 @@ function bind() {
         drawEditor(); renderChrome(); break;
       case 'replay': restartAnim(true); playStudioSoundAt(0); renderChrome(); break;
       case 'studio-sound': toggleStudioSound(); break;
+      case 'layer-back':
+      case 'layer-front': {
+        const active = cur();
+        if (active) layer(active, d.act === 'layer-back' ? 'down' : 'up');
+        break;
+      }
+      case 'replace-object': chooseAction('replace'); break;
+      case 'delete-object': chooseAction('del'); break;
+      case 'clear-object': closeRadial(); closeHud(); select(null); drawEditor(); break;
       case 'reset': stopMusic(); commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
       case 'download': openDownloads(); break;
       case 'send': openSend(); break;
@@ -2735,8 +2833,8 @@ function bind() {
   addEventListener('resize', () => { if (view === 'editor') drawEditor(); });
   addEventListener('keydown', (e) => {
     if (view !== 'editor') return;
-    if (e.key === 'Escape') { if (rad) closeRadial(); else if (hudKind) closeHud(); else if (tool) setTool(null); else select(null); return; }
-    if ((e.target as HTMLElement).matches('input,textarea,select')) return;
+    if (e.key === 'Escape') { if (rad) closeRadial(true); else if (hudKind) closeHud(); else if (tool) setTool(null); else select(null); return; }
+    if ((e.target as HTMLElement).matches('input,textarea,select,button,a,[contenteditable]')) return;
     const el = cur();
     if ((e.key === 'Delete' || e.key === 'Backspace') && el) { removeEl(el); e.preventDefault(); }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { (document.querySelector(e.shiftKey ? '#redo' : '#undo') as HTMLElement).click(); e.preventDefault(); }
@@ -2748,7 +2846,7 @@ function bind() {
       quick();
       e.preventDefault();
     }
-    if (el && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { const r = $('[data-h=menu]').getBoundingClientRect(); openRadial(r.left + r.width / 2, r.top + r.height / 2, 'click'); e.preventDefault(); }
+    if (el && (e.key === 'Enter' || e.key === ' ') && !e.repeat) { const r = $('[data-h=menu]').getBoundingClientRect(); openRadial(r.left + r.width / 2, r.top + r.height / 2, true); e.preventDefault(); }
   });
 }
 
