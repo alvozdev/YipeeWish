@@ -85,15 +85,16 @@ header .sp{flex:1}
 .stats div{padding:16px 12px 0 0}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
-/* Native swipe rail: the artwork is stable and the cards are real links. */
-.heroart{min-width:0;container-type:inline-size;--deck-width:min(72cqw,286px,36svh);--deck-gap:clamp(12px,3vw,22px)}
-.hero-rail{position:relative;display:flex;gap:var(--deck-gap);list-style:none;margin:0;padding:10px calc((100% - var(--deck-width)) / 2) 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
-.hero-rail::-webkit-scrollbar{display:none}
-.hero-slide{flex:0 0 var(--deck-width);min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
-.hero-link{display:block;padding:6px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);text-decoration:none}
-.hero-link:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
-.hero-link img{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:11px;background:var(--bg2)}
-.hero-link .deck-name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 7px 3px;min-height:32px;font-size:clamp(.68rem,2.7vw,.88rem);font-weight:600;line-height:1.2}
+/* Three-card Scroll Dive: one cover per link, no paint-heavy canvas during scroll. */
+.heroart{min-width:0;container-type:inline-size}
+.hero-orbit{position:relative;list-style:none;margin:0;padding:0;height:clamp(270px,83cqw,530px);perspective:850px;isolation:isolate}
+.hero-slide{position:absolute;inset:50% auto auto 50%;width:min(45cqw,290px,35svh);transform:translate(-50%,-50%);z-index:3}
+.hero-slide:nth-child(2){transform:translate(-50%,-50%) translate(-28cqw,16px) rotateY(15deg) rotate(-6deg) scale(.8);z-index:1}
+.hero-slide:nth-child(3){transform:translate(-50%,-50%) translate(28cqw,16px) rotateY(-15deg) rotate(6deg) scale(.8);z-index:1}
+.hero-link{display:block;padding:clamp(4px,1.25cqw,8px);border:1px solid var(--line);border-radius:clamp(12px,4cqw,22px);background:var(--surface);color:var(--ink);box-shadow:0 20px 32px -22px rgba(42,20,28,.46);text-decoration:none}
+.hero-link:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.hero-link img{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:clamp(8px,2.7cqw,15px);background:var(--bg2);pointer-events:none}
+.hero-link .deck-name{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 4px 1px;min-height:28px;font-size:clamp(.69rem,2.9cqw,.9rem);font-weight:650;line-height:1.2}
 .deck-name svg{flex:none;color:var(--accent-2)}
 .hero-rail-controls{display:flex;align-items:center;justify-content:center;gap:10px}
 .hero-rail-controls .ib{width:44px;height:44px;border:1px solid var(--line);background:var(--surface)}
@@ -161,14 +162,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 body[data-page=editor] footer{display:none}
 
 /* studio */
-.studio{position:relative;height:calc(100dvh - 60px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
-.st-top{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;z-index:5}
+.studio{position:relative;height:calc(100dvh - 60px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--bg)}
+.st-top{grid-row:1;display:flex;align-items:center;gap:10px;padding:12px 16px 4px;z-index:5}
 .tbar{display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;flex:1;max-width:620px;margin-inline:auto}
 .tbar .div{width:1px;height:22px;background:var(--line);margin:0 6px}
 .tbar input[type=range]{flex:1;accent-color:var(--accent);min-width:60px}
 #tcode{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;width:40px;text-align:end;margin-inline-end:6px}
 .st-actions{display:flex;gap:8px}
-.st-stage{position:relative;display:grid;place-items:center;overflow:hidden}
+.st-stage{grid-row:3;position:relative;display:grid;place-items:center;overflow:hidden}
 #ed-wrap{position:relative;transition:translate .7s var(--spring)}
 .pop-open #st-hint{display:none}
 #ed-cv{display:block;border-radius:16px;box-shadow:0 40px 80px -40px rgba(24,24,27,.55),0 0 0 1px var(--line)}
@@ -285,10 +286,17 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 #radial.ready .r-item{transition-delay:0s}
 #radial.on .r-item.hot,#radial.on .r-item:hover,#radial.on .r-item:focus-visible{background:var(--accent);color:#fff;transform:rotate(var(--a)) translate(100px) rotate(calc(-1 * var(--a))) scale(1.14)}
 #radial.on .r-item.danger.hot,#radial.on .r-item.danger:hover{background:#c2413a}
-#inline-ed{position:absolute;transform:translate(-50%,-50%);background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px dashed var(--accent);border-radius:12px;resize:none;padding:6px 10px;outline:none;overflow:hidden;z-index:4}
-.st-bottom{display:flex;align-items:center;gap:12px;margin:4px 16px 14px;padding:10px 12px;border-radius:24px;z-index:5}
+/* The editor lives in the visual viewport, not in the clipped/scaled card. */
+#dlg-edit-text[open]{position:fixed;inset:auto;left:var(--text-left,50%);top:var(--text-top,50%);translate:-50% -50%;margin:0;width:min(460px,var(--text-width,calc(100vw - 24px)));max-width:none;max-height:var(--text-height,calc(100dvh - 24px));border-radius:18px;background:var(--surface);animation:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:auto;overscroll-behavior:contain}
+#dlg-edit-text::backdrop{background:rgba(9,9,11,.46);backdrop-filter:none;-webkit-backdrop-filter:none}
+.text-editor-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 6px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.text-editor-head h2{font-family:inherit;font-size:16px;margin:0;line-height:1.2}
+.text-editor-head button{font-size:14px;min-height:44px;padding-inline:12px}
+.text-editor-head .text-editor-actions{display:flex;gap:4px;flex:none}
+#inline-ed{display:block;width:100%;height:clamp(60px,calc(var(--text-height,50dvh) - 64px),220px);border:0;border-radius:0;outline-offset:-2px;background:var(--surface);color:var(--ink);font:500 18px/1.45 Outfit,system-ui,sans-serif;padding:10px 14px;resize:none;overflow:auto;overscroll-behavior:contain;scroll-padding:10px}
+.st-bottom{grid-row:4;display:flex;align-items:center;gap:12px;margin:4px 16px 14px;padding:10px 12px;border-radius:24px;z-index:5}
 .studio.has-selection .st-bottom{display:none}
-.st-quick{display:flex;align-items:center;justify-content:center;gap:6px;justify-self:center;max-width:calc(100% - 16px);margin:2px 8px 8px;padding:4px;border-radius:20px;z-index:5}
+.st-quick{grid-row:2;display:flex;align-items:center;justify-content:center;gap:6px;justify-self:center;max-width:calc(100% - 16px);margin:4px 8px 2px;padding:4px;border-radius:16px;z-index:5}
 .quick-layers{display:flex;gap:1px;border-inline-end:1px solid var(--line);padding-inline-end:3px}
 .st-quick .ib,.st-quick .chip{min-height:44px}
 .st-quick .ib{width:44px;height:44px}
@@ -593,20 +601,15 @@ body[data-shared-card] #privacy-settings{display:none}
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <section class="heroart" aria-label="Featured card designs" aria-roledescription="carousel">
-   <ul class="hero-rail" id="hero-rail" data-native-scroll>
+  <section class="heroart" aria-label="Three featured card designs" aria-roledescription="carousel">
+   <ul class="hero-orbit" id="hero-rail">
     <li class="hero-slide"><a class="hero-link" href="/?t=birthday-premium-nocturne#editor" rel="nofollow" aria-label="Open the birthday card in Studio"><img draggable="false" src="/thumbs/birthday-premium-nocturne.webp" width="300" height="420" alt="" decoding="async" fetchpriority="high"><span class="deck-name">Birthday<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
     <li class="hero-slide"><a class="hero-link" href="/?t=wedding-premium-engraving#editor" rel="nofollow" aria-label="Open the wedding card in Studio"><img draggable="false" src="/thumbs/wedding-premium-engraving.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Wedding<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
     <li class="hero-slide"><a class="hero-link" href="/?t=thank-you-premium-modernist#editor" rel="nofollow" aria-label="Open the thank you card in Studio"><img draggable="false" src="/thumbs/thank-you-premium-modernist.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Thank you<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
-    <li class="hero-slide"><a class="hero-link" href="/?t=anniversary-premium-letterpress#editor" rel="nofollow" aria-label="Open the anniversary card in Studio"><img draggable="false" src="/thumbs/anniversary-premium-letterpress.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Anniversary<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
-    <li class="hero-slide"><a class="hero-link" href="/?t=congratulations-premium-nocturne#editor" rel="nofollow" aria-label="Open the congratulations card in Studio"><img draggable="false" src="/thumbs/congratulations-premium-nocturne.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Congratulations<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
-    <li class="hero-slide"><a class="hero-link" href="/?t=new-baby-premium-engraving#editor" rel="nofollow" aria-label="Open the new baby card in Studio"><img draggable="false" src="/thumbs/new-baby-premium-engraving.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">New baby<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
-    <li class="hero-slide"><a class="hero-link" href="/?t=christmas-premium-letterpress#editor" rel="nofollow" aria-label="Open the christmas card in Studio"><img draggable="false" src="/thumbs/christmas-premium-letterpress.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Christmas<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
-    <li class="hero-slide"><a class="hero-link" href="/?t=good-morning-premium-modernist#editor" rel="nofollow" aria-label="Open the good morning card in Studio"><img draggable="false" src="/thumbs/good-morning-premium-modernist.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Good morning<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
    </ul>
    <div class="hero-rail-controls" hidden>
     <button type="button" class="ib" id="hero-rail-prev" aria-label="Previous design" aria-controls="hero-rail" aria-disabled="true" data-ico="chevron"></button>
-    <span id="hero-rail-count" aria-label="Design 1 of 8">1 / 8</span>
+    <span id="hero-rail-count" aria-label="Design 1 of 3">1 / 3</span>
     <button type="button" class="ib" id="hero-rail-next" aria-label="Next design" aria-controls="hero-rail" aria-disabled="false" data-ico="chevron"></button>
    </div>
    <span class="sr-only" id="hero-rail-status" role="status"></span>
@@ -673,18 +676,6 @@ body[data-shared-card] #privacy-settings{display:none}
     <button class="btn" data-act="send" aria-label="Send"><span data-ico="send" data-s="18"></span><span class="lbl">Send</span></button>
    </div>
   </div>
-  <div class="st-stage" id="ed-stage">
-   <div id="ed-wrap">
-    <canvas id="ed-cv" width="10" height="14" role="img" aria-label="Your card. Tap an item to select it, drag to move it, press and hold for its options."></canvas>
-    <div id="ov"></div>
-    <div id="sel" hidden><button data-h="rot" aria-label="Rotate"></button><button data-h="scale" aria-label="Resize"></button><button type="button" data-h="menu" aria-label="Options for this item" aria-haspopup="menu" aria-controls="radial" aria-expanded="false" data-ico="menu" data-s="20"></button></div>
-    <textarea id="inline-ed" hidden aria-label="Edit text" spellcheck="true"></textarea>
-   </div>
-   <nav class="rail glass" id="rail" aria-label="Add to your card"></nav>
-   <div id="pop" class="glass dock" hidden role="region"></div>
-   <div id="hud" class="glass dock" hidden role="region"></div>
-   <p id="st-hint" class="glass">Tap anything on the card, then press its dial or hold to see options</p>
-  </div>
   <div id="selected-actions" class="st-quick glass" role="group" aria-label="Selected object actions" hidden>
    <div class="quick-layers" role="group" aria-label="Layer order">
     <button type="button" class="ib" data-act="layer-back" aria-label="Move layer backward" title="Move layer backward" data-ico="layer-down"></button>
@@ -695,6 +686,17 @@ body[data-shared-card] #privacy-settings{display:none}
    <button type="button" class="ib" data-act="clear-object" aria-label="Clear selection" title="Clear selection" data-ico="close" data-s="18"></button>
    <span class="sr-only" id="layer-position" role="status"></span>
   </div>
+  <div class="st-stage" id="ed-stage">
+   <div id="ed-wrap">
+    <canvas id="ed-cv" width="10" height="14" role="img" aria-label="Your card. Tap an item to select it, drag to move it, press and hold for its options."></canvas>
+    <div id="ov"></div>
+    <div id="sel" hidden><button data-h="rot" aria-label="Rotate"></button><button data-h="scale" aria-label="Resize"></button><button type="button" data-h="menu" aria-label="Options for this item" aria-haspopup="menu" aria-controls="radial" aria-expanded="false" data-ico="menu" data-s="20"></button></div>
+   </div>
+   <nav class="rail glass" id="rail" aria-label="Add to your card"></nav>
+   <div id="pop" class="glass dock" hidden role="region"></div>
+   <div id="hud" class="glass dock" hidden role="region"></div>
+   <p id="st-hint" class="glass">Tap anything on the card, then press its dial or hold to see options</p>
+  </div>
   <div class="st-bottom glass">
    <button class="occ-btn" id="occ-btn" aria-haspopup="true"><b><span id="occ-name">Birthday</span><span data-ico="chevron" data-s="16"></span></b><small id="strip-count"></small></button>
    <button class="chip strip-premium" type="button" id="strip-premium" aria-label="Show only premium designs" aria-pressed="false">Premium</button>
@@ -704,6 +706,17 @@ body[data-shared-card] #privacy-settings{display:none}
   <div id="occ-pop" class="glass" hidden><h4 style="margin-top:0">Occasion</h4><div id="occ-list"></div></div>
  </div>
 </div>
+
+<dialog id="dlg-edit-text" aria-labelledby="edit-text-title">
+ <header class="text-editor-head">
+  <h2 id="edit-text-title">Edit text</h2>
+  <div class="text-editor-actions">
+   <button type="button" id="edit-text-cancel" class="btn ghost">Cancel</button>
+   <button type="button" id="edit-text-done" class="btn">Done</button>
+  </div>
+ </header>
+ <textarea id="inline-ed" aria-labelledby="edit-text-title" autofocus spellcheck="true" dir="auto"></textarea>
+</dialog>
 
 <div data-view="card" hidden>
  <div class="rcp">
