@@ -1496,16 +1496,11 @@ function loopFor(id: string) {
 let ownsMediaSession = false;
 const audioActions = ['play', 'pause', 'stop'] as const;
 
-function setCardMediaSession(id: string) {
-  const track = TRACKS.find((t) => t.id === id);
-  if (!track || !navigator.mediaSession || typeof MediaMetadata === 'undefined') return;
+function setCardMediaSession() {
+  if (!navigator.mediaSession || typeof MediaMetadata === 'undefined') return;
   const session = navigator.mediaSession;
-  const source = track.source.split(' — public domain')[0];
-  const artist = track.source.startsWith('Original') ? 'YippeeWish'
-    : track.source.startsWith('Traditional') ? 'Traditional • arr. YippeeWish'
-      : source.split(',')[0] + ' • arr. YippeeWish';
   try {
-    session.metadata = new MediaMetadata({ title: track.label, artist, album: 'YippeeWish card soundtrack' });
+    session.metadata = new MediaMetadata({ title: 'Sound from this card', artist: 'YippeeWish' });
     session.playbackState = 'playing';
     ownsMediaSession = true;
   } catch { return; }
@@ -1553,7 +1548,7 @@ async function startMusic(id = S.music, fade = 0.25, recipient = false) {
   musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + Math.max(0.05, fade));
   musicNode.connect(musicGain).connect(a.destination);
   musicNode.start();
-  if (recipient) setCardMediaSession(id);
+  if (recipient) setCardMediaSession();
 }
 function stopMusic() {
   musicRequest++;
@@ -2245,7 +2240,6 @@ async function showRecipient() {
   rcpRun?.destroy();
   rcpRun = null;
   rcpOpen = false;
-  $('#rcp-sound-toggle').hidden = true;
   const head = $('#rcp-head');
   gsap.killTweensOf(head);
   gsap.set(head, { clearProps: 'all' });
@@ -2313,17 +2307,13 @@ async function showRecipient() {
   stage.classList.remove('loading');
   hit.disabled = false;
   openingGuide(D, !stage.hidden);
-  showCardTrack(stage.hidden);
+  showCardSound(stage.hidden);
 }
 
-function showCardTrack(locked = false) {
-  const track = TRACKS.find((item) => item.id === rcpScene?.music);
-  $('#rcp-sound').hidden = !track || locked;
-  $('#rcp-soundtrack').hidden = !track || locked;
-  if (track) {
-    $('#rcp-track-name').textContent = track.label;
-    $('#rcp-track-source').textContent = track.source.replace(/ \(US: [^)]+\)/, '');
-  }
+function showCardSound(locked = false) {
+  const available = Boolean(rcpScene?.music) && !locked;
+  $('#rcp-sound').hidden = !available;
+  $('#rcp-soundtrack').hidden = !available || !rcpOpen;
 }
 
 async function openCard() {
@@ -2338,7 +2328,7 @@ async function openCard() {
   try { navigator.vibrate?.(12); } catch {}
   if (soundOn && !document.hidden) audio().resume().catch(() => {});
   if (s.music && soundOn) startMusic(s.music, 2.2, true);
-  $('#rcp-sound-toggle').hidden = !s.music;
+  showCardSound();
   $('#rcp-hint').hidden = true;
   gsap.to('#rcp-head', { opacity: 0, height: 0, marginBottom: 0, duration: reduced ? 0 : 0.6, ease: 'power2.inOut', delay: reduced ? 0 : 0.35 });
   const cv = $<HTMLCanvasElement>('#rcp-cv');
@@ -2606,7 +2596,7 @@ function bind() {
         $('#rcp-stage').hidden = false;
         $('#rcp-hint').hidden = false;
         openingGuide(incomingCard?.delivery ?? S.delivery, true);
-        showCardTrack();
+        showCardSound();
         break;
     }
   });
