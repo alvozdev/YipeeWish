@@ -34,11 +34,11 @@ for (const t of TEMPLATES) {
   if (!copy.has(t.occasion)) copy.set(t.occasion, JSON.parse(fs.readFileSync(path.join(root, `content/en/occasions/${t.occasion}.json`), 'utf8')));
   const c = copy.get(t.occasion)!;
   const text = { headline: c.headlines[t.headlineIdx % c.headlines.length], subline: c.sublines[t.sublineIdx % c.sublines.length], lang: 'en', format: 'card' as const };
-  const variants = [{ suffix: '', subline: text.subline }];
+  const variants: { suffix: string; subline: string; recipient?: string }[] = [{ suffix: '', subline: text.subline }];
   if (t.premium) for (const [key, recipient] of Object.entries(c.recipients)) {
     const dedication = recipientDedication(key);
     if (dedication && recipient.title && recipient.intro && recipient.messages.length >= 8) {
-      variants.push({ suffix: `--${key}`, subline: dedication });
+      variants.push({ suffix: `--${key}`, subline: dedication, recipient: key });
     }
   }
   const scene = buildScene(t, text);
@@ -56,7 +56,7 @@ for (const t of TEMPLATES) {
   // A moment into the animation, so entrance effects have settled.
   for (const variant of variants) {
     const file = path.join(out, `${t.id}${variant.suffix}.webp`);
-    const edition = variant.suffix ? buildScene(t, { ...text, subline: variant.subline }) : scene;
+    const edition = variant.suffix ? buildScene(t, { ...text, subline: variant.subline, recipient: variant.recipient }) : scene;
     renderScene(canvas.getContext('2d') as any, edition, { scale: sc, assets, t: 3.5 } as any);
     fs.writeFileSync(file, await canvas.encode('webp', 78));
     n++;

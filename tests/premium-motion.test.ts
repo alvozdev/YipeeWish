@@ -12,7 +12,7 @@ test('animated Premium scenes round-trip through the sharing validator in all fo
       version: 1, scene, from: '', occasion: occasion.slug, palette: template.palette,
       delivery: { kind: 'envelope', color: '#fffaaa', accent: '#000000', liner: 'plain', seal: '' },
     }), `${template.id} / ${format}`);
-    assert(scene.elements.filter((el) => el.type === 'sticker').length >= 3, template.id);
+    assert(scene.elements.filter((el) => el.type !== 'text' && el.anim).length >= 3, template.id);
   }
 });
 

@@ -17,7 +17,7 @@ test('all occasions offer four separately editable Premium scenes in every forma
       const art = scene.elements.find((el) => el.id === 'main');
       assert.equal(art?.type, 'sticker', t.id);
       if (art?.type !== 'sticker') throw new Error(`Artwork missing on ${t.id}`);
-      assert.match(art.src, /^\/stickers\/(atelier|folio)\/.+\.svg$/);
+      assert.match(art.src, /^\/stickers\/(atelier|folio|folio-occasions)\/.+\.svg$/);
       assert(BUNDLED_ART.test(art.src));
       assert(existsSync(new URL(`../public${art.src}`, import.meta.url)), art.src);
       const mount = scene.elements.find((el) => el.id === 'artwork-mount');

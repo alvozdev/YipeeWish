@@ -19,7 +19,7 @@ const reel = (template: Template) => {
   return JSON.stringify(buildScene(template, {
     headline: copy.headlines[template.headlineIdx % copy.headlines.length],
     subline: dedication ?? copy.sublines[template.sublineIdx % copy.sublines.length],
-    lang: 'en', format: 'card',
+    lang: 'en', format: 'card', recipient: dedication ? recipient : undefined,
   }));
 };
 ---
