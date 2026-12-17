@@ -1,12 +1,16 @@
 /**
- * Built-in music, synthesized in the browser with the Web Audio API.
+ * Built-in music, with original arrangements synthesized using Web Audio and
+ * individually vetted recordings from the public domain.
  *
  * Every track is either an original composition written for YippeeWish or a
  * public-domain melody (traditional or composer died > 100 years ago) in our
- * own arrangement. Nothing is sampled, so there is no licensing risk and no
- * audio file to download. The same renderer produces the preview and the
+ * own arrangement, or a recording distributed under its own documented licence.
+ * The same music engine supplies the preview and the
  * audio track muxed into MP4 exports. See docs/LICENSES.md#music.
  */
+
+import { renderRecorded } from './recorded-music';
+import { STUDIO_TRACKS } from './studio-music';
 
 export interface Track {
   id: string;
@@ -16,11 +20,15 @@ export interface Track {
   bpm: number;
   source: string;
   build: () => Note[];
-  /** Length of one loop in beats. */
+  /** Optional same-origin asset from the individually licensed catalogue. */
+  asset?: string;
+  /** Length of one synth loop in beats. */
   loopBeats: number;
 }
 
-export type Voice = 'box' | 'pluck' | 'pad' | 'bass' | 'bell' | 'kick' | 'clap' | 'hat' | 'piano';
+export type Voice = 'box' | 'pluck' | 'pad' | 'bass' | 'bell' | 'kick' | 'clap' | 'hat' | 'piano'
+  | 'felt' | 'nylon' | 'rhodes' | 'upright' | 'chank' | 'bowed' | 'glass' | 'pizz' | 'reed'
+  | 'brush' | 'brush-snare' | 'rim' | 'soft-kick';
 export interface Note {
   /** Beat position. */
   b: number;
@@ -265,20 +273,42 @@ export const TRACKS: Track[] = [
       ...bassLine(['C3', 'F2', 'G2', 'C3'], 4, 0.45),
     ],
   },
+  ...STUDIO_TRACKS,
 ];
+
+// Individual CC0 recordings, bundled so recipient links and exports do not
+// depend on a third-party stream. Attribution and source hashes: docs/LICENSES.md.
+TRACKS.push(
+  { id: 'sax-and-piano', label: 'Sax & Piano', mood: 'romantic', bpm: 60, loopBeats: 28,
+    asset: '/audio/sax-and-piano.mp3', build: () => [], source: 'Maarten Schellekens · CC0 1.0' },
+  { id: 'swingshot', label: 'Swingshot', mood: 'playful', bpm: 60, loopBeats: 40,
+    asset: '/audio/swingshot.mp3', build: () => [], source: 'Haley Halcyon · CC0 1.0' },
+);
 
 export function trackById(id: string | undefined): Track | undefined {
   return TRACKS.find((t) => t.id === id);
 }
 
 const freq = (n: number) => 440 * Math.pow(2, (n - 69) / 12);
+const waveCache = new WeakMap<BaseAudioContext, Map<Voice, PeriodicWave>>();
+function bodyWave(ctx: BaseAudioContext, v: Voice, partials: number[]) {
+  let waves = waveCache.get(ctx);
+  if (!waves) { waves = new Map(); waveCache.set(ctx, waves); }
+  let wave = waves.get(v);
+  if (!wave) {
+    const imag = Float32Array.from([0, ...partials]);
+    wave = ctx.createPeriodicWave(new Float32Array(imag.length), imag, { disableNormalization: true });
+    waves.set(v, wave);
+  }
+  return wave;
+}
 
 function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: number, spb: number, noise: AudioBuffer) {
   const vel = (note.vel ?? 0.8) * 0.5;
   const dur = note.d * spb;
   const g = ctx.createGain();
   // Spread notes a little across the stereo field so the mix sounds wider and less boxy.
-  if (typeof (ctx as any).createStereoPanner === 'function' && note.v !== 'kick' && note.v !== 'bass') {
+  if (typeof (ctx as any).createStereoPanner === 'function' && !['kick', 'soft-kick', 'bass', 'upright'].includes(note.v)) {
     const pan = ctx.createStereoPanner();
     pan.pan.value = Math.max(-0.45, Math.min(0.45, ((note.n % 12) - 5.5) / 14 + (note.v === 'hat' ? 0.25 : 0)));
     g.connect(pan).connect(out);
@@ -288,17 +318,29 @@ function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: numbe
     g.gain.exponentialRampToValueAtTime(peak, when + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, when + attack + decay);
   };
-  const osc = (type: OscillatorType, f: number, detune = 0, gain = 1, stopAt = when + dur + 2) => {
+  const osc = (type: OscillatorType, f: number, detune = 0, gain = 1, stopAt = when + dur + 2, soften = false) => {
     const o = ctx.createOscillator();
     o.type = type;
     o.frequency.value = f;
     o.detune.value = detune;
     const og = ctx.createGain();
     og.gain.value = gain;
+    if (soften) {
+      og.gain.setValueAtTime(gain, when);
+      og.gain.exponentialRampToValueAtTime(.0001, stopAt);
+    }
     o.connect(og).connect(g);
     o.start(when);
     o.stop(stopAt);
     return o;
+  };
+  const body = (partials: number[], f: number, stopAt: number) => {
+    const o = ctx.createOscillator();
+    o.setPeriodicWave(bodyWave(ctx, note.v, partials));
+    o.frequency.value = f;
+    o.connect(g);
+    o.start(when);
+    o.stop(stopAt);
   };
   const noiseSrc = (filterType: BiquadFilterType, f: number) => {
     const s = ctx.createBufferSource();
@@ -376,8 +418,123 @@ function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: numbe
       env(0.001, 0.05, vel * 0.5);
       noiseSrc('highpass', 7000);
       break;
+    case 'felt': {
+      const end = when + dur + .75;
+      const body = Math.max(.18, dur);
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.exponentialRampToValueAtTime(vel * .64, when + .012);
+      g.gain.exponentialRampToValueAtTime(vel * .24, when + .17);
+      g.gain.exponentialRampToValueAtTime(vel * .09, when + .18 + body * .72);
+      g.gain.exponentialRampToValueAtTime(.0001, end);
+      osc('sine', f, -1.8, .72, end + .03);
+      osc('triangle', f, 2.6, .24, end + .03);
+      osc('sine', f * 2.003, .9, .16, end + .03);
+      osc('sine', f * 3.013, 0, .07 + vel * .14, when + .11, true);
+      break;
+    }
+    case 'nylon': {
+      const end = when + dur + .17;
+      env(.006, dur + .14, vel * .63);
+      body([.67, .27, .055, 0, .022], f, end);
+      osc('sine', f * 3.004, 0, .13, when + .08, true);
+      break;
+    }
+    case 'rhodes': {
+      // Decaying tone-bar overtone above a sustained, lightly detuned fundamental.
+      const end = when + dur + .65;
+      env(.011, dur + .57, vel * .65);
+      body([.97, .124, .038], f, end);
+      osc('sine', f * 6.95, 0, .13 + vel * .13, when + .105, true);
+      break;
+    }
+    case 'upright': {
+      const end = when + dur + .26;
+      env(.009, dur + .19, vel * .84);
+      body([.98, .12, .022], f, end);
+      osc('triangle', 4 * f, 0, .075, when + .09, true);
+      break;
+    }
+    case 'chank': {
+      const end = when + dur + .095;
+      env(.003, dur + .06, vel * .59);
+      body([.55, .073, .16, 0, .085, 0, .026], f, end);
+      break;
+    }
+    case 'bowed': {
+      const rise = Math.min(.96, dur * .35);
+      const release = when + dur + .71;
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.exponentialRampToValueAtTime(vel * .38, when + rise);
+      g.gain.linearRampToValueAtTime(vel * .29, when + dur * .85);
+      g.gain.exponentialRampToValueAtTime(.0001, release);
+      const partial = osc('triangle', f, -5, .4, release + .02);
+      osc('triangle', f, 5, .46, release + .02);
+      osc('sine', 2 * f, 0, .12, release + .02);
+      osc('sine', 3 * f, -2, .07, release + .02);
+      const lfo = ctx.createOscillator(), vibrato = ctx.createGain();
+      lfo.frequency.value = 4.35;
+      vibrato.gain.value = 3.2;
+      lfo.connect(vibrato).connect(partial.detune);
+      lfo.start(when); lfo.stop(release + .02);
+      break;
+    }
+    case 'glass': {
+      const end = when + dur + 1.08;
+      env(.024, dur + 1.01, vel * .75);
+      osc('sine', f, 0, .76, end);
+      osc('sine', 2.01 * f, 0, .22, end);
+      osc('sine', 2.72 * f, 0, .19, when + .88, true);
+      osc('sine', 5.19 * f, 0, .065, when + .27, true);
+      break;
+    }
+    case 'pizz': {
+      const end = when + dur + .25;
+      env(.005, dur + .20, vel * .63);
+      osc('triangle', f, -2, .58, end);
+      osc('sine', f, 2, .27, end);
+      osc('sine', 2 * f, 0, .22, when + .18, true);
+      osc('sine', 3 * f, 0, .12, when + .085, true);
+      break;
+    }
+    case 'reed': {
+      const end = when + dur + .16;
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.exponentialRampToValueAtTime(vel * .53, when + Math.min(.084, dur * .4));
+      g.gain.exponentialRampToValueAtTime(vel * .34, when + dur);
+      g.gain.exponentialRampToValueAtTime(.0001, end);
+      osc('sine', f, 0, .80, end + .02);
+      osc('triangle', f, 3, .30, end + .02);
+      osc('sine', 3 * f, 0, .19, end + .02);
+      osc('sine', 5 * f, 0, .07, end + .02);
+      break;
+    }
+    case 'brush':
+      env(.02, Math.max(.07, dur), vel * .57);
+      noiseSrc('bandpass', 5200 + 2500 * vel);
+      break;
+    case 'brush-snare':
+      env(.004, .12, vel * .77);
+      noiseSrc('highpass', 1750);
+      osc('triangle', 176, 0, .15, when + .08, true);
+      break;
+    case 'rim':
+      env(.0015, .066, vel * .62);
+      noiseSrc('bandpass', 2800);
+      osc('sine', 883, 0, .29, when + .05, true);
+      osc('sine', 1291, 0, .17, when + .028, true);
+      break;
+    case 'soft-kick': {
+      env(.006, .22, vel * 1.03);
+      const body = osc('sine', 118, 0, 1, when + .27, true);
+      body.frequency.setValueAtTime(118, when);
+      body.frequency.exponentialRampToValueAtTime(47, when + .14);
+      break;
+    }
   }
 }
+
+const studioMasterIds: ReadonlySet<string> = new Set(STUDIO_TRACKS.map((t) => t.id));
+const studioMaster = (id: string) => studioMasterIds.has(id) ? `/audio/${id}.mp3` : null;
 
 /**
  * Render `seconds` of a track (looped) to an AudioBuffer. Fades out at the
@@ -386,7 +543,10 @@ function playNote(ctx: BaseAudioContext, out: AudioNode, note: Note, when: numbe
 export async function renderTrack(id: string, seconds: number, sampleRate = 44100): Promise<AudioBuffer | null> {
   const track = trackById(id);
   if (!track || typeof OfflineAudioContext === 'undefined') return null;
-  return render(track, seconds, sampleRate, true);
+  if (track.asset) return renderRecorded(track.asset, sampleRate, seconds);
+  const master = studioMaster(id);
+  const prepared = master && await renderRecorded(master, sampleRate, seconds);
+  return prepared || render(track, seconds, sampleRate, true);
 }
 
 /**
@@ -397,6 +557,10 @@ export async function renderTrack(id: string, seconds: number, sampleRate = 4410
 export async function renderLoop(id: string, minSeconds = 16, sampleRate = 44100): Promise<AudioBuffer | null> {
   const track = trackById(id);
   if (!track || typeof OfflineAudioContext === 'undefined') return null;
+  if (track.asset) return renderRecorded(track.asset, sampleRate);
+  const master = studioMaster(id);
+  const prepared = master && await renderRecorded(master, sampleRate);
+  if (prepared) return prepared;
   const loopSec = track.loopBeats * (60 / track.bpm);
   const len = loopSec * Math.max(1, Math.ceil(minSeconds / loopSec));
   const tail = 2.5;
@@ -433,7 +597,12 @@ async function render(track: Track, seconds: number, sampleRate: number, fadeOut
   body.gain.value = 2;
   // Hall reverb from a synthetic stereo impulse with a short pre-delay.
   const conv = ctx.createConvolver();
-  const irLen = Math.floor(sampleRate * 2.4);
+  // A compact room keeps the new groove tracks crisp and lowers convolution
+  // cost on phones. Preserve the original hall on every legacy track.
+  const room = track.id === 'blue-hour' || track.id === 'first-light' ? 1.65
+    : track.id === 'ribbon-parade' ? .85
+      : STUDIO_TRACKS.includes(track) ? .48 : 2.4;
+  const irLen = Math.floor(sampleRate * room);
   const ir = ctx.createBuffer(2, irLen, sampleRate);
   for (let c = 0; c < 2; c++) {
     const d = ir.getChannelData(c);
