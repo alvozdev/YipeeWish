@@ -934,7 +934,7 @@ function closeHud() {
 function restartAnim(explicit = false) {
   editorStart = performance.now();
   editorLastPaint = -Infinity;
-  playing = explicit || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  playing = explicit || ((!tool || tool === 'effects') && !hudKind && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   scrubT = null;
   scheduleEditor();
 }
@@ -1232,6 +1232,16 @@ function renderPop(force = false) {
 }
 function setTool(t: string | null) {
   tool = t === tool ? null : t;
+  // Let the tray scroll without a competing card render. Play and Replay
+  // are still available if someone deliberately wants to audition the card.
+  if (tool && playing) {
+    playing = false;
+    scrubT = null;
+    if (editorFrame) cancelAnimationFrame(editorFrame);
+    editorFrame = 0;
+    if (timelineSound) stopMusic();
+    syncPlaybackButton();
+  }
   if (tool) closeHud();
   if (tool === 'effects') fxSel = null;
   renderPop(true);
