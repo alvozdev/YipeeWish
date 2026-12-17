@@ -18,6 +18,7 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
+import { clampUnit, orbitPose } from './home-orbit';
 import { gsap } from 'gsap';
 import { editionOpening } from './reveal-editions';
 import { bindOpeningGesture, gestureIcon, gestureName } from './opening-gesture';
@@ -251,8 +252,7 @@ function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number) 
   return cv.width / s.w;
 }
 
-/* Standard cards are stills. Premium previews share one low-rate playback
- * scheduler and only occupy a slot while most of the canvas is visible. */
+/* Home folios and Studio premium previews share one bounded, fair scheduler. */
 type AnimatedThumb = { scene: Scene; ctx: CanvasRenderingContext2D; started: number | null; lastSize: number };
 const animatedThumbs = new WeakMap<HTMLCanvasElement, AnimatedThumb>();
 const visibleThumbs = new Set<HTMLCanvasElement>();
@@ -260,7 +260,8 @@ const runningThumbs = new Set<HTMLCanvasElement>();
 const thumbMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let thumbPaused = false;
 let thumbTick = 0;
-const MAX_MOVING_THUMBS = 4;
+const THUMBS_PER_TICK = 8;
+let thumbCursor = 0;
 const THUMB_FRAME_MS = 1000 / 15;
 
 function drawThumb(cv: HTMLCanvasElement, thumb: AnimatedThumb, t: number) {
@@ -268,7 +269,7 @@ function drawThumb(cv: HTMLCanvasElement, thumb: AnimatedThumb, t: number) {
   if (!width) return;
   if (thumb.lastSize !== width) {
     thumb.lastSize = width;
-    cv.width = Math.max(1, Math.round(width * Math.min(devicePixelRatio || 1, 1.5)));
+    cv.width = Math.max(1, Math.min(360, Math.round(width * Math.min(devicePixelRatio || 1, 1.5))));
     cv.height = Math.round(cv.width * thumb.scene.h / thumb.scene.w);
   }
   renderScene(thumb.ctx, thumb.scene, { t, scale: cv.width / thumb.scene.w, assets, noEffect: t === Infinity });
@@ -276,7 +277,7 @@ function drawThumb(cv: HTMLCanvasElement, thumb: AnimatedThumb, t: number) {
 
 function reconcileThumbs() {
   const eligible = !thumbMotion.matches && !thumbPaused && !document.hidden;
-  const next = new Set(eligible ? Array.from(visibleThumbs).filter((cv) => cv.isConnected).slice(0, MAX_MOVING_THUMBS) : []);
+  const next = new Set(eligible ? Array.from(visibleThumbs).filter((cv) => cv.isConnected) : []);
   for (const cv of runningThumbs) {
     if (next.has(cv)) continue;
     runningThumbs.delete(cv);
@@ -291,7 +292,10 @@ function reconcileThumbs() {
 
 function tickThumbs() {
   const now = performance.now();
-  for (const cv of runningThumbs) {
+  const canvases = Array.from(runningThumbs);
+  const limit = Math.min(canvases.length, THUMBS_PER_TICK);
+  for (let i = 0; i < limit; i++) {
+    const cv = canvases[(thumbCursor + i) % canvases.length];
     const thumb = animatedThumbs.get(cv)!;
     thumb.started ??= now;
     const duration = thumb.scene.duration ?? 8;
@@ -299,6 +303,7 @@ function tickThumbs() {
     const t = (now - thumb.started) / 1000 % loop;
     drawThumb(cv, thumb, Math.min(t, duration));
   }
+  thumbCursor = canvases.length ? (thumbCursor + limit) % canvases.length : 0;
   thumbTick = runningThumbs.size ? window.setTimeout(tickThumbs, THUMB_FRAME_MS) : 0;
 }
 
@@ -313,49 +318,52 @@ const thumbResize = new ResizeObserver((entries) => {
 const activeThumbIO = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     const cv = entry.target as HTMLCanvasElement;
-    if (cv.isConnected && entry.intersectionRatio >= .55) visibleThumbs.add(cv);
+    if (cv.isConnected && entry.intersectionRatio >= .32) visibleThumbs.add(cv);
     else visibleThumbs.delete(cv);
   }
   reconcileThumbs();
-}, { threshold: .55 });
+}, { threshold: .32 });
 
-const thumbIO = new IntersectionObserver(async (entries) => {
+const thumbIO = new IntersectionObserver((entries) => {
   for (const en of entries) {
     if (!en.isIntersecting) continue;
     thumbIO.unobserve(en.target);
     const cv = en.target as HTMLCanvasElement;
     const t = TEMPLATE_BY_ID.get(cv.dataset.tpl!)!;
     const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    await prepare(scene);
-    const ctx = cv.getContext('2d');
-    if (!cv.isConnected || !ctx) continue;
-    if (t.premium) {
-      const thumb: AnimatedThumb = { scene, ctx, started: null, lastSize: 0 };
-      animatedThumbs.set(cv, thumb);
-      drawThumb(cv, thumb, Infinity);
-      activeThumbIO.observe(cv);
-      thumbResize.observe(cv);
-    } else {
-      const scale = fitCanvas(cv, scene, cv.clientWidth || 180, 9999);
-      renderScene(ctx, scene, { t: Infinity, scale, assets, noEffect: true });
-    }
-    cv.closest('.tile')?.classList.add('ready');
+    void prepare(scene).catch(() => {}).then(() => {
+      if (!cv.isConnected) return;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      if (t.premium || cv.closest('#home-tiles')) {
+        const thumb: AnimatedThumb = { scene, ctx, started: null, lastSize: 0 };
+        animatedThumbs.set(cv, thumb);
+        drawThumb(cv, thumb, Infinity);
+        activeThumbIO.observe(cv);
+        thumbResize.observe(cv);
+      } else {
+        const scale = fitCanvas(cv, scene, cv.clientWidth || 180, 9999);
+        renderScene(ctx, scene, { t: Infinity, scale, assets, noEffect: true });
+      }
+      cv.closest('.tile')?.classList.add('ready');
+    });
   }
-}, { rootMargin: '300px' });
+}, { rootMargin: '160px' });
 
 function syncThumbControls() {
   $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
     const target = $(`#${button.getAttribute('aria-controls')}`);
-    button.hidden = thumbMotion.matches || !target.querySelector('.tile-premium');
+    button.hidden = thumbMotion.matches || !target.querySelector(target.id === 'dive-orbit' ? '.hero-card' : target.id === 'home-tiles' ? '.tile' : '.tile-premium');
     button.setAttribute('aria-pressed', String(thumbPaused));
     button.title = thumbPaused ? 'Play animated previews' : 'Pause animated previews';
+    button.setAttribute('aria-label', button.title);
     button.innerHTML = ico(thumbPaused ? 'play' : 'pause', 16);
   });
 }
 document.addEventListener('visibilitychange', reconcileThumbs);
 thumbMotion.addEventListener('change', () => { syncThumbControls(); reconcileThumbs(); });
 $$<HTMLButtonElement>('[data-thumb-motion]').forEach((button) => {
-  button.addEventListener('click', () => { thumbPaused = !thumbPaused; syncThumbControls(); reconcileThumbs(); });
+  button.addEventListener('click', () => { thumbPaused = !thumbPaused; document.body.toggleAttribute('data-motion-paused', thumbPaused); syncThumbControls(); reconcileThumbs(); window.dispatchEvent(new Event('yw-home-motion')); });
 });
 
 function premiumFirst(list: Template[]): Template[] {
@@ -419,56 +427,102 @@ function renderCatalogStyles(restoreFocus = false) {
   if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
 }
 
-function startHero() {
-  const stage = $('.heroart');
+function orbitTemplate(occasion: string, id?: string) {
+  return (id && TEMPLATE_BY_ID.get(id)) || templatesFor(occasion).find((t) => !t.premium)!;
+}
+
+function startOrbit(stage: HTMLElement, examples: Template[], chapter?: HTMLElement) {
   const orbit = $('.hero-orbit', stage);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const examples = [
-    TEMPLATE_BY_ID.get('birthday-premium-nocturne') ?? templatesFor('birthday')[0],
-    TEMPLATE_BY_ID.get('wedding-premium-engraving') ?? templatesFor('wedding')[0],
-    TEMPLATE_BY_ID.get('thank-you-premium-modernist') ?? templatesFor('thank-you')[0],
-  ];
+  const screen = chapter && $('.dive-screen', chapter);
+  const caption = chapter && $('#dive-card-name');
+  const order = chapter && $('#dive-card-order');
+  const choose = chapter && $<HTMLButtonElement>('#dive-use');
+  const prev = chapter && $<HTMLButtonElement>('#dive-prev');
+  const next = chapter && $<HTMLButtonElement>('#dive-next');
+  orbit.innerHTML = examples.map((t) => `<div class="hero-card" data-orbit-card="${t.id}"><canvas width="5" height="7"></canvas></div>`).join('');
   const cards = $$<HTMLCanvasElement>('canvas', orbit).map((cv, i) => {
     const t = examples[i];
     const scene = fixPaths(buildScene(t, { ...tplText(t), lang: 'en', format: 'card' }));
-    return { cv, frame: cv.parentElement!, scene, ready: false, scale: 1, lastTime: NaN };
+    return { cv, frame: cv.parentElement!, ctx: cv.getContext('2d')!, scene, requested: false, ready: false, scale: 1, lastTime: NaN };
   });
-  let visible = false;
-  let frame = 0;
-  let width = 0;
+  const last = cards.length - 1;
+  let near = false, width = 0, raf = 0, manual = 0, active = -1, lastPaint = -Infinity, lastPosition = NaN;
+  let entered = 0;
 
-  const request = () => { if (visible && !frame) frame = requestAnimationFrame(draw); };
-  function draw() {
-    frame = 0;
-    if (!visible || view !== 'home' || !width) return;
-    const { top, height } = stage.getBoundingClientRect();
-    const compact = matchMedia('(max-width: 899px)').matches;
-    const distance = compact ? Math.min(window.scrollY, innerHeight * .67 - top) : window.scrollY;
-    // Rotate by one place as the visitor passes the artwork; reverse exactly
-    // when scrolling back. The floor arc and depth share one angular phase.
-    const p = motion.matches ? 0 : Math.min(1, Math.max(0, distance / Math.min(innerHeight * .44, height * .85)));
-    const sceneScroll = p * Math.PI * 2 / 3;
-    cards.forEach((card, i) => {
-      const angle = sceneScroll + i * Math.PI * 2 / 3;
-      const x = -Math.sin(angle);
-      const depth = (1 + Math.cos(angle)) / 2;
-      const y = (1 - depth) * Math.min(58, width * .14);
-      card.frame.style.transform = `translate(-50%,-50%) translate3d(${x * width * .275}px,${y}px,${(depth - 1) * 150}px) rotateY(${-x * 25}deg) rotateZ(${x * 8}deg) scale(${.72 + depth * .28})`;
-      card.frame.style.zIndex = String(Math.round(depth * 100));
-      const t = motion.matches || i > 0 ? Infinity : 2.7 + p * 3;
-      if (card.ready && t !== card.lastTime) {
-        card.lastTime = t;
-        renderScene(card.cv.getContext('2d')!, card.scene, { t, scale: card.scale, assets, noEffect: motion.matches || i > 0 });
+  const request = () => { if (near && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
+  function prepareCard(i: number) {
+    const card = cards[i];
+    if (card.requested) return;
+    card.requested = true;
+    void prepare(card.scene).catch(() => {}).then(() => { card.ready = true; request(); });
+  }
+  function trackLength() {
+    return chapter && screen ? Math.max(1, chapter.offsetHeight - screen.offsetHeight) : 1;
+  }
+  function draw(now: number) {
+    raf = 0;
+    if (!near || view !== 'home' || !width || document.hidden) return;
+    const { top, bottom, height } = stage.getBoundingClientRect();
+    const onscreen = bottom > 60 && top < innerHeight;
+    const still = thumbMotion.matches || thumbPaused;
+    const start = matchMedia('(max-width: 899px)').matches ? Math.max(0, scrollY + top - innerHeight * .72) : 0;
+    const distance = scrollY - start;
+    const progress = chapter ? clampUnit((60 - chapter.getBoundingClientRect().top) / trackLength())
+      : clampUnit(distance / Math.min(innerHeight * .55, height * .90));
+    const position = still ? manual : progress * last;
+    const index = Math.round(position);
+    if (index !== active) {
+      active = index;
+      entered = now;
+      orbit.dataset.active = String(index + 1);
+      if (caption && order && choose && prev && next) {
+        caption.textContent = occName(examples[index].occasion);
+        order.textContent = `${index + 1} / ${cards.length}`;
+        choose.dataset.use = examples[index].id;
+        prev.setAttribute('aria-disabled', String(index === 0));
+        next.setAttribute('aria-disabled', String(index === last));
       }
+    }
+
+    const elapsed = (now - entered) / 1000;
+    const animate = !still && onscreen && elapsed < (cards[index].scene.duration ?? 8);
+    const paintFrame = now - lastPaint >= 1000 / 22;
+    if (paintFrame) lastPaint = now;
+    cards.forEach((card, i) => {
+      const pose = orbitPose(i, cards.length, position, width, height);
+      if (pose.opacity > 0 || Math.abs(i - index) <= 1) prepareCard(i);
+      if (position !== lastPosition) {
+        card.frame.style.transform = `translate(-50%,-50%) translate3d(${pose.x}px,${pose.y}px,${pose.z}px) rotateY(${pose.turn}deg) rotateZ(${pose.tilt}deg) scale(${pose.scale})`;
+        card.frame.style.zIndex = String(pose.layer);
+        card.frame.style.opacity = String(pose.opacity);
+      }
+      if (!card.ready || !pose.opacity) return;
+      const t = animate && i === index ? elapsed : Infinity;
+      if ((!paintFrame && t !== Infinity && Number.isFinite(card.lastTime)) || t === card.lastTime) return;
+      card.lastTime = t;
+      renderScene(card.ctx, card.scene, { t, scale: card.scale, assets, noEffect: t === Infinity });
     });
+    lastPosition = position;
+    if (animate) request();
+  }
+  function step(by: number) {
+    if (!chapter) return;
+    const i = Math.max(0, Math.min(last, active + by));
+    if (thumbMotion.matches || thumbPaused) { manual = i; request(); return; }
+    if (i === active) return;
+    const y = scrollY + chapter.getBoundingClientRect().top - 60;
+    window.scrollTo({ top: y + trackLength() * i / last, behavior: 'smooth' });
   }
 
+  prev?.addEventListener('click', () => step(-1));
+  next?.addEventListener('click', () => step(1));
   new ResizeObserver(([entry]) => {
     width = entry.contentRect.width;
+    lastPosition = NaN;
     for (const card of cards) {
       const w = card.cv.clientWidth;
       if (!w) continue;
-      card.cv.width = Math.round(w * Math.min(devicePixelRatio || 1, 2));
+      card.cv.width = Math.min(430, Math.round(w * Math.min(devicePixelRatio || 1, 1.5)));
       card.cv.height = Math.round(card.cv.width * card.scene.h / card.scene.w);
       card.scale = card.cv.width / card.scene.w;
       card.lastTime = NaN;
@@ -476,22 +530,33 @@ function startHero() {
     request();
   }).observe(stage);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    near = entry.isIntersecting;
     request();
-    // Asset preparation is deferred until the examples can actually be seen.
-    if (visible && !stage.dataset.loading) {
-      stage.dataset.loading = 'true';
-      for (const card of cards) void prepare(card.scene).then(() => {
-        card.ready = true;
-        request();
-      }).catch(console.warn);
-    }
-  }, { rootMargin: '140px 0px' }).observe(stage);
+  }, { rootMargin: '120px 0px' }).observe(stage);
   window.addEventListener('scroll', request, { passive: true });
-  motion.addEventListener('change', () => {
-    for (const card of cards) card.lastTime = NaN;
-    request();
-  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) entered = performance.now(); request(); });
+  const changeMotion = () => { manual = Math.max(0, active); entered = performance.now(); request(); };
+  thumbMotion.addEventListener('change', changeMotion);
+  window.addEventListener('yw-home-motion', changeMotion);
+}
+
+function startHomeOrbits() {
+  startOrbit($('.heroart'), [
+    orbitTemplate('birthday', 'birthday-premium-nocturne'),
+    orbitTemplate('wedding', 'wedding-premium-engraving'),
+    orbitTemplate('thank-you', 'thank-you-premium-modernist'),
+  ]);
+  startOrbit($('.dive-art'), [
+    orbitTemplate('good-morning'),
+    orbitTemplate('birthday', 'birthday-pop3d-berry'),
+    orbitTemplate('anniversary', 'anniversary-premium-nocturne'),
+    orbitTemplate('new-baby'),
+    orbitTemplate('congratulations', 'congratulations-premium-modernist'),
+    orbitTemplate('good-night'),
+    orbitTemplate('christmas', 'christmas-premium-engraving'),
+    orbitTemplate('thank-you'),
+  ], $('#scroll-dive'));
+  syncThumbControls();
 }
 
 /* ------------------------------------------------------------ studio view */
@@ -2500,13 +2565,13 @@ function show(v: string, scrollTo?: string) {
   document.body.dataset.page = view;
   $('#cta').hidden = view === 'editor';
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
-  if (!sharedPage) try { history.replaceState(null, '', `#${view}`); } catch {}
+  if (!sharedPage) try { history.replaceState(null, '', `#${view === 'home' && scrollTo ? scrollTo : view}`); } catch {}
   if (view !== 'card') { clearOpeningGesture?.(); clearOpeningGesture = undefined; cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
   if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
   else { closeRadial(); closeHud(); }
   if (view === 'card' && (!sharedPage || incomingCard)) showRecipient();
-  if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+  if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
   else window.scrollTo(0, 0);
 }
 const go = (v: string) => show(v);
@@ -2680,7 +2745,7 @@ if (sharedPage) {
   restore();
   bindStudio();
   renderHome();
-  startHero();
+  startHomeOrbits();
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
   {
     const params = new URLSearchParams(location.search);
@@ -2691,7 +2756,8 @@ if (sharedPage) {
       history.replaceState(null, '', location.pathname + location.hash);
     }
   }
-  show(/^#(editor|card)$/.test(location.hash) ? location.hash.slice(1) : 'home');
+  const pageHash = location.hash.slice(1);
+  show(/^(editor|card)$/.test(pageHash) ? pageHash : 'home', /^(scroll-dive|templates|write)$/.test(pageHash) ? pageHash : undefined);
   requestAnimationFrame(editorLoop);
 }
 $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');

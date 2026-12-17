@@ -86,13 +86,46 @@ header .sp{flex:1}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
 /* Intrinsically sized runway: transformed cards never determine the hero row height. */
-.heroart{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
+.heroart,.dive-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
 .hero-orbit{position:absolute;inset:0;perspective:950px;transform-style:preserve-3d;pointer-events:none}
-.hero-card{position:absolute;top:50%;left:50%;width:min(58%,310px,43svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
+.hero-card{position:absolute;top:50%;left:50%;width:min(54%,300px,42svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
 .hero-card canvas{display:block;width:100%;height:100%;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
-.hero-card:first-child{z-index:2}
-.hero-card:nth-child(2){transform:translate(-50%,-50%) translate(-24cqw,9px) scale(.76) rotate(-9deg)}
-.hero-card:nth-child(3){transform:translate(-50%,-50%) translate(24cqw,9px) scale(.76) rotate(9deg)}
+#scroll-dive{position:relative;background:var(--bg2);border-block:1px solid var(--line);scroll-margin-top:60px}
+#scroll-dive::after{content:"";display:block;height:clamp(560px,105svh,1020px)}
+.dive-screen{position:sticky;top:60px;min-height:min(76svh,620px);display:grid;grid-template-columns:minmax(15rem,.65fr) minmax(0,1.35fr);align-items:center;gap:clamp(12px,3vw,44px);padding-block:clamp(16px,4vh,40px)}
+.dive-copy .eyebrow{margin:0 0 .75rem;color:var(--accent-2);font-size:.72rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+.dive-copy h2{max-width:13ch;font-weight:550}
+.dive-copy .sub{margin:.65rem 0 1.05rem;max-width:31ch}
+.dive-meta{display:flex;align-items:center;gap:.65rem;min-height:28px}
+.dive-meta strong{font-weight:600}
+#dive-card-order{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--mut);min-width:3.2ch}
+.dive-nav{display:flex;align-items:center;gap:5px;margin-top:.45rem}
+.dive-nav .ib{background:var(--surface);border:1px solid var(--line)}
+.dive-nav [aria-disabled=true]{opacity:.4;cursor:default}
+.dive-prev svg{transform:rotate(90deg)}.dive-next svg{transform:rotate(-90deg)}
+.dive-art{height:clamp(300px,64svh,560px);min-height:0}
+.dive-art::before{content:"";position:absolute;inset:12% 2%;border:1px solid var(--line);border-radius:50%;transform:rotate(-7deg);pointer-events:none}
+.dive-art .hero-card{width:min(45%,288px,38svh)}
+#templates{scroll-margin-top:60px}
+@media(max-width:750px){
+ .dive-screen{min-height:0;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px 16px}
+ .dive-copy{display:contents}
+ .dive-copy .eyebrow{grid-row:1;margin:0}
+ .dive-copy h2{grid-row:2;max-width:none}
+ .dive-copy .sub{grid-row:3;margin:0;max-width:none}
+ .dive-art{grid-row:4;height:clamp(208px,calc(100svh - 295px),430px)}
+ .dive-art .hero-card{width:min(53%,250px,calc((100svh - 330px) / 1.4))}
+ .dive-meta{grid-row:5}
+ .dive-nav{grid-row:6;margin:0}
+}
+@media(max-width:750px) and (max-height:570px){
+ .dive-copy .sub{display:none}
+ .dive-art .hero-card{width:min(49%,180px,28svh)}
+}
+@media(prefers-reduced-motion:reduce){
+ #scroll-dive::after{content:none}
+ .dive-screen{position:relative;top:auto}
+}
 section.blk{padding:clamp(56px,8vw,104px) 0}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
@@ -552,13 +585,25 @@ body[data-shared-card] #privacy-settings{display:none}
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
   <div class="heroart" role="img" aria-label="Birthday, wedding, and thank-you greeting card examples">
-   <div class="hero-orbit" aria-hidden="true">
-    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
-    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
-    <div class="hero-card"><canvas width="5" height="7"></canvas></div>
-   </div>
+   <div class="hero-orbit" aria-hidden="true"></div>
   </div>
  </div></div>
+
+ <section id="scroll-dive" aria-labelledby="dive-title"><div class="wrap dive-screen">
+  <div class="dive-copy">
+   <p class="eyebrow">Scroll Dive</p>
+   <h2 id="dive-title">A gallery in <em>motion.</em></h2>
+   <p class="sub">Eight animated designs, from everyday wishes to big celebrations.</p>
+   <div class="dive-meta"><strong id="dive-card-name">Good morning</strong><span id="dive-card-order">1 / 8</span></div>
+   <div class="dive-nav" aria-label="Scroll Dive controls">
+    <button type="button" class="ib dive-prev" id="dive-prev" aria-label="Previous design" aria-controls="dive-orbit" aria-disabled="true" data-ico="chevron"></button>
+    <button type="button" class="ib dive-next" id="dive-next" aria-label="Next design" aria-controls="dive-orbit" data-ico="chevron"></button>
+    <button type="button" class="ib thumb-motion" aria-label="Pause animated previews" aria-controls="dive-orbit" aria-pressed="false" data-thumb-motion hidden></button>
+    <button type="button" class="btn ghost small" id="dive-use" data-use>Use this design</button>
+   </div>
+  </div>
+  <div class="dive-art" aria-hidden="true"><div class="hero-orbit" id="dive-orbit"></div></div>
+ </div></section>
 
  <section class="blk" id="templates"><div class="wrap">
   <div class="shelf-heading">
