@@ -502,7 +502,7 @@ function drawEditor(reflow = true) {
   if (needsLayout) layoutEditor(cv);
   const now = performance.now();
   const t = playing ? Math.min(DUR(), (now - editorStart) / 1000) : scrubT ?? Infinity;
-  renderScene(cv.getContext('2d')!, scene, { t, scale: editorScale, assets, noEffect: !playing && scrubT == null });
+  renderScene(cv.getContext('2d')!, scene, { t, scale: editorScale, assets, stillLayeredEffects: !playing && scrubT == null });
   if (reflow || now - editorLastTimecode >= 120) {
     editorLastTimecode = now;
     updateScrub(t);
