@@ -456,6 +456,8 @@ export interface RenderOptions {
   assets?: AssetMap;
   /** Skip ambient particles (e.g. reduced motion). */
   noEffect?: boolean;
+  /** Include only explicitly placed effects in a still, at one fixed pose. */
+  stillLayeredEffects?: boolean;
   /** Draw only background layers (used for thumbnails/screens behind text). */
   bgOnly?: boolean;
 }
@@ -501,23 +503,48 @@ export function renderScene(ctx: CanvasRenderingContext2D, scene: Scene, opts: R
   ctx.fillRect(-w * 0.1, -h * 0.1, w * 1.2, h * 1.2);
   if (scene.pattern) drawMarks(ctx, patternMarks(scene.pattern, w, h));
   ctx.restore();
+  const behind: (() => void)[] = [];
+  const front: (() => void)[] = [];
+  const after = new Map<string, (() => void)[]>();
+  if (!opts.bgOnly && !noEffect) {
+    const effectTime = opts.stillLayeredEffects ? T * 0.11 : t;
+    const layers = sceneEffects(scene);
+    if (layers.length && Number.isFinite(effectTime)) {
+      const ids = layers.some((layer) => layer.plane === 'after') ? new Set(scene.elements.map((el) => el.id)) : null;
+      layers.forEach((layer, i) => {
+        if (opts.stillLayeredEffects && !layer.plane) return;
+        const draw = () => drawEffect(ctx, layer, w, h, effectTime, T, 11 + i * 17);
+        if (layer.plane === 'behind') behind.push(draw);
+        else if (layer.plane === 'after' && layer.after && ids?.has(layer.after)) {
+          if (!after.has(layer.after)) after.set(layer.after, []);
+          after.get(layer.after)!.push(draw);
+        } else front.push(draw);
+      });
+    }
+  }
+  for (const draw of behind) draw();
   if (scene.frame) drawMarks(ctx, frameMarks(scene.frame, w, h));
   if (!opts.bgOnly) {
     const n = scene.elements.length;
     scene.elements.forEach((el, i) => {
-      if (!cam.zoom && !cam.x && !cam.y) return drawElement(ctx, el, t, assets, i, T);
-      const z = el.z ?? (el.type === 'shape' ? 0.2 : 0.35 + 0.65 * (n > 1 ? i / (n - 1) : 1));
-      const k = 1 + cam.zoom * z;
-      ctx.save();
-      ctx.translate(w / 2 + cam.x * z, h / 2 + cam.y * z);
-      ctx.scale(k, k);
-      ctx.translate(-w / 2, -h / 2);
-      drawElement(ctx, el, t, assets, i, T);
-      ctx.restore();
+      if (!cam.zoom && !cam.x && !cam.y) drawElement(ctx, el, t, assets, i, T);
+      else {
+        const z = el.z ?? (el.type === 'shape' ? 0.2 : 0.35 + 0.65 * (n > 1 ? i / (n - 1) : 1));
+        const k = 1 + cam.zoom * z;
+        ctx.save();
+        ctx.translate(w / 2 + cam.x * z, h / 2 + cam.y * z);
+        ctx.scale(k, k);
+        ctx.translate(-w / 2, -h / 2);
+        drawElement(ctx, el, t, assets, i, T);
+        ctx.restore();
+      }
+      const anchored = after.get(el.id);
+      if (anchored) {
+        for (const draw of anchored) draw();
+        after.delete(el.id);
+      }
     });
-    if (!noEffect) {
-      sceneEffects(scene).forEach((layer, i) => drawEffect(ctx, layer, w, h, t, T, 11 + i * 17));
-    }
+    for (const draw of front) draw();
   }
   ctx.restore();
 }
