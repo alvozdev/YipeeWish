@@ -52,3 +52,37 @@ Silver Screen, After Hours Trio, Neon Letter, and Mango Sunrise) consists of
 original compositions and synthesized recordings, with no sampled material.
 The score and synthesis recipe is `tools/music/render-studio-two.py`; the
 matching stereo MP3 masters are bundled for use in cards and their exports.
+
+### Curated recordings collection
+
+The individual release page, exact authorized source file, creator evidence,
+SHA-256 of source and local asset, and re-encode recipe parameters for each
+addition are in [the machine-readable register](../public/audio/cc0-recordings.json).
+[Readable credits](../public/audio/credits.txt) include the existing two
+licensed recordings too. These credits are voluntary and offered in Studio;
+card recipients see no track title or artist.
+
+For Free Music Archive, we verify **the individual release**, not a tag/category
+or an album-level assumption. FMA's [licence guide](https://freemusicarchive.org/License_Guide)
+confirms CC0 permits commercial use, distribution and putting a track in a video.
+OpenGameArt items have each creator's own public release and CC0 designation.
+The shipped assets are same-origin excerpts, not links to externally hosted
+players. Original source files, used locally for review, are not included in the
+repository. Each approved excerpt uses the listed range and one constant gain
+(preserve dynamics), a 90 ms start and 280 ms end fade, stereo 44.1 kHz MP3
+at 112 kb/s, and voluntary original-title/artist/license file tags. The recipient
+player and export receive the built-in ID only; no third-party URL is accepted
+from card data. Silence remains available without a selected soundtrack.
+
+[CC0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
+waives/licences rights the affirmer actually has, not unrelated third-party
+rights. Evidence records public creator statements and available file credits,
+not a forensic audit of the creator's studio sessions. [FMA's film FAQ](https://freemusicarchive.org/FAQ_For_Videos/)
+also notes that it cannot clear platform Content ID claims. A valid grant is
+not a promise that a social network won't fingerprint or error. Keep the
+individual source/credit links to support a dispute. No tracks from sources
+with standalone-library restrictions were included. One candidate, John
+Bartmann's “Robot Gypsy Jazz”, was omitted because the exact FMA-served file
+retains a conflicting restrictive license tag.
+“Panama Lounge” and “Free To Use 1” were also left out: their creator
+storefronts advertise different licence terms for similarly titled editions.
