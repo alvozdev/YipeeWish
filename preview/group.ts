@@ -1,3 +1,4 @@
+import { sceneSeconds } from '../src/lib/scene-duration';
 import QRCode from 'qrcode';
 import { CARD_ID, MAX_SIGNATURES, cardUrl, inviteUrl, type Signature, type SharedCard } from '../src/lib/shared-card';
 import { findLinks } from '../src/lib/safety';
@@ -158,10 +159,11 @@ get('replay-art').addEventListener('click', () => {
   if (!drawing || reducedMotion.matches) return;
   cancelAnimationFrame(animationFrame);
   const time = performance.now();
-  const duration = drawing.duration ?? 8;
+  const duration = sceneSeconds(drawing.duration);
   const tick = (now: number) => {
     const elapsed = (now - time) / 1000;
-    if (elapsed >= duration || reducedMotion.matches) { drawArt(); return; }
+    if (reducedMotion.matches) { drawArt(); return; }
+    if (elapsed >= duration) { drawArt(duration); return; }
     drawArt(elapsed);
     animationFrame = requestAnimationFrame(tick);
   };

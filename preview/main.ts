@@ -19,6 +19,7 @@ import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
 import { changedStudioMotion } from './studio-motion';
+import { DEFAULT_SCENE_SECONDS, STUDIO_SCENE_SECONDS, studioSeconds, sceneSeconds, gifFrameDelayMs, type StudioSeconds } from '../src/lib/scene-duration';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -126,6 +127,7 @@ interface State {
   tpl: string;
   palette: string;
   format: FormatId;
+  duration: StudioSeconds;
   effects: EffectLayer[];
   camera: CameraMove;
   music: string;
@@ -150,7 +152,7 @@ function fresh(tplId: string): State {
   const occ = OCCASION_BY_SLUG.get(t.occasion)!;
   const base = buildScene(t, { ...tplText(t), lang: 'en', format: 'card' });
   const effects = structuredClone(base.effects ?? (base.effect && base.effect !== 'none' ? [{ kind: base.effect }] : []));
-  return { tpl: t.id, palette: t.palette, format: 'card', effects, camera: base.camera ?? 'none', music: occ.music, ov: {}, removed: [], extra: [], order: [], delivery: defaultDelivery(t.occasion) };
+  return { tpl: t.id, palette: t.palette, format: 'card', duration: DEFAULT_SCENE_SECONDS, effects, camera: base.camera ?? 'none', music: occ.music, ov: {}, removed: [], extra: [], order: [], delivery: defaultDelivery(t.occasion) };
 }
 function tplText(t: Template) {
   const c = OCC[t.occasion];
@@ -209,6 +211,7 @@ function makeScene(st: State = S, format: FormatId = st.format): Scene {
     return { ...placed, plane: 'front' };
   });
   delete base.effect;
+  base.duration = st.duration;
   base.camera = st.camera;
   base.music = st.music || undefined;
   return fixPaths(base);
@@ -242,7 +245,7 @@ function save() {
 function restore() {
   try {
     const j = JSON.parse(localStorage.getItem('yw-draft2') || 'null');
-    if (j?.S && TEMPLATE_BY_ID.has(j.S.tpl)) { S = { ...fresh(j.S.tpl), ...j.S }; S.delivery = normDelivery(S.delivery, TEMPLATE_BY_ID.get(S.tpl)!.occasion); }
+    if (j?.S && TEMPLATE_BY_ID.has(j.S.tpl)) { S = { ...fresh(j.S.tpl), ...j.S, duration: studioSeconds(j.S.duration) }; S.delivery = normDelivery(S.delivery, TEMPLATE_BY_ID.get(S.tpl)!.occasion); }
   } catch {}
 }
 
@@ -541,7 +544,7 @@ type Replacement = { id: string; kind: 'image' | 'sticker'; template: string; pr
 let replacement: Replacement | null = null;
 let hudKind: string | null = null;
 let inlineId: string | null = null;
-const DUR = () => scene.duration ?? 8;
+const DUR = () => sceneSeconds(scene.duration);
 const isDesk = () => innerWidth >= 900;
 /** The tool panel or object panel that is open as a bottom sheet, if any. */
 function openSheet(): HTMLElement | null {
@@ -616,6 +619,7 @@ function updateScrub(t: number) {
   const d = DUR();
   const v = Math.min(t, d);
   $<HTMLInputElement>('#scrub').value = String(Math.round((v / d) * 1000));
+  $('#scrub').setAttribute('aria-valuetext', `${v.toFixed(1)} of ${d} seconds`);
   $('#tcode').textContent = `${(Number.isFinite(t) ? Math.min(t, d) : d).toFixed(1)}s`;
 }
 
@@ -1796,6 +1800,7 @@ function renderChrome() {
   $('#undo').toggleAttribute('disabled', !undoStack.length);
   $('#redo').toggleAttribute('disabled', !redoStack.length);
   syncPlaybackButton();
+  $<HTMLSelectElement>('#studio-duration').value = String(S.duration);
   syncStudioSound();
   renderPop();
   renderStrip();
@@ -1810,6 +1815,7 @@ function setTemplate(id: string, keepText = true, recipient?: string) {
   const prev = S;
   const occChanged = TEMPLATE_BY_ID.get(prev.tpl)?.occasion !== t.occasion;
   S = fresh(id);
+  if (keepText) S.duration = prev.duration;
   if (keepText && !occChanged) {
     for (const r of ['headline', 'subline']) if (prev.ov[r]?.text != null) S.ov[r] = { text: prev.ov[r].text };
     S.extra = prev.extra;
@@ -1842,6 +1848,18 @@ function bindStudio() {
   bindRadial();
   bindHud();
   bindPop();
+  const length = $<HTMLSelectElement>('#studio-duration');
+  for (const seconds of STUDIO_SCENE_SECONDS.slice(1)) {
+    length.add(new Option(`${seconds} s`, String(seconds)));
+  }
+  length.addEventListener('change', () => {
+    const duration = studioSeconds(Number(length.value));
+    if (duration === S.duration) return;
+    commit();
+    S.duration = duration;
+    previewMotionEdit();
+    void refresh();
+  });
   $('#rail').addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest('[data-tool]') as HTMLElement | null;
     if (b) setTool(b.dataset.tool!);
@@ -2284,7 +2302,7 @@ async function exportGIF({ scene: s, signatures, name }: ExportCard) {
   const w = Math.round(s.w * k), h = Math.round(s.h * k);
   const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d', { willReadFrequently: true })!;
-  const fps = 15, dur = s.duration ?? 8, n = Math.round(fps * dur);
+  const fps = 15, dur = sceneSeconds(s.duration), n = Math.max(1, Math.ceil(fps * dur));
   const notes = noteSheets(signatures, w, h);
   const gif = GIFEncoder();
   const frame = (delay: number) => {
@@ -2294,7 +2312,7 @@ async function exportGIF({ scene: s, signatures, name }: ExportCard) {
   };
   for (let i = 0; i < n; i++) {
     renderScene(ctx, s, { t: i / fps, scale: k, assets });
-    frame(Math.round(1000 / fps));
+    frame(gifFrameDelayMs(i, fps, dur));
     if (i % 3 === 0) { progress(`Creating your GIF… ${Math.round((i / (n + notes.length)) * 100)}%`, i / (n + notes.length)); await tick(); }
   }
   for (const [i, note] of notes.entries()) {
@@ -2317,7 +2335,7 @@ async function exportMP4({ scene: s, signatures, name }: ExportCard, silent = fa
   }
   const cv = exportCanvas(w, h);
   const ctx = cv.getContext('2d')!;
-  const fps = 30, n = Math.round(fps * (s.duration ?? 8)), dur = n / fps;
+  const fps = 30, n = Math.max(1, Math.round(fps * sceneSeconds(s.duration))), dur = n / fps;
   // A held encoded frame preserves each note sheet without spending RAM/CPU
   // on thirty identical frames per second. Keep the original soundtrack.
   const sheets = noteSheets(signatures, w, h);
@@ -2361,9 +2379,11 @@ function openDownloads(target: ExportCard | null = null) {
   if (isExporting) { toast('An export is already running.'); return; }
   if (view === 'editor' && musicOn) stopMusic();
   exportTarget = target;
-  $('#download-note').textContent = target?.signatures.length
-    ? 'Every format includes the finished card and all its signed wishes.'
+  const length = sceneSeconds(target ? target.scene.duration : S.duration);
+  const detail = target?.signatures.length
+    ? 'Signed wishes appear after the animation in video and GIF.'
     : 'Made on your device. No watermark.';
+  $('#download-note').textContent = `${length}-second animation. ${detail}${length >= 20 ? ' Longer clips can take a little while to export.' : ''}`;
   $('#mp4-silent').hidden = true;
   $('#vid-fmt-label').hidden = !!target;
   $('#print-qr-option').hidden = !target?.link;
@@ -2377,6 +2397,13 @@ async function runExport(kind: string, fmt: FormatId) {
   const silent = kind === 'mp4-silent';
   if (silent) kind = 'mp4';
   const animated = kind === 'mp4' || kind === 'gif';
+  if (animated && view === 'editor' && playing) {
+    scrubT = editorTime();
+    playing = false;
+    cancelAnimationFrame(editorFrame);
+    editorFrame = 0;
+    syncPlaybackButton();
+  }
   const card: ExportCard = target
     ? { ...target, link: kind === 'pdf' && $<HTMLInputElement>('#print-with-qr').checked ? target.link : undefined }
     : { scene: animated ? makeScene(S, fmt) : makeScene(), signatures: [], name: `yippeewish-${S.tpl}${kind === 'png' || kind === 'pdf' ? '' : '-' + fmt}` };
@@ -2819,10 +2846,12 @@ async function openCard() {
   const ctx = cv.getContext('2d')!;
   const scale = cv.width / s.w;
   const t0 = performance.now() + Math.max(0, run.cardAt) * 1000;
+  const duration = sceneSeconds(s.duration);
   const loop = (now: number) => {
-    const t = reduced ? Infinity : Math.max(0, (now - t0) / 1000);
+    if (view !== 'card' || token !== rcpToken) return;
+    const t = reduced ? Infinity : Math.min(duration, Math.max(0, (now - t0) / 1000));
     renderScene(ctx, s, { t, scale, assets, noEffect: reduced });
-    if (view === 'card' && token === rcpToken) rcpRaf = requestAnimationFrame(loop);
+    rcpRaf = t < duration ? requestAnimationFrame(loop) : 0;
   };
   cancelAnimationFrame(rcpRaf);
   rcpRaf = requestAnimationFrame(loop);
@@ -3125,7 +3154,7 @@ function bind() {
           const previous = S;
           S = JSON.parse(back.pop()!);
           if (S.music !== previous.music) stopMusic();
-          if (changedStudioMotion(previous, S)) previewMotionEdit();
+          if (previous.duration !== S.duration || changedStudioMotion(previous, S)) previewMotionEdit();
           refresh();
         }
         break;

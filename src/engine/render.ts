@@ -1,3 +1,4 @@
+import { ambientCycleSeconds } from '../lib/scene-duration';
 /**
  * Canvas 2D renderer for scenes. Used by the editor, the recipient page and
  * every export path. Deterministic for a given (scene, t, assets).
@@ -466,7 +467,7 @@ export interface RenderOptions {
 export function cameraAt(scene: Scene, t: number): { x: number; y: number; zoom: number } {
   const cam = scene.camera ?? 'none';
   if (cam === 'none' || !Number.isFinite(t)) return { x: 0, y: 0, zoom: 0 };
-  const T = scene.duration ?? 8;
+  const T = ambientCycleSeconds(scene.duration);
   const u = Math.min(scene.w, scene.h) / 1000;
   const ph = (Math.PI * 2 * t) / T;
   if (cam === 'push') {
@@ -486,7 +487,7 @@ export function sceneEffects(scene: Scene): EffectLayer[] {
 export function renderScene(ctx: CanvasRenderingContext2D, scene: Scene, opts: RenderOptions = {}) {
   const { t = Infinity, scale = 1, assets = new Map(), noEffect = false } = opts;
   const { w, h } = scene;
-  const T = scene.duration ?? 8;
+  const T = ambientCycleSeconds(scene.duration);
   const cam = cameraAt(scene, t);
   ctx.save();
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
