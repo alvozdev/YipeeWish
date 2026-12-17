@@ -12,6 +12,7 @@
 import { renderRecorded } from './recorded-music';
 import { STUDIO_TRACKS } from './studio-music';
 import { SECOND_STUDIO_TRACKS } from './studio-music-batch-two';
+import { CURATED_RECORDING_TRACKS } from './curated-recordings';
 
 export interface Track {
   id: string;
@@ -285,6 +286,7 @@ TRACKS.push(
     asset: '/audio/sax-and-piano.mp3', build: () => [], source: 'Maarten Schellekens · CC0 1.0' },
   { id: 'swingshot', label: 'Swingshot', mood: 'playful', bpm: 60, loopBeats: 40,
     asset: '/audio/swingshot.mp3', build: () => [], source: 'Haley Halcyon · CC0 1.0' },
+  ...CURATED_RECORDING_TRACKS,
 );
 
 export function trackById(id: string | undefined): Track | undefined {

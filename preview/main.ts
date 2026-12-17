@@ -11,6 +11,7 @@ import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, premiumTemplatesFor, 
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
 import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
 import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
+import { CC0_RECORDING_IDS, CURATED_RECORDINGS } from '../src/engine/curated-recordings';
 import { EFFECT_INFO, drawEffect } from '../src/engine/particles';
 import { SITE_URL, SITE_HOST } from '../src/config/site';
 import { analyticsEnabled, getConsent, setConsent, loadAnalytics } from '../src/lib/analytics';
@@ -1300,6 +1301,7 @@ const paletteCss = (id: string) => {
 };
 
 const STUDIO_TRACKS: Record<string, string> = {
+  ...Object.fromEntries(CURATED_RECORDINGS.map(t => [t.id, t.description + ' · recording'])),
   'mirrorball': 'Disco guitar & bass',
   'woodland-postcard': 'Fingerpicked acoustic guitar',
   'velvet-room': 'Neo-soul keys',
@@ -1317,10 +1319,12 @@ const STUDIO_TRACKS: Record<string, string> = {
   'sax-and-piano': 'Intimate sax & keys · recording',
   'swingshot': 'Retro swing · recording',
 };
-const SOUND_FILTERS = [['all', 'All'], ['upbeat', 'Upbeat'], ['gentle', 'Gentle'], ['romantic', 'Romantic'], ['holiday', 'Festive']] as const;
+const SOUND_FILTERS = [['all', 'All'], ['recordings', 'CC0 recordings'], ['upbeat', 'Upbeat'], ['gentle', 'Gentle'], ['romantic', 'Romantic'], ['holiday', 'Festive']] as const;
 let soundFilter: typeof SOUND_FILTERS[number][0] = 'all';
-function matchesSoundMood(mood: typeof TRACKS[number]['mood']) {
+function matchesSoundMood(track: typeof TRACKS[number]) {
+  const { mood } = track;
   switch (soundFilter) {
+    case 'recordings': return CC0_RECORDING_IDS.has(track.id);
     case 'upbeat': return ['happy', 'party', 'playful'].includes(mood);
     case 'gentle': return ['calm', 'tender'].includes(mood);
     case 'romantic': return mood === 'romantic';
@@ -1396,11 +1400,11 @@ function popHTML(t: string): string {
       const order = Object.keys(STUDIO_TRACKS);
       const rank = (id: string) => order.includes(id) ? order.indexOf(id) : order.length;
       const choices = [...TRACKS].sort((a, b) => rank(a.id) - rank(b.id))
-        .filter((m) => matchesSoundMood(m.mood));
+        .filter(matchesSoundMood);
       const tracks = choices.map((m) => `<button class="chip sound-choice" data-mus="${m.id}" aria-pressed="${m.id === S.music}">
         <span>${esc(STUDIO_TRACKS[m.id] ? m.label.split(' · ')[0] : m.label)}</span><small>${esc(STUDIO_TRACKS[m.id] ?? (m.mood[0].toUpperCase() + m.mood.slice(1)))}</small></button>`).join('');
       const count = soundFilter === 'all' ? `${TRACKS.length} tracks` : `${choices.length} of ${TRACKS.length} tracks`;
-      return dk(head, row) + `<p class="sound-help">${count} · Tap a track to hear it.</p><div class="sound-grid" role="group" aria-label="Choose a soundtrack">
+      return dk(head, row) + `<p class="sound-help">${count} · Tap a track to hear it.${soundFilter === 'recordings' ? ' <a href="/audio/credits.txt" target="_blank" rel="noopener">Music credits</a>' : ''}</p><div class="sound-grid" role="group" aria-label="Choose a soundtrack">
         <button class="chip sound-choice" data-mus="" aria-pressed="${!S.music}"><span>No music</span><small>Silent card</small></button>${tracks}</div>`;
     }
     case 'delivery': {
