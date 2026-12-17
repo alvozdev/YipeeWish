@@ -18,6 +18,7 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
+import { changedStudioMotion } from './studio-motion';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -973,7 +974,7 @@ function knobRow(id: string, label: string, pos: number) {
 type Knob = { min: number; max: number; def: number };
 const KNOBS: Record<'amount' | 'speed' | 'size', Knob> = { amount: { min: 0.2, max: 2.5, def: 1 }, speed: { min: 0.5, max: 3, def: 1 }, size: { min: 0.4, max: 2.5, def: 1 } };
 const toPos = (v: number, k: Knob) => Math.round(v <= k.def ? (50 * (v - k.min)) / (k.def - k.min) : 50 + (50 * (v - k.def)) / (k.max - k.def));
-const fromPos = (p: number, k: Knob) => (Math.abs(p - 50) <= 3 ? k.def : p < 50 ? k.min + ((k.def - k.min) * p) / 50 : k.def + ((k.max - k.def) * (p - 50)) / 50);
+const fromPos = (p: number, k: Knob) => (p <= 50 ? k.min + ((k.def - k.min) * p) / 50 : k.def + ((k.max - k.def) * (p - 50)) / 50);
 const multFmt = (v: number) => (Math.abs(v - 1) < 0.01 ? 'Normal' : `${+v.toFixed(1)}×`);
 
 let hudTab = '';
@@ -1072,15 +1073,42 @@ function restartAnim(explicit = false) {
   scrubT = null;
   scheduleEditor();
 }
+/** Rewind the finished edit even while its panel is open. Visual edits do
+ * not start audio; only resync a soundtrack already started with Play/Replay.
+ */
+function previewMotionEdit() {
+  if (view !== 'editor') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (playing) {
+      playing = false;
+      if (timelineSound) stopMusic();
+    }
+    scrubT = null;
+  } else {
+    const resync = timelineSound && musicOn;
+    restartAnim(true);
+    if (resync) playStudioSoundAt(0);
+  }
+  editorLastTimecode = -Infinity;
+  syncPlaybackButton();
+}
+const motionRanges = new WeakSet<HTMLInputElement>();
 function bindHud() {
   const hud = $('#hud');
-  hud.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).closest('input,button:not([data-dkx]):not([data-htab])')) commit(); });
+  hud.addEventListener('pointerdown', (ev) => {
+    if ((ev.target as HTMLElement).closest('input:not(#h-delay,#h-dur),button:not([data-dkx],[data-htab],[data-ain],[data-aloop])')) commit();
+  });
   hud.addEventListener('click', async (ev) => {
     const b = (ev.target as HTMLElement).closest('button') as HTMLButtonElement | null;
     const el = cur();
     if (!b) return;
     if (b.dataset.dkx != null) return closeHud();
-    if (b.dataset.htab) { hudTab = b.dataset.htab; return openHud(hudKind!); }
+    if (b.dataset.htab) {
+      hudTab = b.dataset.htab;
+      openHud(hudKind!);
+      if (hudKind === 'motion' && ev.detail === 0) $('[data-htab="' + hudTab + '"]', hud)?.focus({ preventScroll: true });
+      return;
+    }
     if (!el) return;
     const d = b.dataset;
     if (d.objectshape && el.type === 'shape') {
@@ -1090,6 +1118,21 @@ function bindHud() {
         (S.ov[el.id] ??= {}).shape = choice;
         await refresh();
         if (hudKind === 'object-shape') openHud('object-shape');
+      }
+      return;
+    }
+    if (d.ain || d.aloop) {
+      const key = d.ain ? 'in' : 'loop';
+      const value = d.ain ?? d.aloop;
+      if ((el.anim?.[key] ?? 'none') === value) return;
+      commit();
+      const override = (S.ov[el.id] ??= {});
+      override.anim = { ...override.anim, [key]: value };
+      previewMotionEdit();
+      await refresh();
+      if (view === 'editor' && hudKind === 'motion' && selected === el.id) {
+        openHud('motion');
+        if (ev.detail === 0) $<HTMLButtonElement>(`#hud [data-${d.ain ? 'ain' : 'aloop'}="${value}"]`)?.focus({ preventScroll: true });
       }
       return;
     }
@@ -1103,8 +1146,6 @@ function bindHud() {
     else if (d.sty === 'upper') o.uppercase = !te!.uppercase;
     else if (d.sty === 'outline') o.outline = !te!.stroke;
     else if (d.sty === 'shadow') o.shadow = !te!.shadow;
-    else if (d.ain) { o.anim = { ...(o.anim ?? {}), in: d.ain as AnimIn }; restartAnim(); }
-    else if (d.aloop) { o.anim = { ...(o.anim ?? {}), loop: d.aloop as AnimLoop }; restartAnim(); }
     else if (d.mask) o.mask = d.mask;
     else if (d.lay === 'straight') o.rot = 0;
     else if (d.lay) { layer(el, d.lay); return; }
@@ -1116,6 +1157,10 @@ function bindHud() {
     const r = ev.target as HTMLInputElement;
     const el = cur();
     if (!el || r.type !== 'range' && r.type !== 'color') return;
+    if ((r.id === 'h-delay' || r.id === 'h-dur') && !motionRanges.has(r)) {
+      commit();
+      motionRanges.add(r);
+    }
     const o = (S.ov[el.id] ??= {});
     const v = +r.value;
     if (r.type === 'range') paintRange(r);
@@ -1134,7 +1179,11 @@ function bindHud() {
   });
   hud.addEventListener('change', (ev) => {
     const r = ev.target as HTMLInputElement;
-    if (r.id === 'h-delay' || r.id === 'h-dur') restartAnim();
+    if (motionRanges.delete(r)) {
+      previewMotionEdit();
+      drawEditor();
+      save();
+    }
   });
 }
 
@@ -1439,6 +1488,9 @@ function renderPop(force = false) {
   pop.dataset.stickerView = stickerView;
   const keepRow = same ? $('.dk-row', pop)?.scrollLeft ?? 0 : 0;
   const keepMusic = same && tool === 'music' ? $('.sound-grid', pop)?.scrollTop ?? 0 : 0;
+  const active = document.activeElement as HTMLElement | null;
+  const focusedEffect = same && tool === 'effects' && active?.matches(':focus-visible') && pop.contains(active) ? active : null;
+  const effectControl = focusedEffect && ['data-fx', 'data-fxcam', 'data-fxp', 'data-cam', 'data-fxc', 'data-fxdel'].find((key) => focusedEffect.hasAttribute(key));
   const focusedMusic = same && tool === 'music' && pop.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).dataset.mus : undefined;
   pop.setAttribute('aria-label', TOOLS.find((x) => x[0] === tool)![1]);
@@ -1460,7 +1512,14 @@ function renderPop(force = false) {
     if (focusedMusic != null) $$<HTMLButtonElement>('[data-mus]', pop).find((b) => b.dataset.mus === focusedMusic)?.focus({ preventScroll: true });
   }
   lastTool = tool;
-  if (tool === 'effects') drawEffectSwatches();
+  if (tool === 'effects') {
+    drawEffectSwatches();
+    if (effectControl && focusedEffect) {
+      const target = $<HTMLButtonElement>(`[${effectControl}="${CSS.escape(focusedEffect.getAttribute(effectControl)!)}"]`, pop)
+        ?? $<HTMLButtonElement>('[aria-pressed=true][data-fx], [data-fxcam]', pop);
+      target?.focus({ preventScroll: true });
+    }
+  }
   if (tool === 'delivery') paintRevealThumbs();
   if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
   if (tool === 'stickers' && strip?.querySelector('.stk2')) releaseStickerThumbnails = mountStickerThumbnails(strip);
@@ -1582,7 +1641,7 @@ function bindPop() {
         S.effects.push({ kind: d.fx as Effect });
         fxSel = S.effects.length - 1;
         fxParam = 'amount';
-        restartAnim();
+        previewMotionEdit();
         await refresh();
       } else fxSel = fxSel === i ? null : i;
       renderPop(true);
@@ -1597,6 +1656,7 @@ function bindPop() {
       f.plane = d.fxplane;
       if (d.fxplane === 'after' && anchor) f.after = anchor.id;
       else delete f.after;
+      previewMotionEdit();
       await refresh(); renderPop(true);
       $(`#pop [data-fxplane="${d.fxplane}"]`)?.focus({ preventScroll: true });
     }
@@ -1606,13 +1666,14 @@ function bindPop() {
       commit();
       [S.effects[fxSel], S.effects[next]] = [S.effects[next], S.effects[fxSel]];
       fxSel = next;
+      previewMotionEdit();
       await refresh(); renderPop(true);
       const control = $(`#pop [data-fxorder="${d.fxorder}"]:not(:disabled)`) ?? $('#pop [data-fxp="layer"]');
       control?.focus({ preventScroll: true });
     }
-    else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; await refresh(); renderPop(true); }
-    else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; await refresh(); renderPop(true); }
-    else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
+    else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; previewMotionEdit(); await refresh(); renderPop(true); }
+    else if (d.fxc != null && typeof fxSel === 'number') { const f = S.effects[fxSel]; if ((f.color ?? '') === d.fxc) return; commit(); if (d.fxc) f.color = d.fxc; else delete f.color; previewMotionEdit(); await refresh(); renderPop(true); }
+    else if (d.cam && S.camera !== d.cam) { commit(); S.camera = d.cam as CameraMove; previewMotionEdit(); await refresh(); renderPop(true); }
     else if (b.id === 'play-music') toggleStudioSound();
     else if (d.rv) { commit(); const k = d.rv as RevealKind; const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion; const def = defaultDelivery(occ); S.delivery = k === 'scratch' ? { ...S.delivery, kind: k, color: FOILS[1][0] } : { ...(def.kind === k ? def : S.delivery), kind: k, ...(S.delivery.kind === 'scratch' ? { color: def.color } : {}) }; S.dlvSet = true; save(); renderPop(true); }
     else if (d.rvtab) { rvTab = d.rvtab as typeof rvTab; renderPop(true); }
@@ -1623,24 +1684,27 @@ function bindPop() {
   });
   body.addEventListener('change', async (ev) => {
     const tgt = ev.target as HTMLInputElement;
-    if (tgt.hasAttribute('data-fxafter') && typeof fxSel === 'number' && scene.elements.some((el) => el.id === tgt.value)) {
+    if (tgt.hasAttribute('data-fxafter') && typeof fxSel === 'number' && S.effects[fxSel].after !== tgt.value && scene.elements.some((el) => el.id === tgt.value)) {
       commit();
       S.effects[fxSel].after = tgt.value;
+      previewMotionEdit();
       await refresh(); renderPop(true);
       $('#pop [data-fxafter]')?.focus({ preventScroll: true });
       return;
     }
     if (tgt.id === 'rv-seal') { commit(); S.delivery = { ...S.delivery, seal: [...tgt.value.trim()].slice(0, 2).join('') || 'Y' }; S.dlvSet = true; save(); renderPop(true); }
   });
-  body.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).matches('#knob')) commit(); });
   body.addEventListener('input', (ev) => {
     const tgt = ev.target as HTMLInputElement;
     if (tgt.id === 'stk-q') { stkQ = tgt.value; const pos = tgt.selectionStart; renderPop(true); const n = $<HTMLInputElement>('#stk-q'); n.focus(); n.setSelectionRange(pos, pos); return; }
     if (tgt.id === 'knob' && typeof fxSel === 'number' && fxParam !== 'color' && fxParam !== 'layer') {
       const f = S.effects[fxSel];
       const v = fromPos(+tgt.value, KNOBS[fxParam]);
-      (f as any)[fxParam] = Math.round(v * 100) / 100;
-      if (v === 1 && Math.abs(+tgt.value - 50) <= 3) tgt.value = '50';
+      const rounded = Math.round(v * 100) / 100;
+      if ((f[fxParam] ?? 1) !== rounded) {
+        if (!motionRanges.has(tgt)) { commit(); motionRanges.add(tgt); }
+        f[fxParam] = rounded;
+      }
       paintRange(tgt);
       const out = $('#k-out');
       if (out) out.textContent = multFmt(v);
@@ -1650,6 +1714,11 @@ function bindPop() {
   });
   body.addEventListener('change', (ev) => {
     const tgt = ev.target as HTMLInputElement;
+    if (motionRanges.delete(tgt)) {
+      previewMotionEdit();
+      drawEditor();
+      save();
+    }
     if (tgt.id === 'photo-in' && tgt.files?.[0]) addPhoto(tgt.files[0], replacement?.kind === 'image' ? replacement : null).finally(() => { tgt.value = ''; });
   });
 }
@@ -3053,9 +3122,10 @@ function bind() {
         if (back.length) {
           if (replacement) setTool(null);
           forward.push(JSON.stringify(S));
-          const previousMusic = S.music;
+          const previous = S;
           S = JSON.parse(back.pop()!);
-          if (S.music !== previousMusic) stopMusic();
+          if (S.music !== previous.music) stopMusic();
+          if (changedStudioMotion(previous, S)) previewMotionEdit();
           refresh();
         }
         break;
