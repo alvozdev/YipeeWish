@@ -86,46 +86,13 @@ header .sp{flex:1}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
 /* Intrinsically sized runway: transformed cards never determine the hero row height. */
-.heroart,.dive-art{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
+.heroart{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
 .hero-orbit{position:absolute;inset:0;perspective:950px;transform-style:preserve-3d;pointer-events:none}
 .hero-card{position:absolute;top:50%;left:50%;width:min(54%,300px,42svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
-.hero-card canvas{display:block;width:100%;height:100%;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
-#scroll-dive{position:relative;background:var(--bg2);border-block:1px solid var(--line);scroll-margin-top:60px}
-#scroll-dive::after{content:"";display:block;height:clamp(560px,105svh,1020px)}
-.dive-screen{position:sticky;top:60px;min-height:min(76svh,620px);display:grid;grid-template-columns:minmax(15rem,.65fr) minmax(0,1.35fr);align-items:center;gap:clamp(12px,3vw,44px);padding-block:clamp(16px,4vh,40px)}
-.dive-copy .eyebrow{margin:0 0 .75rem;color:var(--accent-2);font-size:.72rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
-.dive-copy h2{max-width:13ch;font-weight:550}
-.dive-copy .sub{margin:.65rem 0 1.05rem;max-width:31ch}
-.dive-meta{display:flex;align-items:center;gap:.65rem;min-height:28px}
-.dive-meta strong{font-weight:600}
-#dive-card-order{font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--mut);min-width:3.2ch}
-.dive-nav{display:flex;align-items:center;gap:5px;margin-top:.45rem}
-.dive-nav .ib{background:var(--surface);border:1px solid var(--line)}
-.dive-nav [aria-disabled=true]{opacity:.4;cursor:default}
-.dive-prev svg{transform:rotate(90deg)}.dive-next svg{transform:rotate(-90deg)}
-.dive-art{height:clamp(300px,64svh,560px);min-height:0}
-.dive-art::before{content:"";position:absolute;inset:12% 2%;border:1px solid var(--line);border-radius:50%;transform:rotate(-7deg);pointer-events:none}
-.dive-art .hero-card{width:min(45%,288px,38svh)}
-#templates{scroll-margin-top:60px}
-@media(max-width:750px){
- .dive-screen{min-height:0;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:12px 16px}
- .dive-copy{display:contents}
- .dive-copy .eyebrow{grid-row:1;margin:0}
- .dive-copy h2{grid-row:2;max-width:none}
- .dive-copy .sub{grid-row:3;margin:0;max-width:none}
- .dive-art{grid-row:4;height:clamp(208px,calc(100svh - 295px),430px)}
- .dive-art .hero-card{width:min(53%,250px,calc((100svh - 330px) / 1.4))}
- .dive-meta{grid-row:5}
- .dive-nav{grid-row:6;margin:0}
-}
-@media(max-width:750px) and (max-height:570px){
- .dive-copy .sub{display:none}
- .dive-art .hero-card{width:min(49%,180px,28svh)}
-}
-@media(prefers-reduced-motion:reduce){
- #scroll-dive::after{content:none}
- .dive-screen{position:relative;top:auto}
-}
+.hero-medium{position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
+.hero-medium img,.hero-medium canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-medium img:not([src]),.hero-card:not([data-paint]) canvas{visibility:hidden}
+#scroll-dive,#templates{scroll-margin-top:60px}
 section.blk{padding:clamp(56px,8vw,104px) 0}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
@@ -429,7 +396,11 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 .sealed{text-align:center;border-radius:28px;padding:36px 28px;margin-top:24px;max-width:460px}
 .sealed b{display:block;font:600 44px/1.1 Outfit;letter-spacing:-.03em;margin:12px 0;font-variant-numeric:tabular-nums}
 .rvth{display:block;position:relative;background:radial-gradient(120% 90% at 50% 20%,#fbf9f7,#e7e2ea);overflow:hidden}.rvth .rv-box{position:absolute;left:50%;top:50%;width:30px;height:42px;margin:-21px 0 0 -15px}
-.sound-choice.chip{display:grid;gap:3px;text-align:start;align-content:center;min-height:52px;height:auto;padding:7px 12px;flex:none;line-height:1.24}
+.sound-help{margin:1px 2px 5px;color:var(--mut);font-size:13px}
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,133px),1fr));gap:6px;max-height:min(25dvh,208px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 4px 2px}
+.sound-choice.chip{display:grid;gap:3px;text-align:start;align-content:center;min-height:52px;height:auto;min-width:0;border-radius:13px;padding:7px 12px;line-height:1.24;white-space:normal}
+.sound-choice.chip[aria-pressed=true] small{color:inherit;opacity:.78}
+#studio-sound[aria-pressed=true]{background:var(--tint);color:var(--accent-2)}
 .sound-choice small{font-size:11px;font-weight:500;color:var(--mut)}
 .rd-lead{display:grid;gap:2px}.rd-lead b{font-weight:650}
 .rd-tile{width:96px;align-items:stretch;text-align:start;white-space:normal;padding:4px 2px 3px}
@@ -556,6 +527,13 @@ body[data-shared-card] #privacy-settings{display:none}
  #occ-pop{bottom:96px;left:8px}
 }
 @media(max-width:420px){.hero h1{font-size:clamp(34px,10vw,40px)}.hero .lead{font-size:16px}.hero .row{gap:8px}.hero .row .btn{font-size:14px;padding-inline:13px}}
+@media(max-width:470px){
+ .tbar{display:grid;grid-template-columns:repeat(5,minmax(26px,1fr));gap:0 2px;min-width:0;border-radius:19px}
+ .tbar .div{display:none}
+ .tbar .ib{width:100%;min-width:0;height:33px}
+ .tbar input[type=range]{grid-column:1/5;min-width:0;width:100%;margin:0}
+ .tbar #tcode{grid-column:5;width:auto;margin:0 2px 0 0;font-size:11px}
+}
 @media(max-width:420px){.st-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px}.st-bottom #strip{grid-column:1/-1;width:100%}.st-bottom .occ-btn{justify-self:start;max-width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -576,7 +554,7 @@ body[data-shared-card] #privacy-settings{display:none}
 
 <main>
 <div data-view="home">
- <div class="hero"><div class="wrap">
+ <div class="hero" id="scroll-dive"><div class="wrap">
   <div class="hero-copy">
    <p class="eyebrow"><i></i>Free forever. No signup, no watermark, no ads.</p>
    <h1>Cards that <em>move</em>, made in a minute.</h1>
@@ -584,26 +562,10 @@ body[data-shared-card] #privacy-settings{display:none}
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <div class="heroart" role="img" aria-label="Birthday, wedding, and thank-you greeting card examples">
+  <div class="heroart" role="img" aria-label="Eight greeting card designs in a scroll-driven carousel">
    <div class="hero-orbit" aria-hidden="true"></div>
   </div>
  </div></div>
-
- <section id="scroll-dive" aria-labelledby="dive-title"><div class="wrap dive-screen">
-  <div class="dive-copy">
-   <p class="eyebrow">Scroll Dive</p>
-   <h2 id="dive-title">A gallery in <em>motion.</em></h2>
-   <p class="sub">Eight animated designs, from everyday wishes to big celebrations.</p>
-   <div class="dive-meta"><strong id="dive-card-name">Good morning</strong><span id="dive-card-order">1 / 8</span></div>
-   <div class="dive-nav" aria-label="Scroll Dive controls">
-    <button type="button" class="ib dive-prev" id="dive-prev" aria-label="Previous design" aria-controls="dive-orbit" aria-disabled="true" data-ico="chevron"></button>
-    <button type="button" class="ib dive-next" id="dive-next" aria-label="Next design" aria-controls="dive-orbit" data-ico="chevron"></button>
-    <button type="button" class="ib thumb-motion" aria-label="Pause animated previews" aria-controls="dive-orbit" aria-pressed="false" data-thumb-motion hidden></button>
-    <button type="button" class="btn ghost small" id="dive-use" data-use>Use this design</button>
-   </div>
-  </div>
-  <div class="dive-art" aria-hidden="true"><div class="hero-orbit" id="dive-orbit"></div></div>
- </div></section>
 
  <section class="blk" id="templates"><div class="wrap">
   <div class="shelf-heading">
@@ -654,6 +616,7 @@ body[data-shared-card] #privacy-settings{display:none}
     <span class="div"></span>
     <button class="ib" id="play" data-act="play" aria-label="Pause"></button>
     <button class="ib" data-act="replay" aria-label="Replay from the start" data-ico="replay"></button>
+    <button class="ib" id="studio-sound" data-act="studio-sound" aria-label="Play Studio sound" aria-pressed="false" data-ico="mute"></button>
     <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Timeline">
     <span id="tcode">0.0s</span>
     <span class="div hide-s"></span>
@@ -742,13 +705,14 @@ body[data-shared-card] #privacy-settings{display:none}
 <dialog id="dlg-dl"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Download</h2>
- <p class="hint" id="download-note">Made on your device. No watermark.</p>
+ <p class="hint" id="download-note" role="status" tabindex="-1">Made on your device. No watermark.</p>
  <div class="opts">
   <button data-act="exp" data-kind="png"><b>Image</b><span>PNG, high resolution</span></button>
   <button data-act="exp" data-kind="pdf"><b>Print</b><span>Print-ready PDF · for a QR, use Send</span></button>
   <button data-act="exp" data-kind="mp4"><b>Video</b><span>MP4 with music</span></button>
   <button data-act="exp" data-kind="gif"><b>Animated GIF</b><span>Loops anywhere</span></button>
  </div>
+ <button type="button" class="btn ghost" id="mp4-silent" data-act="exp" data-kind="mp4-silent" hidden>Download MP4 without sound</button>
  <label class="fld" id="vid-fmt-label">Video size<select id="vid-fmt"><option value="story">9:16 · Stories, WhatsApp status, Reels</option><option value="square">1:1 · Feeds</option><option value="landscape">16:9 · YouTube, email</option><option value="card">Same as card</option></select></label>
  <label class="check" id="print-qr-option" hidden><input id="print-with-qr" type="checkbox"> Add recipient QR to the PDF</label>
 </div></dialog>

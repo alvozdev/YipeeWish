@@ -152,12 +152,8 @@ for playful and culturally specific designs.
 
 ### Homepage: Scroll Dive
 
-The hero opens with a compact three-card orbit. Each card takes the front
-position; the rear card rises above the overlap instead of disappearing.
-Below the hero, a separate scroll-driven gallery gives eight real designs
-their own turns. Normal page scrolling controls the orbit and reverses it
-without capturing the wheel or swipe. Previous and Next offer the same
-selection without a scroll gesture, and the front design opens in Studio.
-With reduced motion, the gallery is compact and the same buttons choose
-between still frames. All homepage folios, standard and Premium, play their
-own scene rather than a decorative hover effect; offscreen previews stop.
+A single scroll-driven orbit lives beside the hero copy. Eight distinct
+designs take the front position as visitors scroll normally; motion in the
+catalogue continues through the actual card previews, not a second showcase.
+Side cards hold a still frame to keep scrolling light on phones. With
+reduced motion, show still artwork; all catalogue controls remain available.
