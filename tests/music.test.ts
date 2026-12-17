@@ -51,7 +51,8 @@ test('the eight new originals are distinct, bundled and use the published master
   assert.equal(Object.keys(expected).length, 8);
   for (const [id, sha] of Object.entries(expected)) {
     const t = trackById(id);
-    assert.ok(t?.source.startsWith('Original composition'), id);
+    assert.ok(t, id);
+    assert.ok(t.source.startsWith('Original composition'), id);
     assert.equal(t.asset, '/audio/' + id + '.mp3');
     const asset = readFileSync(new URL('../public' + t.asset, import.meta.url));
     assert.ok(asset.length > 60000 && asset.length < 240000, id);

@@ -85,13 +85,22 @@ header .sp{flex:1}
 .stats div{padding:16px 12px 0 0}
 .stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stats span{font-size:13px;color:var(--mut)}
-/* Intrinsically sized runway: transformed cards never determine the hero row height. */
-.heroart{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size;min-height:420px;height:min(73svh,660px)}
-.hero-orbit{position:absolute;inset:0;perspective:950px;transform-style:preserve-3d;pointer-events:none}
-.hero-card{position:absolute;top:50%;left:50%;width:min(54%,300px,42svh);aspect-ratio:5/7;padding:clamp(4px,1.4cqw,9px);border:1px solid var(--line);border-radius:clamp(12px,3.6cqw,24px);background:var(--surface);box-shadow:0 26px 44px -22px rgba(42,20,28,.34),0 4px 14px -8px rgba(42,20,28,.2);backface-visibility:hidden;transform:translate(-50%,-50%)}
-.hero-medium{position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(8px,2.5cqw,16px);background:var(--bg2)}
-.hero-medium img,.hero-medium canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-medium img:not([src]),.hero-card:not([data-paint]) canvas{visibility:hidden}
+/* Native swipe rail: the artwork is stable and the cards are real links. */
+.heroart{min-width:0;container-type:inline-size;--deck-width:min(72cqw,286px,36svh);--deck-gap:clamp(12px,3vw,22px)}
+.hero-rail{position:relative;display:flex;gap:var(--deck-gap);list-style:none;margin:0;padding:10px calc((100% - var(--deck-width)) / 2) 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:none}
+.hero-rail::-webkit-scrollbar{display:none}
+.hero-slide{flex:0 0 var(--deck-width);min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+.hero-link{display:block;padding:6px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--ink);text-decoration:none}
+.hero-link:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.hero-link img{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:11px;background:var(--bg2)}
+.hero-link .deck-name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 7px 3px;min-height:32px;font-size:clamp(.68rem,2.7vw,.88rem);font-weight:600;line-height:1.2}
+.deck-name svg{flex:none;color:var(--accent-2)}
+.hero-rail-controls{display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-rail-controls .ib{width:44px;height:44px;border:1px solid var(--line);background:var(--surface)}
+.hero-rail-controls .ib[aria-disabled=true]{opacity:.42;cursor:default}
+.hero-rail-controls .ib:first-child svg{rotate:90deg}
+.hero-rail-controls .ib:last-child svg{rotate:-90deg}
+#hero-rail-count{min-width:4.25em;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
 #scroll-dive,#templates{scroll-margin-top:60px}
 section.blk{padding:clamp(56px,8vw,104px) 0}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
@@ -101,9 +110,8 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 18px}
 .tile{border:0;background:none;padding:0;text-align:start;font-weight:500;color:var(--ink)}
-.tile canvas{display:block;width:100%;aspect-ratio:5/7;height:auto;border-radius:14px;background:linear-gradient(100deg,var(--bg2) 30%,var(--surface) 50%,var(--bg2) 70%);background-size:300% 100%;animation:shim 1.4s linear infinite;box-shadow:0 14px 30px -18px rgba(24,24,27,.45);transition:transform .6s var(--spring),box-shadow .4s}
-.tile.ready canvas{animation:none;background:none}
-.tile:hover canvas,.tile:focus-visible canvas{transform:translateY(-6px) rotateX(4deg) rotateY(-5deg);box-shadow:0 26px 40px -22px rgba(24,24,27,.55)}
+ .tile .tile-plate{position:relative;display:block;width:100%;aspect-ratio:5/7;margin:0;overflow:hidden;border-radius:14px;background:var(--bg2);box-shadow:0 14px 30px -18px rgba(24,24,27,.45)}
+.tile-plate img,.tile-plate canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tile span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
 #templates{--shelf:light-dark(#eae9ec,#202025)}
 .shelf-heading{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.2rem 1.4rem}
@@ -122,8 +130,7 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 #home-tiles .folio:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #home-tiles .folio span{margin:0}
 #home-tiles .folio-mat{display:grid;place-items:center;aspect-ratio:4/4.8;padding:clamp(.45rem,1.4vw,1.15rem);background:var(--shelf)}
-#home-tiles .folio canvas{width:82%;max-width:82%;height:auto!important;border-radius:8px;box-shadow:0 21px 36px -27px #21192799}
-#home-tiles .folio:hover canvas,#home-tiles .folio:focus-visible canvas{transform:translateY(-3px) rotate(-.6deg)}
+#home-tiles .folio .tile-plate{width:82%;max-width:82%;border-radius:8px;box-shadow:0 21px 36px -27px #21192799}
 #home-tiles .folio-meta{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:.35rem;padding:.72rem clamp(.45rem,1.3vw,1.05rem);border-top:1px solid var(--line)}
 .folio-meta strong,.folio-meta small{display:block;line-height:1.22}
 .folio-meta strong{font-size:clamp(.85rem,1.55vw,1.04rem);color:var(--ink);font-weight:650;overflow-wrap:anywhere}
@@ -273,10 +280,9 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 .occ-btn small{color:var(--mut);font-size:12px}
 #strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px;scrollbar-width:thin;flex:1}
 #strip .tile{flex:none;width:74px;scroll-snap-align:start}
-#strip .tile canvas{border-radius:10px;box-shadow:0 6px 14px -8px rgba(24,24,27,.45)}
+#strip .tile .tile-plate{display:block;border-radius:10px;box-shadow:0 6px 14px -8px rgba(24,24,27,.45)}
 #strip .tile span{display:none}
-#strip .tile[aria-pressed=true] canvas{outline:2.5px solid var(--accent);outline-offset:2px}
-#strip .tile:hover canvas{transform:translateY(-4px)}
+#strip .tile[aria-pressed=true] .tile-plate{outline:2.5px solid var(--accent);outline-offset:2px}
 #occ-pop{position:absolute;left:16px;bottom:118px;width:min(620px,calc(100vw - 32px));max-height:52%;overflow:auto;border-radius:24px;padding:16px;z-index:9;opacity:0;transform:translateY(10px) scale(.98);transform-origin:bottom left;transition:opacity .2s,transform .55s var(--spring)}
 #occ-pop.on{opacity:1;transform:none}
 #occ-list{display:flex;flex-wrap:wrap;gap:6px}
@@ -503,9 +509,7 @@ body[data-shared-card] #privacy-settings{display:none}
  .hero-copy{display:contents}
  .hero .eyebrow{margin-bottom:14px}
  .hero .lead{margin:14px 0 20px}
- .heroart{grid-row:5;margin-top:14px}
- .heroart{height:clamp(260px,88vw,460px);min-height:0}
- .hero-card{width:min(57%,255px)}
+ .heroart{grid-row:5;margin:14px 0 4px;}
  .hero .stats{grid-row:6;margin-top:8px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .split,.why{grid-template-columns:minmax(0,1fr)}
@@ -562,9 +566,24 @@ body[data-shared-card] #privacy-settings{display:none}
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
    <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <div class="heroart" role="img" aria-label="Eight greeting card designs in a scroll-driven carousel">
-   <div class="hero-orbit" aria-hidden="true"></div>
-  </div>
+  <section class="heroart" aria-label="Featured card designs" aria-roledescription="carousel">
+   <ul class="hero-rail" id="hero-rail" data-native-scroll>
+    <li class="hero-slide"><a class="hero-link" href="/?t=birthday-premium-nocturne#editor" rel="nofollow" aria-label="Open the birthday card in Studio"><img draggable="false" src="/thumbs/birthday-premium-nocturne.webp" width="300" height="420" alt="" decoding="async" fetchpriority="high"><span class="deck-name">Birthday<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=wedding-premium-engraving#editor" rel="nofollow" aria-label="Open the wedding card in Studio"><img draggable="false" src="/thumbs/wedding-premium-engraving.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Wedding<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=thank-you-premium-modernist#editor" rel="nofollow" aria-label="Open the thank you card in Studio"><img draggable="false" src="/thumbs/thank-you-premium-modernist.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Thank you<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=anniversary-premium-letterpress#editor" rel="nofollow" aria-label="Open the anniversary card in Studio"><img draggable="false" src="/thumbs/anniversary-premium-letterpress.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Anniversary<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=congratulations-premium-nocturne#editor" rel="nofollow" aria-label="Open the congratulations card in Studio"><img draggable="false" src="/thumbs/congratulations-premium-nocturne.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Congratulations<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=new-baby-premium-engraving#editor" rel="nofollow" aria-label="Open the new baby card in Studio"><img draggable="false" src="/thumbs/new-baby-premium-engraving.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">New baby<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=christmas-premium-letterpress#editor" rel="nofollow" aria-label="Open the christmas card in Studio"><img draggable="false" src="/thumbs/christmas-premium-letterpress.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Christmas<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+    <li class="hero-slide"><a class="hero-link" href="/?t=good-morning-premium-modernist#editor" rel="nofollow" aria-label="Open the good morning card in Studio"><img draggable="false" src="/thumbs/good-morning-premium-modernist.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Good morning<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
+   </ul>
+   <div class="hero-rail-controls" hidden>
+    <button type="button" class="ib" id="hero-rail-prev" aria-label="Previous design" aria-controls="hero-rail" aria-disabled="true" data-ico="chevron"></button>
+    <span id="hero-rail-count" aria-label="Design 1 of 8">1 / 8</span>
+    <button type="button" class="ib" id="hero-rail-next" aria-label="Next design" aria-controls="hero-rail" aria-disabled="false" data-ico="chevron"></button>
+   </div>
+   <span class="sr-only" id="hero-rail-status" role="status"></span>
+  </section>
  </div></div>
 
  <section class="blk" id="templates"><div class="wrap">

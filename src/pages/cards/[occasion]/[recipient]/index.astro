@@ -59,7 +59,7 @@ const jsonLd = [{
       <ul class="pills"><li>Free</li><li>No signup</li><li>No watermark</li></ul>
     </div>
     <div class="hero-cards" aria-hidden="true">
-      {tpls.map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
+      {tpls.slice(0, 3).map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
     </div>
   </section>
 

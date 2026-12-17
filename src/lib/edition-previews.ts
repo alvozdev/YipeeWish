@@ -10,7 +10,6 @@ type Reel = {
   ctx?: CanvasRenderingContext2D;
   scale: number;
   start: number;
-  priorElapsed: number;
   visible: boolean;
   loading?: Promise<void>;
   failed?: boolean;
@@ -23,14 +22,16 @@ export function mountEditionPreviews() {
   const sections = [...document.querySelectorAll<HTMLElement>('[data-premium-shelf]')];
   const reels = canvases.map((canvas): Reel => ({
     canvas, shell: canvas.parentElement!, section: canvas.closest<HTMLElement>('[data-premium-shelf]')!,
-    visible: false, scale: 0, start: -1, priorElapsed: 0,
+    visible: false, scale: 0, start: -1,
   }));
   const byCanvas = new Map(reels.map((r) => [r.canvas, r]));
   const assets: AssetMap = new Map();
   const paused = new Set<HTMLElement>();
-  let preference: boolean | undefined;
   let fontSheet: Promise<void> | undefined;
   let frame = 0;
+  let selected: Reel | undefined;
+  let hover: Reel | undefined;
+  let scrollTimer = 0;
   let prev = 0;
   // The gallery engine is shared with the editor and exporters. The still
   // image is preserved for search, reduced motion, and browsers without JS.
@@ -59,92 +60,100 @@ export function mountEditionPreviews() {
   }
   function size(r: Reel) {
     if (!r.scene) return;
-    const w = Math.min(325, Math.round(r.canvas.clientWidth * Math.min(devicePixelRatio || 1, 1.5)));
+    const w = Math.min(mobile.matches ? 220 : 300, Math.round(r.canvas.clientWidth * Math.min(devicePixelRatio || 1, 1.3)));
     if (w < 4) return;
     const h = Math.round(w * r.scene.h / r.scene.w);
     if (r.canvas.width === w && r.canvas.height === h && r.scale) return;
     r.canvas.width = w;
     r.canvas.height = h;
     r.scale = w / r.scene.w;
-    if (r.shell.dataset.motionReady === 'true') renderScene(r.ctx!, r.scene, { t: r.priorElapsed, scale: r.scale, assets });
   }
-  const enabled = (section: HTMLElement) => (preference ?? !reduced.matches) && !paused.has(section);
-  function candidates() {
-    if (document.hidden) return [];
-    return reels.filter((r) => r.visible && !r.failed && enabled(r.section)).slice(0, 4);
+  const enabled = (section: HTMLElement) => !reduced.matches && !paused.has(section);
+  function reset() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    if (!selected) return;
+    selected.start = -1;
+    delete selected.canvas.dataset.motionPlaying;
+    delete selected.shell.dataset.motionReady;
+    selected = undefined;
   }
+  function select() {
+    if (document.hidden || scrollTimer || reduced.matches) { reset(); return; }
+    let best: Reel | undefined, distance = Infinity;
+    const focused = document.activeElement;
+    for (const r of reels) {
+      if (!r.visible || r.failed || !enabled(r.section)) continue;
+      if (r === hover || r.shell.closest('a') === focused) { best = r; break; }
+      const box = r.shell.getBoundingClientRect();
+      const score = Math.hypot(box.top + box.height / 2 - innerHeight / 2, (box.left + box.width / 2 - innerWidth / 2) * .22);
+      if (score < distance) { best = r; distance = score; }
+    }
+    if (best !== selected) { reset(); selected = best; }
+    kick();
+  }
+  const mobile = matchMedia('(pointer: coarse)');
   function kick() {
-    if (!frame && candidates().length) frame = requestAnimationFrame(tick);
+    if (!frame && selected && !selected.failed && !scrollTimer && !document.hidden && enabled(selected.section)) frame = requestAnimationFrame(tick);
   }
   function tick(now: number) {
     frame = 0;
-    const active = candidates();
-    for (const r of reels) if (!active.includes(r)) {
-      r.start = -1;
+    const r = selected;
+    if (!r || scrollTimer || document.hidden || !enabled(r.section)) return;
+    if (!r.scene || !r.scale) { if (!r.loading) void warm(r); return; }
+    if (r.start < 0) r.start = now;
+    const t = (now - r.start) / 1000, duration = r.scene.duration ?? 8;
+    if (t > duration + .45) {
       delete r.canvas.dataset.motionPlaying;
+      delete r.shell.dataset.motionReady;
+      return;
     }
-    if (now - prev >= 45) {
+    if (now - prev >= (mobile.matches ? 100 : 72)) {
       prev = now;
-      for (const r of active) {
-        if (!r.scene || !r.scale) { void warm(r); continue; }
-        const duration = r.scene.duration ?? 8;
-        if (r.start < 0) r.start = now - r.priorElapsed * 1000;
-        let t = (now - r.start) / 1000;
-        if (t > duration + .8) { r.start = now; t = 0; }
-        r.priorElapsed = t;
-        renderScene(r.ctx!, r.scene, { assets, scale: r.scale, t: Math.min(duration, t + .12) });
-        r.shell.dataset.motionReady = 'true';
-        r.canvas.dataset.motionPlaying = 'true';
-      }
+      renderScene(r.ctx!, r.scene, { assets, scale: r.scale, t: Math.min(duration, t + .12) });
+      r.shell.dataset.motionReady = 'true';
+      r.canvas.dataset.motionPlaying = 'true';
     }
-    if (active.length) kick();
+    kick();
   }
   function refreshUI() {
     for (const s of sections) {
       const button = s.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
-      button.hidden = false;
+      button.hidden = reduced.matches;
       button.setAttribute('aria-pressed', String(enabled(s)));
       button.querySelector<HTMLElement>('span')!.textContent = enabled(s) ? 'Pause previews' : 'Play previews';
     }
-    for (const r of reels) if (!enabled(r.section)) {
-      r.start = -1;
-      delete r.canvas.dataset.motionPlaying;
-      if (preference == null && reduced.matches) delete r.shell.dataset.motionReady;
-    }
-    kick();
+    select();
   }
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      const r = byCanvas.get(e.target as HTMLCanvasElement)!;
-      r.visible = e.isIntersecting && e.intersectionRatio >= .12;
-      if (!r.visible) { r.start = -1; delete r.canvas.dataset.motionPlaying; }
-    }
-    kick();
-  }, { threshold: [.12] });
+    for (const e of entries) byCanvas.get(e.target as HTMLCanvasElement)!.visible = e.isIntersecting && e.intersectionRatio >= .60;
+    if (!scrollTimer) select();
+  }, { threshold: [.60] });
+  function idle() {
+    if (!scrollTimer) reset();
+    else clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => { scrollTimer = 0; select(); }, 240);
+  }
+  document.addEventListener('scroll', idle, { passive: true, capture: true });
+  window.addEventListener('resize', idle, { passive: true });
+  document.addEventListener('focusin', select);
+  for (const r of reels) {
+    io.observe(r.canvas);
+    const link = r.shell.closest('a')!;
+    link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { hover = r; select(); } });
+    link.addEventListener('pointerleave', () => { if (hover === r) { hover = undefined; select(); } });
+  }
   const ro = new ResizeObserver((entries) => {
     for (const { target } of entries) size(byCanvas.get(target as HTMLCanvasElement)!);
+    kick();
   });
-  for (const r of reels) { io.observe(r.canvas); ro.observe(r.canvas); }
+  for (const r of reels) ro.observe(r.canvas);
   for (const s of sections) s.querySelector('[data-motion-toggle]')?.addEventListener('click', () => {
     if (enabled(s)) paused.add(s);
-    else {
-      if (reduced.matches && preference !== true) {
-        // An explicit Play lets this shelf move without enabling the others.
-        for (const other of sections) if (other !== s) paused.add(other);
-        preference = true;
-      }
-      paused.delete(s);
-    }
+    else paused.delete(s);
     refreshUI();
   });
-  reduced.addEventListener('change', () => {
-    preference = undefined;
-    for (const r of reels) { r.start = -1; r.priorElapsed = 0; }
-    refreshUI();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) for (const r of reels) { r.start = -1; delete r.canvas.dataset.motionPlaying; }
-    else kick();
-  });
+  reduced.addEventListener('change', refreshUI);
+  document.addEventListener('visibilitychange', select);
   refreshUI();
 }
