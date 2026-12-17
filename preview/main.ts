@@ -1723,6 +1723,7 @@ const sfx = makeSfx(() => (soundOn && !document.hidden ? actx : null));
 
 function releasePageAudio() {
   // Drop pending starts and every playing source, including fading tracks and reveal effects.
+  $<HTMLVideoElement>('#result video')?.pause();
   const ctx = actx;
   if (view === 'card' && rcpOpen) setSound(false);
   else stopMusic();
@@ -1771,7 +1772,11 @@ async function deliver(filename: string, blob: Blob, kind: 'image' | 'video' | '
   download.className = 'btn';
   box.append(download);
   $('#result-note').textContent = kind === 'file' ? '' : 'You can also save the image by right-clicking or long-pressing it.';
-  $('#dlg-result').addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 60_000), { once: true });
+  const video = $<HTMLVideoElement>('video', box);
+  $('#dlg-result').addEventListener('close', () => {
+    video?.pause();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }, { once: true });
   openDialog('#dlg-result');
 }
 
@@ -2037,6 +2042,7 @@ let exportTarget: ExportCard | null = null;
 let isExporting = false;
 function openDownloads(target: ExportCard | null = null) {
   if (isExporting) { toast('An export is already running.'); return; }
+  if (view === 'editor' && musicOn) stopMusic();
   exportTarget = target;
   $('#download-note').textContent = target?.signatures.length
     ? 'Every format includes the finished card and all its signed wishes.'
