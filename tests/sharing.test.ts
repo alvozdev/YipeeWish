@@ -70,6 +70,20 @@ test('old and new opening styles round-trip through published recipient links', 
   assert.equal(validCard({ ...sample(), delivery: { ...sample().delivery, kind: 'not-a-delivery' } }), false);
 });
 
+test('30 seconds survives a real sharing-handler round trip, with the v1 cap intact', async () => {
+  const { call } = setup();
+  const card = sample();
+  card.scene.duration = 30;
+  const result = await call('/api/cards', 'POST', { card });
+  assert.equal(result.status, 201);
+  const { id } = await result.json();
+  const loaded = await (await call('/api/cards/' + id)).json();
+  assert.equal(loaded.card.scene.duration, 30);
+  for (const duration of [0, 31, '30']) {
+    assert.equal(validCard({ ...card, scene: { ...card.scene, duration } }), false);
+  }
+});
+
 test('create, view without credentials, report, and revoke with the private key', async () => {
   const { call, stored } = setup();
   const card = sample();

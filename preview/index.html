@@ -166,6 +166,7 @@ body[data-page=editor] footer{display:none}
 .st-top{grid-row:1;display:flex;align-items:center;gap:10px;padding:12px 16px 4px;z-index:5}
 .tbar{display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;flex:1;max-width:620px;margin-inline:auto}
 .tbar .div{width:1px;height:22px;background:var(--line);margin:0 6px}
+#studio-duration{height:32px;min-width:52px;padding:0 3px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--surface);font:600 13px Outfit;font-variant-numeric:tabular-nums;cursor:pointer}
 .tbar input[type=range]{flex:1;accent-color:var(--accent);min-width:60px}
 #tcode{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;width:40px;text-align:end;margin-inline-end:6px}
 .st-actions{display:flex;gap:8px}
@@ -566,11 +567,12 @@ body[data-shared-card] #privacy-settings{display:none}
 }
 @media(max-width:420px){.hero h1{font-size:clamp(34px,10vw,40px)}.hero .lead{font-size:16px}.hero .row{gap:8px}.hero .row .btn{font-size:14px;padding-inline:13px}}
 @media(max-width:470px){
- .tbar{display:grid;grid-template-columns:repeat(5,minmax(26px,1fr));gap:0 2px;min-width:0;border-radius:19px}
+ .tbar{display:grid;grid-template-columns:repeat(5,minmax(24px,1fr)) minmax(49px,1.4fr);gap:0 2px;min-width:0;border-radius:19px}
  .tbar .div{display:none}
  .tbar .ib{width:100%;min-width:0;height:33px}
- .tbar input[type=range]{grid-column:1/5;min-width:0;width:100%;margin:0}
- .tbar #tcode{grid-column:5;width:auto;margin:0 2px 0 0;font-size:11px}
+ #studio-duration{min-width:0;width:100%;font-size:16px}
+ .tbar input[type=range]{grid-column:1/6;min-width:0;width:100%;margin:0}
+ .tbar #tcode{grid-column:6;width:auto;margin:0 2px 0 0;font-size:11px}
 }
 @media(max-width:420px){.st-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px}.st-bottom #strip{grid-column:1/-1;width:100%}.st-bottom .occ-btn{justify-self:start;max-width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -666,6 +668,7 @@ body[data-shared-card] #privacy-settings{display:none}
     <button class="ib" id="play" data-act="play" aria-label="Pause"></button>
     <button class="ib" data-act="replay" aria-label="Replay from the start" data-ico="replay"></button>
     <button class="ib" id="studio-sound" data-act="studio-sound" aria-label="Play Studio sound" aria-pressed="false" data-ico="mute"></button>
+    <select id="studio-duration" aria-label="Animation length" title="Animation length"><option value="8">8 s</option></select>
     <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Timeline">
     <span id="tcode">0.0s</span>
     <span class="div hide-s"></span>

@@ -1,3 +1,4 @@
+import { MAX_SCENE_SECONDS } from '../src/lib/scene-duration';
 import { decode } from 'jpeg-js';
 import jsQR from 'jsqr';
 import { isDeliveryKind } from '../src/lib/delivery-kinds';
@@ -71,7 +72,7 @@ export function validCard(c: any, collectPhoto?: (photo: string) => boolean): c 
     || !one(d.liner, 'dots stripes confetti hearts stars plain') || !plain(d.seal, 4) || [...d.seal].length > 2) return false;
   const s = c.scene;
   if (!obj(s) || s.v !== 1 || ![s.w, s.h].every((v) => Number.isInteger(v) && v >= 300 && v <= 2500)
-    || !fill(s.bg) || !opts(s.music, id) || !opts(s.duration, (v) => num(v, 30) && v > 0)
+    || !fill(s.bg) || !opts(s.music, id) || !opts(s.duration, (v) => num(v, MAX_SCENE_SECONDS) && v > 0)
     || !opts(s.camera, (v) => one(v, 'none push parallax orbit')) || !opts(s.effect, effect)
     || !opts(s.effects, (v) => Array.isArray(v) && v.length <= 12 && v.every((a) => obj(a) && effect(a.kind) && validEffectPlane(a) && opts(a.amount, (x) => num(x, 5)) && opts(a.speed, (x) => num(x, 5)) && opts(a.color, color)))
     || !opts(s.pattern, (p) => obj(p) && one(p.kind, 'none dots confetti hearts stars stripes sprinkles bokeh petals grid waves lanterns snowflakes')
