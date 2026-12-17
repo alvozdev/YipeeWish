@@ -12,10 +12,17 @@ const total = list.reduce((n, o) => n + templatesFor(o.slug).length, 0);
 const originalTotal = list.reduce((n, o) => n + templatesFor(o.slug).filter((t) => !t.premium).length, 0);
 const highlights: Record<string, string[]> = {
   daily: ['good-morning', 'good-night', 'sending-hugs', 'miss-you'],
-  feelings: ['thank-you', 'love-you', 'thinking-of-you', 'sorry'],
+  feelings: ['thank-you', 'love', 'thinking-of-you', 'apology'],
   life: ['birthday', 'wedding', 'graduation', 'new-baby'],
   holidays: ['christmas', 'diwali', 'lunar-new-year', 'new-year'],
 };
+const featured = groupPremium((o) => COPY.has(o.slug), ['birthday', 'christmas', 'good-morning', 'thank-you']);
+const alreadyFeatured = new Set(featured.map((t) => t.occasion));
+const shelves = new Map(GROUPS.map((g) => {
+  const cards = groupPremium((o) => COPY.has(o.slug) && g.test(o), highlights[g.id], alreadyFeatured);
+  for (const card of cards) alreadyFeatured.add(card.occasion);
+  return [g.id, cards] as const;
+}));
 const jsonLd = [{
   '@type': 'CollectionPage',
   '@id': `${SITE_URL}/cards/#page`,
@@ -34,7 +41,7 @@ const jsonLd = [{
     </div>
   </section>
 
-  <PremiumShelf id="studio-editions" templates={groupPremium((o) => COPY.has(o.slug), ['birthday', 'christmas', 'good-morning', 'thank-you'])} />
+  <PremiumShelf id="studio-editions" templates={featured} />
 
   {soon.length > 0 && (
     <section class="hub-group editions-upcoming">
@@ -51,7 +58,7 @@ const jsonLd = [{
   {GROUPS.map((g) => (
     <section class="hub-group" id={g.id}>
       <h2>{g.label}</h2>
-      <PremiumShelf id={`${g.id}-studio-editions`} title="Studio picks" templates={groupPremium((o) => COPY.has(o.slug) && g.test(o), highlights[g.id])} />
+      <PremiumShelf id={`${g.id}-studio-editions`} title="Studio picks" templates={shelves.get(g.id) ?? []} />
       <ul class="cards-list cards-editions">
         {list.filter(g.test).map((o) => {
           const t = pickTemplates(o.slug, 1)[0];

@@ -133,6 +133,7 @@ interface State {
   dlvSet?: boolean;
   /** Sender name shown on the envelope (optional). */
   from?: string;
+  recipient?: string;
 }
 let S: State = fresh('birthday-pop3d-berry');
 let selected: string | null = null;
@@ -154,7 +155,7 @@ function tplText(t: Template) {
 /** Build the scene for the current state in any format (positions are stored as fractions). */
 function makeScene(st: State = S, format: FormatId = st.format): Scene {
   const t = TEMPLATE_BY_ID.get(st.tpl)!;
-  const base = buildScene({ ...t, palette: st.palette }, { ...tplText(t), lang: 'en', format });
+  const base = buildScene({ ...t, palette: st.palette }, { ...tplText(t), lang: 'en', format, recipient: st.recipient });
   const { w: W, h: H } = FORMATS[format];
   const k = Math.min(W, H) / 1000;
   const els: El[] = base.elements.filter((e) => !st.removed.includes(e.id));
@@ -242,8 +243,8 @@ async function refresh() {
   save();
 }
 
-function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number) {
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+function fitCanvas(cv: HTMLCanvasElement, s: Scene, maxW: number, maxH: number, maxDpr = 2) {
+  const dpr = Math.min(devicePixelRatio || 1, maxDpr);
   const scale = Math.min(maxW / s.w, maxH / s.h);
   const cw = Math.max(1, Math.round(s.w * scale)), ch = Math.max(1, Math.round(s.h * scale));
   cv.style.width = cw + 'px';
@@ -432,6 +433,11 @@ function renderCatalogStyles(restoreFocus = false) {
 /* ------------------------------------------------------------ studio view */
 
 let editorStart = 0;
+let editorFrame = 0;
+let editorLastPaint = -Infinity;
+let editorLastTimecode = -Infinity;
+let editorScale = 0;
+let previewDimensions = '';
 let playing = !reduced;
 let scrubT: number | null = null;
 let scrubbing = false;
@@ -451,12 +457,10 @@ function syncSheet() {
   drawEditor();
 }
 
-function drawEditor() {
-  const cv = $<HTMLCanvasElement>('#ed-cv');
-  if (!cv || view !== 'editor') return;
+function layoutEditor(cv: HTMLCanvasElement) {
   const stage = $('#ed-stage').getBoundingClientRect();
   const wrap = $('#ed-wrap');
-  // Panels dock under the card on every screen, so the card is fitted into the space above them.
+  // Fit to the sheet only when layout changes, not on every animation frame.
   const sh = openSheet();
   const desk = isDesk();
   const below = sh ? sh.offsetHeight + (desk ? 14 : 72) + 12 : desk ? 56 : 84;
@@ -464,17 +468,46 @@ function drawEditor() {
   const w = stage.width - (desk ? 200 : 24);
   const h = bottom - 10;
   const dy = (10 + bottom) / 2 - stage.height / 2;
-  wrap.style.translate = `0 ${Math.round(dy)}px`;
-  const scale = fitCanvas(cv, scene, Math.max(120, w), Math.max(120, h));
-  const t = playing ? (performance.now() - editorStart) / 1000 : scrubT ?? Infinity;
-  renderScene(cv.getContext('2d')!, scene, { t, scale, assets, noEffect: !playing && scrubT == null });
-  updateScrub(t);
-  placeOverlay();
+  const offset = `0 ${Math.round(dy)}px`;
+  if (wrap.style.translate !== offset) wrap.style.translate = offset;
+  editorScale = fitCanvas(cv, scene, Math.max(120, w), Math.max(120, h), desk ? 1.65 : 1.35);
+  previewDimensions = `${scene.w}:${scene.h}`;
 }
-function editorLoop(now = performance.now()) {
-  if (view === 'editor' && playing) drawEditor();
-  drawThumbs(now);
-  requestAnimationFrame(editorLoop);
+function drawEditor(reflow = true) {
+  const cv = $<HTMLCanvasElement>('#ed-cv');
+  if (!cv || view !== 'editor' || document.hidden) return;
+  const needsLayout = reflow || !editorScale || previewDimensions !== `${scene.w}:${scene.h}`;
+  if (needsLayout) layoutEditor(cv);
+  const now = performance.now();
+  const t = playing ? Math.min(DUR(), (now - editorStart) / 1000) : scrubT ?? Infinity;
+  renderScene(cv.getContext('2d')!, scene, { t, scale: editorScale, assets, noEffect: !playing && scrubT == null });
+  if (reflow || now - editorLastTimecode >= 120) {
+    editorLastTimecode = now;
+    updateScrub(t);
+  }
+  if (needsLayout) placeOverlay();
+}
+function scheduleEditor() {
+  if (!editorFrame && view === 'editor' && !document.hidden && playing) editorFrame = requestAnimationFrame(editorLoop);
+}
+function editorLoop(now: number) {
+  editorFrame = 0;
+  if (view !== 'editor' || document.hidden || !playing) return;
+  const elapsed = (now - editorStart) / 1000;
+  if (elapsed >= DUR()) {
+    playing = false;
+    scrubT = DUR();
+    if (timelineSound) stopMusic();
+    syncPlaybackButton();
+    drawEditor();
+    return;
+  }
+  // Export uses its own full-quality renderer. The live view does less work.
+  if (now - editorLastPaint >= 1_000 / (isDesk() ? 40 : 24) - 2) {
+    editorLastPaint = now;
+    drawEditor(false);
+  }
+  scheduleEditor();
 }
 function updateScrub(t: number) {
   if (scrubbing) return;
@@ -898,7 +931,13 @@ function closeHud() {
   $('.studio').classList.remove('hud-open');
   syncSheet();
 }
-function restartAnim() { editorStart = performance.now(); playing = true; scrubT = null; }
+function restartAnim(explicit = false) {
+  editorStart = performance.now();
+  editorLastPaint = -Infinity;
+  playing = explicit || !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrubT = null;
+  scheduleEditor();
+}
 function bindHud() {
   const hud = $('#hud');
   hud.addEventListener('pointerdown', (ev) => { if ((ev.target as HTMLElement).closest('input,button:not([data-dkx]):not([data-htab])')) commit(); });
@@ -1065,9 +1104,9 @@ function popHTML(t: string): string {
       const head = tabs('pack', PACKS.map((p) => [p.id, p.label] as [string, string]), pack.id)
         + `<label class="search sm">${ico('search', 16)}<input id="stk-q" type="search" placeholder="Search" value="${esc(stkQ)}" aria-label="Search stickers"></label>`;
       const grid = items.length
-        ? `<div class="stk2">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img src="${esc(i.file)}" alt="" loading="lazy" width="44" height="44"></button>`).join('')}</div><p class="credit">${esc(pack.attribution ?? pack.source)}</p>`
+        ? `<div class="stk2${pack.id === 'icons' ? ' stk-line' : ''}">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img src="${esc(i.file)}" alt="" loading="lazy" width="44" height="44"></button>`).join('')}</div>`
         : '<p class="hint1">Nothing found. Try another word.</p>';
-      return dk(head, '', grid);
+      return dk(head, '', grid) + (items.length ? `<p class="credit stk-credit">${esc(pack.attribution ?? pack.source)}</p>` : '');
     }
     case 'photo':
       return dk('<b>Photo</b>', `<label class="btn file sm">${ico('photo', 18)} Add a photo<input type="file" accept="image/*" id="photo-in" hidden></label><span class="hint1 wrap">It stays on this device unless you send the card. Photos with QR codes or links can't be used.</span>`);
@@ -1186,7 +1225,7 @@ function renderPop(force = false) {
     if (focusedMusic != null) $$<HTMLButtonElement>('[data-mus]', pop).find((b) => b.dataset.mus === focusedMusic)?.focus({ preventScroll: true });
   }
   lastTool = tool;
-  thumbDirty = true;
+  if (tool === 'effects') drawEffectSwatches();
   if (tool === 'delivery') paintRevealThumbs();
   if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
   syncSheet();
@@ -1199,17 +1238,9 @@ function setTool(t: string | null) {
   drawEditor();
 }
 
-/* Live previews in the effect strip: each chip plays its own effect. */
-let thumbDirty = true;
-let thumbLast = 0;
-function drawThumbs(now: number) {
-  if (tool !== 'effects' || view !== 'editor') return;
-  const live = playing && !reduced;
-  if (!live && !thumbDirty) return;
-  if (live && now - thumbLast < 40) return;
-  thumbLast = now;
-  thumbDirty = false;
-  const t = live ? (now / 1000) % 8 : 2.2;
+/* Still swatches are drawn once; changing an effect plays it on the card. */
+function drawEffectSwatches() {
+  const t = 2.2;
   for (const cv of $$<HTMLCanvasElement>('#pop canvas[data-fxthumb]')) {
     const kind = cv.dataset.fxthumb as Exclude<Effect, 'none'>;
     const x = cv.getContext('2d')!;
@@ -1290,7 +1321,7 @@ function bindPop() {
     }
     else if (d.fxp) { fxParam = d.fxp as typeof fxParam; renderPop(true); }
     else if (d.fxdel != null && typeof fxSel === 'number') { commit(); S.effects.splice(fxSel, 1); fxSel = null; await refresh(); renderPop(true); }
-    else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; thumbDirty = true; await refresh(); renderPop(true); }
+    else if (d.fxc != null && typeof fxSel === 'number') { commit(); const f = S.effects[fxSel]; if (d.fxc) f.color = d.fxc; else delete f.color; await refresh(); renderPop(true); }
     else if (d.cam) { commit(); S.camera = d.cam as CameraMove; restartAnim(); await refresh(); renderPop(true); }
     else if (b.id === 'play-music') toggleStudioSound();
     else if (d.rv) { commit(); const k = d.rv as RevealKind; const occ = TEMPLATE_BY_ID.get(S.tpl)!.occasion; const def = defaultDelivery(occ); S.delivery = k === 'scratch' ? { ...S.delivery, kind: k, color: FOILS[1][0] } : { ...(def.kind === k ? def : S.delivery), kind: k, ...(S.delivery.kind === 'scratch' ? { color: def.color } : {}) }; S.dlvSet = true; save(); renderPop(true); }
@@ -1385,12 +1416,16 @@ function renderOccPop() {
   $('#occ-list').innerHTML = OCC_GROUPS.map(([label, test]) => `<h3 class="occ-h">${label}</h3>${OCCASIONS.filter(test).map(btn).join('')}`).join('');
 }
 
+function syncPlaybackButton() {
+  const button = $('#play');
+  button.innerHTML = ico(playing ? 'pause' : 'play', 18);
+  button.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
 function renderChrome() {
   if (view !== 'editor') return;
   $('#undo').toggleAttribute('disabled', !undoStack.length);
   $('#redo').toggleAttribute('disabled', !redoStack.length);
-  $('#play').innerHTML = ico(playing ? 'pause' : 'play', 18);
-  $('#play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  syncPlaybackButton();
   syncStudioSound();
   renderPop();
   renderStrip();
@@ -1398,7 +1433,7 @@ function renderChrome() {
   placeOverlay();
 }
 
-function setTemplate(id: string, keepText = true, dedication?: string) {
+function setTemplate(id: string, keepText = true, recipient?: string) {
   const t = TEMPLATE_BY_ID.get(id);
   if (!t) return;
   commit();
@@ -1411,8 +1446,10 @@ function setTemplate(id: string, keepText = true, dedication?: string) {
     for (const x of prev.extra) if (prev.ov[x.id]) S.ov[x.id] = prev.ov[x.id];
     S.format = prev.format;
     S.music = prev.music;
+    S.recipient = t.premium ? prev.recipient : undefined;
   }
-  if (dedication) S.ov.subline = { text: dedication };
+  const dedication = t.premium && recipient ? recipientDedication(recipient) : undefined;
+  if (dedication) { S.recipient = recipient; S.ov.subline = { text: dedication }; }
   S.from = prev.from;
   if (S.music !== prev.music) stopMusic();
   if (!occChanged || prev.dlvSet) { S.delivery = prev.delivery; S.dlvSet = prev.dlvSet; }
@@ -1474,7 +1511,16 @@ function bindStudio() {
     $('#occ-pop').hidden = true;
     if (first) setTemplate(first.id, false);
   });
-  new ResizeObserver(() => { if (view === 'editor') { drawEditor(); positionHud(); } }).observe($('#ed-stage'));
+  const editorResize = new ResizeObserver(() => { if (view === 'editor') { drawEditor(); positionHud(); } });
+  for (const id of ['#ed-stage', '#pop', '#hud']) editorResize.observe($(id));
+  document.addEventListener('visibilitychange', () => {
+    if (view !== 'editor') return;
+    if (document.hidden) {
+      if (editorFrame) cancelAnimationFrame(editorFrame);
+      editorFrame = 0;
+      if (playing) { scrubT = editorTime(); playing = false; syncPlaybackButton(); }
+    } else drawEditor();
+  });
 }
 
 /* ------------------------------------------------------------------ music */
@@ -1483,6 +1529,7 @@ let actx: AudioContext | null = null;
 let musicNode: AudioBufferSourceNode | null = null;
 let musicOn = false;
 let studioMuted = false;
+let timelineSound = false;
 let musicRequest = 0;
 let musicGain: GainNode | null = null;
 function audioDeadline<T>(promise: Promise<T>, ms: number): Promise<T> {
@@ -1546,7 +1593,7 @@ function editorTime() {
   return playing ? Math.min(DUR(), (performance.now() - editorStart) / 1000) : scrubT ?? 0;
 }
 function playStudioSoundAt(seconds: number) {
-  if (S.music && !studioMuted) void startMusic(S.music, .18, false, seconds);
+  if (S.music && !studioMuted) { void startMusic(S.music, .18, false, seconds); timelineSound = true; }
 }
 
 function audio() {
@@ -1590,6 +1637,7 @@ async function startMusic(id = S.music, fade = 0.25, recipient = false, offset =
 }
 
 function stopMusic() {
+  timelineSound = false;
   musicRequest++;
   musicOn = false;
   clearCardMediaSession();
@@ -2597,9 +2645,9 @@ function bind() {
       }
       case 'play':
         if (playing) { scrubT = editorTime(); playing = false; stopMusic(); }
-        else { const from = scrubT != null && scrubT < DUR() - 0.05 ? scrubT : 0; editorStart = performance.now() - from * 1000; playing = true; scrubT = null; playStudioSoundAt(from); }
+        else { const from = scrubT != null && scrubT < DUR() - 0.05 ? scrubT : 0; editorStart = performance.now() - from * 1000; playing = true; scrubT = null; playStudioSoundAt(from); scheduleEditor(); }
         drawEditor(); renderChrome(); break;
-      case 'replay': restartAnim(); playStudioSoundAt(0); renderChrome(); break;
+      case 'replay': restartAnim(true); playStudioSoundAt(0); renderChrome(); break;
       case 'studio-sound': toggleStudioSound(); break;
       case 'reset': stopMusic(); commit(); S = fresh(S.tpl); select(null); restartAnim(); refresh(); break;
       case 'download': openDownloads(); break;
@@ -2725,14 +2773,12 @@ if (sharedPage) {
     const params = new URLSearchParams(location.search);
     const t = params.get('t');
     if (t && TEMPLATE_BY_ID.has(t)) {
-      const dedication = TEMPLATE_BY_ID.get(t)?.premium ? recipientDedication(params.get('for') ?? '') : undefined;
-      setTemplate(t, false, dedication);
+      setTemplate(t, false, params.get('for') ?? undefined);
       history.replaceState(null, '', location.pathname + location.hash);
     }
   }
   const pageHash = location.hash.slice(1);
   show(/^(editor|card)$/.test(pageHash) ? pageHash : 'home', /^(scroll-dive|templates|write)$/.test(pageHash) ? pageHash : undefined);
-  requestAnimationFrame(editorLoop);
 }
 $('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
 $('#stat-occ').textContent = String(OCCASIONS.length);

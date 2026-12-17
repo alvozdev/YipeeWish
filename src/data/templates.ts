@@ -115,6 +115,7 @@ export interface BuildInput {
   subline: string;
   lang: string;
   format?: FormatId;
+  recipient?: string;
 }
 
 const st = (name: string) => `/stickers/${name}.svg`;
@@ -137,7 +138,7 @@ const ATELIER_MOTIF = new Map([
 export function buildScene(t: Template, input: BuildInput): Scene {
   const occ = OCCASIONS.find((o) => o.slug === t.occasion)!;
   const motifPath = t.premium && premiumMotif(t.occasion);
-  if (t.premium && motifPath) return premiumScene(t.premium, motifPath, input, occ.music,
+  if (t.premium && motifPath) return premiumScene(t.premium, motifPath, { ...input, occasion: t.occasion }, occ.music,
     t.palette === PREMIUM_STYLES.find((style) => style.id === t.premium)?.palette ? undefined : PALETTE_BY_ID.get(t.palette));
   const pal = PALETTE_BY_ID.get(t.palette)!;
   const { w: W, h: H } = FORMATS[input.format ?? 'card'];

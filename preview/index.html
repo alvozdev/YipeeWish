@@ -254,7 +254,15 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 .stk2 button{border:0;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:13px;padding:4px;display:grid;place-items:center;transition:transform .45s var(--spring),background .2s}
 .stk2 button:hover{transform:scale(1.08) rotate(-3deg)}
 .stk2 img{width:44px;height:44px}
-.dk-strip .credit{flex:none;align-self:center;writing-mode:vertical-rl;rotate:180deg;font-size:10px;color:var(--mut);margin:0;max-height:108px}
+/* Preview-only: the original, untouched SVG is still stored in the scene. */
+.stk-line button{background:light-dark(#f0eff3,#30313b)}
+.stk-line img{filter:brightness(0) saturate(100%) invert(13%)}
+:root[data-theme=dark] .stk-line img{filter:brightness(0) invert(.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stk-line img{filter:brightness(0) invert(.95)}}
+@media (forced-colors:active){.stk-line img{filter:none;background:white;padding:2px;forced-color-adjust:none}}
+/* Keep the end tile and focus rings out of the old faded clipping zone. */
+.dk-strip:has(.stk2){mask-image:none;-webkit-mask-image:none;padding:4px}
+.stk-credit{margin:0;padding:4px 4px 0;font-size:11px;line-height:1.35;color:var(--mut)}
 .search.sm{margin:0;padding:0 10px;border-radius:12px;min-width:90px;flex:1;min-height:38px}
 .search.sm input{padding:6px 0;font-size:16px}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px;flex:none}

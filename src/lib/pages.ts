@@ -50,10 +50,10 @@ export const premiumThumb = (template: Template, recipient?: string) =>
   `/thumbs/${template.id}${recipient ? `--${recipient}` : ''}.webp`;
 
 // One editorial design per style, selected from different occasions where possible.
-export function groupPremium(test: (occasion: Occasion) => boolean, preferred: readonly string[] = []) {
-  const occasions = OCCASIONS.filter(test);
+export function groupPremium(test: (occasion: Occasion) => boolean, preferred: readonly string[] = [], exclude: ReadonlySet<string> = new Set()) {
+  const occasions = OCCASIONS.filter((o) => test(o) && !exclude.has(o.slug));
   const slugs = [...new Set([...preferred.filter((slug) => occasions.some((o) => o.slug === slug)), ...occasions.map((o) => o.slug)])];
-  return Array.from({ length: 4 }, (_, i) => slugs.length ? premiumTemplatesFor(slugs[i % slugs.length])[i] : undefined)
+  return Array.from({ length: Math.min(4, slugs.length) }, (_, i) => premiumTemplatesFor(slugs[i])[i])
     .filter((t): t is Template => Boolean(t));
 }
 
