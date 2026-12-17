@@ -4,6 +4,7 @@ import { encode } from 'jpeg-js';
 import QRCode from 'qrcode';
 import worker, { validCard } from '../worker/share';
 import { buildScene, TEMPLATES } from '../src/data/templates';
+import { DELIVERY_KINDS } from '../src/lib/delivery-kinds';
 import { defaultDelivery } from '../preview/reveal';
 import { CARD_LIFE, MAX_CARD_BYTES, cardUrl } from '../src/lib/shared-card';
 
@@ -52,6 +53,21 @@ test('default cards from every template can be shared', () => {
       scene: buildScene(t, { headline: 'Hello!', subline: 'For you', lang: 'en', format: 'card' }) };
     assert.ok(validCard(card), 'rejected ' + t.id);
   }
+});
+
+test('old and new opening styles round-trip through published recipient links', async () => {
+  const { call } = setup();
+  assert.equal(new Set(DELIVERY_KINDS).size, 25);
+  for (const kind of DELIVERY_KINDS) {
+    const card = sample();
+    card.delivery.kind = kind;
+    const response = await call('/api/cards', 'POST', { card });
+    assert.equal(response.status, 201, kind);
+    const { id } = await response.json();
+    const loaded = await (await call('/api/cards/' + id)).json();
+    assert.equal(loaded.card.delivery.kind, kind);
+  }
+  assert.equal(validCard({ ...sample(), delivery: { ...sample().delivery, kind: 'not-a-delivery' } }), false);
 });
 
 test('create, view without credentials, report, and revoke with the private key', async () => {
