@@ -1,5 +1,6 @@
 import { decode } from 'jpeg-js';
 import jsQR from 'jsqr';
+import { isDeliveryKind } from '../src/lib/delivery-kinds';
 import { findLinks } from '../src/lib/safety';
 import { BUNDLED_ART, CARD_ID, CARD_LIFE, MAX_CARD_BYTES, MAX_PHOTOS, MAX_PHOTO_SIDE, MAX_SIGNATURES, MAX_SIGNATURE_NAME, MAX_SIGNATURE_MESSAGE, type SharedCard, type Signature } from '../src/lib/shared-card';
 
@@ -64,7 +65,7 @@ function validPhoto(src: string): boolean {
 export function validCard(c: any, collectPhoto?: (photo: string) => boolean): c is SharedCard {
   if (!obj(c) || c.version !== 1 || !id(c.occasion) || !id(c.palette) || !plain(c.from, 40)) return false;
   const d = c.delivery;
-  if (!obj(d) || !one(d.kind, 'envelope giftbox curtain polaroid scratch') || !hex(d.color) || !hex(d.accent)
+  if (!obj(d) || !isDeliveryKind(d.kind) || !hex(d.color) || !hex(d.accent)
     || !one(d.liner, 'dots stripes confetti hearts stars plain') || !plain(d.seal, 4) || [...d.seal].length > 2) return false;
   const s = c.scene;
   if (!obj(s) || s.v !== 1 || ![s.w, s.h].every((v) => Number.isInteger(v) && v >= 300 && v <= 2500)

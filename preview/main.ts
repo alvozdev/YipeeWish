@@ -19,7 +19,9 @@ import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
 import { gsap } from 'gsap';
-import { REVEALS, MATERIALS, ACCENTS, FOILS, LINERS, QUIET, defaultDelivery, normDelivery, mountReveal, makeSfx, celebrate, type Delivery, type RevealKind, type RevealRun } from './reveal';
+import { editionOpening } from './reveal-editions';
+import { bindOpeningGesture, gestureIcon, gestureName } from './opening-gesture';
+import { REVEALS, MATERIALS, ACCENTS, FOILS, LINERS, QUIET, defaultDelivery, normDelivery, mountReveal, revealOption, makeSfx, celebrate, type Delivery, type RevealKind, type RevealRun } from './reveal';
 import { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, QUALITY_HIGH, QUALITY_MEDIUM, canEncodeVideo, canEncodeAudio } from 'mediabunny';
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import { PDFDocument } from 'pdf-lib';
@@ -1142,24 +1144,34 @@ function popHTML(t: string): string {
     }
     case 'delivery': {
       const D = S.delivery;
-      const tabsFor: Record<RevealKind, [string, string][]> = {
+      const edition = editionOpening(D.kind);
+      const tabsFor: Partial<Record<RevealKind, [string, string][]>> = {
         envelope: [['color', 'Paper'], ['liner', 'Liner'], ['accent', 'Seal']],
         giftbox: [['color', 'Box'], ['accent', 'Ribbon']],
         curtain: [['color', 'Curtain'], ['accent', 'Trim']],
         polaroid: [],
         scratch: [['color', 'Foil']],
       };
-      const tb = tabsFor[D.kind];
+      const selected = revealOption(D.kind);
+      const tb = tabsFor[D.kind] ?? [];
       if (!tb.some((x) => x[0] === rvTab)) rvTab = 'color';
-      const head = (tb.length > 1 ? tabs('rvtab', tb, rvTab) : `<b>Delivery</b><span class="hint1">${esc(REVEALS.find((r) => r.id === D.kind)!.hint)}</span>`)
-        + `<span class="sp"></span><button class="chip" data-rvprev>${ico('play', 14)} Preview</button>`;
-      let row = '';
+      const head = `<div class="rd-lead"><b>Opening style</b><span class="hint1">${esc(selected.label)} · ${esc(gestureName[selected.gesture])}</span></div>
+        <span class="sp"></span><button class="chip" data-rvprev>${ico('play', 14)} Try opening</button>`;
       const sw = (list: [string, string][], key: string, val: string) => `<div class="sws row">${list.map(([c, n]) => `<button data-${key}="${c}" aria-pressed="${c === val}" style="--c:${c}" aria-label="${esc(n)}"></button>`).join('')}</div>`;
-      if (D.kind === 'polaroid') row = `<span class="hint1 wrap">The photo shows your name if you add it when you send the card.</span>`;
-      else if (rvTab === 'liner') row = LINERS.map(([id, l]) => `<button class="chip" data-rvl="${id}" aria-pressed="${id === D.liner}">${esc(l)}</button>`).join('');
-      else if (rvTab === 'accent') row = sw(ACCENTS, 'rva', D.accent) + (D.kind === 'envelope' ? `<label class="seal-in">Letter<input id="rv-seal" maxlength="2" value="${esc(D.seal)}" aria-label="Letter on the seal"></label>` : '');
-      else row = sw(D.kind === 'scratch' ? FOILS : MATERIALS, 'rvc', D.color);
-      const strip = REVEALS.map((r) => `<button class="fxc" data-rv="${r.id}" aria-pressed="${r.id === D.kind}" title="${esc(r.hint)}"><i class="th rvth" data-rvth="${r.id}"></i><span>${esc(r.label)}</span></button>`).join('');
+      let row = '';
+      if (edition) row = `<span class="hint1 wrap">${esc(selected.hint)}. Studio opening · fixed art direction.</span>`;
+      else if (D.kind === 'polaroid') row = '<span class="hint1 wrap">Hold, then release. The frame includes your name if you add one.</span>';
+      else {
+        const values = rvTab === 'liner' ? LINERS.map(([id, l]) => `<button class="chip" data-rvl="${id}" aria-pressed="${id === D.liner}">${esc(l)}</button>`).join('')
+          : rvTab === 'accent' ? sw(ACCENTS, 'rva', D.accent) + (D.kind === 'envelope' ? `<label class="seal-in">Letter<input id="rv-seal" maxlength="2" value="${esc(D.seal)}" aria-label="Letter on the seal"></label>` : '')
+          : sw(D.kind === 'scratch' ? FOILS : MATERIALS, 'rvc', D.color);
+        row = (tb.length > 1 ? tabs('rvtab', tb, rvTab) : '') + values;
+      }
+      const strip = REVEALS.map((r) => {
+        const studio = Boolean(editionOpening(r.id));
+        return `<button class="fxc rd-tile" data-rv="${r.id}" aria-pressed="${r.id === D.kind}" aria-label="${esc(r.label)}, ${esc(gestureName[r.gesture])}" title="${esc(r.hint)}"><i class="th rvth" data-rvth="${r.id}" aria-hidden="true"></i>
+          <span class="rd-title">${esc(r.label)}</span><span class="rd-kind">${gestureIcon(r.gesture)}${esc(gestureName[r.gesture])}${studio ? '<i title="Studio opening"></i>' : ''}</span></button>`;
+      }).join('');
       return dk(head, row, strip);
     }
     case 'size':
@@ -1472,25 +1484,67 @@ function bindStudio() {
 let actx: AudioContext | null = null;
 let musicNode: AudioBufferSourceNode | null = null;
 let musicOn = false;
+let musicRequest = 0;
 let musicGain: GainNode | null = null;
 const loopCache = new Map<string, Promise<AudioBuffer | null>>();
 function loopFor(id: string) {
   if (!loopCache.has(id)) loopCache.set(id, renderLoop(id, 16));
   return loopCache.get(id)!;
 }
+// Media Session metadata is best-effort for Web Audio. In particular, Android
+// Chrome may not expose a notification for audio that lacks a media element.
+let ownsMediaSession = false;
+const audioActions = ['play', 'pause', 'stop'] as const;
+
+function setCardMediaSession(id: string) {
+  const track = TRACKS.find((t) => t.id === id);
+  if (!track || !navigator.mediaSession || typeof MediaMetadata === 'undefined') return;
+  const session = navigator.mediaSession;
+  const source = track.source.split(' — public domain')[0];
+  const artist = track.source.startsWith('Original') ? 'YippeeWish'
+    : track.source.startsWith('Traditional') ? 'Traditional • arr. YippeeWish'
+      : source.split(',')[0] + ' • arr. YippeeWish';
+  try {
+    session.metadata = new MediaMetadata({ title: track.label, artist, album: 'YippeeWish card soundtrack' });
+    session.playbackState = 'playing';
+    ownsMediaSession = true;
+  } catch { return; }
+  const activate = (on: boolean) => {
+    if (view === 'card' && rcpOpen && (!on || (!document.hidden && !soundOn))) setSound(on);
+  };
+  for (const name of audioActions) {
+    try { session.setActionHandler(name, () => activate(name === 'play')); } catch {}
+  }
+}
+
+function clearCardMediaSession() {
+  if (!ownsMediaSession) return;
+  ownsMediaSession = false;
+  const session = navigator.mediaSession;
+  try { session.playbackState = 'none'; session.metadata = null; } catch {}
+  for (const name of audioActions) {
+    try { session.setActionHandler(name, null); } catch {}
+  }
+}
+
 function audio() {
   actx ??= new AudioContext();
   return actx;
 }
 /** Starts the card's music with a short fade-in. Must follow a tap or click (browser autoplay rules). */
-async function startMusic(id = S.music, fade = 0.25) {
+async function startMusic(id = S.music, fade = 0.25, recipient = false) {
   stopMusic();
-  if (!id) return;
+  if (!id || document.hidden) return;
+  const request = musicRequest;
   musicOn = true;
   const a = audio();
   await a.resume().catch(() => {});
   const buf = await loopFor(id);
-  if (!buf || !musicOn) return;
+  if (request !== musicRequest || document.hidden) return;
+  if (!buf || a.state !== 'running') {
+    musicOn = false;
+    return;
+  }
   musicNode = a.createBufferSource();
   musicNode.buffer = buf;
   musicNode.loop = true;
@@ -1499,9 +1553,12 @@ async function startMusic(id = S.music, fade = 0.25) {
   musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + Math.max(0.05, fade));
   musicNode.connect(musicGain).connect(a.destination);
   musicNode.start();
+  if (recipient) setCardMediaSession(id);
 }
 function stopMusic() {
+  musicRequest++;
   musicOn = false;
+  clearCardMediaSession();
   const n = musicNode, g = musicGain;
   musicNode = null;
   musicGain = null;
@@ -1514,7 +1571,21 @@ function stopMusic() {
     n.stop(t + 0.32);
   } catch { try { n.stop(); } catch {} }
 }
-const sfx = makeSfx(() => (soundOn ? actx : null));
+const sfx = makeSfx(() => (soundOn && !document.hidden ? actx : null));
+
+function releasePageAudio() {
+  // Drop pending starts and every playing source, including fading tracks and reveal effects.
+  const ctx = actx;
+  if (view === 'card' && rcpOpen) setSound(false);
+  else stopMusic();
+  actx = null;
+  if (ctx) void ctx.close().catch(() => {});
+  if (view === 'editor' && tool === 'music') renderPop(true);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) releasePageAudio();
+});
+window.addEventListener('pagehide', releasePageAudio);
 
 /* ---------------------------------------------------------------- exports */
 
@@ -2041,6 +2112,9 @@ function incomingStatus(title: string, msg: string, opts: { retry?: boolean; man
   $('#rcp-title').textContent = title;
   $('#rcp-hint').hidden = true;
   $('#rcp-stage').hidden = true;
+  $('#rcp-how').hidden = true;
+  $('#rcp-soundtrack').hidden = true;
+  $('#rcp-sound').hidden = true;
   $('#rcp-after').hidden = true;
   $('#rcp-sealed').hidden = true;
   $('#rcp-status').hidden = false;
@@ -2107,13 +2181,35 @@ let rcpOpen = false;
 let rcpScene: Scene | null = null;
 let rcpToken = 0;
 let soundOn = true;
-const HINTS: Record<RevealKind, string> = {
-  envelope: 'Tap the seal to open it',
-  giftbox: 'Tap the box to unwrap it',
-  curtain: 'Tap to open the curtain',
-  polaroid: 'Tap the photo to develop it',
-  scratch: 'Scratch the foil to see your card',
-};
+let clearOpeningGesture: (() => void) | undefined;
+function openingGuide(d: Delivery, available: boolean) {
+  const style = revealOption(d.kind);
+  const gesture = style.gesture;
+  const stage = $('#rcp-stage');
+  const hit = $<HTMLButtonElement>('#rv-hit');
+  const how = $('#rcp-how');
+  $('#rcp-hint').textContent = gesture === 'hold' && d.kind !== 'polaroid'
+    ? style.hint.replace(/[.!]$/, '') + ', then release'
+    : style.hint.replace(/[.!]$/, '');
+  $('#rcp-method').textContent = style.label;
+  $('#rcp-gesture-icon').innerHTML = gestureIcon(gesture);
+  $('#rv-gesture-marker').innerHTML = gestureIcon(gesture);
+  $('#rv-gesture-marker').hidden = !available;
+  stage.dataset.gesture = gesture;
+  how.hidden = !available;
+  const direct = $('#rcp-direct');
+  direct.textContent = gesture === 'tap' ? 'Open card' : 'Open without gesture';
+  hit.classList.toggle('pass', gesture === 'scratch');
+  hit.setAttribute('aria-label', 'Open your card');
+  hit.setAttribute('aria-describedby', 'rcp-hint');
+  clearOpeningGesture?.();
+  clearOpeningGesture = undefined;
+  if (!available) return;
+  clearOpeningGesture = bindOpeningGesture(hit, gesture, (value) => {
+    stage.style.setProperty('--opening-progress', String(value));
+    rcpRun?.seek?.(value);
+  }, () => { void openCard(); });
+}
 const senderName = () => (incomingCard?.from ?? S.from ?? '').trim().slice(0, 40);
 const cardText = (s: Scene) => s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text.trim()).filter(Boolean).join('. ');
 function burstColors() {
@@ -2124,6 +2220,10 @@ function burstColors() {
 async function showRecipient() {
   const token = ++rcpToken;
   if (!sharedPage) removeLinks();
+  clearOpeningGesture?.();
+  clearOpeningGesture = undefined;
+  $('#rcp-how').hidden = true;
+  $('#rv-gesture-marker').hidden = true;
   $('#rcp-status').hidden = true;
   const notes = $('#rcp-signatures-list');
   notes.replaceChildren();
@@ -2139,10 +2239,13 @@ async function showRecipient() {
   $('[data-act=rcp-share]').hidden = !sharedPage;
   $('[data-act=report]').hidden = !sharedPage;
   stopMusic();
+  $('#rcp-soundtrack').hidden = true;
+  $('#rcp-sound').hidden = true;
   cancelAnimationFrame(rcpRaf);
   rcpRun?.destroy();
   rcpRun = null;
   rcpOpen = false;
+  $('#rcp-sound-toggle').hidden = true;
   const head = $('#rcp-head');
   gsap.killTweensOf(head);
   gsap.set(head, { clearProps: 'all' });
@@ -2159,18 +2262,17 @@ async function showRecipient() {
   const D = incomingCard?.delivery ?? S.delivery;
   $('#rcp-eyebrow').textContent = `${occName(occ)} card`;
   $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
-  $('#rcp-hint').textContent = HINTS[D.kind];
+  openingGuide(D, false);
   $('#rcp-live').textContent = '';
   $('#rcp-make').textContent = from ? `Send ${from} a card back` : 'Make your own free card';
   stage.classList.add('loading');
   hit.hidden = false;
   hit.disabled = true;
-  hit.classList.toggle('pass', D.kind === 'scratch');
   const s = incomingCard?.scene ?? makeScene();
   rcpScene = s;
   const cv = $<HTMLCanvasElement>('#rcp-cv');
   const maxW = Math.min(innerWidth - 32, 460);
-  const maxH = Math.max(300, innerHeight - 64 - 210);
+  const maxH = Math.max(245, Math.min(580, innerHeight - 305));
   const scale = fitCanvas(cv, s, maxW, maxH);
   const W = parseFloat(cv.style.width), H = parseFloat(cv.style.height);
   stage.style.width = W + 'px';
@@ -2210,8 +2312,18 @@ async function showRecipient() {
   });
   stage.classList.remove('loading');
   hit.disabled = false;
-  hit.setAttribute('aria-label', D.kind === 'scratch' ? 'Reveal the card without scratching' : from ? `Open the card from ${from}` : 'Open your card');
-  $('#rcp-sound').hidden = !s.music;
+  openingGuide(D, !stage.hidden);
+  showCardTrack(stage.hidden);
+}
+
+function showCardTrack(locked = false) {
+  const track = TRACKS.find((item) => item.id === rcpScene?.music);
+  $('#rcp-sound').hidden = !track || locked;
+  $('#rcp-soundtrack').hidden = !track || locked;
+  if (track) {
+    $('#rcp-track-name').textContent = track.label;
+    $('#rcp-track-source').textContent = track.source.replace(/ \(US: [^)]+\)/, '');
+  }
 }
 
 async function openCard() {
@@ -2219,11 +2331,14 @@ async function openCard() {
   rcpOpen = true;
   const s = rcpScene, run = rcpRun, token = rcpToken;
   const hit = $<HTMLButtonElement>('#rv-hit');
-  const byKeyboard = hit.matches(':focus-visible');
+  const byKeyboard = hit.matches(':focus-visible') || $('#rcp-direct').matches(':focus-visible');
   hit.hidden = true;
+  $('#rcp-how').hidden = true;
+  $('#rv-gesture-marker').hidden = true;
   try { navigator.vibrate?.(12); } catch {}
-  if (soundOn) audio().resume().catch(() => {});
-  if (s.music && soundOn) startMusic(s.music, 2.2);
+  if (soundOn && !document.hidden) audio().resume().catch(() => {});
+  if (s.music && soundOn) startMusic(s.music, 2.2, true);
+  $('#rcp-sound-toggle').hidden = !s.music;
   $('#rcp-hint').hidden = true;
   gsap.to('#rcp-head', { opacity: 0, height: 0, marginBottom: 0, duration: reduced ? 0 : 0.6, ease: 'power2.inOut', delay: reduced ? 0 : 0.35 });
   const cv = $<HTMLCanvasElement>('#rcp-cv');
@@ -2251,10 +2366,12 @@ function setSound(on: boolean) {
   soundOn = on;
   const b = $('#rcp-sound');
   b.innerHTML = ico(on ? 'volume' : 'mute', 20);
-  b.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+  b.setAttribute('aria-label', on ? 'Stop card sound' : 'Play card sound');
+  b.title = on ? 'Stop card sound' : 'Play card sound';
+  $('#rcp-sound-toggle').textContent = on ? 'Stop sound' : 'Play sound';
   b.setAttribute('aria-pressed', String(!on));
   if (!on) stopMusic();
-  else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8);
+  else if (rcpOpen && rcpScene?.music) startMusic(rcpScene.music, 0.8, true);
 }
 
 
@@ -2321,14 +2438,21 @@ function paintRevealThumbs() {
       thumbRuns.set(th, run);
       return run;
     };
-    mount();
+    const edition = editionOpening(kind);
+    const still = () => {
+      if (!edition) { mount(); return; }
+      thumbRuns.get(th)?.destroy();
+      thumbRuns.delete(th);
+      th.innerHTML = edition.preview();
+    };
+    still();
     const btn = th.closest('button')!;
     let busy = false;
     btn.addEventListener('pointerenter', async () => {
       if (busy || reduced) return;
       busy = true;
-      await thumbRuns.get(th)?.open();
-      setTimeout(() => { if (th.isConnected) mount(); busy = false; }, 900);
+      await (thumbRuns.get(th) ?? mount()).open();
+      setTimeout(() => { if (th.isConnected) still(); busy = false; }, 750);
     });
   }
 }
@@ -2340,9 +2464,11 @@ function paintRevealThumbs() {
 let view = 'home';
 function show(v: string, scrollTo?: string) {
   if (sharedPage && v !== 'card') {
+    releasePageAudio();
     location.assign(v === 'editor' ? '/#editor' : '/' + (scrollTo ? '#' + encodeURIComponent(scrollTo) : ''));
     return;
   }
+  if (view === 'card' && v !== 'card') { releasePageAudio(); }
   view = v === 'editor' || v === 'card' ? v : 'home';
   $$('[data-view]').forEach((el) => (el.hidden = el.dataset.view !== view));
   $$('[data-go]').forEach((a) => a.setAttribute('aria-current', String(a.dataset.go === view && !a.dataset.to)));
@@ -2350,7 +2476,7 @@ function show(v: string, scrollTo?: string) {
   $('#cta').hidden = view === 'editor';
   $('#cta').textContent = view === 'card' ? 'Make your own free card' : 'Start a free card';
   if (!sharedPage) try { history.replaceState(null, '', `#${view}`); } catch {}
-  if (view !== 'card') { cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
+  if (view !== 'card') { clearOpeningGesture?.(); clearOpeningGesture = undefined; cancelAnimationFrame(rcpRaf); rcpToken++; rcpRun?.destroy(); rcpRun = null; }
   if (view !== 'card' && musicOn && view !== 'editor') stopMusic();
   if (view === 'editor') { restartAnim(); requestAnimationFrame(() => refresh()); }
   else { closeRadial(); closeHud(); }
@@ -2475,7 +2601,13 @@ function bind() {
         finally { btn.disabled = false; }
         break;
       }
-      case 'open-anyway': $('#rcp-sealed').hidden = true; $('#rcp-stage').hidden = false; $('#rcp-hint').hidden = false; break;
+      case 'open-anyway':
+        $('#rcp-sealed').hidden = true;
+        $('#rcp-stage').hidden = false;
+        $('#rcp-hint').hidden = false;
+        openingGuide(incomingCard?.delivery ?? S.delivery, true);
+        showCardTrack();
+        break;
     }
   });
   addEventListener('resize', () => { if (view === 'editor') drawEditor(); });

@@ -10,8 +10,11 @@
  * (thumb mode: no sound, no confetti).
  */
 import { gsap } from 'gsap';
+import { isDeliveryKind, type DeliveryKind } from '../src/lib/delivery-kinds';
+import { editionOpening, editionOpenings } from './reveal-editions';
+import type { OpeningGesture } from './opening-gesture';
 
-export type RevealKind = 'envelope' | 'giftbox' | 'curtain' | 'polaroid' | 'scratch';
+export type RevealKind = DeliveryKind;
 
 export interface Delivery {
   kind: RevealKind;
@@ -27,13 +30,16 @@ export interface Delivery {
 
 export type LinerId = 'dots' | 'stripes' | 'confetti' | 'hearts' | 'stars' | 'plain';
 
-export const REVEALS: { id: RevealKind; label: string; hint: string }[] = [
-  { id: 'envelope', label: 'Envelope', hint: 'Breaks the wax seal, the card slides out' },
-  { id: 'giftbox', label: 'Gift box', hint: 'Unties the ribbon and lifts the lid' },
-  { id: 'curtain', label: 'Curtain', hint: 'Velvet curtains open on your card' },
-  { id: 'polaroid', label: 'Photo', hint: 'An instant photo that develops' },
-  { id: 'scratch', label: 'Scratch-off', hint: 'They scratch the foil to see it' },
+export interface RevealOption { id: RevealKind; label: string; hint: string; gesture: OpeningGesture }
+export const REVEALS: RevealOption[] = [
+  { id: 'envelope', label: 'Wax envelope', hint: 'Tap the wax seal', gesture: 'tap' },
+  { id: 'giftbox', label: 'Ribbon gift box', hint: 'Pull upward to lift the lid', gesture: 'pull' },
+  { id: 'curtain', label: 'Velvet curtains', hint: 'Swipe left to draw the curtains', gesture: 'swipe' },
+  { id: 'polaroid', label: 'Instant photo', hint: 'Hold, then release to develop the photo', gesture: 'hold' },
+  { id: 'scratch', label: 'Scratch-off foil', hint: 'Rub across the foil to uncover your card', gesture: 'scratch' },
+  ...editionOpenings.flatMap(({ id, label, hint, gesture }) => isDeliveryKind(id) ? [{ id, label, hint, gesture }] : []),
 ];
+export const revealOption = (id: RevealKind) => REVEALS.find((r) => r.id === id) ?? REVEALS[0];
 
 /** Paper and material colors. Names are for screen readers. */
 export const MATERIALS: [string, string][] = [
@@ -87,7 +93,7 @@ export function defaultDelivery(occasion: string): Delivery {
 
 export function normDelivery(x: Partial<Delivery> | undefined, occasion: string): Delivery {
   const base = defaultDelivery(occasion);
-  if (!x || !REVEALS.some((r) => r.id === x.kind)) return base;
+  if (!x || !isDeliveryKind(x.kind)) return base;
   return { ...base, ...x, seal: (x.seal ?? base.seal).slice(0, 2) };
 }
 
@@ -112,7 +118,10 @@ export type Sfx = 'crack' | 'paper' | 'whoosh' | 'chime' | 'pop' | 'scratch' | '
 export interface RevealRun {
   /** Seconds after open() at which the card first shows; the card's own animation starts then. */
   cardAt: number;
+  seek?(progress: number): void;
   open(): Promise<void>;
+  /** Lightweight physical feedback before committing a gesture. */
+  seek?(progress: number): void;
   destroy(): void;
 }
 
@@ -240,7 +249,7 @@ function placeCard(card: HTMLElement, y: number, s: number) {
 }
 
 function finishCard(card: HTMLElement, root: HTMLElement) {
-  gsap.set(card, { clearProps: 'transform,filter,opacity,zIndex,transformOrigin' });
+  gsap.set(card, { clearProps: 'transform,filter,opacity,visibility,zIndex,transformOrigin' });
   if (card.parentElement !== root) root.appendChild(card);
 }
 
@@ -248,8 +257,46 @@ function finishCard(card: HTMLElement, root: HTMLElement) {
 
 export function mountReveal(ctx: RevealCtx): RevealRun {
   ensureCss();
-  const fn = { envelope, giftbox, curtain, polaroid, scratch }[ctx.d.kind] ?? envelope;
-  return fn(ctx);
+  const edition = editionOpening(ctx.d.kind);
+  if (edition) {
+    const sh = shell(ctx);
+    const host = el('div', 'pk edition-object', sh.layer, { zIndex: '2' });
+    const run = edition.mount(host, { reducedMotion: ctx.reduced });
+    gsap.set(ctx.card, { autoAlpha: 0, scale: ctx.reduced ? 1 : .94, transformOrigin: 'center center' });
+    let destroyed = false;
+    let reveal: gsap.core.Tween | null = null;
+    let finish = () => {};
+    const done = () => {
+      if (destroyed) return;
+      destroyed = true;
+      reveal?.kill();
+      run.destroy();
+      sh.done();
+      finish();
+    };
+    return {
+      cardAt: ctx.reduced ? 0 : .85,
+      seek: (p) => run.seek(p),
+      destroy: done,
+      open: () => new Promise<void>((resolve) => {
+        finish = resolve;
+        if (destroyed) { resolve(); return; }
+        ctx.sfx?.('paper');
+        void run.open().then(() => {
+          if (destroyed) return;
+          ctx.sfx?.('chime');
+          reveal = gsap.to(ctx.card, { autoAlpha: 1, scale: 1, duration: ctx.reduced ? .12 : .49, ease: 'power3.out', onComplete: done });
+        }, done);
+      }),
+    };
+  }
+  switch (ctx.d.kind) {
+    case 'giftbox': return giftbox(ctx);
+    case 'curtain': return curtain(ctx);
+    case 'polaroid': return polaroid(ctx);
+    case 'scratch': return scratch(ctx);
+    default: return envelope(ctx);
+  }
 }
 
 function shell(ctx: RevealCtx) {
@@ -292,6 +339,22 @@ function burstAt(ctx: RevealCtx, frac = 0.4) {
   ctx.onBurst(r.left + r.width / 2, r.top + r.height * frac);
 }
 
+/** Engraved foil ornament, shared by the folded paper and wrapped box. */
+function revealCartouche(x: number, y: number, scale: number, ink: string) {
+  return `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round">
+    <path d="M-47 0H-18M18 0H47M0-13 13 0 0 13-13 0Z M0-6 6 0 0 6-6 0Z"/>
+    <path d="M-44 0Q-55-14-69-8Q-65-1-56 0Q-65 1-69 8Q-55 14-44 0ZM44 0Q55-14 69-8Q65-1 56 0Q65 1 69 8Q55 14 44 0Z"/>
+  </g>`;
+}
+
+function previewSeek(ctx: RevealCtx, sh: ReturnType<typeof shell>, apply: (progress: number) => void) {
+  return (progress: number) => {
+    if (ctx.thumb || ctx.reduced) return;
+    sh.kill();
+    apply(Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0);
+  };
+}
+
 /* -------- envelope -------- */
 
 function envelope(ctx: RevealCtx): RevealRun {
@@ -299,6 +362,7 @@ function envelope(ctx: RevealCtx): RevealRun {
   const sh = shell(ctx);
   const id = uid('e');
   const paper = d.color;
+  const foil = lum(paper) > .52 ? shade(d.accent, -.45) : shade(d.accent, .3);
   const dark = shade(paper, -0.18), darker = shade(paper, -0.3), light = shade(paper, 0.18);
   const ew = W * (thumb ? 1.12 : 1.02), eh = ew * 0.68;
   const ex = (W - ew) / 2, ey = H * (thumb ? 0.56 : 0.44) - eh / 2;
@@ -325,7 +389,9 @@ function envelope(ctx: RevealCtx): RevealRun {
 <path d="M0 680 L462 338 Q500 312 538 338 L1000 680 Z" fill="url(#${id}b)"/>
 <path d="M0 680 L462 338 Q500 312 538 338 L1000 680" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
 <path d="M0 6 L478 372 M1000 6 L522 372" fill="none" stroke="#000" stroke-opacity=".07" stroke-width="2.5"/>
-<path d="M3 680 L464 341" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>`);
+<path d="M3 680 L464 341" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+<path d="M22 432v168q0 57 55 57h846q55 0 55-57V432" fill="none" stroke="${foil}" stroke-opacity=".63" stroke-width="2.8"/>
+<path d="M31 451v145q0 51 48 51h843q47 0 47-51V451" fill="none" stroke="${foil}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 7"/>`);
   el('div', 'sheen', front);
   if (ctx.from && !thumb) {
     const f = el('div', 'from', front, { bottom: eh * 0.09 + 'px', fontSize: Math.max(14, ew * 0.055) + 'px', color: lum(paper) > 0.45 ? shade(paper, -0.6) : shade(paper, 0.75) });
@@ -336,7 +402,9 @@ function envelope(ctx: RevealCtx): RevealRun {
   const flap = el('div', '', pk, { position: 'absolute', left: ex + 'px', top: ey + 'px', width: ew + 'px', height: fh + 'px', transformStyle: 'preserve-3d', zIndex: '4' });
   const fOut = el('div', 'paper', flap, { inset: '0', backfaceVisibility: 'hidden', filter: 'drop-shadow(0 4px 5px rgba(0,0,0,.18))' });
   fOut.innerHTML = svg(1000, 440, `<defs><linearGradient id="${id}f" y1="0" y2="1"><stop offset="0" stop-color="${shade(paper, 0.12)}"/><stop offset="1" stop-color="${shade(paper, 0.02)}"/></linearGradient></defs>
-<path d="M0 0 L1000 0 L548 404 Q500 446 452 404 Z" fill="url(#${id}f)"/><path d="M0 2 L1000 2" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`);
+<path d="M0 0 L1000 0 L548 404 Q500 446 452 404 Z" fill="url(#${id}f)"/><path d="M0 2 L1000 2" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<path d="M46 17h908L536 386q-36 33-72 0ZM70 25h860L531 373q-31 28-62 0Z" fill="none" stroke="${foil}" stroke-opacity=".6" stroke-width="2.75"/>
+${revealCartouche(500,175,1.68,foil)}`);
   const fIn = el('div', '', flap, { position: 'absolute', inset: '0', backfaceVisibility: 'hidden', transform: 'rotateX(180deg)', clipPath: 'polygon(0 0,100% 0,54.8% 92%,50% 100%,45.2% 92%)', background: linerCss(d.liner, paper, d.accent) });
   void fIn;
   // Wax seal at the tip of the flap.
@@ -345,7 +413,8 @@ function envelope(ctx: RevealCtx): RevealRun {
   const letter = d.seal || 'Y';
   const left = el('div', 'half', seal, { clipPath: 'polygon(0 0,52% 0,46% 40%,56% 62%,48% 100%,0 100%)' });
   const right = el('div', 'half', seal, { clipPath: 'polygon(52% 0,100% 0,100% 100%,48% 100%,56% 62%,46% 40%)' });
-  left.innerHTML = right.innerHTML = sealSvg(d.accent, letter, id);
+  left.innerHTML = sealSvg(d.accent, letter, id + "l");
+  right.innerHTML = sealSvg(d.accent, letter, id + "r");
   const ring = el('div', 'ring', pk, { left: ex + ew / 2 - ss * 0.7 + 'px', top: ey + fh * 0.93 - ss * 0.7 + 'px', width: ss * 1.4 + 'px', height: ss * 1.4 + 'px' });
 
   if (!reduced && !thumb) {
@@ -412,15 +481,26 @@ function giftbox(ctx: RevealCtx): RevealRun {
   placeCard(ctx.card, cardTop, s0);
   const box = el('div', 'paper', pk, { left: bx + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px', borderRadius: `0 0 ${bw * 0.03}px ${bw * 0.03}px`, overflow: 'hidden', background: `linear-gradient(180deg,${shade(c, 0.04)},${shade(c, -0.12)})`, boxShadow: `inset 0 -${bh * 0.06}px ${bh * 0.12}px -${bh * 0.06}px rgba(0,0,0,.25)` });
   const vb = el('div', '', box, { position: 'absolute', left: '43%', width: '14%', top: '0', bottom: '0', background: `linear-gradient(90deg,${shade(rib, -0.12)},${shade(rib, 0.18)} 45%,${rib} 60%,${shade(rib, -0.1)})`, transformOrigin: '50% 0' });
+  const giftInk = lum(c) > .48 ? shade(c, -.55) : shade(c, .6);
+  const wrap = el('div', '', box, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+  wrap.innerHTML = svg(1000, 600, `<defs><linearGradient id="${id}wall" x1="0" y1="0" x2="1" y2="0"><stop stop-opacity=".26"/><stop offset=".18" stop-color="#fff" stop-opacity=".13"/><stop offset=".74" stop-color="#fff" stop-opacity=".025"/><stop offset="1" stop-opacity=".24"/></linearGradient></defs>
+<path d="M0 0h1000v600H0z" fill="url(#${id}wall)"/>
+<path d="M27 26h357m230 0h359v548H614m-230 0H27Z M41 42h328m260 0h330v516H629m-260 0H41Z" fill="none" stroke="${giftInk}" stroke-width="3.5" opacity=".76"/>
+<path d="M0 582q500-40 1000 0M65 0v600m870-600v600" fill="none" stroke="#000" stroke-width="3" opacity=".19"/>
+${revealCartouche(202,315,1.53,giftInk)}${revealCartouche(798,315,1.53,giftInk)}`);
+  box.appendChild(vb);
   el('div', 'sheen', box);
   const lid = el('div', 'paper', pk, { left: lx + 'px', top: ly + 'px', width: lw + 'px', height: lh + 'px', borderRadius: lw * 0.02 + 'px', overflow: 'hidden', background: `linear-gradient(180deg,${shade(c, 0.16)},${shade(c, -0.02)})`, boxShadow: `0 ${lh * 0.25}px ${lh * 0.35}px -${lh * 0.15}px rgba(0,0,0,.35)`, zIndex: '3' });
   const lb = el('div', '', lid, { position: 'absolute', left: '43.5%', width: '13%', top: '0', bottom: '0', background: `linear-gradient(90deg,${shade(rib, -0.12)},${shade(rib, 0.18)} 45%,${rib} 60%,${shade(rib, -0.1)})` });
-  const bowW = bw * 0.46, bowH = bowW * 0.62;
+  el('div', '', lid, { position: 'absolute', inset: '0', pointerEvents: 'none',
+    boxShadow: 'inset 0 1px 0 rgba(255,255,255,.55), inset 0 5px 0 rgba(255,255,255,.15), inset 0 -3px 0 rgba(0,0,0,.27)',
+    borderBottom: `1px solid ${giftInk}` });
+  const bowW = bw * 0.51, bowH = bowW * 0.62;
   const bow = el('div', 'bow', pk, { left: W / 2 - bowW / 2 + 'px', top: ly - bowH * 0.72 + 'px', width: bowW + 'px', height: bowH + 'px', zIndex: '4' });
   const r1 = shade(rib, 0.2), r2 = shade(rib, -0.18);
   bow.innerHTML = svg(200, 124, `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${r1}"/><stop offset="1" stop-color="${r2}"/></linearGradient></defs>
-<g class="lp"><path d="M100 84 C70 20 18 18 22 62 C25 92 70 92 100 84Z" fill="url(#${id}b)"/><path d="M100 84 C76 44 44 40 42 62" fill="none" stroke="${r2}" stroke-opacity=".5" stroke-width="3"/></g>
-<g class="rp"><path d="M100 84 C130 20 182 18 178 62 C175 92 130 92 100 84Z" fill="url(#${id}b)"/><path d="M100 84 C124 44 156 40 158 62" fill="none" stroke="${r2}" stroke-opacity=".5" stroke-width="3"/></g>
+<g class="lp"><path d="M100 84 C70 20 18 18 22 62 C25 92 70 92 100 84Z" fill="url(#${id}b)"/><path d="M100 84 C76 44 44 40 42 62" fill="none" stroke="${r2}" stroke-opacity=".68" stroke-width="5"/><path d="M94 76Q56 26 27 57" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.2"/></g>
+<g class="rp"><path d="M100 84 C130 20 182 18 178 62 C175 92 130 92 100 84Z" fill="url(#${id}b)"/><path d="M100 84 C124 44 156 40 158 62" fill="none" stroke="${r2}" stroke-opacity=".68" stroke-width="5"/><path d="M106 76Q144 26 173 57" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.2"/></g>
 <g class="tl"><path d="M94 88 L66 124 L80 122 L86 112 L98 92Z" fill="${r2}"/><path d="M106 88 L134 124 L120 122 L114 112 L102 92Z" fill="${r2}"/></g>
 <ellipse class="kn" cx="100" cy="84" rx="15" ry="13" fill="${rib}" stroke="${r2}" stroke-width="2"/>`);
   const [lp, rp, tl] = ['.lp', '.rp', '.tl'].map((q) => bow.querySelector(q)!);
@@ -437,6 +517,10 @@ function giftbox(ctx: RevealCtx): RevealRun {
 
   return {
     cardAt: reduced ? 0 : 1.1,
+    seek: previewSeek(ctx, sh, (p) => {
+      gsap.set([lid, bow], { y: -H * .064 * p, rotation: -3.75 * p });
+      gsap.set([box, inner, clip], { rotation: 0 });
+    }),
     destroy: sh.done,
     open() {
       if (reduced) return quickOpen(ctx, sh, pk);
@@ -473,7 +557,7 @@ function giftbox(ctx: RevealCtx): RevealRun {
 function curtain(ctx: RevealCtx): RevealRun {
   const { W, H, d, reduced, thumb } = ctx;
   const sh = shell(ctx);
-  const c = d.color, gold = d.accent;
+  const c = d.color, gold = d.accent, id = uid("v");
   const pk = el('div', 'pk', sh.layer, { overflow: thumb ? 'visible' : 'visible' });
   placeCard(ctx.card, H * 0.02, 0.96);
   gsap.set(ctx.card, { transformOrigin: '50% 50%', y: 0, filter: 'brightness(.35)' });
@@ -482,13 +566,33 @@ function curtain(ctx: RevealCtx): RevealRun {
   const half = W / 2 + pad * 2;
   const L = el('div', 'curt paper', pk, { left: -pad + 'px', width: half + 'px', background: velvet(false), backgroundBlendMode: 'normal', borderRadius: `0 0 ${W * 0.04}px 0`, boxShadow: '6px 0 14px rgba(0,0,0,.35)', zIndex: '3' });
   const R = el('div', 'curt paper', pk, { left: W / 2 - pad + 'px', width: half + 'px', background: velvet(true), borderRadius: `0 0 0 ${W * 0.04}px`, boxShadow: '-6px 0 14px rgba(0,0,0,.35)', zIndex: '3' });
-  // Gold tie-back cords and a scalloped valance with fringe.
+  [L, R].forEach((panel, i) => {
+    const cloth = el('div', '', panel, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+    const edge = i === 0 ? 947 : 53;
+    cloth.innerHTML = svg(1000, 1000, `<defs>
+      <linearGradient id="${id}pile${i}" x1="0" y1="0" x2=".25" y2="1"><stop stop-opacity=".55"/><stop offset=".29" stop-color="#fff" stop-opacity=".13"/><stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".31"/></linearGradient>
+      </defs><path d="M0 0h1000v1000H0z" fill="url(#${id}pile${i})"/>
+      <path d="M${edge} 0V982m${i === 0 ? -13 : 13} -973V980" stroke="${gold}" stroke-opacity=".64" stroke-width="3"/>
+      <path d="M26 962H974m-948-11H974" stroke="${gold}" stroke-opacity=".71" stroke-width="3"/>`);
+  });
+  // A scalloped velvet valance, braided gimp and bullion fringe.
   const vh = H * 0.11;
   const val = el('div', 'val', pk, { height: vh + 'px', zIndex: '4', filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.4))' });
   const n = 7, seg = 1000 / n;
   let p = `M0 0 H1000 V60`;
   for (let i = n - 1; i >= 0; i--) p += ` Q${(i + 0.5) * seg} 110 ${i * seg} 60`;
-  val.innerHTML = svg(1000, 120, `<path d="${p} Z" fill="${shade(c, -0.05)}"/><path d="${p.replace('M0 0 H1000 V60', 'M1000 60')}" fill="none" stroke="${gold}" stroke-width="7"/><path d="M0 8 H1000" stroke="${shade(gold, 0.3)}" stroke-width="6"/>`);
+  const scallops = p.replace('M0 0 H1000 V60', 'M1000 60');
+  const fringe = Array.from({ length: 65 }, (_, k) => {
+    const x = 5 + k * 15.5, f = (x % seg) / seg;
+    return `M${x} ${60 + 100 * f * (1 - f)}l${f < .5 ? -2 : 2} ${8 + (k % 3) * 2}`;
+  }).join('');
+  val.innerHTML = svg(1000, 120, `<defs><linearGradient id="${id}val" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${shade(c,-.42)}"/><stop offset=".54" stop-color="${shade(c,.08)}"/><stop offset="1" stop-color="${shade(c,-.21)}"/></linearGradient></defs>
+<path d="${p} Z" fill="url(#${id}val)"/>
+<path d="${scallops}" fill="none" stroke="${shade(gold,-.33)}" stroke-width="10"/>
+<path d="${scallops}" fill="none" stroke="${gold}" stroke-width="5"/>
+<path d="${scallops}" fill="none" stroke="${shade(gold,.42)}" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="${fringe}" stroke="${gold}" stroke-width="2.1" fill="none"/>
+<path d="M0 7 H1000M0 14 H1000" stroke="${shade(gold,.3)}" stroke-width="2"/>`);
   const spot = el('div', '', pk, { position: 'absolute', inset: '0', background: 'radial-gradient(60% 50% at 50% 45%,rgba(255,240,200,.32),transparent 70%)', opacity: '0', zIndex: '2', mixBlendMode: 'screen' });
   if (!reduced && !thumb) {
     sh.idle.push(gsap.to(L, { skewX: 0.8, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
@@ -496,6 +600,10 @@ function curtain(ctx: RevealCtx): RevealRun {
   }
   return {
     cardAt: reduced ? 0 : 0.35,
+    seek: previewSeek(ctx, sh, (p) => {
+      gsap.set(L, { x: -W * .059 * p, skewX: 1.9 * p });
+      gsap.set(R, { x: W * .059 * p, skewX: -1.9 * p });
+    }),
     destroy: sh.done,
     open() {
       if (reduced) { gsap.set(ctx.card, { filter: 'none' }); return quickOpen(ctx, sh, pk); }
@@ -530,18 +638,26 @@ function polaroid(ctx: RevealCtx): RevealRun {
   const pk = el('div', 'pk', sh.layer);
   // Frame, card and the undeveloped layer move together as one photo.
   const grp = el('div', 'pk', pk, { transformOrigin: '50% 50%' });
-  const frame = el('div', 'pol', grp, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px' });
+  const frame = el('div', 'pol', grp, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px',
+    background: 'repeating-linear-gradient(115deg,rgba(88,69,50,.021) 0 1px,transparent 1px 4px),linear-gradient(143deg,#fff8e9,#efe0c7)',
+    boxShadow: '0 28px 47px -25px rgba(46,30,18,.60),0 2px 2px rgba(46,30,18,.22),inset 0 0 0 1px rgba(92,75,54,.24)' });
+  const blind = el('div', '', frame, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+  blind.innerHTML = svg(1000, 1000, `<path d="M27 36V19h30m886 0h30v17M27 945v36h30m886 0h30v-36" fill="none" stroke="#9a7853" stroke-width="3.5" opacity=".6"/>
+<path d="M96 974h808" stroke="#99806b" stroke-width="2" opacity=".45"/>`);
   const cap = el('div', 'cap', frame, { bottom: fw * bottom * 0.28 + 'px', fontSize: Math.max(12, fw * 0.07) + 'px' });
   cap.textContent = thumb ? '' : ctx.from ? `from ${ctx.from}` : 'for you';
   const cardX = fx + fw * side, cardY = fy + fw * top;
   grp.appendChild(ctx.card);
   gsap.set(ctx.card, { transformOrigin: '0% 0%', x: cardX, y: cardY, scale: s0, filter: 'brightness(.12) sepia(1) contrast(.8)' });
-  const dev = el('div', 'dev', grp, { left: cardX + 'px', top: cardY + 'px', width: W * s0 + 'px', height: H * s0 + 'px', background: 'linear-gradient(160deg,#3b302a,#1d1714)' });
+  const dev = el('div', 'dev', grp, { left: cardX + 'px', top: cardY + 'px', width: W * s0 + 'px', height: H * s0 + 'px', background: 'radial-gradient(ellipse at 44% 39%,rgba(120,66,44,.44),transparent 64%),repeating-linear-gradient(108deg,rgba(255,213,143,.039) 0 1px,transparent 2px 6px),linear-gradient(155deg,#3b322e,#181719)', boxShadow: 'inset 0 2px 7px rgba(0,0,0,.72),0 0 0 1px rgba(45,31,25,.37)' });
   el('div', 'sheen', dev);
+  const reg = el('div', '', dev, { position: 'absolute', inset: '0', pointerEvents: 'none', opacity: '.61' });
+  reg.innerHTML = svg(1000, 1000, `<path d="M80 128V78h52m736 0h52v50M80 872v50h52m736 0h52v-50m-420-451v-15m0 173v15m-79-94h-15m173 0h15" stroke="#f7d791" stroke-width="3.4" fill="none"/><circle cx="500" cy="500" r="75" stroke="#ebc998" stroke-width="3" fill="none"/>`);
   gsap.set(grp, { rotation: -3 });
   if (!reduced && !thumb) sh.idle.push(gsap.to(grp, { y: -6, rotation: -1.5, duration: 2, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
   return {
     cardAt: 0,
+    seek: previewSeek(ctx, sh, (p) => gsap.set(grp, { y: -H * .024 * p, rotation: -3 + 2.6 * p, scale: 1 + .025 * p })),
     destroy: sh.done,
     open() {
       if (reduced) { gsap.set(ctx.card, { filter: 'none' }); gsap.set(dev, { opacity: 0 }); return quickOpen(ctx, sh, pk); }
@@ -549,7 +665,8 @@ function polaroid(ctx: RevealCtx): RevealRun {
       return new Promise<void>((res) => {
         const t = gsap.timeline({ onComplete: () => { sh.done(); res(); } });
         // Shake it like an instant photo, then it develops.
-        t.call(() => ctx.sfx?.('paper'))
+        t.to(grp, { scale: 1, duration: .22, ease: 'power2.out' }, 0);
+        t.call(() => ctx.sfx?.('paper'), [], 0)
           .to(grp, { keyframes: [{ rotation: 4, x: 8, y: 0, duration: 0.1 }, { rotation: -5, x: -8, duration: 0.12 }, { rotation: 3, x: 5, duration: 0.12 }, { rotation: 0, x: 0, duration: 0.2 }] })
           .to(dev, { opacity: 0, duration: 1.8, ease: 'power1.inOut' }, 0.4)
           .to(ctx.card, { filter: 'brightness(1) sepia(0) contrast(1)', duration: 2.2, ease: 'power1.inOut' }, 0.4)
@@ -582,23 +699,39 @@ function scratch(ctx: RevealCtx): RevealRun {
   else { g.addColorStop(0, shade(c, -0.12)); g.addColorStop(0.35, shade(c, 0.38)); g.addColorStop(0.55, shade(c, -0.05)); g.addColorStop(0.8, shade(c, 0.3)); g.addColorStop(1, shade(c, -0.15)); }
   x.fillStyle = g;
   x.fillRect(0, 0, cv.width, cv.height);
-  // Brushed texture and glints.
-  x.globalAlpha = 0.08;
-  for (let i = 0; i < cv.height; i += 2 * dpr) { x.fillStyle = i % (4 * dpr) ? '#fff' : '#000'; x.fillRect(0, i, cv.width, dpr); }
+  // The engraved print is on the canvas foil, so rubbing lifts it too.
+  const u = Math.min(cv.width, cv.height), margin = u * .065;
+  const mx = cv.width / 2, my = cv.height / 2;
+  const plateInk = lum(c) > .43 ? shade(c, -.62) : shade(c, .62);
+  x.strokeStyle = plateInk;
+  x.lineWidth = Math.max(1, u * .003);
+  x.globalAlpha = .46;
+  x.strokeRect(margin, margin, cv.width - margin * 2, cv.height - margin * 2);
+  x.lineWidth = Math.max(.65, u * .0018);
+  x.strokeRect(margin * 1.16, margin * 1.16, cv.width - margin * 2.32, cv.height - margin * 2.32);
+  const rosette = (cy: number) => {
+    for (let ring = 0; ring < 9; ring++) {
+      x.beginPath();
+      for (let j = 0; j <= 180; j++) {
+        const theta = j / 180 * Math.PI * 2;
+        const rad = u * (.13 + ring * .006) + u * .032 * Math.cos(theta * 9 + ring * .34);
+        const px = mx + Math.cos(theta) * rad, py = cy + Math.sin(theta) * rad * .56;
+        if (j === 0) x.moveTo(px, py); else x.lineTo(px, py);
+      }
+      x.closePath(); x.stroke();
+    }
+  };
+  rosette(my - u * .264);
+  rosette(my + u * .264);
   x.globalAlpha = 1;
-  for (let i = 0; i < 26; i++) {
-    const px = Math.random() * cv.width, py = Math.random() * cv.height, r = (1 + Math.random() * 2.5) * dpr;
-    x.fillStyle = 'rgba(255,255,255,.75)';
-    x.beginPath(); x.moveTo(px, py - r * 3); x.lineTo(px + r * 0.6, py); x.lineTo(px, py + r * 3); x.lineTo(px - r * 0.6, py); x.fill();
-  }
+  x.fillStyle = plateInk;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.font = `italic 700 ${Math.round(u * (thumb ? .1 : .084))}px Fraunces, Georgia, serif`;
+  x.fillText(thumb ? 'Reveal' : 'Scratch to reveal', mx, my - u * .018, u * .76);
   if (!thumb) {
-    const ink = lum(c) > 0.4 ? 'rgba(30,28,40,.72)' : 'rgba(255,255,255,.9)';
-    x.fillStyle = ink;
-    x.textAlign = 'center';
-    x.font = `700 ${Math.round(cv.width / 13)}px Outfit, system-ui, sans-serif`;
-    x.fillText('Scratch to reveal', cv.width / 2, cv.height / 2);
-    x.font = `500 ${Math.round(cv.width / 26)}px Outfit, system-ui, sans-serif`;
-    x.fillText(ctx.from ? `A card from ${ctx.from}` : 'A card for you', cv.width / 2, cv.height / 2 + cv.width / 13);
+    x.font = `500 ${Math.round(u * .041)}px Outfit, system-ui, sans-serif`;
+    x.fillText(ctx.from ? `A card from ${ctx.from}` : 'A card for you', mx, my + u * .086, u * .73);
   }
   x.globalCompositeOperation = 'destination-out';
   let opened = false, down = false, n = 0, lastX = 0, lastY = 0, lastSfx = 0;
