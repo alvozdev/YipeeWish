@@ -64,7 +64,7 @@ const reel = (template: Template) => {
   .shelf-copy .shelf-mark { display:flex; align-items:center; gap:.48rem; color:light-dark(#80421d,#e9b88b); font-size:.66rem; font-weight:700; letter-spacing:.16em; }
   .premium-folios { grid-template-columns:repeat(4,minmax(0,1fr)); --catalog-mat:light-dark(#e8dbcd,#2e282d); }
   .premium-folios .tpl-mat { position:relative; background:radial-gradient(ellipse at 40% 14%,light-dark(#fff6ea,#473941),transparent 76%),var(--catalog-mat); }
-  .edition-index { position:absolute; left:8%; top:6%; color:light-dark(#724735,#edc3a4); font: .65rem/1 monospace; }
+  .edition-index { position:absolute; z-index:1; left:4.5%; top:6%; color:light-dark(#724735,#edc3a4); font: .65rem/1 monospace; }
   .tpl-text small { text-transform:capitalize; }
   @media(max-width:760px) { .premium-folios { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media(max-width:360px) { .premium-folios .tpl-arrow { display:none; } }
