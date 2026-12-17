@@ -1294,7 +1294,7 @@ function popHTML(t: string): string {
       const head = tabs('pack', PACKS.map((p) => [p.id, p.label] as [string, string]), pack.id)
         + `<label class="search sm">${ico('search', 16)}<input id="stk-q" type="search" placeholder="Search" value="${esc(stkQ)}" aria-label="Search stickers"></label>`;
       const grid = items.length
-        ? `<div class="stk2${pack.id === 'icons' ? ' stk-line' : ''}">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img src="${esc(i.file)}" alt="" loading="lazy" width="44" height="44"></button>`).join('')}</div>`
+        ? `<div class="stk2${pack.id === 'icons' ? ' stk-line' : ''}">${items.map((i) => `<button data-stk="${esc(i.file)}" aria-label="${esc(i.id.replace(/-/g, ' '))}" title="${esc(i.id.replace(/-/g, ' '))}"><img data-sticker-thumb="/${esc(i.file.replace(/^\/+/, ''))}" alt="" width="44" height="44" draggable="false"></button>`).join('')}</div>`
         : '<p class="hint1">Nothing found. Try another word.</p>';
       const replacing = replacement?.kind === 'sticker';
       return (replacing ? dk('<b>Replace sticker</b>', head, grid) : dk(head, '', grid)) + (items.length ? `<p class="credit stk-credit">${esc(pack.attribution ?? pack.source)}</p>` : '');
@@ -1387,20 +1387,64 @@ function popHTML(t: string): string {
   }
   return '';
 }
+/**
+ * Safari can leave native lazy images blank when a transformed dock reveals a
+ * horizontal scrollport. Assign src directly to the visible range and a little
+ * ahead of it; even a large pack stays cheap on a narrow phone.
+ */
+function mountStickerThumbnails(strip: HTMLElement) {
+  const grid = strip.querySelector<HTMLElement>('.stk2')!;
+  const thumbs = $$<HTMLImageElement>('img[data-sticker-thumb]', grid);
+  let frame = 0;
+  const load = (img?: HTMLImageElement) => {
+    if (img && !img.hasAttribute('src')) img.src = img.dataset.stickerThumb!;
+  };
+  const loadVisible = () => {
+    frame = 0;
+    const root = strip.getBoundingClientRect();
+    const rack = grid.getBoundingClientRect();
+    if (root.width < 1 || rack.width < 1 || !thumbs.length) return;
+    const style = getComputedStyle(grid);
+    const rows = style.gridTemplateRows.split(/\s+/).length;
+    const column = parseFloat(style.gridAutoColumns) || 52;
+    const stride = column + (parseFloat(style.columnGap) || 0);
+    const first = Math.max(0, Math.floor((root.left - rack.left) / stride) - 1);
+    const last = Math.ceil((root.right - rack.left) / stride) + 1;
+    for (let i = first * rows; i < Math.min(last * rows, thumbs.length); i++) load(thumbs[i]);
+  };
+  const queue = () => { if (!frame) frame = requestAnimationFrame(loadVisible); };
+  strip.addEventListener('scroll', queue, { passive: true });
+  strip.addEventListener('focusin', (event) => load((event.target as HTMLElement).querySelector<HTMLImageElement>('img[data-sticker-thumb]') ?? undefined));
+  const resize = new ResizeObserver(queue);
+  resize.observe(strip);
+  loadVisible();
+  return () => {
+    strip.removeEventListener('scroll', queue);
+    resize.disconnect();
+    if (frame) cancelAnimationFrame(frame);
+  };
+}
+let releaseStickerThumbnails: (() => void) | undefined;
+
 function renderPop(force = false) {
   const pop = $('#pop');
   $('#ed-stage').classList.toggle('pop-open', !!tool);
   $$('#rail button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
-  if (!tool) { pop.classList.remove('on'); pop.hidden = true; lastTool = null; syncSheet(); return; }
+  if (!tool) { releaseStickerThumbnails?.(); releaseStickerThumbnails = undefined; pop.classList.remove('on'); pop.hidden = true; lastTool = null; syncSheet(); return; }
   if (!force && pop.contains(document.activeElement) && document.activeElement !== pop && !(document.activeElement as HTMLElement).matches('button')) return;
   const same = lastTool === tool;
-  const keep = same ? $('.dk-strip', pop)?.scrollLeft ?? 0 : 0;
+  const stickerView = tool === 'stickers' ? `${stkPack}:${stkQ}` : '';
+  const sameStrip = same && (tool !== 'stickers' || pop.dataset.stickerView === stickerView);
+  const keep = sameStrip ? $('.dk-strip', pop)?.scrollLeft ?? 0 : 0;
+  pop.dataset.stickerView = stickerView;
   const keepRow = same ? $('.dk-row', pop)?.scrollLeft ?? 0 : 0;
   const keepMusic = same && tool === 'music' ? $('.sound-grid', pop)?.scrollTop ?? 0 : 0;
   const focusedMusic = same && tool === 'music' && pop.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).dataset.mus : undefined;
   pop.setAttribute('aria-label', TOOLS.find((x) => x[0] === tool)![1]);
   pop.dataset.tool = tool;
+  releaseStickerThumbnails?.();
+  releaseStickerThumbnails = undefined;
   pop.innerHTML = popHTML(tool);
   $$<HTMLInputElement>('input.kr', pop).forEach(paintRange);
   const strip = $('.dk-strip', pop);
@@ -1419,6 +1463,7 @@ function renderPop(force = false) {
   if (tool === 'effects') drawEffectSwatches();
   if (tool === 'delivery') paintRevealThumbs();
   if (pop.hidden) { pop.hidden = false; requestAnimationFrame(() => pop.classList.add('on')); }
+  if (tool === 'stickers' && strip?.querySelector('.stk2')) releaseStickerThumbnails = mountStickerThumbnails(strip);
   syncSheet();
 }
 function setTool(t: string | null, target: Replacement | null = null) {
