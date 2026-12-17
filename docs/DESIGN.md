@@ -149,3 +149,15 @@ linked WebP previews; use the same image paths, route slugs, canonicals
 and structured data. The fine-stationery subset uses original engraved
 Atelier ornaments where the motif fits. Preserve richer illustrations
 for playful and culturally specific designs.
+
+### Homepage: Scroll Dive
+
+The hero opens with a compact three-card orbit. Each card takes the front
+position; the rear card rises above the overlap instead of disappearing.
+Below the hero, a separate scroll-driven gallery gives eight real designs
+their own turns. Normal page scrolling controls the orbit and reverses it
+without capturing the wheel or swipe. Previous and Next offer the same
+selection without a scroll gesture, and the front design opens in Studio.
+With reduced motion, the gallery is compact and the same buttons choose
+between still frames. All homepage folios, standard and Premium, play their
+own scene rather than a decorative hover effect; offscreen previews stop.
