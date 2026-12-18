@@ -11,6 +11,14 @@ test('phrases resolve only to supported keys, in English and Russian', () => {
   assert.deepEqual(matchHomeBrief('unknown customer photo-like biography'), { occasion: undefined, recipient: undefined, style: 'photo' });
   assert.deepEqual(matchHomeBrief('moments and homework'), { occasion: undefined, recipient: undefined, style: undefined });
 });
+test('New Year wording recognizes whole Russian words, optional year, and nominative recipient', () => {
+  for (const phrase of ['Новогодняя открытка для мамы', 'С Новым 2027 годом, мама!', 'New Year card for Mom']) {
+    assert.deepEqual(matchHomeBrief(phrase), { occasion: 'new-year', recipient: 'mom', style: undefined });
+  }
+  assert.deepEqual(matchHomeBrief('С Новым годом, бабушка!'), { occasion: 'new-year', recipient: 'grandma', style: undefined });
+  assert.equal(matchHomeBrief('Chinese New Year card, Mom').occasion, 'lunar-new-year');
+  assert.equal(matchHomeBrief('Предновогодняя встреча').occasion, undefined);
+});
 test('filter controls precede the dynamic heading, with an ordinary crawlable directory link', () => {
   const html = readFileSync(new URL('../preview/index.html', import.meta.url), 'utf8');
   assert.match(html, /href="\/cards\/" id="match-browse"/);

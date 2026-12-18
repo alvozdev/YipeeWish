@@ -468,26 +468,41 @@ function bindHomeMatch() {
   scope.replaceChildren(...list.map((id) => new Option(occName(id), id)));
   recipient.append(...MATCH_RECIPIENTS.map(([id, label]) => new Option(label, id)));
   $('#match-browse').textContent = `Browse ${list.length} occasions`;
-  scope.addEventListener('change', () => { homeOcc = scope.value; renderHome(); });
-  recipient.addEventListener('change', () => { homeRecipient = recipient.value; renderHome(); });
+  const clearMatchFeedback = () => {
+    $('#match-hint').textContent = 'Your words stay on this device.';
+    $('#match-status').textContent = '';
+  };
+  scope.addEventListener('change', () => { homeOcc = scope.value; renderHome(); clearMatchFeedback(); });
+  recipient.addEventListener('change', () => { homeRecipient = recipient.value; renderHome(); clearMatchFeedback(); });
   style.addEventListener('change', () => {
     homeStyle = COLLECTIONS.find(({ id }) => id === style.value)?.id ?? 'all';
     renderCatalogStyles();
+    clearMatchFeedback();
   });
   $('#match-query').addEventListener('submit', (ev) => {
     ev.preventDefault();
     if (!words.value.trim()) { words.focus(); return; }
     const match = matchHomeBrief(words.value);
-    if (match.occasion && OCCASION_BY_SLUG.has(match.occasion)) homeOcc = match.occasion;
+    const occasion = match.occasion && OCCASION_BY_SLUG.has(match.occasion) ? match.occasion : undefined;
+    if (occasion) homeOcc = occasion;
     homeRecipient = match.recipient ?? '';
-    homeStyle = COLLECTIONS.find(({ id }) => id === match.style)?.id ?? 'all';
+    const requestedStyle = COLLECTIONS.find(({ id }) => id === match.style);
+    homeStyle = requestedStyle?.id ?? 'all';
     renderHome();
-    $('#match-status').textContent = match.occasion || match.recipient || match.style
-      ? 'Recommended designs updated. You can adjust the filters.'
-      : 'No specific match found. Choose an occasion or style below.';
-    $('#match-hint').textContent = match.occasion || match.recipient || match.style
-      ? 'Your words stay on this device.'
-      : 'No specific match. Try choosing an occasion or style.';
+
+    const matchedRecipient = MATCH_RECIPIENTS.find(([id]) => id === match.recipient)?.[1];
+    const matched = [
+      occasion && `occasion: ${occName(occasion)}`,
+      matchedRecipient && `recipient: ${matchedRecipient}`,
+      requestedStyle && homeStyle === requestedStyle.id && `style: ${requestedStyle.label}`,
+    ].filter(Boolean);
+    const summary = matched.length ? `Matched ${matched.join(' · ')}.` : 'No specific match found.';
+    const kept = occasion ? '' : ` Kept occasion: ${occName(homeOcc)}.`;
+    const unavailable = requestedStyle && homeStyle !== requestedStyle.id
+      ? ` ${requestedStyle.label} is unavailable for this occasion.` : '';
+    const feedback = summary + kept + unavailable;
+    $('#match-status').textContent = feedback;
+    $('#match-hint').textContent = feedback;
   });
   $('#match-reset').addEventListener('click', () => {
     words.value = '';
