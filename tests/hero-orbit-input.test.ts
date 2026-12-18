@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { orbitIntent, orbitDragPhase, orbitWheelDelta, orbitWheelPhase } from '../preview/hero-orbit-input';
+import { orbitIntent, orbitDragPhase, orbitWheelDelta, orbitWheelPhase, settleOrbitWheel } from '../preview/hero-orbit-input';
 
 test('a tap or tiny jitter is undecided; a vertical or diagonal pan stays native', () => {
   assert.equal(orbitIntent(5, -8), undefined);
@@ -22,4 +22,14 @@ test('wheel deltas use the dominant axis and release both bounds', () => {
   assert.equal(orbitWheelPhase(2, 26), 2);
   assert.equal(orbitWheelPhase(1, 130), 2);
   assert.equal(orbitWheelPhase(1, -130), 0);
+});
+
+test('one traditional wheel notch selects either adjacent card without making jitter jump', () => {
+  const notch = orbitWheelDelta(0, 3, 1, 500);
+  assert.equal(settleOrbitWheel(0, orbitWheelPhase(0, notch)), 1);
+  assert.equal(settleOrbitWheel(1, orbitWheelPhase(1, notch)), 2);
+  assert.equal(settleOrbitWheel(1, orbitWheelPhase(1, -notch)), 0);
+  assert.equal(settleOrbitWheel(1, orbitWheelPhase(1, -7)), 1);
+  assert.equal(settleOrbitWheel(2, orbitWheelPhase(2, notch)), 2);
+  assert.equal(settleOrbitWheel(0, orbitWheelPhase(0, -notch)), 0);
 });

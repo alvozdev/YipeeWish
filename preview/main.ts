@@ -23,7 +23,7 @@ import { MATCH_RECIPIENTS, matchHomeBrief } from './home-match';
 import { RECIPIENT_POSTERS } from './home-recipient-posters';
 import { changedStudioMotion } from './studio-motion';
 import { DEFAULT_SCENE_SECONDS, STUDIO_SCENE_SECONDS, studioSeconds, sceneSeconds, gifFrameDelayMs, mp4Profile, type StudioSeconds } from '../src/lib/scene-duration';
-import { clampOrbit, orbitIntent, orbitDragPhase, orbitWheelDelta, orbitWheelPhase } from './hero-orbit-input';
+import { clampOrbit, orbitIntent, orbitDragPhase, orbitWheelDelta, orbitWheelPhase, settleOrbitWheel } from './hero-orbit-input';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -512,6 +512,7 @@ function startHeroOrbit() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let width = 0, height = 0, start = 0, range = 1, offset = 0, last = NaN;
   let raf = 0, visible = true, releaseTap = 0, wheelTimer = 0, suppressClickUntil = 0;
+  let wheelOrigin: number | undefined;
   let press: { id: number; x: number; y: number; from: number; axis?: 'horizontal' | 'vertical' } | null = null;
   function measure() {
     const r = deck.getBoundingClientRect();
@@ -569,6 +570,7 @@ function startHeroOrbit() {
     if (!ev.isPrimary || ev.button !== 0 || press) return;
     clearTimeout(releaseTap);
     clearTimeout(wheelTimer);
+    wheelOrigin = undefined;
     suppressClickUntil = 0;
     press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, from: Number.isFinite(last) ? last : phase() };
   }, { passive: true });
@@ -616,20 +618,25 @@ function startHeroOrbit() {
   deck.addEventListener('dragstart', (ev) => ev.preventDefault());
 
   deck.addEventListener('wheel', (ev) => {
-    if (ev.ctrlKey || ev.metaKey || press || !ev.cancelable) return;
-    if (!ev.shiftKey && Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+    // Ctrl+wheel includes trackpad pinch; leave browser zoom untouched.
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented || press || !ev.cancelable) return;
     const mode = ev.deltaMode;
     const current = phase(), next = orbitWheelPhase(current, orbitWheelDelta(ev.deltaX, ev.deltaY, mode, innerHeight));
     // At either end, stop consuming deltas so the page scrolls normally.
     if (next === current) return;
     ev.preventDefault();
     clearTimeout(wheelTimer);
+    wheelOrigin ??= current;
     choose(next);
-    wheelTimer = window.setTimeout(() => choose(Math.round(phase())), 140);
+    wheelTimer = window.setTimeout(() => {
+      const origin = wheelOrigin;
+      wheelOrigin = undefined;
+      if (origin !== undefined) choose(settleOrbitWheel(origin, phase()));
+    }, 140);
   }, { passive: false });
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', measure, { passive: true });
-  reduced.addEventListener('change', () => { offset = 0; last = NaN; queue(); });
+  reduced.addEventListener('change', () => { clearTimeout(wheelTimer); wheelOrigin = undefined; offset = 0; last = NaN; queue(); });
   document.addEventListener('visibilitychange', queue);
   new ResizeObserver(measure).observe(deck);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) measure(); }).observe(deck);

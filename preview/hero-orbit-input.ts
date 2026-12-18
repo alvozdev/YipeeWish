@@ -20,3 +20,13 @@ export function orbitWheelDelta(dx: number, dy: number, mode: number, height: nu
 export function orbitWheelPhase(from: number, delta: number) {
   return clampOrbit(from + Math.max(-1, Math.min(1, delta / 130)));
 }
+
+/** A legacy wheel notch can be just 3 lines (54 px), below half a card.
+ * Still select the adjacent card once the gesture pauses, but reject jitter.
+ */
+export function settleOrbitWheel(from: number, phase: number) {
+  const start = Math.round(from), nearest = Math.round(phase);
+  if (nearest !== start) return clampOrbit(nearest);
+  const travel = phase - from;
+  return Math.abs(travel) >= 28 / 130 ? clampOrbit(start + Math.sign(travel)) : start;
+}
