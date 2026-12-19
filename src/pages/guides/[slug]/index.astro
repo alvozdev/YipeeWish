@@ -1,0 +1,113 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE_URL } from '../../../config/site';
+import { GUIDES, GUIDE_FORMATS, guideImage, guidePath } from '../../../data/editorial';
+import { makeLink } from '../../../lib/pages';
+import type { Guide } from '../../../data/editorial';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props as { guide: Guide };
+const path = guidePath(guide.slug);
+const image = guideImage(guide.slug);
+const url = SITE_URL + path;
+const dateLabel = new Date(guide.published).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const jsonLd = [{
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: guide.title,
+  description: guide.description,
+  image: [SITE_URL + image],
+  datePublished: guide.published,
+  inLanguage: 'en',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  author: { '@id': SITE_URL + '/#org' },
+  publisher: { '@id': SITE_URL + '/#org' },
+}];
+const related = GUIDES.filter(item => item.slug !== guide.slug);
+const cityTime = (zone: string) => new Intl.DateTimeFormat('en-US', {
+  timeZone: zone, dateStyle: 'full', timeStyle: 'short',
+}).format(new Date(guide.event!.instant));
+---
+<Base title={guide.title} description={guide.description} {path} ogImage={image} articlePublished={guide.published} {jsonLd}
+  crumbs={[{ name: 'Guides', path: '/guides/' }, { name: guide.title, path }]}>
+  <article class="guide">
+    <div class="opening">
+      <div>
+        <p class="kicker">{GUIDE_FORMATS[guide.format]} · <time datetime={guide.published}>{dateLabel}</time></p>
+        <h1>{guide.title}</h1>
+        <p class="lead">{guide.lead}</p>
+        <div class="actions">
+          <a class="btn" href={makeLink(guide.template)} rel="nofollow">Use this card in Studio</a>
+          <a class="link" href={`/cards/${guide.occasion}/`}>Browse the collection</a>
+        </div>
+      </div>
+      <figure>
+        <img src={image} alt={guide.coverAlt} width="1000" height="1500" fetchpriority="high" decoding="async">
+      </figure>
+    </div>
+    <div class="guide-body">
+      {guide.event && <section aria-labelledby="countdown">
+        <h2 id="countdown">{guide.event.heading}</h2>
+        <p>{guide.event.intro}</p>
+        <table><thead><tr><th scope="col">City</th><th scope="col">Local date and time</th></tr></thead>
+          <tbody>{guide.event.cities.map(city => <tr><th scope="row">{city.name}</th><td><time datetime={guide.event!.instant}>{cityTime(city.zone)}</time></td></tr>)}</tbody>
+        </table>
+      </section>}
+      {guide.sections.map(section => <section>
+        <h2>{section.heading}</h2>
+        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {section.example && <blockquote>{section.example}</blockquote>}
+      </section>)}
+      {guide.video && <section aria-labelledby="studio-demo">
+        <h2 id="studio-demo">See how the card opens</h2>
+        <p>This silent screen recording shows the actual Studio preview: Send → Personalize delivery → Preview for recipient → open the greeting. No link is created in the demo.</p>
+        <video controls playsinline preload="none" width="450" height="800" poster={image} aria-label={guide.video.label}>
+          <source src={guide.video.path} type="video/mp4">
+          <track kind="captions" src={guide.video.captions} srclang="en" label="English" default>
+          <a href={guide.video.path}>Download the Studio demo video</a>
+        </video>
+      </section>}
+      <aside class="check">
+        <h2>Before you send</h2>
+        <ol>{guide.checklist.map(item => <li>{item}</li>)}</ol>
+      </aside>
+      {guide.sources?.length && <section class="further">
+        <h2>Event sources</h2>
+        <ul>{guide.sources.map(source => <li><a href={source.url}>{source.name}</a></li>)}</ul>
+      </section>}
+      <section class="further">
+        <h2>More ideas</h2>
+        <ul>
+          <li><a href={`/what-to-write/${guide.occasion}/`}>More messages for this occasion</a></li>
+          {related.map(item => <li><a href={guidePath(item.slug)}>{item.title}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </article>
+</Base>
+<style>
+.opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,320px);gap:clamp(26px,7vw,92px);align-items:center;padding-block:38px;border-bottom:1px solid var(--line)}
+.opening figure{margin:0}
+.opening img{display:block;width:100%;height:auto;border-radius:10px}
+.kicker{color:var(--mut);font-size:14px}
+.lead{margin-top:16px;font-size:clamp(18px,2.5vw,23px);color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.actions .btn{margin:0}
+.link,.further a{text-underline-offset:4px}
+.guide-body{max-width:700px;margin-inline:auto}
+.guide-body h2{margin:38px 0 13px}
+.guide-body blockquote{padding:10px 18px;border-left:3px solid var(--accent-ink);font-size:19px;margin:24px 0;color:var(--ink)}
+.check{padding:18px 22px;margin-top:29px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.check h2{margin:0;font-size:23px}
+.check ol{padding-left:22px;margin-bottom:0}
+.further li{margin-bottom:8px}
+video{display:block;max-width:100%;width:300px;height:auto;aspect-ratio:9/16;object-fit:contain;background:#17181a;border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:16px;margin:18px 0 22px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead{color:var(--mut)}
+tbody th{font-weight:590}
+@media(max-width:670px){.opening{grid-template-columns:1fr;gap:22px;padding-top:26px}.opening figure{max-width:300px}}
+</style>

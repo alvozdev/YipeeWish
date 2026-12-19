@@ -3,6 +3,7 @@ import { LAYOUT_NAME, layoutDetail } from '../../../data/layout-labels';
 import PremiumCards from '../../../components/PremiumCards.astro';
 import { premiumTemplatesFor } from '../../../data/templates';
 import Base from '../../../layouts/Base.astro';
+import { GUIDES, guidePath } from '../../../data/editorial';
 import { OCCASIONS, pickTemplates, makeLink, related, holiday2027, rowText, groupOf, aOrAn } from '../../../lib/pages';
 import { COPY, RECIPIENT_NAMES, TONE_LABEL } from '../../../lib/content';
 import { SITE_URL } from '../../../config/site';
@@ -15,6 +16,7 @@ const slug = Astro.params.occasion!;
 const occ = OCCASIONS.find((o) => o.slug === slug)!;
 const c = COPY.get(slug)!;
 const path = `/cards/${slug}/`;
+const guides = GUIDES.filter((guide) => guide.occasion === slug);
 const tpls = pickTemplates(slug);
 const hol = holiday2027(slug);
 const rel = related(occ);
@@ -70,6 +72,11 @@ const jsonLd = [
       {tpls.slice(0, 3).map((t) => <img src={`/thumbs/${t.id}.webp`} width="300" height="420" alt="" fetchpriority="high" />)}
     </div>
   </section>
+
+  {guides.length > 0 && <section aria-labelledby="related-guides">
+    <h2 id="related-guides">Card guide</h2>
+    {guides.map((guide) => <p><a href={guidePath(guide.slug)}>{guide.title}</a></p>)}
+  </section>}
 
   {hol && (
     <section class="date-box" aria-labelledby="when">

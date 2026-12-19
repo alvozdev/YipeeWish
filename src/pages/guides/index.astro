@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDE_FORMATS, guideImage, guidePath, orderedGuides } from '../../data/editorial';
+const entries = orderedGuides();
+const title = 'Greeting card guides';
+const description = 'Follow seasonal events, see how a card comes together, and find words that sound like you.';
+---
+<Base {title} {description} path="/guides/" crumbs={[{name: 'Guides',path:'/guides/'}]}>
+  <section class="guides-intro">
+    <h1>{title}</h1><p class="lead">{description}</p>
+    <a class="feed" href="/rss.xml">Follow new guides via RSS</a>
+  </section>
+  <section class="editorial-list" aria-label="Latest guides">
+    {entries.map((guide) => (
+      <article>
+        <a class="guide-visual" href={guidePath(guide.slug)} tabindex="-1" aria-hidden="true">
+          <img src={guideImage(guide.slug)} width="1000" height="1500" alt="" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <span class="format">{GUIDE_FORMATS[guide.format]} · </span><time datetime={guide.published}>{new Date(guide.published).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+          <h2><a href={guidePath(guide.slug)}>{guide.title}</a></h2>
+          <p>{guide.description}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>
+<style>
+.guides-intro{padding:44px 0 27px;border-bottom:1px solid var(--line)}
+.lead{margin:12px 0;color:var(--mut)}
+.feed{color:var(--accent-ink);text-underline-offset:4px}
+.editorial-list{display:grid;gap:18px;padding-top:26px;max-width:830px}
+article{display:grid;grid-template-columns:minmax(82px,128px) 1fr;gap:clamp(14px,3vw,32px);align-items:center;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.guide-visual img{display:block;width:100%;height:auto;border-radius:8px}
+time,.format{font-size:14px;color:var(--mut)}
+h2{font-size:clamp(20px,4.5vw,31px);margin:5px 0 8px}
+h2 a{text-decoration-thickness:1px;text-underline-offset:4px}
+p{margin:0;color:var(--mut)}
+</style>
