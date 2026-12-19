@@ -469,6 +469,8 @@ input.kr:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--accent)}
 @keyframes rcp-turn{0%,100%{transform:none}51%{transform:rotate(65deg)}}
 @keyframes rcp-tap{0%,100%{transform:none}45%{transform:scale(.8)}}
 @keyframes rcp-hold{0%,100%{transform:none}30%,64%{transform:scale(1.22)}}
+.rcp-language{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;font-size:13px;color:var(--ink)}
+.rcp-language[hidden]{display:none}.rcp-language select{min-height:44px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}.rcp-language select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .rcp-how{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 5px;flex-wrap:wrap;padding:0 8px}
 .rcp-how .method{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:13px}.rcp-how .method svg{display:block;width:17px;height:17px}
 .rcp-how .chip{min-height:44px;padding-inline:13px}
@@ -740,6 +742,7 @@ body[data-shared-card] #privacy-settings{display:none}
 
 <div data-view="card" hidden>
  <div class="rcp">
+  <label id="rcp-language" class="rcp-language" hidden><span id="rcp-language-label">Language</span><select id="rcp-language-select"><option value="en" lang="en">English</option><option value="ru" lang="ru">Русский</option></select></label>
   <button class="ib glass" id="rcp-sound" data-act="rcp-sound" aria-label="Stop card sound" title="Stop card sound" aria-pressed="false" data-ico="volume" hidden></button>
   <header id="rcp-head">
    <p class="eyebrow" id="rcp-eyebrow"></p>
@@ -780,7 +783,7 @@ body[data-shared-card] #privacy-settings{display:none}
     <button class="btn ghost" data-act="rcp-thanks">Say thank you</button>
     <button class="btn" data-act="make" id="rcp-make">Make your own free card</button>
    </div>
-   <p class="rcp-foot">Free cards by YippeeWish, no signup. <button class="link" data-act="report">Report this card</button></p>
+   <p class="rcp-foot"><span id="rcp-credit">Free cards by YippeeWish, no signup.</span> <button class="link" data-act="report">Report this card</button></p>
   </div>
  </div>
 </div>
@@ -802,7 +805,7 @@ body[data-shared-card] #privacy-settings{display:none}
   <button data-act="exp" data-kind="gif"><b>Animated GIF</b><span>Loops anywhere</span></button>
  </div>
  <button type="button" class="btn ghost" id="mp4-silent" data-act="exp" data-kind="mp4-silent" hidden>Download MP4 without sound</button>
- <label class="fld" id="vid-fmt-label">Video size<select id="vid-fmt"><option value="story">9:16 · Stories, WhatsApp status, Reels</option><option value="square">1:1 · Feeds</option><option value="landscape">16:9 · YouTube, email</option><option value="card">Same as card</option></select></label>
+ <label class="fld" id="vid-fmt-label">Video size<select id="vid-fmt"><option value="same">Same as current card</option><option value="story">9:16 · Stories, WhatsApp status, Reels</option><option value="square">1:1 · Feeds</option><option value="landscape">16:9 · YouTube, email</option><option value="card">5:7 · Greeting card</option><option value="postcard">3:2 · Postcard</option></select></label>
  <label class="check" id="print-qr-option" hidden><input id="print-with-qr" type="checkbox"> Add recipient QR to the PDF</label>
 </div></dialog>
 
@@ -871,7 +874,7 @@ body[data-shared-card] #privacy-settings{display:none}
 <dialog id="dlg-report"><div class="dlg">
  <button class="ib x" data-close aria-label="Close" data-ico="close"></button>
  <h2>Report this card</h2>
- <label class="fld">Reason<select id="report-reason"><option value="scam">Spam or scam</option><option value="harassment">Harassment or hate</option><option value="sexual">Sexual content</option><option value="violence">Violence or harm</option><option value="copyright">Copyright</option><option value="other">Something else</option></select></label>
+ <label class="fld"><span id="rcp-report-reason">Reason</span><select id="report-reason"><option value="scam">Spam or scam</option><option value="harassment">Harassment or hate</option><option value="sexual">Sexual content</option><option value="violence">Violence or harm</option><option value="copyright">Copyright</option><option value="other">Something else</option></select></label>
  <button class="btn" data-act="report-send">Send report</button>
 </div></dialog>
 
