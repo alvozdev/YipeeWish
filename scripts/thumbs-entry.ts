@@ -10,6 +10,7 @@ import { buildScene, TEMPLATES } from '../src/data/templates';
 import { renderScene } from '../src/engine/render';
 import { THUMB_TEMPLATES } from '../src/lib/pages';
 import { recipientDedication } from '../src/data/recipient-editions';
+import { GUIDES } from '../src/data/editorial';
 import type { OccasionCopy } from '../src/lib/content';
 
 const root = process.argv[2];
@@ -63,3 +64,50 @@ for (const t of TEMPLATES) {
   }
 }
 console.log(`render-thumbs: ${n} thumbnails`);
+
+// Portrait lead art for public guides and feed. This uses the actual rendered
+// product cover, not a third-party mockup or a separate Pinterest data source.
+const editorial = path.join(root, 'dist/editorial');
+fs.mkdirSync(editorial, { recursive: true });
+for (const weight of [400, 600, 700]) {
+  GlobalFonts.register(fs.readFileSync(path.join(root, `dist/fonts/outfit/outfit-latin-${weight}-normal.woff2`)), 'Editorial Outfit');
+}
+for (const guide of GUIDES) {
+  const canvas = createCanvas(1000, 1500), ctx = canvas.getContext('2d');
+  const { field, ink, accent, inset } = guide.palette;
+  const art = await loadImage(fs.readFileSync(path.join(out, guide.template + '.webp')));
+  ctx.fillStyle = field;
+  ctx.fillRect(0, 0, 1000, 1500);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(35, 35, 930, 1430);
+  ctx.fillStyle = accent;
+  ctx.fillRect(84, 97, 34, 3);
+  ctx.font = '600 23px "Editorial Outfit"';
+  ctx.fillText(guide.pinKicker, 133, 107);
+  ctx.fillStyle = ink;
+  ctx.font = '700 81px "Editorial Outfit"';
+  guide.pinTitle.forEach((line, i) => ctx.fillText(line, 81, 218 + 84 * i, 838));
+  ctx.fillStyle = inset;
+  ctx.beginPath();
+  ctx.roundRect(86, 371, 828, 911, 22);
+  ctx.fill();
+  const scale = Math.min(560 / art.width, 810 / art.height);
+  const w = art.width * scale, h = art.height * scale;
+  const x = (1000 - w) / 2, y = 371 + (911 - h) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 14);
+  ctx.clip();
+  ctx.drawImage(art, x, y, w, h);
+  ctx.restore();
+  ctx.fillStyle = accent;
+  ctx.font = '600 30px "Editorial Outfit"';
+  ctx.fillText('YippeeWish', 90, 1391);
+  ctx.fillStyle = ink;
+  ctx.textAlign = 'right';
+  ctx.font = '400 26px "Editorial Outfit"';
+  ctx.fillText('READ THE GUIDE', 910, 1390);
+  fs.writeFileSync(path.join(editorial, guide.slug + '.jpg'), await canvas.encode('jpeg', 88));
+}
+console.log(`render-thumbs: ${GUIDES.length} public guide covers`);
