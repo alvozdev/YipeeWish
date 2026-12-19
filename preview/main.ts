@@ -19,8 +19,11 @@ import { FORMATS, type El, type FormatId, type Scene, type Effect, type TextEl, 
 import STICKER_DATA from '../src/data/stickers.json';
 import DATA from './data.json';
 import { installHorizontalScroll } from './hscroll';
+import { MATCH_RECIPIENTS, matchHomeBrief } from './home-match';
+import { RECIPIENT_POSTERS } from './home-recipient-posters';
 import { changedStudioMotion } from './studio-motion';
 import { DEFAULT_SCENE_SECONDS, STUDIO_SCENE_SECONDS, studioSeconds, sceneSeconds, gifFrameDelayMs, mp4Profile, type StudioSeconds } from '../src/lib/scene-duration';
+import { clampOrbit, orbitIntent, orbitDragPhase, orbitWheelDelta, orbitWheelPhase, settleOrbitWheel } from './hero-orbit-input';
 import { gsap } from 'gsap';
 import { retryCache } from '../src/lib/retry-cache';
 import { editionOpening } from './reveal-editions';
@@ -316,7 +319,10 @@ function reconcileThumbs() {
   const template = TEMPLATE_BY_ID.get(best.dataset.use!);
   if (!plate || !template) return;
   const epoch = thumbEpoch;
-  const scene = fixPaths(buildScene(template, { ...tplText(template), lang: 'en', format: 'card' }));
+  const recipient = best.dataset.matchFor;
+  const copy = tplText(template);
+  if (recipient) copy.subline = recipientDedication(recipient) ?? copy.subline;
+  const scene = fixPaths(buildScene(template, { ...copy, recipient, lang: 'en', format: 'card' }));
   void prepare(scene).then(() => {
     if (epoch !== thumbEpoch || !plate.isConnected || thumbScrollTimer || document.hidden) return;
     const w = Math.min(thumbTouch.matches ? 220 : 300, Math.round(plate.clientWidth * Math.min(devicePixelRatio || 1, 1.3)));
@@ -383,11 +389,13 @@ function premiumFirst(list: Template[]): Template[] {
 
 function tileHTML(t: Template, catalog = false) {
   const name = esc(premiumTitle(t) ?? LAYOUT_NAME[t.layout]);
-  const card = `<span class="tile-plate"><img src="/thumbs/${t.id}.webp" width="300" height="420" alt="" loading="lazy" decoding="async"></span>`;
+  const match = catalog ? homeRecipient : '';
+  const poster = match && t.premium && RECIPIENT_POSTERS[t.occasion]?.split(' ').includes(match) ? `--${match}` : '';
+  const card = `<span class="tile-plate"><img src="/thumbs/${t.id}${poster}.webp" width="300" height="420" alt="" loading="lazy" decoding="async"></span>`;
   const body = catalog
     ? `<span class="folio-mat">${card}</span><span class="folio-meta"><span><strong>${name}</strong><small>${layoutDetail(t)}</small></span><i aria-hidden="true">${ico('folio-open', 16)}</i></span>`
     : card + '<span>' + name + '</span>';
-  return `<button class="tile${catalog ? ' folio' : ''}${t.premium ? ' tile-premium' : ''}" data-use="${t.id}" aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
+  return `<button class="tile${catalog ? ' folio' : ''}${t.premium ? ' tile-premium' : ''}" data-use="${t.id}"${match ? ` data-match-for="${match}"` : ''} aria-label="${name} ${esc(occName(t.occasion))} card template">${body}</button>`;
 }
 function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
   for (const tile of $$<HTMLElement>('.tile', root)) {
@@ -416,14 +424,17 @@ function mountTiles(root: HTMLElement, list: Template[], catalog = false) {
 /* -------------------------------------------------------------- home view */
 
 let homeOcc = 'birthday';
+let homeRecipient = '';
 let homeStyle: (typeof COLLECTIONS)[number]['id'] = 'all';
 const FEATURED = ['birthday', 'good-morning', 'good-night', 'anniversary', 'wedding', 'new-baby', 'thank-you', 'christmas', 'new-year', 'valentines-day', 'diwali', 'eid-al-fitr', 'lunar-new-year', 'mothers-day', 'graduation', 'get-well', 'sympathy', 'congratulations'];
 
 function renderHome() {
-  const chips = $('#occ-chips');
-  const list = FEATURED.filter((s) => OCCASION_BY_SLUG.has(s)).concat(OCCASIONS.map((o) => o.slug).filter((s) => !FEATURED.includes(s)));
-  chips.innerHTML = list.map((s) => `<button class="chip${s === homeOcc ? ' on' : ''}" data-occ="${s}" aria-pressed="${s === homeOcc}">${esc(occName(s))}</button>`).join('');
-  $('#occ-title').textContent = `Free ${occName(homeOcc).toLowerCase()} card templates`;
+  $<HTMLSelectElement>('#match-occasion').value = homeOcc;
+  const recipients = $<HTMLSelectElement>('#match-recipient');
+  recipients.value = homeRecipient;
+  recipients.closest('label')?.toggleAttribute('data-matched', Boolean(homeRecipient));
+  const label = MATCH_RECIPIENTS.find(([id]) => id === homeRecipient)?.[1];
+  $('#occ-title').textContent = label ? `${occName(homeOcc)} cards for ${label}` : `Free ${occName(homeOcc).toLowerCase()} card templates`;
   renderCatalogStyles();
   const c = OCC[homeOcc];
   $('#write-title').textContent = `What to write in a ${occName(homeOcc).toLowerCase()} card`;
@@ -431,22 +442,76 @@ function renderHome() {
   $('#write-list').innerHTML = (c?.messages ?? []).slice(0, 6).map((m, i) => `<li><p>${esc(m.t)}</p><div><span class="tone">${esc(cap(m.tone))}</span><button class="link" data-copy="${i}">Copy</button><button class="link" data-usemsg="${i}">Use in a card</button></div></li>`).join('');
 }
 
-function renderCatalogStyles(restoreFocus = false) {
+function renderCatalogStyles() {
   const designs = premiumFirst(templatesFor(homeOcc));
   const usable = COLLECTIONS.filter((style) => designs.some(style.match));
   const active = usable.find((style) => style.id === homeStyle) ?? COLLECTIONS[0];
   homeStyle = active.id;
   const filtered = designs.filter(active.match);
-  const filter = $('#style-chips');
-  filter.innerHTML = usable.map(({ id, label }) => `<button class="folio-filter" data-shelf-style="${id}" aria-pressed="${id === homeStyle}">${label}</button>`).join('');
-  $('#occ-count').textContent = homeStyle === 'all'
-    ? `${designs.length} designs · ${TEMPLATES.length.toLocaleString('en')} in total across ${OCCASIONS.length} occasions`
-    : `${filtered.length} of ${designs.length} designs`;
+  const filter = $<HTMLSelectElement>('#style-chips');
+  filter.replaceChildren(...usable.map(({ id, label }) => new Option(id === 'all' ? 'Style: Any' : label, id)));
+  filter.value = homeStyle;
+  filter.closest('label')?.toggleAttribute('data-matched', homeStyle !== 'all');
+  $('#occ-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'design' : 'designs'} · Every card is editable`;
   mountTiles($('#home-tiles'), filtered, true);
   const route = $<HTMLAnchorElement>('#occasion-collection');
   route.href = '/cards/' + encodeURIComponent(homeOcc) + '/';
   route.textContent = occName(homeOcc) + ' collection';
-  if (restoreFocus) $<HTMLButtonElement>('[aria-pressed=true]', filter)?.focus({ preventScroll: true });
+}
+
+function bindHomeMatch() {
+  const scope = $<HTMLSelectElement>('#match-occasion');
+  const recipient = $<HTMLSelectElement>('#match-recipient');
+  const style = $<HTMLSelectElement>('#style-chips');
+  const words = $<HTMLInputElement>('#match-words');
+  const list = FEATURED.filter((s) => OCCASION_BY_SLUG.has(s)).concat(OCCASIONS.map((o) => o.slug).filter((s) => !FEATURED.includes(s)));
+  scope.replaceChildren(...list.map((id) => new Option(occName(id), id)));
+  recipient.append(...MATCH_RECIPIENTS.map(([id, label]) => new Option(label, id)));
+  $('#match-browse').textContent = `Browse ${list.length} occasions`;
+  const clearMatchFeedback = () => {
+    $('#match-hint').textContent = 'Your words stay on this device.';
+    $('#match-status').textContent = '';
+  };
+  scope.addEventListener('change', () => { homeOcc = scope.value; renderHome(); clearMatchFeedback(); });
+  recipient.addEventListener('change', () => { homeRecipient = recipient.value; renderHome(); clearMatchFeedback(); });
+  style.addEventListener('change', () => {
+    homeStyle = COLLECTIONS.find(({ id }) => id === style.value)?.id ?? 'all';
+    renderCatalogStyles();
+    clearMatchFeedback();
+  });
+  $('#match-query').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (!words.value.trim()) { words.focus(); return; }
+    const match = matchHomeBrief(words.value);
+    const occasion = match.occasion && OCCASION_BY_SLUG.has(match.occasion) ? match.occasion : undefined;
+    if (occasion) homeOcc = occasion;
+    homeRecipient = match.recipient ?? '';
+    const requestedStyle = COLLECTIONS.find(({ id }) => id === match.style);
+    homeStyle = requestedStyle?.id ?? 'all';
+    renderHome();
+
+    const matchedRecipient = MATCH_RECIPIENTS.find(([id]) => id === match.recipient)?.[1];
+    const matched = [
+      occasion && `occasion: ${occName(occasion)}`,
+      matchedRecipient && `recipient: ${matchedRecipient}`,
+      requestedStyle && homeStyle === requestedStyle.id && `style: ${requestedStyle.label}`,
+    ].filter(Boolean);
+    const summary = matched.length ? `Matched ${matched.join(' · ')}.` : 'No specific match found.';
+    const kept = occasion ? '' : ` Kept occasion: ${occName(homeOcc)}.`;
+    const unavailable = requestedStyle && homeStyle !== requestedStyle.id
+      ? ` ${requestedStyle.label} is unavailable for this occasion.` : '';
+    const feedback = summary + kept + unavailable;
+    $('#match-status').textContent = feedback;
+    $('#match-hint').textContent = feedback;
+  });
+  $('#match-reset').addEventListener('click', () => {
+    words.value = '';
+    homeOcc = 'birthday'; homeRecipient = ''; homeStyle = 'all';
+    renderHome();
+    $('#match-hint').textContent = 'Your words stay on this device.';
+    $('#match-status').textContent = 'Match cleared.';
+    words.focus({ preventScroll: true });
+  });
 }
 
 /**
@@ -458,14 +523,12 @@ function startHeroOrbit() {
   if (!deck || deck.children.length !== 3) return;
   const cards = $$<HTMLLIElement>('.hero-slide', deck);
   const links = $$<HTMLAnchorElement>('.hero-link', deck);
-  const controls = $<HTMLElement>('.hero-rail-controls');
-  const prev = $<HTMLButtonElement>('#hero-rail-prev');
-  const next = $<HTMLButtonElement>('#hero-rail-next');
-  const count = $('#hero-rail-count'), status = $('#hero-rail-status');
+  const status = $('#hero-rail-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = (n: number, hi = 2) => Math.min(hi, Math.max(0, n));
-  let width = 0, height = 0, start = 0, range = 1, offset = 0, active = -1;
-  let raf = 0, pinned = false, visible = true, last = NaN, overlay = 0;
+  let width = 0, height = 0, start = 0, range = 1, offset = 0, last = NaN;
+  let raf = 0, visible = true, releaseTap = 0, wheelTimer = 0, suppressClickUntil = 0;
+  let wheelOrigin: number | undefined;
+  let press: { id: number; x: number; y: number; from: number; axis?: 'horizontal' | 'vertical' } | null = null;
   function measure() {
     const r = deck.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -475,54 +538,120 @@ function startHeroOrbit() {
     range = Math.max(175, Math.min(innerHeight * .46, height * .96));
     last = NaN; queue();
   }
-  function scrollPhase() { return reduced.matches ? 0 : clamp(2 * (scrollY - start) / range); }
+  function scrollPhase() { return reduced.matches ? 0 : clampOrbit(2 * (scrollY - start) / range); }
+  const phase = () => clampOrbit(offset + scrollPhase());
   function draw() {
     raf = 0;
-    if (!visible || document.hidden || pinned || !width || view !== 'home') return;
-    const phase = clamp(offset + scrollPhase());
-    if (phase === last) return;
-    last = phase;
+    if (!visible || document.hidden || !width || view !== 'home' || releaseTap || (press && !press.axis)) return;
+    const current = reduced.matches ? Math.round(phase()) : phase();
+    if (last === current) return;
+    last = current;
     for (const [i, card] of cards.entries()) {
-      const angle = (i - phase) * 2 * Math.PI / 3;
+      const angle = (i - current) * 2 * Math.PI / 3;
       const depth = (.5 + Math.cos(angle) * .5), x = Math.sin(angle);
-      // When the back cover crosses the centre, lift it clear of both
-      // foreground covers instead of letting it disappear under them.
+      // Lift the back cover clear when it crosses the centre.
       const y = Math.abs(x) * height * .061 - Math.pow(1 - depth, 3) * height * .24;
       const tilt = reduced.matches ? 0 : x;
       card.style.transform = `translate(-50%,-50%) translate3d(${x * width * .319}px,${y}px,${(depth - 1) * 88}px) rotateY(${-tilt * 17}deg) rotateZ(${tilt * 7}deg) scale(${.75 + depth * .25})`;
       card.style.zIndex = String(1 + Math.round(depth * 100));
     }
-    const chosen = Math.round(phase);
-    if (chosen === active) return;
-    active = chosen;
-    count.textContent = `${active + 1} / 3`;
-    count.setAttribute('aria-label', `Design ${active + 1} of 3`);
-    prev.setAttribute('aria-disabled', String(active === 0));
-    next.setAttribute('aria-disabled', String(active === 2));
   }
-  function queue() { if (!raf && visible && !pinned && !document.hidden) raf = requestAnimationFrame(draw); }
-  function step(delta: number) {
-    const target = clamp(active + delta);
-    if (target === active) return;
-    pinned = false;
+  function queue() {
+    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  function choose(target: number, announce = false) {
     offset = target - scrollPhase();
-    draw();
-    status.textContent = `Design ${target + 1} of 3. ${links[target].getAttribute('aria-label') ?? ''}`;
+    queue();
+    if (announce) status.textContent = `Design ${target + 1} of ${links.length}. ${links[target].getAttribute('aria-label') ?? ''}.`;
   }
-  prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
-  controls.hidden = false;
-  // Pause phase updates between press and release so a tap lands on the same
-  // link even if the mobile address bar or native scroll position settles.
-  deck.addEventListener('pointerdown', () => { pinned = true; if (overlay) clearTimeout(overlay); });
-  const resume = () => {
-    if (!pinned) return;
-    overlay = window.setTimeout(() => { pinned = false; overlay = 0; queue(); }, 90);
+  deck.addEventListener('keydown', (ev) => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    ev.preventDefault();
+    const focusIndex = links.indexOf(ev.target as HTMLAnchorElement);
+    const base = focusIndex === -1 ? Math.round(phase()) : focusIndex;
+    const target = clampOrbit(base + (ev.key === 'ArrowLeft' ? -1 : 1));
+    choose(target, true);
+    links[target].focus({ preventScroll: true });
+  });
+  deck.addEventListener('focusin', (ev) => {
+    const link = ev.target as HTMLAnchorElement, index = links.indexOf(link);
+    if (index >= 0 && link.matches(':focus-visible')) choose(index);
+  });
+
+  // Hold still while pressing a native anchor. Capture only once a movement
+  // is clearly horizontal, so a tap and native vertical panning stay intact.
+  deck.addEventListener('pointerdown', (ev) => {
+    if (!ev.isPrimary || ev.button !== 0 || press) return;
+    clearTimeout(releaseTap);
+    clearTimeout(wheelTimer);
+    wheelOrigin = undefined;
+    suppressClickUntil = 0;
+    press = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, from: Number.isFinite(last) ? last : phase() };
+  }, { passive: true });
+  window.addEventListener('pointermove', (ev) => {
+    if (press?.id !== ev.pointerId) return;
+    const dx = ev.clientX - press.x, dy = ev.clientY - press.y;
+    if (!press.axis) {
+      press.axis = orbitIntent(dx, dy);
+      if (press.axis === 'horizontal') {
+        deck.setPointerCapture(ev.pointerId);
+        deck.classList.add('is-dragging');
+      }
+    }
+    if (press.axis === 'horizontal') choose(orbitDragPhase(press.from, dx, width));
+  }, { passive: true });
+  const finishPress = (ev: PointerEvent) => {
+    if (press?.id !== ev.pointerId) return;
+    const { axis, from, x } = press;
+    press = null;
+    deck.classList.remove('is-dragging');
+    if (axis === 'horizontal') {
+      if (ev.type === 'pointerup') {
+        suppressClickUntil = performance.now() + 420;
+        choose(Math.round(orbitDragPhase(from, ev.clientX - x, width)), true);
+      } else choose(Math.round(from));
+    } else if (ev.type === 'pointerup' && !axis) {
+      // Address-bar and viewport changes must not move the link under a tap.
+      releaseTap = window.setTimeout(() => { releaseTap = 0; queue(); }, 90);
+    } else queue();
   };
-  window.addEventListener('pointerup', resume, { passive: true });
-  window.addEventListener('pointercancel', resume, { passive: true });
+  window.addEventListener('pointerup', finishPress, { passive: true });
+  window.addEventListener('pointercancel', finishPress, { passive: true });
+  // When a finger begins on a link, its implicit capture is transferred
+  // to the deck. Ignore the resulting bubbling event from that link.
+  deck.addEventListener('lostpointercapture', (ev) => {
+    if (ev.target === deck) finishPress(ev);
+  }, { passive: true });
+  deck.addEventListener('click', (ev) => {
+    // Keyboard / AT activation never gets suppressed.
+    if (!ev.detail || performance.now() > suppressClickUntil) return;
+    suppressClickUntil = 0;
+    ev.preventDefault();
+    ev.stopPropagation();
+  }, { capture: true });
+  deck.addEventListener('dragstart', (ev) => ev.preventDefault());
+
+  deck.addEventListener('wheel', (ev) => {
+    // Ctrl+wheel includes trackpad pinch; leave browser zoom untouched.
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented || press || !ev.cancelable) return;
+    const mode = ev.deltaMode;
+    const current = phase(), next = orbitWheelPhase(current, orbitWheelDelta(ev.deltaX, ev.deltaY, mode, innerHeight));
+    // At either end, stop consuming deltas so the page scrolls normally.
+    if (next === current) return;
+    ev.preventDefault();
+    clearTimeout(wheelTimer);
+    wheelOrigin ??= current;
+    choose(next);
+    wheelTimer = window.setTimeout(() => {
+      const origin = wheelOrigin;
+      wheelOrigin = undefined;
+      if (origin !== undefined) choose(settleOrbitWheel(origin, phase()));
+    }, 140);
+  }, { passive: false });
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', measure, { passive: true });
-  reduced.addEventListener('change', () => { offset = 0; last = NaN; queue(); });
+  reduced.addEventListener('change', () => { clearTimeout(wheelTimer); wheelOrigin = undefined; offset = 0; last = NaN; queue(); });
   document.addEventListener('visibilitychange', queue);
   new ResizeObserver(measure).observe(deck);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) measure(); }).observe(deck);
@@ -1828,7 +1957,7 @@ function setTemplate(id: string, keepText = true, recipient?: string) {
     S.music = prev.music;
     S.recipient = t.premium ? prev.recipient : undefined;
   }
-  const dedication = t.premium && recipient ? recipientDedication(recipient) : undefined;
+  const dedication = recipient ? recipientDedication(recipient) : undefined;
   if (dedication) { S.recipient = recipient; S.ov.subline = { text: dedication }; }
   S.from = prev.from;
   if (S.music !== prev.music) stopMusic();
@@ -3130,13 +3259,7 @@ function bind() {
       return;
     }
     if (d.close != null) { closeDialogs(); return; }
-    if (d.use) { setTemplate(d.use, false); go('editor'); return; }
-    if (d.occ) { homeOcc = d.occ; renderHome(); $<HTMLButtonElement>('[aria-pressed=true]', $('#occ-chips'))?.focus({ preventScroll: true }); return; }
-    if (d.shelfStyle) {
-      const style = COLLECTIONS.find((x) => x.id === d.shelfStyle);
-      if (style) { homeStyle = style.id; renderCatalogStyles(true); }
-      return;
-    }
+    if (d.use) { setTemplate(d.use, false, d.matchFor); go('editor'); return; }
     if (d.copy) {
       const m = OCC[homeOcc].messages[+d.copy];
       try { await navigator.clipboard.writeText(m.t); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); }
@@ -3301,6 +3424,7 @@ if (sharedPage) {
 } else {
   restore();
   bindStudio();
+  bindHomeMatch();
   renderHome();
   startHeroOrbit();
   // Deep link from the card pages: /?t=<templateId>#editor opens that design.
@@ -3315,9 +3439,6 @@ if (sharedPage) {
   const pageHash = location.hash.slice(1);
   show(/^(editor|card)$/.test(pageHash) ? pageHash : 'home', /^(scroll-dive|templates|write)$/.test(pageHash) ? pageHash : undefined);
 }
-$('#stat-templates').textContent = TEMPLATES.length.toLocaleString('en');
-$('#stat-occ').textContent = String(OCCASIONS.length);
-$('#stat-stk').textContent = String(PACKS.reduce((n, p) => n + p.items.length, 0));
 void LAYOUTS;
 
 /* ------------------------------------------------- analytics consent */

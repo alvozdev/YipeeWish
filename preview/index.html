@@ -75,19 +75,16 @@ header .sp{flex:1}
 /* home */
 .hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-30% -10% auto 40%;height:120%;background:radial-gradient(closest-side,rgba(232,97,90,.16),transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:calc(100dvh - 60px);padding-top:32px;padding-bottom:40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:32px;padding-bottom:22px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:22px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(232,97,90,.5);animation:ping 2.4s var(--soft) infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(232,97,90,0)}100%{box-shadow:0 0 0 0 rgba(232,97,90,0)}}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em;margin:22px 0 30px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line);max-width:600px}
-.stats div{padding:16px 12px 0 0}
-.stats b{display:block;font:600 30px/1 Outfit;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stats span{font-size:13px;color:var(--mut)}
 /* Three-card Scroll Dive: one cover per link, no paint-heavy canvas during scroll. */
 .heroart{min-width:0;container-type:inline-size}
-.hero-orbit{position:relative;list-style:none;margin:0;padding:0;height:clamp(270px,83cqw,530px);perspective:850px;isolation:isolate}
+.hero-orbit{position:relative;list-style:none;margin:0;padding:0;height:clamp(270px,83cqw,530px);perspective:850px;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none}
+.hero-orbit.is-dragging,.hero-orbit.is-dragging .hero-link{cursor:grabbing}
 .hero-slide{position:absolute;inset:50% auto auto 50%;width:min(45cqw,290px,35svh);transform:translate(-50%,-50%);z-index:3}
 .hero-slide:nth-child(2){transform:translate(-50%,-50%) translate(-28cqw,16px) rotateY(15deg) rotate(-6deg) scale(.8);z-index:1}
 .hero-slide:nth-child(3){transform:translate(-50%,-50%) translate(28cqw,16px) rotateY(-15deg) rotate(6deg) scale(.8);z-index:1}
@@ -96,14 +93,9 @@ header .sp{flex:1}
 .hero-link img{display:block;width:100%;height:auto;aspect-ratio:5/7;border-radius:clamp(8px,2.7cqw,15px);background:var(--bg2);pointer-events:none}
 .hero-link .deck-name{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 4px 1px;min-height:28px;font-size:clamp(.69rem,2.9cqw,.9rem);font-weight:650;line-height:1.2}
 .deck-name svg{flex:none;color:var(--accent-2)}
-.hero-rail-controls{display:flex;align-items:center;justify-content:center;gap:10px}
-.hero-rail-controls .ib{width:44px;height:44px;border:1px solid var(--line);background:var(--surface)}
-.hero-rail-controls .ib[aria-disabled=true]{opacity:.42;cursor:default}
-.hero-rail-controls .ib:first-child svg{rotate:90deg}
-.hero-rail-controls .ib:last-child svg{rotate:-90deg}
-#hero-rail-count{min-width:4.25em;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
 #scroll-dive,#templates{scroll-margin-top:60px}
 section.blk{padding:clamp(56px,8vw,104px) 0}
+#templates{padding-top:clamp(24px,5vw,52px)}
 .sub{color:var(--mut);margin:10px 0 24px;max-width:60ch}
 .chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px;scrollbar-width:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:500;min-height:42px;scroll-snap-align:start;transition:background .25s,color .25s,transform .4s var(--spring)}
@@ -118,8 +110,22 @@ section.blk{padding:clamp(56px,8vw,104px) 0}
 .shelf-heading{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.2rem 1.4rem}
 .shelf-heading h2{max-width:21ch}
 .shelf-heading .sub{margin:.55rem 0 0}
-.shelf-controls{margin:1.15rem 0 1.35rem;border-block:1px solid var(--line)}
-.shelf-controls .chips{padding:10px 0}
+.match-panel{margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--line);max-width:700px}
+.match-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 15px;margin-bottom:8px}
+.match-top h3{margin:0;color:var(--accent-2);font:650 12px Outfit;letter-spacing:.11em;text-transform:uppercase}
+.match-top a{font-size:13px;white-space:nowrap}
+.match-body{position:relative;padding:8px 9px;border:1px solid var(--line);border-radius:17px;background:var(--bg2);box-shadow:0 10px 24px -20px rgba(15,10,15,.5)}
+.match-query{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.match-query:focus-within{border-color:var(--accent-2)}
+.match-query>svg{width:16px;height:16px;flex:none;color:var(--accent-2)}
+.match-query input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:500 16px Outfit}
+.match-query .btn{flex:none;min-height:36px;padding-inline:14px}
+.match-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:6px;margin-top:8px}
+.match-tags label{min-width:0}
+.match-tags select{display:block;width:100%;min-height:38px;padding:3px 5px;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);font:500 16px Outfit;cursor:pointer}
+.match-tags label:first-child select,.match-tags label[data-matched] select{background:var(--tint);border-color:var(--accent-2)}
+.match-tags button{position:absolute;inset-inline-end:9px;bottom:2px;white-space:nowrap;font-size:12px;min-height:34px}
+#match-hint{margin:7px 0 0;padding-inline-end:90px} #home-tiles{margin-top:14px}
 .folio-filters{display:flex;flex-wrap:wrap;gap:2px .9rem;border-top:1px solid var(--line);align-items:center}
 .folio-filter{appearance:none;min-height:44px;border:0;border-bottom:2px solid transparent;color:var(--mut);background:none;padding:3px 2px 1px;font:inherit;font-weight:500}
 .thumb-motion{flex:none;width:44px;height:44px;color:var(--mut)}
@@ -542,8 +548,6 @@ body[data-shared-card] #privacy-settings{display:none}
  .hero .eyebrow{margin-bottom:14px}
  .hero .lead{margin:14px 0 20px}
  .heroart{grid-row:5;margin:14px 0 4px;}
- .hero .stats{grid-row:6;margin-top:8px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .split,.why{grid-template-columns:minmax(0,1fr)}
  .st-top{padding:8px 8px 2px;gap:6px}
  .tbar .hide-s{display:none}
@@ -601,31 +605,41 @@ body[data-shared-card] #privacy-settings{display:none}
    <h1>Cards that <em>move</em>, made in a minute.</h1>
    <p class="lead">Pick a design, write your wish, add 3D stickers, music and layered effects, then send a link that opens like a real envelope, or download a video for Stories.</p>
    <div class="row"><button class="btn" data-go="editor">Start a free card</button><button class="btn ghost" data-go="home" data-to="templates">Browse designs</button></div>
-   <div class="stats"><div><b id="stat-templates">0</b><span>templates</span></div><div><b id="stat-occ">0</b><span>occasions</span></div><div><b id="stat-stk">0</b><span>stickers</span></div><div><b>18</b><span>languages</span></div></div>
   </div>
-  <section class="heroart" aria-label="Three featured card designs" aria-roledescription="carousel">
-   <ul class="hero-orbit" id="hero-rail">
+  <section class="heroart" aria-label="Three featured card designs" aria-roledescription="carousel" aria-describedby="hero-rail-instructions">
+   <ul class="hero-orbit" id="hero-rail" data-native-scroll>
     <li class="hero-slide"><a class="hero-link" href="/?t=birthday-premium-nocturne#editor" rel="nofollow" aria-label="Open the birthday card in Studio"><img draggable="false" src="/thumbs/birthday-premium-nocturne.webp" width="300" height="420" alt="" decoding="async" fetchpriority="high"><span class="deck-name">Birthday<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
     <li class="hero-slide"><a class="hero-link" href="/?t=wedding-premium-engraving#editor" rel="nofollow" aria-label="Open the wedding card in Studio"><img draggable="false" src="/thumbs/wedding-premium-engraving.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Wedding<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
     <li class="hero-slide"><a class="hero-link" href="/?t=thank-you-premium-modernist#editor" rel="nofollow" aria-label="Open the thank you card in Studio"><img draggable="false" src="/thumbs/thank-you-premium-modernist.webp" width="300" height="420" alt="" decoding="async" loading="lazy"><span class="deck-name">Thank you<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6m-7 0h7v7"/></svg></span></a></li>
    </ul>
-   <div class="hero-rail-controls" hidden>
-    <button type="button" class="ib" id="hero-rail-prev" aria-label="Previous design" aria-controls="hero-rail" aria-disabled="true" data-ico="chevron"></button>
-    <span id="hero-rail-count" aria-label="Design 1 of 3">1 / 3</span>
-    <button type="button" class="ib" id="hero-rail-next" aria-label="Next design" aria-controls="hero-rail" aria-disabled="false" data-ico="chevron"></button>
-   </div>
+   <span class="sr-only" id="hero-rail-instructions">Use the left and right arrow keys to browse the designs.</span>
    <span class="sr-only" id="hero-rail-status" role="status"></span>
   </section>
  </div></div>
 
  <section class="blk" id="templates"><div class="wrap">
+  <div class="match-panel">
+   <div class="match-top"><h3>Match a design</h3><a class="link" href="/cards/" id="match-browse">Browse occasions</a></div>
+   <div class="match-body">
+   <form id="match-query" class="match-query" autocomplete="off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <label class="sr-only" for="match-words">Describe the card you want</label>
+    <input id="match-words" maxlength="160" placeholder="A birthday wish for Mom" autocomplete="off" spellcheck="false" aria-describedby="match-hint">
+    <button class="btn small" type="submit">Match</button>
+   </form>
+   <div class="match-tags" id="occ-chips" role="group" aria-label="Adjust recommendation">
+    <label><span class="sr-only">Occasion</span><select id="match-occasion"><option value="birthday">Birthday</option></select></label>
+    <label><span class="sr-only">Recipient</span><select id="match-recipient"><option value="">Anyone</option></select></label>
+    <label><span class="sr-only">Style</span><select id="style-chips"><option value="all">Style: Any</option></select></label>
+    <button class="link" id="match-reset" type="button">New match</button>
+   </div>
+   <p class="hint" id="match-hint">Your words stay on this device.</p>
+   <span id="match-status" class="sr-only" role="status"></span>
+   </div>
+  </div>
   <div class="shelf-heading">
    <div><h2 id="occ-title">Free card templates</h2><p class="sub" id="occ-count" aria-live="polite"></p></div>
    <div class="shelf-tools"><a href="/cards/birthday/" id="occasion-collection">Birthday collection</a><button type="button" class="ib thumb-motion" aria-label="Pause animated previews" aria-controls="home-tiles" aria-pressed="false" data-thumb-motion hidden></button></div>
-  </div>
-  <div class="shelf-controls">
-   <div class="chips" id="occ-chips" role="group" aria-label="Occasions"></div>
-   <div class="folio-filters" id="style-chips" role="group" aria-label="Filter designs by style"></div>
   </div>
   <div class="tiles" id="home-tiles"></div>
  </div></section>
