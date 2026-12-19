@@ -1,3 +1,4 @@
+import { resolveRecipientLocale, recipientDate, recipientText, recipientOpening, RECIPIENT_LOCALE_KEY, type RecipientLocale } from './recipient-locale';
 /**
  * Interactive preview build of YippeeWish: home, studio and recipient view in
  * one page, running the real scene engine. Bundled with esbuild into app.js.
@@ -9,6 +10,7 @@ import { LAYOUT_NAME, COLLECTIONS, layoutDetail } from '../src/data/layout-label
 import { PALETTES, PALETTE_BY_ID } from '../src/data/palettes';
 import { TEMPLATES, LAYOUTS, TEMPLATE_BY_ID, templatesFor, premiumTemplatesFor, premiumTitle, buildScene, type Template } from '../src/data/templates';
 import { renderScene, loadAssets, type AssetMap } from '../src/engine/render';
+import { adaptRestingElement, originFormat, placeInFormat, positionInFormat, type FormatPlacement } from '../src/engine/fit-format';
 import { FONTS, ensureFonts, fontStack } from '../src/engine/fonts';
 import { TRACKS, renderTrack, renderLoop } from '../src/engine/music';
 import { CC0_RECORDING_IDS, CURATED_RECORDINGS } from '../src/engine/curated-recordings';
@@ -52,6 +54,12 @@ const managementToken = sharedPage ? new URLSearchParams(location.hash.slice(1))
 let incomingCard: SharedCard | null = null;
 let incomingSignatures: Signature[] = [];
 let incomingTimer = 0;
+let savedRecipientLocale: string | null = null;
+if (sharedPage) {
+  try { savedRecipientLocale = localStorage.getItem(RECIPIENT_LOCALE_KEY); } catch {}
+}
+let recipientLocale: RecipientLocale = sharedPage ? resolveRecipientLocale(savedRecipientLocale, navigator.languages ?? [navigator.language]) : 'en';
+const rt = (en: string) => recipientText(recipientLocale, en);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const occName = (slug: string) => OCC[slug]?.name ?? cap(slug.replace(/-/g, ' '));
 
@@ -121,8 +129,8 @@ async function prepare(s: Scene) {
 
 /* ------------------------------------------------------------------ state */
 
-interface Ov {
-  x?: number; y?: number; text?: string; font?: string; size?: number; color?: string; weight?: number; italic?: boolean; uppercase?: boolean;
+interface Ov extends FormatPlacement {
+  text?: string; font?: string; size?: number; color?: string; weight?: number; italic?: boolean; uppercase?: boolean;
   scale?: number; rot?: number; opacity?: number; flipX?: boolean; anim?: AnimSpec; align?: 'left' | 'center' | 'right'; letterSpacing?: number; lineHeight?: number;
   outline?: boolean; shadow?: boolean; mask?: string; src?: string;
   shape?: ShapeKind;
@@ -131,6 +139,8 @@ interface State {
   tpl: string;
   palette: string;
   format: FormatId;
+  /** Reference layout for old and new objects; automatic fits are not persisted. */
+  designFormat?: FormatId;
   duration: StudioSeconds;
   effects: EffectLayer[];
   camera: CameraMove;
@@ -163,6 +173,12 @@ function tplText(t: Template) {
   return { headline: c?.headlines[t.headlineIdx % c.headlines.length] ?? 'Hello!', subline: c?.sublines[t.sublineIdx % c.sublines.length] ?? '' };
 }
 
+let formatMeasure: CanvasRenderingContext2D | null | undefined;
+function setPlacement(state: State, id: string, x: number, y: number) {
+  const o = (state.ov[id] ??= {});
+  placeInFormat(o, state.format, originFormat(state.format, state.designFormat, o), { x, y });
+}
+
 /** Build the scene for the current state in any format (positions are stored as fractions). */
 function makeScene(st: State = S, format: FormatId = st.format): Scene {
   const t = TEMPLATE_BY_ID.get(st.tpl)!;
@@ -179,8 +195,9 @@ function makeScene(st: State = S, format: FormatId = st.format): Scene {
   for (const e of els) {
     const o = st.ov[e.id];
     if (!o) continue;
-    if (o.x != null) e.x = o.x * W;
-    if (o.y != null) e.y = o.y * H;
+    const place = positionInFormat(o, format);
+    if (place?.x != null) e.x = place.x * W;
+    if (place?.y != null) e.y = place.y * H;
     if (o.scale != null) { e.w *= o.scale; e.h *= o.scale; if (e.type === 'text') e.size *= o.scale; }
     if (o.rot != null) e.rot = o.rot;
     if (o.opacity != null) e.opacity = o.opacity;
@@ -205,7 +222,19 @@ function makeScene(st: State = S, format: FormatId = st.format): Scene {
     }
   }
   // Extra elements carry fractional positions in ov; default to centre.
-  for (const e of els) if (st.extra.some((x) => x.id === e.id) && st.ov[e.id]?.x == null) { e.x = W / 2; e.y = H / 2; }
+  const extraIds = new Set(st.extra.map(e => e.id));
+  for (const e of els) {
+    const o = st.ov[e.id], place = positionInFormat(o, format);
+    if (extraIds.has(e.id) && place?.x == null) { e.x = W / 2; e.y = H / 2; }
+    const origin = originFormat(st.format, st.designFormat, o);
+    // Template-owned decoration and framing can intentionally bleed. Fit
+    // the added objects, manual geometry, and essential template content.
+    if (origin !== format && (extraIds.has(e.id) || e.type === 'text' || e.type === 'image'
+      || o?.x != null || o?.y != null || o?.scale != null || o?.rot != null)) {
+      if (formatMeasure === undefined) formatMeasure = document.createElement('canvas').getContext('2d');
+      adaptRestingElement(e, origin, format, formatMeasure, Boolean(o?.placements?.[format]));
+    }
+  }
   if (st.order.length) els.sort((a, b) => idx(st.order, a.id) - idx(st.order, b.id));
   base.elements = els;
   const availableAnchors = new Set(els.map((el) => el.id));
@@ -837,9 +866,7 @@ function bindStage() {
     if (!e) return;
     e.x = Math.max(0, Math.min(scene.w, p.x - drag.ox));
     e.y = Math.max(0, Math.min(scene.h, p.y - drag.oy));
-    const o = (S.ov[e.id] ??= {});
-    o.x = e.x / scene.w;
-    o.y = e.y / scene.h;
+    setPlacement(S, e.id, e.x / scene.w, e.y / scene.h);
     if (!playing) drawEditor(); else placeOverlay();
     if (hudKind) positionHud();
   });
@@ -1042,7 +1069,7 @@ function duplicate(el: El) {
   if (copy.type === 'text') copy.size /= k * sc;
   commit();
   S.extra.push(copy);
-  S.ov[copy.id] = { ...(S.ov[el.id] ?? {}), x: Math.min(0.95, (el.x + 50) / scene.w), y: Math.min(0.95, (el.y + 50) / scene.h), size: undefined };
+  S.ov[copy.id] = { ...(S.ov[el.id] ?? {}), x: Math.min(0.95, (el.x + 50) / scene.w), y: Math.min(0.95, (el.y + 50) / scene.h), size: undefined, originFormat: S.format, placements: undefined };
   selected = copy.id;
   refresh();
 }
@@ -1707,7 +1734,7 @@ let uid = 1;
 function addExtra(el: El) {
   commit();
   S.extra.push(el);
-  S.ov[el.id] = { x: 0.5, y: el.type === 'text' ? 0.86 : 0.5 };
+  S.ov[el.id] = { originFormat: S.format, x: 0.5, y: el.type === 'text' ? 0.86 : 0.5 };
   selected = el.id;
   restartAnim();
   refresh();
@@ -1741,7 +1768,7 @@ function bindPop() {
     const d = b.dataset;
     if (d.dkx != null) { setTool(null); return; }
     if (d.pal) { commit(); S.palette = d.pal; await refresh(); renderPop(true); }
-    else if (d.fmt) { commit(); S.format = d.fmt as FormatId; select(null); await refresh(); renderPop(true); }
+    else if (d.fmt) { commit(); S.designFormat ??= S.format; S.format = d.fmt as FormatId; select(null); await refresh(); renderPop(true); }
     else if (d.sndfilter != null) {
       const choice = SOUND_FILTERS.find(([id]) => id === d.sndfilter);
       if (choice) { soundFilter = choice[0]; renderPop(true); }
@@ -1954,6 +1981,7 @@ function setTemplate(id: string, keepText = true, recipient?: string) {
     S.extra = prev.extra;
     for (const x of prev.extra) if (prev.ov[x.id]) S.ov[x.id] = prev.ov[x.id];
     S.format = prev.format;
+    S.designFormat = prev.designFormat;
     S.music = prev.music;
     S.recipient = t.premium ? prev.recipient : undefined;
   }
@@ -2739,15 +2767,19 @@ async function copyField(selector: string) {
 }
 async function nativeCardShare(url: string) {
   if (navigator.share) {
-    try { await navigator.share({ title: 'A card for you', url }); return; }
+    try { await navigator.share({ title: rt('A card for you'), url }); return; }
     catch (error) { if ((error as Error).name === 'AbortError') return; }
   }
-  try { await navigator.clipboard.writeText(url); toast('Link copied.'); }
-  catch { if (!sharedPage) await copyField('#card-share-link'); else toast('Copy the card link from your address bar.'); }
+  try { await navigator.clipboard.writeText(url); toast(rt('Link copied.')); }
+  catch { if (!sharedPage) await copyField('#card-share-link'); else toast(rt('Copy the card link from your address bar.')); }
 }
 
-function incomingStatus(title: string, msg: string, opts: { retry?: boolean; manage?: boolean; date?: Date } = {}) {
-  $('#rcp-title').textContent = title;
+type IncomingOpts = { retry?: boolean; manage?: boolean; date?: Date };
+let activeRecipientStatus: { title: string; msg: string; opts: IncomingOpts } | null = null;
+
+function incomingStatus(title: string, msg: string, opts: IncomingOpts = {}) {
+  activeRecipientStatus = { title, msg, opts };
+  $('#rcp-title').textContent = rt(title);
   $('#rcp-hint').hidden = true;
   $('#rcp-stage').hidden = true;
   $('#rcp-how').hidden = true;
@@ -2756,12 +2788,12 @@ function incomingStatus(title: string, msg: string, opts: { retry?: boolean; man
   $('#rcp-after').hidden = true;
   $('#rcp-sealed').hidden = true;
   $('#rcp-status').hidden = false;
-  $('#rcp-status-text').textContent = msg;
+  $('#rcp-status-text').textContent = rt(msg);
   $('[data-act=card-retry]').hidden = !opts.retry;
   $('[data-act=card-delete]').hidden = !opts.manage;
   const date = $<HTMLTimeElement>('#rcp-locked-date');
   date.hidden = !opts.date;
-  date.textContent = opts.date?.toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' }) ?? '';
+  date.textContent = opts.date ? recipientDate(opts.date, recipientLocale) : '';
   date.dateTime = opts.date?.toISOString() ?? '';
 }
 
@@ -2793,7 +2825,7 @@ async function loadIncoming() {
 }
 
 async function deleteIncoming(btn: HTMLButtonElement) {
-  if (!CARD_ID.test(incomingId) || !CARD_ID.test(managementToken) || !confirm('Disable this link and its QR code permanently?')) return;
+  if (!CARD_ID.test(incomingId) || !CARD_ID.test(managementToken) || !confirm(rt('Disable this link and its QR code permanently?'))) return;
   btn.disabled = true;
   try {
     const r = await fetch('/api/cards/' + incomingId, { method: 'DELETE', headers: { Authorization: 'Bearer ' + managementToken } });
@@ -2826,19 +2858,13 @@ function openingGuide(d: Delivery, available: boolean) {
   const stage = $('#rcp-stage');
   const hit = $<HTMLButtonElement>('#rv-hit');
   const how = $('#rcp-how');
-  $('#rcp-hint').textContent = gesture === 'hold' && d.kind !== 'polaroid'
-    ? style.hint.replace(/[.!]$/, '') + ', then release'
-    : style.hint.replace(/[.!]$/, '');
-  $('#rcp-method').textContent = style.label;
+  renderRecipientGesture(d);
   $('#rcp-gesture-icon').innerHTML = gestureIcon(gesture);
   $('#rv-gesture-marker').innerHTML = gestureIcon(gesture);
   $('#rv-gesture-marker').hidden = !available;
   stage.dataset.gesture = gesture;
   how.hidden = !available;
-  const direct = $('#rcp-direct');
-  direct.textContent = gesture === 'tap' ? 'Open card' : 'Open without gesture';
   hit.classList.toggle('pass', gesture === 'scratch');
-  hit.setAttribute('aria-label', 'Open your card');
   hit.setAttribute('aria-describedby', 'rcp-hint');
   clearOpeningGesture?.();
   clearOpeningGesture = undefined;
@@ -2848,14 +2874,79 @@ function openingGuide(d: Delivery, available: boolean) {
     rcpRun?.seek?.(value);
   }, () => { void openCard(); });
 }
+function renderRecipientGesture(d: Delivery) {
+  const style = revealOption(d.kind);
+  const copy = recipientOpening(recipientLocale, style);
+  $('#rcp-hint').textContent = copy.hint;
+  $('#rcp-method').textContent = copy.label;
+  $('#rcp-direct').textContent = rt(style.gesture === 'tap' ? 'Open card' : 'Open without gesture');
+  $('#rv-hit').setAttribute('aria-label', rt('Open your card'));
+}
+function renderRecipientHeading(occ: string) {
+  const from = senderName();
+  $('#rcp-eyebrow').textContent = recipientLocale === 'ru' ? 'Открытка' : `${sharedPage ? '' : 'Preview · '}${occName(occ)} card`;
+  $('#rcp-title').textContent = from ? recipientLocale === 'ru' ? `Вам открытка от ${from}` : `${from} sent you a card` : rt("You've got a card");
+  $('#rcp-make').textContent = from ? recipientLocale === 'ru' ? 'Отправить открытку в ответ' : `Send ${from} a card back` : rt('Make your own free card');
+}
+const staticRecipientText: Array<[string, string]> = [
+  ['#cta', 'Make your own free card'], ['#rcp-status a', 'Make a free card'],
+  ['.top nav [data-to=templates]', 'Templates'], ['.top nav [data-to=write]', 'Message ideas'],
+  ['.top nav [data-go=editor]', 'Studio'], ['.top nav [data-go=card]', 'Recipient view'],
+  ['[data-act=card-retry]', 'Try again'], ['[data-act=card-delete]', 'Disable this link'],
+  ['#rcp-soundtrack span', 'Sound from this card'], ['#rcp-signatures .eyebrow', 'Signed with love'],
+  ['#rcp-signatures h2', 'Wishes for you'], ['[data-act=rcp-download]', 'Download card'],
+  ['[data-act=rcp-thanks]', 'Say thank you'], ['#rcp-credit', 'Free cards by YippeeWish, no signup.'],
+  ['[data-act=report]', 'Report this card'], ['#dlg-thanks h2', 'Say thank you'],
+  ['#dlg-thanks .hint', "Pick a note or write your own, then send it in the app you use. We don't see or keep it."],
+  ['#dlg-thanks label', 'Your thank-you note'], ['#thx-share', 'Send'], ['[data-act=thx-copy]', 'Copy'],
+  ['#dlg-report h2', 'Report this card'], ['#rcp-report-reason', 'Reason'], ['[data-act=report-send]', 'Send report'],
+];
+const reportOptions = ['Spam or scam', 'Harassment or hate', 'Sexual content', 'Violence or harm', 'Copyright', 'Something else'];
+
+function applySharedRecipientLocale() {
+  document.documentElement.lang = recipientLocale;
+  document.title = rt('A card for you') + ' · YippeeWish';
+  $('#rcp-language-label').textContent = recipientLocale === 'ru' ? 'Язык' : 'Language';
+  $<HTMLSelectElement>('#rcp-language-select').value = recipientLocale;
+  // Control icons are inserted by the shared shell; update only the label text node.
+  for (const [selector, label] of staticRecipientText) {
+    const node = $(selector);
+    const t = [...node.childNodes].find((child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim());
+    if (t) t.textContent = ' ' + rt(label);
+    else node.append(document.createTextNode(rt(label)));
+  }
+  for (const [selector, label] of [['[data-act=rcp-replay]', 'Open it again'], ['[data-act=rcp-share]', 'Share'], ['#dlg-thanks [data-close]', 'Close'], ['#dlg-report [data-close]', 'Close']]) {
+    $(selector).setAttribute('aria-label', rt(label));
+    $(selector).title = rt(label);
+  }
+  $('.top nav').setAttribute('aria-label', rt('Main'));
+  $('.top .logo').setAttribute('aria-label', rt('YippeeWish home'));
+  $<HTMLElement>('#rcp-signatures').setAttribute('aria-label', rt('Messages from the group'));
+  $$<HTMLOptionElement>('#report-reason option').forEach((item, index) => { item.textContent = rt(reportOptions[index]); });
+  syncSoundControl();
+  if (activeRecipientStatus) {
+    const { title, msg, opts } = activeRecipientStatus;
+    incomingStatus(title, msg, opts);
+  } else if (incomingCard) {
+    renderRecipientHeading(incomingCard.occasion);
+    renderRecipientGesture(incomingCard.delivery);
+    if (rcpOpen && rcpScene) setRecipientArtLabel(rcpScene, incomingCard.occasion);
+    if ($('#rcp-live').textContent) $('#rcp-live').textContent = rt('Your card is open.');
+  }
+}
 const senderName = () => (incomingCard?.from ?? S.from ?? '').trim().slice(0, 40);
 const cardText = (s: Scene) => s.elements.filter((e): e is TextEl => e.type === 'text').map((e) => e.text.trim()).filter(Boolean).join('. ');
+function setRecipientArtLabel(s: Scene, occ: string) {
+  const text = cardText(s);
+  $('#rcp-card').setAttribute('aria-label', text ? `${rt('Your card')}: ${text}` : recipientLocale === 'ru' ? rt('Your card') : `Your card: ${occName(occ)}`);
+}
 function burstColors() {
   const p = PALETTE_BY_ID.get(incomingCard?.palette ?? S.palette);
   return [p?.accent ?? '#e8615a', '#e8615a', '#f6d35b', '#ffffff', '#2f7fbf', '#3f8f6b', '#d94f70', '#f2a541'];
 }
 
 async function showRecipient() {
+  activeRecipientStatus = null;
   const token = ++rcpToken;
   clearOpeningGesture?.();
   clearOpeningGesture = undefined;
@@ -2896,11 +2987,9 @@ async function showRecipient() {
   const from = senderName();
   const occ = incomingCard?.occasion ?? TEMPLATE_BY_ID.get(S.tpl)!.occasion;
   const D = incomingCard?.delivery ?? S.delivery;
-  $('#rcp-eyebrow').textContent = `${sharedPage ? '' : 'Preview · '}${occName(occ)} card`;
-  $('#rcp-title').textContent = from ? `${from} sent you a card` : "You've got a card";
+  renderRecipientHeading(occ);
   openingGuide(D, false);
   $('#rcp-live').textContent = '';
-  $('#rcp-make').textContent = from ? `Send ${from} a card back` : 'Make your own free card';
   stage.classList.add('loading');
   hit.hidden = false;
   hit.disabled = true;
@@ -2921,7 +3010,7 @@ async function showRecipient() {
   if (token !== rcpToken) return;
   const ctx = cv.getContext('2d')!;
   renderScene(ctx, s, { t: D.kind === 'scratch' ? Infinity : 0, scale, assets, noEffect: true });
-  card.setAttribute('aria-label', `Your card: ${cardText(s) || occName(occ)}`);
+  card.setAttribute('aria-label', rt('Your card'));
   const sealed = $('#rcp-sealed');
   const when = sharedPage ? '' : $<HTMLInputElement>('#opt-date').value;
   const target = when ? new Date(when + 'T00:00:00') : null;
@@ -2996,7 +3085,8 @@ async function openCard() {
   const after = $('#rcp-after');
   after.hidden = false;
   if (!reduced) gsap.from(after.children, { y: 14, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
-  $('#rcp-live').textContent = 'Your card is open.';
+  setRecipientArtLabel(s, incomingCard?.occasion ?? TEMPLATE_BY_ID.get(S.tpl)!.occasion);
+  $('#rcp-live').textContent = rt('Your card is open.');
   if (byKeyboard) $('#rcp-card').focus({ preventScroll: true });
 }
 
@@ -3005,9 +3095,9 @@ function syncSoundControl() {
   const b = $('#rcp-sound');
   const label = soundOn ? (pending ? 'Cancel sound loading' : (rcpOpen ? 'Stop card sound' : 'Mute card sound')) : 'Play card sound';
   b.innerHTML = ico(soundOn ? 'volume' : 'mute', 20);
-  b.setAttribute('aria-label', label);
-  b.title = label;
-  $('#rcp-sound-toggle').textContent = pending ? 'Cancel loading sound' : soundOn ? 'Stop sound' : 'Play sound';
+  b.setAttribute('aria-label', rt(label));
+  b.title = rt(label);
+  $('#rcp-sound-toggle').textContent = rt(pending ? 'Cancel loading sound' : soundOn ? 'Stop sound' : 'Play sound');
   b.setAttribute('aria-pressed', String(!soundOn));
 }
 function setSound(on: boolean) {
@@ -3018,18 +3108,25 @@ function setSound(on: boolean) {
 }
 
 
-const THANKS = [
+const THANKS_EN = [
   'Thank you so much for the card{n}! It made my day.',
   'This made me smile. Thank you{n}!',
   'What a lovely surprise. Thank you for thinking of me{n}.',
   'Thank you{n}! Sending a big hug back.',
 ];
+const THANKS_RU = [
+  'Спасибо за открытку{n}! Она меня очень порадовала.',
+  'Твоя открытка подняла мне настроение. Спасибо{n}!',
+  'Вот это сюрприз! Спасибо за внимание{n}.',
+  'Спасибо{n}! Обнимаю в ответ.',
+];
+const thanks = () => recipientLocale === 'ru' ? THANKS_RU : THANKS_EN;
 function openThanks() {
   const from = senderName();
   const n = from ? `, ${from}` : '';
   const list = $('#thx-list');
-  list.innerHTML = THANKS.map((t, i) => `<button class="chip" data-thx="${i}">${esc(t.replace('{n}', n))}</button>`).join('');
-  $<HTMLTextAreaElement>('#thx-text').value = THANKS[0].replace('{n}', n);
+  list.innerHTML = thanks().map((t, i) => `<button class="chip" data-thx="${i}">${esc(t.replace('{n}', n))}</button>`).join('');
+  $<HTMLTextAreaElement>('#thx-text').value = thanks()[0].replace('{n}', n);
   $('#thx-share').hidden = !navigator.share;
   openDialog('#dlg-thanks');
 }
@@ -3323,7 +3420,11 @@ function bind() {
         break;
       case 'card-retry': await loadIncoming(); break;
       case 'card-delete': await deleteIncoming(b as HTMLButtonElement); break;
-      case 'exp': runExport(d.kind!, ($<HTMLSelectElement>('#vid-fmt').value || 'story') as FormatId); break;
+      case 'exp': {
+        const format = $<HTMLSelectElement>('#vid-fmt').value;
+        runExport(d.kind!, Object.hasOwn(FORMATS, format) ? format as FormatId : S.format);
+        break;
+      }
       case 'preview': enterStudioPreview('send'); break;
       case 'preview-back': returnFromStudioPreview(); break;
       case 'ics': {
@@ -3350,7 +3451,7 @@ function bind() {
         break;
       case 'rcp-share': if (sharedPage && CARD_ID.test(incomingId) && !managementToken) await nativeCardShare(cardUrl(incomingId, location.origin)); break;
       case 'rcp-thanks': openThanks(); break;
-      case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = 'Copied'; } catch { toast('Select the text to copy it.'); } break;
+      case 'thx-copy': try { await navigator.clipboard.writeText($<HTMLTextAreaElement>('#thx-text').value); b.textContent = rt('Copied'); } catch { toast(rt('Select the text to copy it.')); } break;
       case 'thx-share': try { await navigator.share({ text: $<HTMLTextAreaElement>('#thx-text').value }); } catch {} break;
       case 'change-dlv': closeDialogs(); setTool('delivery'); break;
       case 'report': openDialog('#dlg-report'); break;
@@ -3363,8 +3464,8 @@ function bind() {
           const response = await fetch('/api/cards/' + incomingId + '/report', { method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ reason: $<HTMLSelectElement>('#report-reason').value }) });
           if (!response.ok) throw new Error();
-          closeDialogs(); toast('Report sent. Thank you.');
-        } catch { toast('Report not sent. Please try again.'); }
+          closeDialogs(); toast(rt('Report sent. Thank you.'));
+        } catch { toast(rt('Report not sent. Please try again.')); }
         finally { btn.disabled = false; }
         break;
       }
@@ -3390,9 +3491,9 @@ function bind() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { (document.querySelector(e.shiftKey ? '#redo' : '#undo') as HTMLElement).click(); e.preventDefault(); }
     if (el && e.key.startsWith('Arrow')) {
       const st = e.shiftKey ? 40 : 8;
-      const o = (S.ov[el.id] ??= {});
-      o.x = (el.x + (e.key === 'ArrowLeft' ? -st : e.key === 'ArrowRight' ? st : 0)) / scene.w;
-      o.y = (el.y + (e.key === 'ArrowUp' ? -st : e.key === 'ArrowDown' ? st : 0)) / scene.h;
+      setPlacement(S, el.id,
+        (el.x + (e.key === 'ArrowLeft' ? -st : e.key === 'ArrowRight' ? st : 0)) / scene.w,
+        (el.y + (e.key === 'ArrowUp' ? -st : e.key === 'ArrowDown' ? st : 0)) / scene.h);
       quick();
       e.preventDefault();
     }
@@ -3420,6 +3521,13 @@ bindTilt();
 if (sharedPage) {
   document.body.dataset.sharedCard = '';
   show('card');
+  $('#rcp-language').hidden = false;
+  applySharedRecipientLocale();
+  $('#rcp-language-select').addEventListener('change', (ev) => {
+    recipientLocale = (ev.target as HTMLSelectElement).value === 'ru' ? 'ru' : 'en';
+    try { localStorage.setItem(RECIPIENT_LOCALE_KEY, recipientLocale); } catch {}
+    applySharedRecipientLocale();
+  });
   void loadIncoming();
 } else {
   restore();
