@@ -1,0 +1,53 @@
+/* Shared chrome; never applied inside card art, canvas, or exports. */
+:root[data-yw-theme] {
+  --bg:var(--yw-bg);--bg2:var(--yw-surface);--surface:var(--yw-surface);--ink:var(--yw-ink);
+  --mut:var(--yw-muted,var(--yw-ink));--line:color-mix(in srgb,var(--yw-ink) 22%,var(--yw-bg));
+  --accent:var(--yw-accent);--accent-2:var(--yw-readable-accent);--accent-ink:var(--yw-readable-accent);
+  --on-accent:var(--yw-on);--tint:color-mix(in srgb,var(--yw-accent) 13%,var(--yw-bg));
+  --glass:color-mix(in srgb,var(--yw-surface) 92%,transparent);--glass-hi:var(--yw-surface);--glass-line:var(--line);
+  --yw-mat-neutral:#212327;
+  --yw-mat:color-mix(in oklab,var(--yw-mat-neutral) 88%,var(--yw-accent));
+}
+:root[data-yw-tone=dark]{color-scheme:dark}
+:root[data-yw-tone=light]{color-scheme:light;--yw-mat-neutral:#ebeae8}
+:root[data-yw-theme] .btn:not(.ghost,.ink) { background:var(--accent);color:var(--on-accent);box-shadow:none }
+:root[data-yw-theme] .hero::before{display:none}
+:root[data-yw-theme] .eyebrow i {animation:none;box-shadow:none}
+:root[data-yw-theme] .hero-link{background:var(--yw-mat);border-color:var(--line)}
+:root[data-yw-theme] .hero-link .deck-name{color:light-dark(#222227,#f5f4f3)}
+:root[data-yw-theme] .hero-link .deck-name svg{color:inherit}
+:root[data-yw-theme] #templates #home-tiles .folio-mat,
+:root[data-yw-theme] .tpl .tpl-mat{background:var(--yw-mat)}
+:root[data-yw-theme] .hero-link img,
+:root[data-yw-theme] #home-tiles .folio .tile-plate,
+:root[data-yw-theme] .tpl .tpl-mat img{outline:1px solid color-mix(in srgb,var(--ink) 18%,transparent);outline-offset:2px}
+:root[data-yw-theme] .stk-line img{filter:none}
+:root[data-yw-tone=dark] .stk-line img{filter:brightness(0) invert(.95)}
+.yw-theme-switch{appearance:none;display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;background:none;border:0;border-radius:10px;padding:0;color:var(--accent-ink,var(--accent-2));cursor:pointer}
+.yw-theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.yw-theme-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.yw-theme-switch:hover .yw-theme-mark{border-color:var(--accent)}
+.yw-theme-switch:active .yw-theme-mark{transform:translateY(1px)}
+#yw-appearance{box-sizing:border-box;max-width:calc(100% - 28px);width:410px;max-height:calc(100% - 28px);overflow:auto;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);color:var(--ink);box-shadow:0 24px 60px #1116;animation:none}
+#yw-appearance::backdrop{background:#141620a0;backdrop-filter:none}
+.yw-theme-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#yw-appearance h2{font:600 21px/1.1 Outfit,system-ui,sans-serif;margin:0}
+#yw-appearance p{font-size:14px;line-height:1.4;margin:12px 0}
+#yw-appearance button{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:500 14px Outfit,system-ui,sans-serif;background:var(--bg);cursor:pointer}
+#yw-appearance button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#yw-appearance button:disabled{opacity:.5;cursor:default}
+#yw-appearance button:focus-visible,#yw-appearance input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.yw-theme-picks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.yw-theme-picks button{display:flex;align-items:center;gap:7px;text-align:start}
+.yw-theme-swatch{display:block;flex:0 0 14px;width:14px;height:14px;border:1px solid var(--line);border-radius:4px}
+.yw-theme-custom[hidden]{display:none}
+.yw-theme-custom{margin-top:12px}
+.yw-theme-custom label{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid var(--line);font-size:14px}
+.yw-theme-custom input{width:58px;height:44px;border:0;background:none;padding:5px;cursor:pointer}
+.yw-theme-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:420px){
+ :root[data-yw-theme] .top .wrap{gap:7px}
+ :root[data-yw-theme] #cta,:root[data-yw-theme] #preview-back,:root[data-yw-theme] .top .wrap > .btn{padding-inline:9px;font-size:14px}
+ :root[data-yw-theme] .top .logo{gap:5px;font-size:18px;white-space:nowrap}
+ :root[data-yw-theme] .top .logo svg{width:24px;height:24px}
+}
